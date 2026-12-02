@@ -145,6 +145,12 @@ th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-t
 select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .mx{font-family:var(--font-math);font-size:1.1em;font-variant-ligatures:none}.mx i{font-style:italic}
 @media (max-width:900px){.layout{grid-template-columns:1fr}}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.fr>.n{display:block;padding:0 .2em;border-bottom:1px solid currentColor}
+.fr>.d{display:block;padding:0 .2em}
+.mx sup{font-size:.72em;line-height:0;vertical-align:.6em;margin-left:.06em}
+.mx sup .fr{font-size:.95em}
+.sq{border-top:1px solid currentColor;padding-top:1px;margin-left:1px}
 </style>
 </head>
 <body>
@@ -534,14 +540,26 @@ function check(){const p=S.p,A=analyse(),out=$('#fbOut');$('#fbBox').hidden=fals
   out.innerHTML='<p class="verdict">'+v+'</p><ul class="fb">'+rows.map(l=>'<li class="'+l[0]+'"><span class="ic">'+ic[l[0]]+'</span><span>'+l[1]+'</span></li>').join('')+'</ul>';
   MATH.apply(out,'li span:last-child,.verdict');
   $('#bNext').hidden=false;if(score>=3){done.add(S.n);const b=document.querySelector('#grid button[data-n="'+S.n+'"]');if(b)b.classList.add('done');}}
+/* Terme in Mathematikschrift: Hochzahlen hochgestellt, Brüche mit Bruchstrich, Wurzel mit Strich */
+const TERM='[A-Za-z0-9.⁰¹²³⁴⁵⁶⁷⁸⁹π]+';
+const FRAC=new RegExp('('+TERM+')/(\\([^()]*\\)|'+TERM+')','g'),EXPO=/\^\(([^()]*)\)|\^([A-Za-z0-9]+)/g;
+const fracHTML=(n,d)=>'<span class="fr raw mx"><span class="n">'+n+'</span><span class="d">'+d+'</span></span>';
+function mathHTML(s){
+  const st=[],put=h=>'\uE000'+(st.push(h)-1)+'\uE001',back=t=>t.replace(/\uE000(\d+)\uE001/g,(m,i)=>back(st[+i]));
+  const it=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(?<![A-Za-zÄÖÜäöüß])[A-Za-z](?![A-Za-zÄÖÜäöüß])/g,c=>'<i>'+c+'</i>');
+  s=s.replace(FRAC,(m,n,d)=>put(fracHTML(it(n),it(d.replace(/^\((.*)\)$/,'$1')))));
+  s=s.replace(EXPO,(m,a,b)=>put('<sup>'+back(it(a||b))+'</sup>'));
+  s=s.replace(/√([A-Za-z0-9]+)/g,(m,a)=>'√'+put('<span class="sq">'+it(a)+'</span>'));
+  return back(it(s));}
+const W=t=>t.replace(/π\/(\d+)/g,(m,d)=>fracHTML('π',d));
 /* Challenge */
 function typ(){const r=document.querySelector('input[name=typ]:checked');if(!r){$('#chalFb').textContent='Wähle zuerst einen Typ.';return;}
   const t=r.value,d=+$('#deg').value,p=S.p;let good=p.ok.some(o=>o.t===t&&(t!=='poly'||(d&&o.d.includes(d))));
   let msg;if(t==='poly'&&!d)msg='Gib bei der Polynomfunktion auch den Grad an.';
-  else if(good)msg='<b>✓ Das passt.</b> '+p.why;
-  else if(t==='poly'&&p.ok.some(o=>o.t==='poly'))msg='<b>◐ Typ stimmt, Grad nicht.</b> '+p.why;
-  else msg='<b>✗ Eher nicht.</b> '+p.why;
-  $('#chalFb').innerHTML=msg+(msg.startsWith('Gib')?'':'<br>Die Funktion war: <span class="fl">'+p.lab+'</span>');MATH.apply($('#chalFb'),'.fl,.solbox');}
+  else if(good)msg='<b>✓ Das passt.</b> '+W(p.why);
+  else if(t==='poly'&&p.ok.some(o=>o.t==='poly'))msg='<b>◐ Typ stimmt, Grad nicht.</b> '+W(p.why);
+  else msg='<b>✗ Eher nicht.</b> '+W(p.why);
+  $('#chalFb').innerHTML=msg+(msg.startsWith('Gib')?'':'<br>Die Funktion war: <span class="fl mx raw">'+mathHTML(p.lab)+'</span>');MATH.apply($('#chalFb'),'.fl,.solbox');}
 /* UI */
 function tool(t){S.tool=t;$('#bPen').setAttribute('aria-pressed',t==='pen');$('#bEr').setAttribute('aria-pressed',t==='erase');cv.style.cursor=t==='pen'?'crosshair':'cell';}
 $('#bNxt0').remove();
