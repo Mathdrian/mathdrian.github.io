@@ -1079,7 +1079,7 @@ const T2=[
  {code:'900105',t:'Serviettenring',f:'sqrt(25-x^(2))',g:'3',a:'-4',b:'4',cross:true,d:'Eine Kugel mit Radius $5$ wird mit einer Zylinderbohrung (Radius $3$) durchbohrt. Der Rest ist ein Serviettenring. Berechne sein Volumen.',note:'Die Grenzen folgen aus $\\sqrt{25-x^{2}}=3$, also $x=\\pm4$. Überraschung: Das Volumen hängt nur von der Ringhöhe $h=8$ ab: $V=\\tfrac{\\pi}{6}h^{3}$.'},
  {code:'900106',t:'Donut (Torus)',f:'3+sqrt(1-x^(2))',g:'3-sqrt(1-x^(2))',a:'-1',b:'1',exact:6*PI*PI,d:'Ein Kreis mit Radius $1$ und Mittelpunkt $(0\\,|\\,3)$ dreht sich um die $x$-Achse. Wie gross ist das Volumen des Donuts?',note:'Die Differenz der Quadrate vereinfacht sich stark: $f^{2}-g^{2}=12\\sqrt{1-x^{2}}$. Das Integral ist dann eine Halbkreisfläche.',
   steps:[
-   ['Ansatz',String.raw`V=\pi\int_{-1}^{1}\left[\left(3+\sqrt{1-x^{2}}\right)^{2}-\left(3-\sqrt{1-x^{2}}\right)^{2}\right]\mathrm{d}x`],
+   ['Ansatz',String.raw`V=\pi\int_{-1}^{1}\left(\left(3+\sqrt{1-x^{2}}\right)^{2}-\left(3-\sqrt{1-x^{2}}\right)^{2}\right)\mathrm{d}x`],
    ['Differenz der Quadrate vereinfachen',String.raw`(A+B)^{2}-(A-B)^{2}=4AB\quad\Rightarrow\quad f(x)^{2}-g(x)^{2}=4\cdot3\cdot\sqrt{1-x^{2}}=12\sqrt{1-x^{2}}`],
    ['Integral aufstellen',String.raw`V=12\pi\int_{-1}^{1}\sqrt{1-x^{2}}\,\mathrm{d}x`],
    ['Halbkreisfläche erkennen',String.raw`\int_{-1}^{1}\sqrt{1-x^{2}}\,\mathrm{d}x=\frac{\pi\cdot1^{2}}{2}=\frac{\pi}{2}`],
@@ -1678,7 +1678,7 @@ function buildCalc(){
   const nOut=M.swap?'g':'f',nIn=M.swap?'f':'g';
   const Fo=M.swap?gnTex():fnTex(),Fi=M.swap?fnTex():gnTex();
   const head=()=>two
-    ?steps.push(['Formel für das Volumen',String.raw`V=\pi\int_{${A}}^{${B}}\left(${nOut}(x)^{2}-${nIn}(x)^{2}\right)\mathrm{d}x=\pi\int_{${A}}^{${B}}\left[\left(${Fo}\right)^{2}-\left(${Fi}\right)^{2}\right]\mathrm{d}x`])
+    ?steps.push(['Formel für das Volumen',String.raw`V=\pi\int_{${A}}^{${B}}\left(${nOut}(x)^{2}-${nIn}(x)^{2}\right)\mathrm{d}x=\pi\int_{${A}}^{${B}}\left(\left(${Fo}\right)^{2}-\left(${Fi}\right)^{2}\right)\mathrm{d}x`])
     :steps.push(['Formel für das Volumen',String.raw`V=\pi\int_{${A}}^{${B}}f(x)^{2}\,\mathrm{d}x=\pi\int_{${A}}^{${B}}\left(${fnTex()}\right)^{2}\mathrm{d}x`]);
   if(M.adv){
     M.adv.steps.forEach(st=>steps.push(st));
