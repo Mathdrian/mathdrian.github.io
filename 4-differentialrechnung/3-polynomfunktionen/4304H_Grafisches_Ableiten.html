@@ -182,7 +182,7 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8
     <aside class="side">
       <div class="box"><h3>Aufgabe wählen</h3>
         <div class="btnrow"><button class="btn small" id="bPrev" aria-label="Vorherige Aufgabe">←</button>
-        <label style="font-size:14px">Nr. <input type="number" id="nIn" min="1" max="29" style="width:64px;font:inherit;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></label>
+        <label style="font-size:14px">Nr. <input type="number" id="nIn" min="1" max="32" style="width:64px;font:inherit;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></label>
         <button class="btn small" id="bNext2" aria-label="Nächste Aufgabe">→</button><button class="btn small" id="bRand">Zufällig</button></div>
         <div id="grid" class="grid" role="group" aria-label="Aufgabenübersicht"></div>
         <p class="hint2">Stufe 1: einfache Graphen · Stufe 2: mehr Extrempunkte, Wellen, Brüche · Stufe 3: Produkte und Summen. Grün = geschafft.</p>
@@ -195,7 +195,7 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8
       <div class="box"><h3>Challenge</h3>
         <label class="chk"><input type="checkbox" id="cChal"> Funktionstyp bestimmen</label>
         <div id="chal" hidden class="opts">
-          <p style="margin:0;font-size:14px">Um welche Art von Funktion könnte es sich handeln? Du siehst nur einen Ausschnitt, mehrere Antworten können passen.</p>
+          <p style="margin:0;font-size:14px">Um welche Art von Funktion könnte es sich handeln? Du siehst nur einen Ausschnitt, mehrere Antworten können passen.<br>Tipp: Benutze die Zoom-Funktion oberhalb des Koordinatensystems, denn der Standard-Ausschnitt zeigt nicht immer genug.</p>
           <label class="radio"><input type="radio" name="typ" value="poly"> Polynomfunktion</label>
           <label id="degRow" style="display:none;font-size:14px;padding-left:26px">Grad: <select id="deg"><option value="">wählen</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
           <label class="radio"><input type="radio" name="typ" value="exp"> Exponentialfunktion</label>
@@ -215,8 +215,8 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8
     <li>Die Hilfslinien zeigen die x-Werte der waagrechten Tangenten in beiden Feldern.</li>
     <li>Die Lösung wird erst auf Wunsch blass eingeblendet. So können die Lernenden zuerst selbst nachbessern.</li>
     <li>Die Challenge zum Funktionstyp ist bewusst weich bewertet, denn man sieht nur einen Ausschnitt. Mehrere Typen oder Grade können passen.</li>
-    <li>Der Ausschnitt lässt sich für beide Felder gemeinsam vergrössern, verkleinern (bis auf das Vierfache der Breite) und verschieben, die x-Achsen bleiben immer deckungsgleich. Bewertet wird nur der Standardausschnitt, der Rest ist grau hinterlegt und dient dazu, die Funktionsart besser abzuschätzen. Jede Aufgabe hat eine Nummer. Mit «Link kopieren» oder der Adresse mit <code>#12</code> am Ende öffnet die ganze Klasse dieselbe Aufgabe, zum Beispiel für die Besprechung an der Wandtafel.</li>
-    <li>Die Stufen: 1 = einfache Graphen (Gerade, Parabel, Kubik, e, ln, sin), 2 = mehr Extrempunkte, Wellen, Brüche und Knicke, 3 = Produkte, Summen und Polynome höheren Grades.</li></ul>
+    <li>Der Ausschnitt lässt sich für beide Felder gemeinsam vergrössern, verkleinern (bis auf das Vierfache der Breite) und verschieben, die x-Achsen bleiben immer deckungsgleich. Die Grenzen des Ausschnitts rasten dabei auf halbe Zahlen ein. Bewertet wird nur der Standardausschnitt, der Rest ist grau hinterlegt und dient dazu, die Funktionsart besser abzuschätzen. Jede Aufgabe hat eine Nummer. Mit «Link kopieren» oder der Adresse mit <code>#12</code> am Ende öffnet die ganze Klasse dieselbe Aufgabe, zum Beispiel für die Besprechung an der Wandtafel.</li>
+    <li>Die Stufen: 1 = einfache Graphen (Gerade, Parabel, Kubik, e, ln, sin), 2 = mehr Extrempunkte, Wellen, Brüche und Knicke, 3 = Produkte, Summen und Polynome höheren Grades. Neu sind die Aufgaben 22 (Stufe 2), 31 (Tangens) und 32 (gedämpfte Schwingung, beide Stufe 3). Die früheren Aufgaben 22 bis 29 haben deshalb jetzt die Nummern 23 bis 30.</li></ul>
   </div></details>
 </div>
 <script>
@@ -278,7 +278,8 @@ const MATH=(function(){
 })();
 
 const TAU=Math.PI*2;
-/* Ausschnitt a…b je Aufgabe: so gewählt, dass |f′| im Fenster nicht stark schwankt. Die grösste Steigung soll höchstens etwa das Vierfache des kleinsten Hügels
+/* Neu (Dez. 2026): Aufgabe 22 (Stufe 2, e^x − 2x), 31 (tan) und 32 (gedämpfte Schwingung); die früheren 22 bis 29 sind jetzt 23 bis 30.
+   Ausschnitt a…b je Aufgabe: so gewählt, dass |f′| im Fenster nicht stark schwankt. Die grösste Steigung soll höchstens etwa das Vierfache des kleinsten Hügels
    zwischen zwei Nullstellen von f′ betragen, sonst müsste man dort sehr eng um die x-Achse zeichnen. Alle Nullstellen von f′ liegen mit mindestens 6 % Randabstand
    im Fenster. Bei monotonen Funktionen (e, ln, Brüche) bleibt das Verhältnis zwischen steilster und flachster Stelle in einem zeichenbaren Rahmen. */
 const POOL=[
@@ -305,6 +306,7 @@ const POOL=[
  {lab:'f(x) = x/(1 + x²)',f:x=>x/(1+x*x),d:x=>(1-x*x)/Math.pow(1+x*x,2),a:-2.5,b:2.5,ok:[{t:'rat'}],why:'Punktsymmetrisch, zwei Extrempunkte, beidseitig nähert sich der Graph der x-Achse: gebrochen-rationale Funktion.'},
  {lab:'f(x) = |x| − 1',f:x=>Math.abs(x)-1,d:x=>x<0?-1:1,a:-3,b:3,sing:[0],ok:[{t:'mix'}],why:'Ein Knick bei x = 0 und sonst Geraden: abschnittsweise definiert. f′ springt von −1 auf 1.'},
  {lab:'f(x) = −|x − 1| + 2',f:x=>-Math.abs(x-1)+2,d:x=>x<1?1:-1,a:-2,b:4,sing:[1],ok:[{t:'mix'}],why:'Ein Knick bei x = 1 (Spitze nach oben) und sonst Geraden: abschnittsweise definiert. f′ springt von 1 auf −1.'},
+ {lab:'f(x) = e^x − 2x',f:x=>Math.exp(x)-2*x,d:x=>Math.exp(x)-2,a:-2,b:1.5,lv:2,ok:[{t:'mix'}],why:'Links fällt f fast wie eine Gerade, bei x ≈ 0.7 liegt ein Tiefpunkt, rechts wächst f immer schneller: Summe aus Exponentialfunktion und linearer Funktion, also zusammengesetzt.'},
  {lab:'f(x) = x² für x ≤ 1, 2x − 1 für x > 1',f:x=>x<=1?x*x:2*x-1,d:x=>x<=1?2*x:2,a:-2,b:3,ok:[{t:'mix'}],why:'Links eine Parabel, rechts eine Gerade, ohne Knick aneinandergesetzt: abschnittsweise definiert. f′ geht von der Geraden 2x in die Konstante 2 über.'},
  /* Stufe 3 */
  {lab:'f(x) = 0.05x⁵ − 0.4x³ + 0.4x',f:x=>.05*x**5-.4*x**3+.4*x,d:x=>.25*x**4-1.2*x*x+.4,a:-2.4,b:2.4,ok:[{t:'poly',d:[5,7]}],why:'Vier Extrempunkte erfordern mindestens Grad 5, und das Randverhalten ist punktsymmetrisch (ungerader Grad).'},
@@ -313,7 +315,9 @@ const POOL=[
  {lab:'f(x) = x·e^(−x²/2)',f:x=>x*Math.exp(-x*x/2),d:x=>(1-x*x)*Math.exp(-x*x/2),a:-3,b:3,ok:[{t:'mix'}],why:'Punktsymmetrisch, zwei Extrempunkte und beidseitig nähert sich der Graph der x-Achse: ein Produkt aus x und einer Exponentialfunktion, also zusammengesetzt.'},
  {lab:'f(x) = e^(−x²/2)',f:x=>Math.exp(-x*x/2),d:x=>-x*Math.exp(-x*x/2),a:-3,b:3,ok:[{t:'exp'},{t:'mix'}],why:'Glockenform: Hochpunkt bei x = 0, beidseitig nähert sich der Graph der x-Achse. Es ist eine Exponentialfunktion mit quadratischem Exponenten (Normalverteilung).'},
  {lab:'f(x) = sin(x) + 0.5x',f:x=>Math.sin(x)+.5*x,d:x=>Math.cos(x)+.5,a:-TAU,b:TAU,ok:[{t:'mix'}],why:'Eine Welle, die auf einer ansteigenden Geraden schwingt: Summe aus trigonometrischer und linearer Funktion, also zusammengesetzt.'},
- {lab:'f(x) = x·sin(x)',f:x=>x*Math.sin(x),d:x=>Math.sin(x)+x*Math.cos(x),a:-6,b:6,ok:[{t:'mix'}],why:'Eine Schwingung, deren Ausschläge nach aussen wachsen, symmetrisch zur y-Achse: Produkt aus x und Sinus, also zusammengesetzt.'}
+ {lab:'f(x) = x·sin(x)',f:x=>x*Math.sin(x),d:x=>Math.sin(x)+x*Math.cos(x),a:-6,b:6,ok:[{t:'mix'}],why:'Eine Schwingung, deren Ausschläge nach aussen wachsen, symmetrisch zur y-Achse: Produkt aus x und Sinus, also zusammengesetzt.'},
+ {lab:'f(x) = tan(x)',f:x=>Math.tan(x),d:x=>1/(Math.cos(x)*Math.cos(x)),a:-1,b:1,lv:3,ok:[{t:'trig'},{t:'poly',d:[3,5]}],why:'Im Standardausschnitt sieht f wie eine Polynomfunktion dritten Grades aus: punktsymmetrisch und überall steigend. Mit dem Zoom erkennt man die senkrechten Asymptoten bei x = ±π/2 und dass sich der Verlauf wiederholt: Tangensfunktion, also trigonometrisch. Es gilt f′(x) = 1 + tan²(x), also ist f′ nie null und mindestens 1.'},
+ {lab:'f(x) = e^(−x/3)·sin(x)',f:x=>Math.exp(-x/3)*Math.sin(x),d:x=>Math.exp(-x/3)*(Math.cos(x)-Math.sin(x)/3),a:-1.5,b:6.5,lv:3,ok:[{t:'mix'}],why:'Eine Schwingung, deren Ausschläge nach rechts immer kleiner werden (nach links wachsen sie): Produkt aus einer Exponentialfunktion und dem Sinus, also zusammengesetzt. Auch f′ schwingt und wird nach rechts schwächer.'}
 ];
 POOL.forEach(q=>{const d0=q.d;q.d=x=>isFinite(q.f(x))?d0(x):NaN;});
 const TYPN={poly:'Polynomfunktion',exp:'Exponentialfunktion',log:'Logarithmus-/Wurzelfunktion',trig:'trigonometrische Funktion',rat:'gebrochen-rationale Funktion',mix:'zusammengesetzte Funktion'};
@@ -324,12 +328,12 @@ function rng(fn,a,b){let lo=1e9,hi=-1e9;for(let i=0;i<=600;i++){const x=a+(b-a)*
 function pad(r,inc0){let [lo,hi]=r;if(inc0){lo=Math.min(lo,0);hi=Math.max(hi,0);}let s=hi-lo||2;return [lo-.12*s,hi+.12*s];}
 function nice(span,n){const raw=span/n,e=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/e;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*e;}
 function zerosOf(p){const out=[],N=1500,{a,b}=p;let px=a+(b-a)*.0001,pv=p.d(px);for(let i=1;i<=N;i++){const x=a+(b-a)*(i-.3137*(i<N?1:0))/N,v=p.d(x);if(pv*v<0&&Math.abs(pv-v)<.5*(S.dr[1]-S.dr[0])){let lo=px,hi=x;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(p.d(lo)*p.d(m)<=0)hi=m;else lo=m;}out.push((lo+hi)/2);}px=x;pv=v;}return out;}
-const LV=n=>n<=10?1:n<=21?2:3;
+const LV=n=>(POOL[n-1]&&POOL[n-1].lv)||(n<=10?1:n<=21?2:3);
 const done=new Set();
 function num(){const h=parseInt(location.hash.slice(1),10);return (h>=1&&h<=POOL.length)?h:1;}
 function goTo(n){n=((n-1+POOL.length)%POOL.length)+1;if(num()===n&&S.p===POOL[n-1])return;location.hash=n;load();}
 function load(){S.n=num();S.p=POOL[S.n-1];const p=S.p;S.strokes=[];S.cur=null;S.sol=false;
-  S.fr=pad(rng(p.f,p.a,p.b));S.dr=pad(rng(p.d,p.a,p.b),true);S.Z=zerosOf(p);S.vx=[p.a,p.b];S.lim=[p.a-1.5*(p.b-p.a),p.b+1.5*(p.b-p.a)];updView();
+  S.fr=pad(rng(p.f,p.a,p.b));S.dr=pad(rng(p.d,p.a,p.b),true);S.Z=zerosOf(p);S.vx=[p.a,p.b];S.lim=[Math.ceil(2*(p.a-1.5*(p.b-p.a)))/2,Math.floor(2*(p.b+1.5*(p.b-p.a)))/2];updView();
   const lv=LV(S.n);$('#tBadge').textContent='Aufgabe '+S.n+' von '+POOL.length+' · Stufe '+lv+' '+'●'.repeat(lv)+'○'.repeat(3-lv);
   $('#nIn').value=S.n;$('#fbBox').hidden=true;$('#fbOut').innerHTML='';$('#bNext').hidden=true;$('#bSol').textContent='Lösung einblenden';
   $('#chalFb').innerHTML='';document.querySelectorAll('input[name=typ]').forEach(r=>r.checked=false);$('#deg').value='';$('#degRow').style.display='none';
@@ -337,10 +341,19 @@ function load(){S.n=num();S.p=POOL[S.n-1];const p=S.p;S.strokes=[];S.cur=null;S.
 function roundRange(r){const s=nice(r[1]-r[0],6);return [Math.floor(r[0]/s+1e-9)*s,Math.ceil(r[1]/s-1e-9)*s];}
 function rngSafe(fn,a,b,ref){let lo=1e9,hi=-1e9;const m=1.5*(ref[1]-ref[0]),L=ref[0]-m,H=ref[1]+m;for(let i=0;i<=600;i++){const v=fn(a+(b-a)*i/600);if(!isFinite(v)||v<L||v>H)continue;lo=Math.min(lo,v);hi=Math.max(hi,v);}if(lo>hi){lo=ref[0];hi=ref[1];}return [lo,hi];}
 function updView(){const p=S.p,[a,b]=S.vx;S.vf=roundRange(pad(rngSafe(p.f,a,b,S.fr)));S.vd=roundRange(pad(rngSafe(p.d,a,b,S.dr),true));
-  const eq=(u,v)=>Math.abs(u-v)<1e-9;if($('#zIn')){$('#zOut').disabled=S.vx[1]-S.vx[0]>=S.lim[1]-S.lim[0]-1e-9;$('#zAll').disabled=eq(S.vx[0],p.a)&&eq(S.vx[1],p.b);$('#zL').disabled=S.vx[0]<=S.lim[0]+1e-9;$('#zR').disabled=S.vx[1]>=S.lim[1]-1e-9;
+  const eq=(u,v)=>Math.abs(u-v)<1e-9;if($('#zIn')){$('#zOut').disabled=S.vx[1]-S.vx[0]>=S.lim[1]-S.lim[0]-1e-9;$('#zIn').disabled=S.vx[1]-S.vx[0]<=minW()+1e-9;$('#zAll').disabled=eq(S.vx[0],p.a)&&eq(S.vx[1],p.b);$('#zL').disabled=S.vx[0]<=S.lim[0]+1e-9;$('#zR').disabled=S.vx[1]>=S.lim[1]-1e-9;
   $('#zInfo').textContent='x von '+fmt(+S.vx[0].toFixed(2))+' bis '+fmt(+S.vx[1].toFixed(2));}}
-function zoom(f){const L=S.lim,c=(S.vx[0]+S.vx[1])/2,w=Math.min((S.vx[1]-S.vx[0])*f,L[1]-L[0]);if(w<(S.p.b-S.p.a)/12)return;let a=c-w/2,b=c+w/2;if(a<L[0]){b+=L[0]-a;a=L[0];}if(b>L[1]){a-=b-L[1];b=L[1];}S.vx=[Math.max(a,L[0]),Math.min(b,L[1])];updView();draw();}
-function pan(d){const L=S.lim,w=S.vx[1]-S.vx[0];let a=S.vx[0]+d*w,b=S.vx[1]+d*w;if(a<L[0]){b+=L[0]-a;a=L[0];}if(b>L[1]){a-=b-L[1];b=L[1];}S.vx=[a,b];updView();draw();}
+/* Zoom und Verschieben: die Grenzen des Ausschnitts rasten auf halbe Zahlen ein (z. B. −2 bis 2.5, nie −2.16 bis 2.16) */
+const H2=v=>Math.round(v*2)/2;
+const minW=()=>Math.max(1,Math.ceil(2*(S.p.b-S.p.a)/12)/2);
+function fit(a,b,mw){const L=S.lim;a=H2(a);b=H2(b);if(b-a<mw){a=H2((a+b)/2-mw/2);b=a+mw;}
+  if(a<L[0]){b+=L[0]-a;a=L[0];}if(b>L[1]){a-=b-L[1];b=L[1];}return [Math.max(a,L[0]),Math.min(b,L[1])];}
+function zoom(f){const L=S.lim,w0=S.vx[1]-S.vx[0],c=(S.vx[0]+S.vx[1])/2,mw=minW();let w=Math.min(w0*f,L[1]-L[0]);if(w<mw)w=mw;
+  let [a,b]=fit(c-w/2,c+w/2,mw);
+  if(f<1&&b-a>=w0-1e-9){if(w0-1<mw-1e-9)return;[a,b]=fit(a+.5,b-.5,mw);}
+  else if(f>1&&b-a<=w0+1e-9)[a,b]=fit(a-.5,b+.5,mw);
+  S.vx=[a,b];updView();draw();}
+function pan(d){const w=S.vx[1]-S.vx[0];S.vx=fit(S.vx[0]+d*w,S.vx[1]+d*w,.5);updView();draw();}
 function setup(c){const dpr=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
   const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
   const C={surface:v('--surface'),ink:v('--ink'),muted:v('--muted'),grid:v('--grid'),axis:v('--axis'),acc:v('--accent'),f2:v('--f2'),ok:v('--ok'),note:v('--note'),FM:v('--font-math')};
