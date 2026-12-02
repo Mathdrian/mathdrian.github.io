@@ -119,6 +119,8 @@ input.mono::placeholder{font-family:var(--font-body);font-size:14px}
 .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--surface))}
 .opt svg{width:100%;max-width:130px;height:auto}
 .opt svg .c{fill:none;stroke:var(--f);stroke-width:2.4;stroke-linecap:round}
+.opt svg .c.dsh{stroke-linecap:butt}
+.opts.three .opt span{font-size:12.5px;hyphens:auto;overflow-wrap:break-word;-webkit-hyphens:auto}
 .opt svg .a{stroke:var(--axis);stroke-width:1;fill:none}
 .opt svg .d{stroke:var(--sy);stroke-width:1.4;stroke-dasharray:3 3;fill:none}
 .opt.row{grid-template-columns:auto 1fr;justify-items:start;text-align:left;padding:8px 12px;gap:10px;align-items:center}
@@ -219,6 +221,76 @@ code{font-family:var(--font-mono);font-size:.92em;background:var(--surface2);bor
 .lvlh{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .pre .no{font-size:11px;font-weight:700;color:var(--accent)}
 .fbar .num{font-weight:700;color:var(--accent)}
+/* MATHINPUT-CSS:BEGIN v1 (gehört zu MathInput) */
+.mi-src{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;padding:0!important;border:0!important}
+.mi-wrap{position:relative;display:flex;gap:6px;align-items:stretch;min-width:0}
+.mi-field{position:relative;flex:1;min-width:0;display:flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid var(--line);background:var(--bg);border-radius:8px;
+  font-family:var(--font-math);font-size:19px;line-height:1.35;color:var(--ink);cursor:text;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.mi-field.mi-on{outline:2px solid var(--accent);outline-offset:1px}
+.mi-field.mi-dis{opacity:.65;cursor:default}
+.mi-field.mi-all .mi-root{background:color-mix(in srgb,var(--accent) 28%,transparent);border-radius:3px}
+.mi-view{white-space:nowrap;min-width:2px;padding:6px 2px}
+.mi-ph{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-family:var(--font-body);font-size:14px;color:var(--muted);pointer-events:none;display:none;white-space:nowrap;overflow:hidden;max-width:calc(100% - 20px)}
+.mi-field.mi-0:not(.mi-on) .mi-ph{display:block}
+.mi-kb{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;font-size:16px;pointer-events:none}
+.mi-b{display:inline-block;white-space:nowrap}
+.mi-b.mi-e:not(.mi-root){min-width:.62em;height:.95em;vertical-align:-.12em;border:1.2px dashed color-mix(in srgb,var(--muted) 85%,transparent);border-radius:2px}
+.mi-root{min-width:2px}
+.mi-c.mi-v{font-style:italic}
+.mi-c{white-space:pre}
+.mi-caret{display:inline-block;width:0;height:1.15em;vertical-align:-.2em;border-left:1.6px solid var(--ink);margin:0 -.8px;animation:mi-bl 1.05s steps(1) infinite}
+.mi-b.mi-e>.mi-caret{margin:0 0 0 -.1em}
+@keyframes mi-bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mi-caret{animation:none}}
+.mi-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1.1}
+.mi-f>.mi-b{padding:0 .18em;text-align:center}
+.mi-f>.mi-b:first-child{border-bottom:1.3px solid currentColor;padding-bottom:.04em}
+.mi-f>.mi-b:last-child{padding-top:.06em}
+.mi-f>.mi-b.mi-e{border-style:dashed;border-width:1.2px}
+.mi-f>.mi-b.mi-e:first-child{border-bottom:1.3px solid currentColor}
+.mi-s{display:inline-block;font-size:.72em;vertical-align:.78em;line-height:1;margin-left:.05em}
+.mi-s>.mi-b.mi-e{min-width:.55em;height:.8em}
+.mi-r{display:inline-flex;position:relative;vertical-align:-.12em;margin:0 .05em;padding-left:.86em}
+.mi-r>.rd{position:absolute;left:0;top:-.2px;bottom:0;width:.88em;background:currentColor;pointer-events:none;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linejoin='miter'%3E%3Cpath d='M.3 11.7L2.1 10.3' stroke-width='.75'/%3E%3Cpath d='M2.1 10.3L5 18.7' stroke-width='1.3'/%3E%3Cpath d='M5 18.7L10 .35' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linejoin='miter'%3E%3Cpath d='M.3 11.7L2.1 10.3' stroke-width='.75'/%3E%3Cpath d='M2.1 10.3L5 18.7' stroke-width='1.3'/%3E%3Cpath d='M5 18.7L10 .35' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.mi-r>.mi-b{border-top:1.1px solid currentColor;padding:.15em .12em 0 .06em;min-height:1.12em;box-sizing:border-box}
+.mi-rn{display:inline-flex;align-items:baseline;vertical-align:baseline}
+.mi-rn>.mi-ix{font-size:.62em;margin:0 -.5em 0 .05em;position:relative;top:-1.15em;z-index:1;line-height:1.1}
+.mi-rn>.mi-r{margin-left:0}
+.mi-ix>.mi-b.mi-e{min-width:.5em;height:.8em}
+.mi-w{display:inline-block}
+.mi-sb{font-size:.72em;vertical-align:-.35em;line-height:1}
+.mi-sb>.mi-b.mi-e{min-width:.5em;height:.8em}
+.mi-fn{font-style:normal;margin-right:.08em}
+.mi-p{opacity:.85}
+.mi-btn{flex:none;width:44px;height:44px;align-self:flex-start;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;display:grid;place-items:center;cursor:pointer;padding:0}
+.mi-btn:hover{color:var(--ink);background:var(--surface2)}
+.mi-btn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mi-pal{position:absolute;z-index:40;right:0;top:calc(100% + 6px);display:grid;grid-template-columns:repeat(5,minmax(42px,1fr));gap:5px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(10,20,50,.22);width:min(300px,calc(100vw - 32px))}
+.mi-pal[hidden]{display:none}
+.mi-k{display:grid;place-items:center;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;font-family:var(--font-math);font-size:19px;line-height:1.1;padding:2px 4px}
+.mi-k:hover{background:var(--surface2);border-color:var(--accent)}
+.mi-k:active{transform:translateY(1px)}
+.mi-face{display:inline-block;white-space:nowrap;line-height:1.2}
+.mi-k.fn{font-size:15.5px;padding:2px 1px}
+.mi-k.fn .mi-p{opacity:1}
+.mi-k.nav{color:var(--muted);font-size:15px}
+.mi-k .mi-f{vertical-align:middle;font-size:.9em}
+.mi-k .mi-s{vertical-align:.7em}
+.mi-k .mi-b.mi-e{min-width:.6em;height:.8em}
+.mi-k .mi-r>.mi-b{min-height:.9em}
+.mi-k .mi-rn{font-size:.95em}
+.mi-k .mi-w .mi-b.mi-e{min-width:.5em}
+/* MATHINPUT-CSS:END */
+
+/* Zoom-Leiste unter dem Koordinatensystem */
+.zoombar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.zoombar .zl{margin-right:2px}
+.zoombar .btn.small{min-width:34px;padding:3px 8px;font-size:15px;line-height:1.2}
+.zoombar .btn.small.txt{font-size:13px}
+.panel canvas.pan{cursor:grab}
+.panel canvas.pan.dragging{cursor:grabbing}
+/* Verlauf: Enden durchgezogen, Mitte gestrichelt (siehe svgCurve) */
 </style>
 </head>
 <body>
@@ -239,7 +311,8 @@ code{font-family:var(--font-mono);font-size:.92em;background:var(--surface2);bor
   <main class="layout">
     <div class="left">
       <div class="panel">
-        <canvas id="cv" role="img" aria-label="Koordinatensystem mit dem Graphen der Funktion"></canvas>
+        <div class="zoombar" id="zoombar" role="group" aria-label="Ausschnitt des Koordinatensystems"><span class="zl">Ausschnitt:</span><button class="btn small" data-a="zout" aria-label="Herauszoomen" title="Herauszoomen">−</button><button class="btn small" data-a="zin" aria-label="Hineinzoomen" title="Hineinzoomen">+</button><button class="btn small" data-a="zl" aria-label="Nach links" title="Nach links">◀</button><button class="btn small" data-a="zr" aria-label="Nach rechts" title="Nach rechts">▶</button><button class="btn small" data-a="zu" aria-label="Nach oben" title="Nach oben">▲</button><button class="btn small" data-a="zd" aria-label="Nach unten" title="Nach unten">▼</button><button class="btn small txt" data-a="zreset" title="Ursprünglichen Ausschnitt wiederherstellen">Standard</button></div>
+        <canvas id="cv" class="pan" role="img" aria-label="Koordinatensystem mit dem Graphen der Funktion"></canvas>
         <div class="legend" id="legend"></div>
       </div>
     </div>
@@ -253,8 +326,10 @@ code{font-family:var(--font-mono);font-size:.92em;background:var(--surface2);bor
     <div class="inner">
       <p><b>Ablauf.</b> Du gehst sieben Schritte durch. Rechne jeweils zuerst selbst (auf Papier oder im Kopf), gib dann dein Ergebnis ein und lass es prüfen. Danach siehst du die Lösung, bei Bedarf mit dem ausführlichen Rechenweg.</p>
       <ul>
-        <li><b>Funktion:</b> Wähle eine Beispielaufgabe, rufe eine Aufgabe über ihre Nummer auf (alle in der Klasse rechnen dann dieselbe Funktion), lass dir eine zufällige Aufgabe (leicht, mittel, schwierig) erzeugen oder tippe selbst eine Funktion ein. Schreibweise: <code>x^3</code> für x³, <code>2x</code> oder <code>2*x</code>, <code>1/2*x^4</code> für ein halbes x⁴.</li>
-        <li><b>Zahlen eingeben:</b> Brüche als <code>1/2</code>, Wurzeln als <code>√5</code> oder <code>sqrt(5)</code>, Dezimalzahlen mit Punkt oder Komma. Mehrere Werte trennst du mit einem Strichpunkt: <code>-2; 2; 3</code>. Gibt es keine Lösung, schreibe <code>keine</code>.</li>
+        <li><b>Funktion:</b> Wähle eine Beispielaufgabe, rufe eine Aufgabe über ihre Nummer auf (alle in der Klasse rechnen dann dieselbe Funktion), lass dir eine zufällige Aufgabe (leicht, mittel, schwierig) erzeugen oder tippe selbst eine Funktion ein. Schreibweise: <code>x^3</code> für x³, <code>2x</code> oder <code>2*x</code>, <code>1/2</code> für einen Bruch (danach <code>x^4</code> für ein halbes x⁴).</li>
+        <li><b>Eingabe wie in GeoGebra:</b> Tippe <code>/</code>, dann erscheint ein Bruch mit Zähler und Nenner, <code>^</code> macht eine Hochzahl, <code>sqrt(</code> oder <code>√</code> eine Wurzel. Mit den Pfeiltasten (oder ▶ im Symbolfeld) verlässt du Nenner und Hochzahl wieder. Rechts neben jedem Eingabefeld öffnet das Tastatur-Symbol eine Auswahl wichtiger Symbole.</li>
+        <li><b>Zahlen eingeben:</b> Brüche, Wurzeln und Dezimalzahlen (mit Punkt oder Komma) sind erlaubt. Mehrere Werte trennst du mit einem Strichpunkt: <code>-2; 2; 3</code>. Gibt es keine Lösung, schreibe <code>keine</code>.</li>
+        <li><b>Ausschnitt:</b> Über dem Koordinatensystem kannst du hinein- und herauszoomen, den Ausschnitt verschieben (auch mit gedrückter Maustaste ziehen) oder mit «Standard» zurücksetzen.</li>
         <li><b>Musterlösung:</b> Der Rechenweg steht unter dem Koordinatensystem und lässt sich auf- und zuklappen. Wer den Stoff schon kennt, lässt ihn zu.</li>
         <li><b>Dezimalzahlen:</b> Oben neben der Funktion schaltest du «Dezimalzahlen» ein. Dann steht hinter Brüchen und Wurzeln zusätzlich der Näherungswert.</li>
         <li><b>Zum Schluss</b> zeichnet die Graphenanalyse die ganze Funktion für dich und fasst alles in einem Steckbrief zusammen.</li>
@@ -277,6 +352,306 @@ code{font-family:var(--font-mono);font-size:.92em;background:var(--surface2);bor
   
 </div>
 
+<script>
+/* MATHINPUT:BEGIN v1
+   Mathe-Eingabe wie in GeoGebra: Brüche, Hochzahlen und Wurzeln erscheinen sofort im Formelsatz, dazu ein Symbolfeld (Tastatur-Knopf).
+   Funktioniert ohne Internet. Verwendung: <input type="text" class="mono" data-math="all" (oder fn | num, siehe SETS)> und nach dem Zeichnen MathInput.enhance(Wurzelelement).
+   Das ursprüngliche Eingabefeld bleibt unsichtbar bestehen und enthält den Text für den Parser (z. B. (1)/(2)x^(4)); bei jeder Änderung wird ein «input»-Ereignis ausgelöst. */
+const MathInput = (() => {
+  'use strict';
+  const NAMES = ['sqrt', 'sin', 'cos', 'tan', 'exp', 'abs', 'ln', 'log'];
+  const SHOW = { '-': '−', '*': '·' };
+  const SUPD = { '²': '2', '³': '3', '¹': '1', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁰': '0' };
+  const blk = par => ({ t: 'b', k: [], par });
+  const chr = ch => ({ t: 'c', ch });
+  function mk(type, n, extra) { const nd = Object.assign({ t: type, b: [] }, extra); for (let i = 0; i < n; i++) nd.b.push(blk(nd)); return nd; }
+  const isLet = n => n.t === 'c' && /[A-Za-z]/.test(n.ch);
+  const operand = n => n.t !== 'c' || /[0-9A-Za-z.,π]/.test(n.ch);
+  const empty = n => n.b.every(b => !b.k.length);
+  const idx = n => n.par.k.indexOf(n);
+  function add(b, n) { n.par = b; b.k.push(n); return n; }
+
+  /* ---------- Text <-> Modell ---------- */
+  function serN(n) {
+    switch (n.t) {
+      case 'c': return n.ch === 'π' ? 'pi' : n.ch;
+      case 'f': return '(' + ser(n.b[0]) + ')/(' + ser(n.b[1]) + ')';
+      case 's': return '^(' + ser(n.b[0]) + ')';
+      case 'r': return 'sqrt(' + ser(n.b[0]) + ')';
+      case 'n': return n.b[0].k.length ? 'root_(' + ser(n.b[0]) + ')(' + ser(n.b[1]) + ')' : 'sqrt(' + ser(n.b[1]) + ')';
+      case 'l': return n.b[0].k.length ? 'log_(' + ser(n.b[0]) + ')(' + ser(n.b[1]) + ')' : 'log(' + ser(n.b[1]) + ')';
+      default: return n.name + '(' + ser(n.b[0]) + ')';
+    }
+  }
+  function ser(b) { let s = ''; b.k.forEach((n, i) => { const t = serN(n), nx = b.k[i + 1]; s += (n.t === 'f' && nx && nx.t === 's') ? '(' + t + ')' : t; }); return s; }
+
+  function fromText(s) {
+    const root = blk(null); let i = 0; s = String(s || '');
+    const close = j => { let d = 0; for (; j < s.length; j++) { if (s[j] === '(') d++; else if (s[j] === ')' && --d === 0) return j; } return -1; };
+    function sup(b) { // an '^' anschliessend
+      const n = add(b, mk('s', 1));
+      if (s[i] === '(') { i++; run(n.b[0], true); i++; }
+      else { const m = /^(-?\d+|[A-Za-z])/.exec(s.slice(i)); if (m) { [...m[0]].forEach(c => add(n.b[0], chr(c))); i += m[0].length; } }
+    }
+    function run(b, stop) {
+      while (i < s.length) {
+        const c = s[i]; let m;
+        if (stop && c === ')') return;
+        if (/^root_\(/.test(s.slice(i))) { i += 6; const n = add(b, mk('n', 2)); run(n.b[0], true); i++; if (s[i] === '(') { i++; run(n.b[1], true); i++; } continue; }
+        if (/^log_\(/.test(s.slice(i))) { i += 5; const n = add(b, mk('l', 2)); run(n.b[0], true); i++; if (s[i] === '(') { i++; run(n.b[1], true); i++; } continue; }
+        if ((m = /^(sqrt|sin|cos|tan|exp|abs|ln|log)\(/.exec(s.slice(i)))) { i += m[0].length; const n = add(b, m[1] === 'sqrt' ? mk('r', 1, { paren: true }) : mk('w', 1, { name: m[1] })); run(n.b[0], true); i++; continue; }
+        if (c === '^') { i++; sup(b); continue; }
+        if (c === '(') {
+          const e = close(i);
+          if (e > 0 && s[e + 1] === '/' && s[e + 2] === '(' && close(e + 2) > 0) { const n = add(b, mk('f', 2)); i++; run(n.b[0], true); i += 3; run(n.b[1], true); i++; continue; }
+          const n = add(b, mk('w', 1, { name: '' })); i++; run(n.b[0], true); i++; continue;
+        }
+        if (c === '/') {
+          i++; let j = b.k.length; while (j > 0 && operand(b.k[j - 1])) j--;
+          const n = mk('f', 2), op = b.k.splice(j, b.k.length - j); op.forEach(x => add(n.b[0], x)); add(b, n);
+          if (s[i] === '(') { const e = close(i); i++; run(n.b[1], true); i++; if (e < 0) i = s.length; }
+          else { while (i < s.length && /[0-9A-Za-z.,]/.test(s[i])) add(n.b[1], chr(s[i++])); while (s[i] === '^') { i++; sup(n.b[1]); } }
+          continue;
+        }
+        if (c === 'p' && s[i + 1] === 'i' && !/[A-Za-z]/.test(s[i + 2] || '') && !/[A-Za-z]/.test(s[i - 1] || '')) { add(b, chr('π')); i += 2; continue; }
+        i++; if (/\s/.test(c)) continue;
+        add(b, chr(c === '−' ? '-' : c === '·' ? '*' : c));
+      }
+    }
+    run(root, false); return root;
+  }
+
+  /* ---------- Bearbeiten ---------- */
+  function put(ed, n) { const c = ed.cur; c.b.k.splice(c.i, 0, n); n.par = c.b; c.i++; }
+  const into = (ed, n, j) => { ed.cur = { b: n.b[j || 0], i: 0 }; };
+  function clear(ed) { ed.root.k = []; ed.cur = { b: ed.root, i: 0 }; ed.all = false; }
+  function remove(ed, n) { const k = n.par.k, i = k.indexOf(n); k.splice(i, 1); ed.cur = { b: n.par, i }; }
+  function mkSup(ed) { const n = mk('s', 1); put(ed, n); into(ed, n); }
+  function mkSqrt(ed, paren) { const n = mk('r', 1, { paren: !!paren }); put(ed, n); into(ed, n); }
+  function mkFrac(ed) {
+    const c = ed.cur, k = c.b.k; let j = c.i; while (j > 0 && operand(k[j - 1])) j--;
+    const op = k.splice(j, c.i - j), n = mk('f', 2); op.forEach(x => add(n.b[0], x)); k.splice(j, 0, n); n.par = c.b;
+    ed.cur = { b: n.b[op.length ? 1 : 0], i: 0 };
+  }
+  function mkNRoot(ed) { const n = mk('n', 2); put(ed, n); into(ed, n, 0); }
+  function mkLog(ed) { const n = mk('l', 2); put(ed, n); into(ed, n, 0); }
+  function mkEPow(ed) { typeChar(ed, 'e'); mkSup(ed); }
+  function wrapNamed(ed, name) { const n = mk('w', 1, { name }); put(ed, n); into(ed, n); }
+  function openParen(ed) {
+    const c = ed.cur, k = c.b.k; let s = '', j = c.i;
+    while (j > 0 && isLet(k[j - 1])) { j--; s = k[j].ch + s; }
+    const nm = NAMES.filter(x => s.endsWith(x)).sort((a, b) => b.length - a.length)[0];
+    if (nm) { k.splice(c.i - nm.length, nm.length); c.i -= nm.length; }
+    if (nm === 'sqrt') mkSqrt(ed, true); else wrapNamed(ed, nm || '');
+  }
+  function exitTo(ed, n) { ed.cur = { b: n.par, i: idx(n) + 1 }; }
+  function closeParen(ed) {
+    for (let b = ed.cur.b; b && b.par; b = b.par.par) if (b.par.t === 'w' || b.par.t === 'r' || ((b.par.t === 'l' || b.par.t === 'n') && b === b.par.b[1])) { exitTo(ed, b.par); return; }
+    put(ed, chr(')'));
+  }
+  function typeChar(ed, c) {
+    if (ed.all) clear(ed);
+    const par = ed.cur.b.par;
+    if (c === ' ' || c === ' ') { if (par && par.t === 's' && ed.cur.b.k.length) exitTo(ed, par); return; }
+    if ((/[A-Za-z\u03C0(\u221A]/.test(c)) && par && par.t === 'f' && par.b[1] === ed.cur.b && ed.cur.b.k.length && ed.cur.i === ed.cur.b.k.length && ed.cur.b.k.every(n => n.t === 'c' && /[0-9.,]/.test(n.ch))) exitTo(ed, par); // 1/3x = (1/3)·x
+    if (SUPD[c]) { mkSup(ed); typeChar(ed, SUPD[c]); exitTo(ed, ed.cur.b.par); return; }
+    if (c === '−' || c === '–' || c === '—') c = '-';
+    if (c === '·' || c === '×' || c === '⋅') c = '*';
+    if (c === '÷' || c === ':') c = '/';
+    if (c === '√') return mkSqrt(ed);
+    if (c === '^') return mkSup(ed);
+    if (c === '/') return mkFrac(ed);
+    if (c === '(') return openParen(ed);
+    if (c === ')') return closeParen(ed);
+    if ('+-*=;<>'.includes(c)) { // Hochzahl, Nenner und (mit √ erzeugte) Wurzel einer Zahl enden vor + − · = ; (Klammern halten sie offen)
+      for (;;) {
+        const b = ed.cur.b, p = b.par, num = b.k.every(n => n.t === 'c' && /[0-9.,]/.test(n.ch));
+        if (p && b.k.length && (p.t === 's' || (p.t === 'f' && p.b[1] === b) || (((p.t === 'r' && !p.paren) || (p.t === 'n' && p.b[1] === b)) && (c === ';' || num)))) exitTo(ed, p); else break;
+      }
+    }
+    put(ed, chr(c));
+  }
+  function left(ed) {
+    const { b, i } = ed.cur;
+    if (i > 0) { const p = b.k[i - 1]; if (p.t === 'c') ed.cur.i--; else { const l = p.b[p.b.length - 1]; ed.cur = { b: l, i: l.k.length }; } return; }
+    const p = b.par; if (!p) return; const j = p.b.indexOf(b);
+    ed.cur = j > 0 ? { b: p.b[j - 1], i: p.b[j - 1].k.length } : { b: p.par, i: idx(p) };
+  }
+  function right(ed) {
+    const { b, i } = ed.cur;
+    if (i < b.k.length) { const n = b.k[i]; if (n.t === 'c') ed.cur.i++; else ed.cur = { b: n.b[0], i: 0 }; return; }
+    const p = b.par; if (!p) return; const j = p.b.indexOf(b);
+    ed.cur = j < p.b.length - 1 ? { b: p.b[j + 1], i: 0 } : { b: p.par, i: idx(p) + 1 };
+  }
+  function vert(ed, down) {
+    const b = ed.cur.b, p = b.par; if (!p) return;
+    if (p.t === 'f') { const t = p.b[down ? 1 : 0]; if (t !== b) ed.cur = { b: t, i: Math.min(ed.cur.i, t.k.length) }; else if (down) exitTo(ed, p); }
+    else if (p.t === 's' && down) exitTo(ed, p);
+  }
+  function back(ed) {
+    if (ed.all) return clear(ed);
+    const { b, i } = ed.cur;
+    if (i > 0) { const p = b.k[i - 1]; if (p.t === 'c') { b.k.splice(i - 1, 1); ed.cur.i--; } else if (empty(p)) remove(ed, p); else left(ed); return; }
+    const par = b.par; if (!par) return;
+    if (empty(par)) remove(ed, par); else left(ed);
+  }
+  function del(ed) {
+    if (ed.all) return clear(ed);
+    const { b, i } = ed.cur; if (i >= b.k.length) return;
+    const n = b.k[i]; if (n.t === 'c') b.k.splice(i, 1); else if (empty(n)) remove(ed, n); else right(ed);
+  }
+  function insertText(ed, str) {
+    if (ed.all) clear(ed);
+    const r = fromText(str), c = ed.cur; r.k.forEach(n => { n.par = c.b; });
+    c.b.k.splice(c.i, 0, ...r.k); c.i += r.k.length;
+  }
+
+  /* ---------- Darstellung ---------- */
+  const RAD = '<span class="rd" aria-hidden="true"></span>';
+  const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  function rBlock(ed, b) {
+    const e = el('span', 'mi-b' + (b.k.length || !b.par ? '' : ' mi-e') + (b.par ? '' : ' mi-root')); e._b = b;
+    const lens = []; for (let i = 0; i < b.k.length;) { if (isLet(b.k[i])) { let j = i; while (j < b.k.length && isLet(b.k[j])) j++; for (let q = i; q < j; q++) lens[q] = j - i; i = j; } else lens[i++] = 0; }
+    for (let i = 0; i <= b.k.length; i++) {
+      if (ed.show && ed.cur.b === b && ed.cur.i === i) e.append(el('span', 'mi-caret'));
+      if (i < b.k.length) e.append(rNode(ed, b.k[i], lens[i] === 1));
+    }
+    return e;
+  }
+  function rNode(ed, n, ital) {
+    let e;
+    switch (n.t) {
+      case 'c': e = el('span', 'mi-c' + (ital ? ' mi-v' : '')); e.textContent = SHOW[n.ch] || n.ch; break;
+      case 'f': e = el('span', 'mi-f'); e.append(rBlock(ed, n.b[0]), rBlock(ed, n.b[1])); break;
+      case 's': e = el('span', 'mi-s'); e.append(rBlock(ed, n.b[0])); break;
+      case 'r': e = el('span', 'mi-r'); e.innerHTML = RAD; e.append(rBlock(ed, n.b[0])); break;
+      case 'n': {
+        e = el('span', 'mi-rn'); const ix = el('span', 'mi-ix'); ix.append(rBlock(ed, n.b[0]));
+        const r = el('span', 'mi-r'); r.innerHTML = RAD; r.append(rBlock(ed, n.b[1])); e.append(ix, r); break;
+      }
+      case 'l': {
+        e = el('span', 'mi-w'); const f = el('span', 'mi-fn'); f.textContent = 'log'; const sb = el('span', 'mi-sb'); sb.append(rBlock(ed, n.b[0]));
+        const o = el('span', 'mi-p'); o.textContent = '('; const c = el('span', 'mi-p'); c.textContent = ')'; e.append(f, sb, o, rBlock(ed, n.b[1]), c); break;
+      }
+      default: {
+        e = el('span', 'mi-w'); const bar = n.name === 'abs';
+        if (n.name && !bar) e.append(el('span', 'mi-fn')); if (n.name && !bar) e.lastChild.textContent = n.name;
+        const o = el('span', 'mi-p'); o.textContent = bar ? '|' : '('; const c = el('span', 'mi-p'); c.textContent = bar ? '|' : ')';
+        e.append(o, rBlock(ed, n.b[0]), c);
+      }
+    }
+    e._n = n; return e;
+  }
+  const dummy = { show: false, cur: { b: null, i: 0 } };
+  const faceNode = n => rNode(dummy, n);
+  const box = () => el('span', 'mi-b mi-e');
+  const txt = (t, cls) => { const e = el('span', cls || 'mi-c'); e.textContent = t; return [e]; };
+  const wordFace = w => () => txt(w, 'mi-fn');
+  const KEYS = {
+    frac: { f: () => [faceNode(mk('f', 2))], tip: 'Bruch', a: mkFrac },
+    pow: { f: () => [box(), faceNode(mk('s', 1))], tip: 'Hochzahl', a: mkSup },
+    sq: { f: () => { const s = mk('s', 1); add(s.b[0], chr('2')); return [box(), faceNode(s)]; }, tip: 'Quadrat', a: ed => { mkSup(ed); typeChar(ed, '2'); exitTo(ed, ed.cur.b.par); } },
+    sqrt: { f: () => [faceNode(mk('r', 1))], tip: 'Wurzel', a: mkSqrt },
+    nroot: { f: () => [faceNode(mk('n', 2))], tip: 'n-te Wurzel (Grad eintippen, dann →)', a: mkNRoot },
+    abs: { f: () => [faceNode(mk('w', 1, { name: 'abs' }))], tip: 'Betrag', a: ed => wrapNamed(ed, 'abs') },
+    paren: { f: () => txt('( )'), tip: 'Klammer', a: openParen },
+    x: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'x'; return [e]; }, tip: 'x', c: 'x' },
+    pi: { f: () => txt('π'), tip: 'Pi', c: 'π' },
+    mul: { f: () => txt('·'), tip: 'Mal', c: '*' },
+    plus: { f: () => txt('+'), tip: 'Plus', c: '+' },
+    minus: { f: () => txt('−'), tip: 'Minus', c: '-' },
+    eq: { f: () => txt('='), tip: 'Gleich', c: '=' },
+    semi: { f: () => txt(';'), tip: 'Strichpunkt (trennt mehrere Werte)', c: ';' },
+    lt: { f: () => txt('<'), tip: 'kleiner', c: '<' }, gt: { f: () => txt('>'), tip: 'grösser', c: '>' },
+    le: { f: () => txt('≤'), tip: 'kleiner gleich', c: '≤' }, ge: { f: () => txt('≥'), tip: 'grösser gleich', c: '≥' },
+    ne: { f: () => txt('≠'), tip: 'ungleich', c: '≠' },
+    ln: { f: () => [...txt('ln', 'mi-fn'), ...txt('(\u2009)')], tip: 'natürlicher Logarithmus ln( )', a: ed => wrapNamed(ed, 'ln') },
+    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus mit beliebiger Basis (Basis eintippen, dann →)', a: mkLog },
+    log: { f: () => [...txt('log', 'mi-fn'), ...txt('(\u2009)')], tip: 'Logarithmus zur Basis 10', a: ed => wrapNamed(ed, 'log') },
+    epow: { f: () => { const s = mk('s', 1); return [...txt('e'), faceNode(s)]; }, tip: 'e hoch □', a: mkEPow },
+    sin: { f: () => [...txt('sin', 'mi-fn'), ...txt('(\u2009)')], tip: 'Sinus', a: ed => wrapNamed(ed, 'sin') }, cos: { f: () => [...txt('cos', 'mi-fn'), ...txt('(\u2009)')], tip: 'Cosinus', a: ed => wrapNamed(ed, 'cos') }, tan: { f: () => [...txt('tan', 'mi-fn'), ...txt('(\u2009)')], tip: 'Tangens', a: ed => wrapNamed(ed, 'tan') },
+    exp: { f: wordFace('exp'), tip: 'Exponentialfunktion', a: ed => wrapNamed(ed, 'exp') },
+    left: { f: () => txt('◀', 'mi-nav'), tip: 'Cursor nach links', a: left, nav: true },
+    right: { f: () => txt('▶', 'mi-nav'), tip: 'Cursor nach rechts (z. B. aus der Hochzahl heraus)', a: right, nav: true },
+    back: { f: () => txt('⌫', 'mi-nav'), tip: 'Löschen', a: back, nav: true },
+  };
+  const SETS = {
+    fn: ['x', 'pow', 'sq', 'frac', 'paren', 'plus', 'minus', 'mul'],
+    num: ['frac', 'sqrt', 'pow', 'paren', 'minus', 'mul', 'semi'],
+    all: ['frac', 'sqrt', 'nroot', 'pow', 'sq', 'epow', 'logb', 'ln', 'sin', 'cos', 'tan', 'abs', 'paren', 'x', 'pi', 'plus', 'minus', 'mul', 'eq', 'semi', 'lt', 'gt', 'le', 'ge', 'ne'],
+  };
+  const KB = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.6"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8.5 16h7"/></svg>';
+
+  let openEd = null;
+  document.addEventListener('mousedown', e => { if (openEd && !openEd.wrap.contains(e.target)) openEd.setPal(false); }, true);
+
+  function attach(input) {
+    if (input._mi) return input._mi;
+    const ed = { input, root: fromText(input.value), all: false, show: false, pal: false, dis: input.disabled, comp: false };
+    ed.cur = { b: ed.root, i: ed.root.k.length };
+    const lab = input.id && document.querySelector('label[for="' + input.id + '"]');
+    const wrap = ed.wrap = el('div', 'mi-wrap'), field = ed.field = el('div', 'mi-field' + (ed.dis ? ' mi-dis' : '')), view = ed.view = el('div', 'mi-view');
+    const ph = el('span', 'mi-ph'); ph.textContent = input.getAttribute('placeholder') || '';
+    const ta = ed.ta = el('textarea', 'mi-kb'); ta.rows = 1; ta.setAttribute('autocapitalize', 'off'); ta.setAttribute('autocomplete', 'off'); ta.setAttribute('autocorrect', 'off'); ta.spellcheck = false;
+    ta.setAttribute('aria-label', (lab ? lab.textContent.trim() + ' ' : '') + '(Mathe-Eingabe)'); if (input.id) ta.id = input.id + '-mi'; ta.disabled = ed.dis; ta.value = '​';
+    field.append(view, ph, ta);
+    const btn = ed.btn = el('button', 'mi-btn'); btn.type = 'button'; btn.innerHTML = KB; btn.title = 'Symbole einblenden'; btn.setAttribute('aria-label', 'Symbole einblenden'); btn.setAttribute('aria-expanded', 'false'); btn.disabled = ed.dis;
+    const pal = ed.palEl = el('div', 'mi-pal'); pal.hidden = true; pal.setAttribute('role', 'toolbar'); pal.setAttribute('aria-label', 'Symbole');
+    const spec = input.dataset.math || 'all', ids = (SETS[spec] || spec.split(',')).filter(k => KEYS[k]).concat(['left', 'right', 'back']);
+    ids.forEach(id => { const K = KEYS[id], b = el('button', 'mi-k' + (K.nav ? ' nav' : '') + (['ln', 'log', 'logb', 'sin', 'cos', 'tan'].includes(id) ? ' fn' : '')); b.type = 'button'; b.title = K.tip; b.setAttribute('aria-label', K.tip); const fc = el('span', 'mi-face'); K.f().forEach(x => fc.append(x)); b.append(fc); b.dataset.k = id; pal.append(b); });
+    wrap.append(field, btn, pal); input.parentNode.insertBefore(wrap, input);
+    input.classList.add('mi-src'); input.tabIndex = -1; input.setAttribute('aria-hidden', 'true'); input.addEventListener('focus', () => { if (!ed.dis) ta.focus(); });
+    input._mi = ed;
+
+    ed.sync = () => { const v = ser(ed.root); if (v !== input.value) { input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); } ed.draw(); };
+    ed.draw = () => {
+      ed.show = (ed.focus || ed.pal) && !ed.dis;
+      view.textContent = ''; view.append(rBlock(ed, ed.root)); field.classList.toggle('mi-0', !ed.root.k.length); field.classList.toggle('mi-all', ed.all && !!ed.root.k.length); field.classList.toggle('mi-on', !!ed.focus);
+      const c = view.querySelector('.mi-caret'); if (c && ed.show) { const f = field.getBoundingClientRect(), r = c.getBoundingClientRect(); if (r.right > f.right - 8) field.scrollLeft += r.right - f.right + 16; else if (r.left < f.left + 8) field.scrollLeft -= f.left - r.left + 16; }
+    };
+    ed.setPal = on => { ed.pal = on; pal.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) { if (openEd && openEd !== ed) openEd.setPal(false); openEd = ed; } else if (openEd === ed) openEd = null; ed.draw(); };
+    const act = (fn, ins) => { if (ed.dis) return; if (ins && ed.all) clear(ed); fn(ed); ed.all = false; ed.sync(); };
+
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => ed.setPal(!ed.pal));
+    pal.addEventListener('mousedown', e => e.preventDefault());
+    pal.addEventListener('click', e => { const b = e.target.closest('.mi-k'); if (!b) return; const K = KEYS[b.dataset.k]; if (K.c) { if (ed.all) clear(ed); typeChar(ed, K.c); ed.sync(); } else act(K.a, !K.nav); });
+    field.addEventListener('mousedown', e => {
+      if (ed.dis) return; e.preventDefault(); ta.focus(); ed.all = false;
+      const bl = e.target.closest('.mi-b'), cn = e.target.closest('.mi-c');
+      if (cn && cn._n) { const r = cn.getBoundingClientRect(); ed.cur = { b: cn._n.par, i: idx(cn._n) + (e.clientX > (r.left + r.right) / 2 ? 1 : 0) }; }
+      else { const b = bl ? bl._b : ed.root; let i = b.k.length; const kids = [...(bl || view.firstChild).children].filter(x => x._n); for (let q = 0; q < kids.length; q++) { const r = kids[q].getBoundingClientRect(); if (e.clientX < (r.left + r.right) / 2) { i = q; break; } } ed.cur = { b, i }; }
+      ed.draw();
+    });
+    ta.addEventListener('focus', () => { ed.focus = true; ed.draw(); });
+    ta.addEventListener('blur', () => { ed.focus = false; ed.all = false; ed.draw(); });
+    const reset = () => { ta.value = '​'; try { ta.setSelectionRange(1, 1); } catch (e) { } };
+    const flush = e => { const v = ta.value, t = v.replace(/​/g, ''); reset(); if (t) { if (ed.all) clear(ed); [...t].forEach(c => typeChar(ed, c)); ed.all = false; ed.sync(); } else if (e && !v.length && e.inputType === 'deleteContentBackward') act(back); };
+    ta.addEventListener('compositionstart', () => { ed.comp = true; });
+    ta.addEventListener('compositionend', () => { ed.comp = false; setTimeout(() => flush(null), 0); });
+    ta.addEventListener('input', e => { if (ed.comp || e.isComposing) return; flush(e); });
+    ta.addEventListener('keydown', e => {
+      if (ed.comp || e.isComposing) return;
+      const k = e.key, meta = e.ctrlKey || e.metaKey;
+      if (meta && (k === 'a' || k === 'A')) { e.preventDefault(); ed.all = true; ed.draw(); return; }
+      if (meta || e.altKey) return;
+      const nav = { ArrowLeft: left, ArrowRight: right, ArrowUp: ed2 => vert(ed2, false), ArrowDown: ed2 => vert(ed2, true), Home: ed2 => { ed2.cur = { b: ed2.root, i: 0 }; }, End: ed2 => { ed2.cur = { b: ed2.root, i: ed2.root.k.length }; } }[k];
+      if (nav) { e.preventDefault(); nav(ed); ed.all = false; ed.draw(); return; }
+      if (k === 'Backspace') { e.preventDefault(); act(back); return; }
+      if (k === 'Delete') { e.preventDefault(); act(del); return; }
+      if (k === 'Enter') { e.preventDefault(); input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); return; }
+      if (k === 'Escape') { if (ed.pal) { e.preventDefault(); ed.setPal(false); } }
+    });
+    ta.addEventListener('copy', e => { e.preventDefault(); e.clipboardData.setData('text/plain', ser(ed.root)); });
+    ta.addEventListener('cut', e => { e.preventDefault(); e.clipboardData.setData('text/plain', ser(ed.root)); clear(ed); ed.sync(); });
+    ta.addEventListener('paste', e => { e.preventDefault(); insertText(ed, e.clipboardData.getData('text')); ed.sync(); });
+    ed.draw(); return ed;
+  }
+  function enhance(root) { (root || document).querySelectorAll('input[data-math]').forEach(attach); }
+  return { attach, enhance, ser, fromText, SETS };
+})();
+/* MATHINPUT:END */
+</script>
 <script>
 (function(){
 'use strict';
@@ -713,10 +1088,11 @@ function prep(s) {
   const eq = s.lastIndexOf('='); if (eq >= 0) s = s.slice(eq + 1);
   const sup = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
   s = s.replace(/[⁰¹²³⁴-⁹⁻]+/g, m => '^(' + [...m].map(c => sup[c]).join('') + ')');
+  s = s.replace(/(log|root)_\((?:[^()]|\([^()]*\))*\)/gi, '$1');
   s = s.replace(/√\(/g, 'sqrt(').replace(/√(\d+[.,]?\d*|[.,]\d+)/g, 'sqrt($1)');
   return s.replace(/[−–—]/g, '-').replace(/[·×⋅]/g, '*').replace(/÷/g, '/').replace(/,/g, '.').replace(/π/g, 'pi').replace(/\s+/g, '').toLowerCase();
 }
-const FNS = ['sqrt', 'sin', 'cos', 'tan', 'exp', 'abs', 'log', 'ln'];
+const FNS = ['root', 'sqrt', 'sin', 'cos', 'tan', 'exp', 'abs', 'log', 'ln'];
 function tokenize(s) {
   const t = []; let i = 0;
   while (i < s.length) {
@@ -772,13 +1148,14 @@ function toPoly(n) {
     case 'mul': return pMul(toPoly(n.a), toPoly(n.b));
     case 'div': { const b = toPoly(n.b); if (pDeg(b) !== 0) throw new Error('Durch x darf nicht geteilt werden (nur Polynomfunktionen)'); return pScale(toPoly(n.a), ONE.div(b[0])); }
     case 'pow': {
+      if (n.a.t === 'num' && n.a.s === null && hasX(n.b)) throw new Error('Exponentialfunktionen gehören nicht zu Polynomfunktionen');
       const e = toPoly(n.b);
       if (pDeg(e) > 0) throw new Error('Der Exponent darf kein x enthalten (nur Polynomfunktionen)');
       const ev = e[0];
       if (!ev.isInt || ev.sign < 0 || ev.n > 12n) throw new Error('Exponent: nur ganze Zahlen von 0 bis 12');
       return pPow(toPoly(n.a), Number(ev.n));
     }
-    case 'fn': throw new Error('Funktionen wie ' + n.n + ' gehören nicht zu Polynomfunktionen');
+    case 'fn': throw new Error(n.n === 'sqrt' || n.n === 'root' ? 'Wurzelfunktionen gehören nicht zu Polynomfunktionen' : 'Funktionen wie ' + n.n + ' gehören nicht zu Polynomfunktionen');
   }
 }
 function parseFunction(src) {
@@ -1441,7 +1818,7 @@ function freshState(src) {
   const ch = () => ({ sel: null, tries: 0, done: false, first: false, wrongs: [], msg: null });
   const pts = () => ({ phase: 'x', val: '', res: null, sel: [], typeChecked: false, d: {}, revealed: false });
   return {
-    src, T, maxStep: 1, score: {},
+    src, T, maxStep: 1, score: {}, dv: {}, view: null,
     st: { rand: ch(), sym: ch(), y: { val: '', done: false, ok: false, revealed: false, msg: null },
       zero: { val: '', done: false, res: null, revealed: false }, stat: pts(), infl: pts(), draw: { t: 0, done: false, played: false } },
   };
@@ -1481,11 +1858,12 @@ function ptName(kind, i, n) { return kind === 'P' ? 'P' + (n > 1 ? subOf(i + 1) 
 /* ---------- Bauteile ---------- */
 const CURVE = {
   uu: 'M14 10 Q60 90 106 10', dd: 'M14 66 Q60 -14 106 66', du: 'M14 64 C48 70 72 6 106 12', ud: 'M14 12 C48 6 72 70 106 64',
-  y: 'M14 12 Q60 92 106 12', o: 'M14 66 C40 70 48 38 60 38 C72 38 80 6 106 10', n: 'M14 60 C30 8 46 8 58 40 C70 72 88 62 106 14',
+  y: 'M14 12 Q60 92 106 12', o: 'M14 66 C40 70 48 38 60 38 C72 38 80 6 106 10', n: 'M14 8 C22 44 28 66 38 66 C50 66 54 32 66 32 C76 32 78 52 88 52 C98 52 102 30 106 10',
 };
 function svgCurve(k) {
   const extra = k === 'y' ? '<path class="d" d="M60 2 V74"/>' : k === 'o' ? '<circle cx="60" cy="38" r="3.4" fill="var(--sy)"/>' : '';
-  return '<svg viewBox="0 0 120 76" aria-hidden="true"><path class="a" d="M4 38 H116 M60 4 V72"/>' + extra + '<path class="c" d="' + CURVE[k] + '"/></svg>';
+  const ends = k.length === 2 && k !== 'y' && k !== 'o' ? ' dsh" pathLength="100" stroke-dasharray="24 4 4 4 4 4 4 4 4 4 4 4 4 4 24' : ''; // Verlauf: nur die Enden durchgezogen, die Mitte gestrichelt
+  return '<svg viewBox="0 0 120 76" aria-hidden="true"><path class="a" d="M4 38 H116 M60 4 V72"/>' + extra + '<path class="c' + ends + '" d="' + CURVE[k] + '"/></svg>';
 }
 function head(i) { return '<div class="task-head"><span class="badge">' + (i === 0 ? 'Start' : 'Schritt ' + i + ' von 7') + '</span><h2>' + META[i].title + '</h2></div>'; }
 function tipBlock(k, txt) {
@@ -1509,12 +1887,12 @@ function nav(i, canNext, nextLabel) {
 }
 function fbBox(ok, title, txt) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status"><b class="t">' + title + '</b>' + txt + '</div>'; }
 const merkeBox = t => '<div class="merke"><b>Merke:</b> ' + t + '</div>';
-const inputHelp = '<details class="inline"><summary>Eingabehilfe</summary><div class="in"><p>Brüche: <code>1/2</code>, Wurzeln: <code>√5</code> oder <code>sqrt(5)</code>, Dezimalzahlen mit Punkt oder Komma. Mehrere Werte mit Strichpunkt trennen: <code>-2; 2; 3</code>. Keine Lösung: <code>keine</code>. Wurzelwerte dürfen auf 2 Nachkommastellen gerundet sein.</p></div></details>';
+const inputHelp = '<details class="inline"><summary>Eingabehilfe</summary><div class="in"><p>Brüche: <code>/</code> tippen (oder Symbol wählen), Wurzeln: <code>sqrt(</code> oder <code>√</code>, aus Nenner oder Hochzahl heraus mit der Pfeiltaste →. Dezimalzahlen mit Punkt oder Komma. Mehrere Werte mit Strichpunkt trennen: <code>-2; 2; 3</code>. Keine Lösung: <code>keine</code>. Wurzelwerte dürfen auf 2 Nachkommastellen gerundet sein.</p></div></details>';
 
 /* ---------- Schritt 0: Funktion ---------- */
 function rFn() {
   let h = head(0) + '<p class="ask"><b>Welche Funktion möchtest du untersuchen?</b> Tippe eine Funktion ein oder wähle weiter unten eine Aufgabe.</p>';
-  h += '<div><label for="fsrc">Eigene Funktion eingeben</label><div class="fieldrow"><label for="fsrc">f(x) =</label><input type="text" id="fsrc" class="mono" autocomplete="off" spellcheck="false" autocapitalize="off" value="' + esc(UI.src) + '" data-enter="start"></div>' +
+  h += '<div><label for="fsrc">Eigene Funktion eingeben</label><div class="fieldrow"><label for="fsrc">f(x) =</label><input type="text" id="fsrc" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off" value="' + esc(UI.src) + '" data-enter="start"></div>' +
     '<div class="read" id="fread"></div><p class="msg info" id="fnote"></p></div>';
   h += '<div class="btnrow"><button class="btn primary big" id="startBtn" data-a="start">' + (S ? 'Neu starten' : 'Analyse starten') + ' →</button>' + (S ? '<button class="btn" data-a="back">Zurück zur laufenden Analyse</button>' : '') + '</div>';
   h += '<p class="lvlh" style="margin:6px 0 -4px">Oder eine Aufgabe wählen</p>';
@@ -1542,7 +1920,7 @@ function updateFnPreview() {
 const RAND_OPTS = ['uu', 'dd', 'du', 'ud'];
 function choiceStep(key, i, asktxt, opts, labels, truth, tip, ex, merke, cols) {
   const s = S.st[key]; let h = head(i) + '<p class="ask">' + asktxt + '</p>';
-  h += '<div class="opts ' + (cols === 3 ? '' : 'two') + '" style="' + (cols === 3 ? 'grid-template-columns:repeat(3,1fr)' : '') + '">' + opts.map(o => {
+  h += '<div class="opts ' + (cols === 3 ? 'three' : 'two') + '" style="' + (cols === 3 ? 'grid-template-columns:repeat(3,minmax(0,1fr))' : '') + '">' + opts.map(o => {
     let cls = ''; if (s.done) cls = o === truth ? 'right' : (o === s.sel ? 'wrong' : ''); else if (s.wrongs.includes(o)) cls = 'wrong';
     return '<button class="opt ' + cls + '" data-a="pick" data-k="' + key + '" data-v="' + o + '" aria-pressed="' + (s.sel === o) + '"' + (s.done || s.wrongs.includes(o) ? ' disabled' : '') + '>' + svgCurve(o) + '<span>' + labels[o] + '</span></button>';
   }).join('') + '</div>';
@@ -1577,7 +1955,7 @@ function rSym() {
 function rY() {
   const T = S.T, s = S.st.y, ex = explainY(T); let h = head(3);
   h += '<p class="ask"><b>Berechne den y-Achsenabschnitt</b>, also den Punkt, in dem der Graph die y-Achse schneidet.</p>';
-  h += '<div class="fieldrow"><label for="yin">y =</label><input type="text" id="yin" class="mono" autocomplete="off" spellcheck="false" autocapitalize="off" value="' + esc(s.val) + '"' + (s.done ? ' disabled' : '') + ' data-enter="chkY"></div>';
+  h += '<div class="fieldrow"><label for="yin">y =</label><input type="text" id="yin" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off" value="' + esc(s.val) + '"' + (s.done ? ' disabled' : '') + ' data-enter="chkY"></div>';
   if (!s.done) {
     h += '<p class="msg info" id="ymsg">' + (s.msg ? esc(s.msg) : '') + '</p><div class="btnrow"><button class="btn primary" id="chkY" data-a="chkY">Prüfen</button><button class="btn link" data-a="revY">Lösung zeigen</button></div>' + inputHelp + tipBlock('y', 'Auf der y-Achse ist <b>x = 0</b>. Setze 0 in f(x) ein.');
   } else {
@@ -1597,7 +1975,7 @@ function chipsHTML(m, trueRoots) {
 function rZero() {
   const T = S.T, s = S.st.zero, ex = explainZeros(T); let h = head(4);
   h += '<p class="ask"><b>Berechne die Nullstellen</b> der Funktion, also alle Stellen mit f(x) = 0.</p>';
-  h += '<div class="fieldrow"><label for="zin">x =</label><input type="text" id="zin" class="mono" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="z.B. -2; 2; 3  oder  keine" value="' + esc(s.val) + '"' + (s.done ? ' disabled' : '') + ' data-enter="chkZ"></div>';
+  h += '<div class="fieldrow"><label for="zin">x =</label><input type="text" id="zin" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="z.B. -2; 2; 3  oder  keine" value="' + esc(s.val) + '"' + (s.done ? ' disabled' : '') + ' data-enter="chkZ"></div>';
   if (!s.done && !T.zeros.hand) {
     h = head(4) + '<p class="ask"><b>Nullstellen:</b> Ausnahmefall</p>' + EXC('Polynom zu hohen Grades') + '<p>N\u00E4herungswerte (Taschenrechner): ' + (T.zerosRoots.length ? T.zerosRoots.map(r => '<b class="pt">' + r.name + '</b>(' + xLabel(r) + ' | 0)').join(', ') : 'keine Nullstellen') + '</p><div class="btnrow"><button class="btn primary" data-a="givenZ">In das Koordinatensystem eintragen</button></div>';
     return h + nav(4, false);
@@ -1626,7 +2004,7 @@ function rZero() {
 /* ---------- Schritt 5 und 6: Punkte (Extrema / Wendepunkte) ---------- */
 const PCFG = {
   stat: {
-    i: 5, items: T => T.stat, ex: T => explainStat(T), line: statLine, ders: T => [1, 2],
+    i: 5, items: T => T.stat, ex: T => explainStat(T), line: statLine, ders: T => [1, 2, 3, 4].filter(k => k <= T.n),
     ask: '<b>Bestimme die möglichen Extrempunkte.</b> Zuerst: An welchen Stellen ist die Tangente waagrecht, also f′(x) = 0?',
     label: 'f′(x) = 0 ⇒ x =', typeAsk: 'Welche Art von Punkt liegt an jeder Stelle vor?',
     types: [{ k: 'H', t: 'Hochpunkt', c: 'h' }, { k: 'T', t: 'Tiefpunkt', c: 't' }, { k: 'S', t: 'Sattelpunkt', c: 's' }],
@@ -1635,7 +2013,7 @@ const PCFG = {
     none: 'Es gibt keine Stelle mit waagrechter Tangente, also auch keine Extrempunkte.',
   },
   infl: {
-    i: 6, items: T => T.infl, ex: T => explainInfl(T), line: inflLine, ders: T => [2, 3].filter(k => k <= T.n),
+    i: 6, items: T => T.infl, ex: T => explainInfl(T), line: inflLine, ders: T => [1, 2, 3, 4].filter(k => k <= T.n),
     ask: '<b>Bestimme die Wendepunkte.</b> Zuerst: An welchen Stellen kann sich die Krümmung ändern, also f″(x) = 0?',
     label: 'f″(x) = 0 ⇒ x =', typeAsk: 'Wechselt die Krümmung wirklich? Was liegt an jeder Stelle vor?',
     types: [{ k: 'W', t: 'Wendepunkt', c: 'w' }, { k: 'S', t: 'Sattelpunkt', c: 's' }, { k: 'N', t: 'kein Wendepunkt', c: '' }],
@@ -1644,19 +2022,20 @@ const PCFG = {
     none: 'Die zweite Ableitung hat keine Nullstelle, also gibt es keine Wendepunkte.',
   },
 };
-function derivBlock(kind) {
-  const C = PCFG[kind], T = S.T, s = S.st[kind];
-  const rows = C.ders(T).map(k => {
-    const d = s.d[k] || { val: '', res: null }; const nm = dName(k);
+function derivBlock(kind) { // Kontrolle der Ableitungen: Eingaben und Ergebnisse gelten für Extrem- und Wendepunkte gemeinsam
+  const C = PCFG[kind], T = S.T, ks = C.ders(T);
+  const rows = ks.map(k => {
+    const d = S.dv[k] || (S.dv[k] = { val: '', res: null }); const nm = dName(k);
     let msg = '';
     if (d.res === 'ok') msg = '<span class="msg ok">✓ Richtig. Rechenweg unter dem Graphen.</span>';
     else if (d.res === 'bad') msg = '<span class="msg bad">✗ Nicht ganz. Den Rechenweg siehst du unter dem Graphen.</span>';
     else if (d.res === 'err') msg = '<span class="msg bad">' + esc(d.err) + '</span>';
-    const path = ''; if (d.res === 'ok' || d.res === 'bad') detailsBlock('Ableitung ' + nm + '(x): Rechenweg', explainDeriv(T, k), false);
-    return '<div><div class="fieldrow three"><label for="d' + k + kind + '">' + nm + '(x) =</label><input type="text" class="mono" id="d' + k + kind + '" autocomplete="off" spellcheck="false" autocapitalize="off" value="' + esc(d.val) + '" data-enter="chkD' + k + kind + '"><button class="btn small" id="chkD' + k + kind + '" data-a="chkD" data-k="' + k + '" data-kind="' + kind + '">Prüfen</button></div><div style="margin-top:4px">' + msg + '</div>' + path + '</div>';
+    if (d.res === 'ok' || d.res === 'bad') detailsBlock('Ableitung ' + nm + '(x): Rechenweg', explainDeriv(T, k), false);
+    return '<div><div class="fieldrow three"><label for="d' + k + kind + '">' + nm + '(x) =</label><input type="text" class="mono" data-math="all" id="d' + k + kind + '" autocomplete="off" spellcheck="false" autocapitalize="off" value="' + esc(d.val) + '" data-enter="chkD' + k + kind + '"><button class="btn small" id="chkD' + k + kind + '" data-a="chkD" data-k="' + k + '" data-kind="' + kind + '">Prüfen</button></div><div style="margin-top:4px">' + msg + '</div></div>';
   });
-  const any = C.ders(T).some(k => s.d[k] && s.d[k].res);
-  return '<details class="inline"' + (any ? ' open' : '') + '><summary>Kontrolle: Ableitungen (freiwillig)</summary><div class="in">' + '<p class="cm">Rechne die Ableitungen auf Papier und kontrolliere sie hier. Den Rechenweg siehst du danach unter dem Graphen.</p>' + rows.join('') + '</div></details>';
+  const any = ks.some(k => S.dv[k] && (S.dv[k].res || String(S.dv[k].val).trim()));
+  const all = ks.length > 1 ? '<div class="btnrow"><button class="btn small" data-a="chkDall" data-kind="' + kind + '">Alle ausgefüllten prüfen</button></div>' : '';
+  return '<details class="inline"' + (any ? ' open' : '') + '><summary>Kontrolle: Ableitungen (freiwillig)</summary><div class="in">' + '<p class="cm">Rechne die Ableitungen auf Papier und kontrolliere sie hier. Die Eingaben bleiben beim Wechsel zwischen den Schritten erhalten. Höhere Ableitungen brauchst du nur, wenn die vorherige an einer Stelle null ist. Den Rechenweg siehst du danach unter dem Graphen.</p>' + rows.join('') + all + '</div></details>';
 }
 function rPts(kind) {
   const C = PCFG[kind], T = S.T, s = S.st[kind], items = C.items(T), ex = C.ex(T); const solv = kind === 'stat' ? T.statSolve : T.inflSolve;
@@ -1665,7 +2044,7 @@ function rPts(kind) {
     return hh + nav(C.i, false);
   }
   let h = head(C.i) + '<p class="ask">' + C.ask + '</p>' + derivBlock(kind);
-  h += '<div class="fieldrow"><label for="pin">' + C.label + '</label><input type="text" id="pin" class="mono" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="z.B. 0; 2  oder  keine" value="' + esc(s.val) + '"' + (s.phase !== 'x' ? ' disabled' : '') + ' data-enter="chkP"></div>';
+  h += '<div class="fieldrow"><label for="pin">' + C.label + '</label><input type="text" id="pin" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="z.B. 0; 2  oder  keine" value="' + esc(s.val) + '"' + (s.phase !== 'x' ? ' disabled' : '') + ' data-enter="chkP"></div>';
   if (s.phase === 'x') {
     h += '<p class="msg info" id="pmsg"></p><div class="btnrow"><button class="btn primary" id="chkP" data-a="chkP" data-kind="' + kind + '">Stellen prüfen</button><button class="btn link" data-a="revP" data-kind="' + kind + '">Lösung zeigen</button></div>' + inputHelp + tipBlock(kind, C.tip);
     return h + nav(C.i, false);
@@ -1751,7 +2130,7 @@ function renderSteps() {
 function render(keepFocus) {
   const f = document.activeElement && document.activeElement.id;
   const r = [rFn, rRand, rSym, rY, rZero, () => rPts('stat'), () => rPts('infl'), rDraw][UI.step];
-  SOL.length = 0; $('#card').innerHTML = r().replace(/=\s*(<b>)?\s*≈/g, '$1≈'); renderSol(); renderSteps(); renderFbar(); mathItalic($('#card')); mathItalic($('#fbar'));
+  SOL.length = 0; $('#card').innerHTML = r().replace(/=\s*(<b>)?\s*≈/g, '$1≈'); renderSol(); renderSteps(); renderFbar(); mathItalic($('#card')); mathItalic($('#fbar')); MathInput.enhance($('#card'));
   if (UI.step === 0) updateFnPreview();
   if (keepFocus && f) { const el = document.getElementById(f); if (el) { el.focus(); if (el.setSelectionRange && el.type === 'text') { const l = el.value.length; try { el.setSelectionRange(l, l); } catch (e) { } } } }
   draw(); renderLegend();
@@ -1815,14 +2194,14 @@ function checkTypes(kind) {
   const C = PCFG[kind], s = S.st[kind], items = C.items(S.T);
   s.typeChecked = true; s.phase = 'done'; S.score[kind + 'T'] = items.every((r, i) => s.sel[i] === r.type); render();
 }
-function checkDeriv(kind, k) {
-  const s = S.st[kind], el = document.getElementById('d' + k + kind), T = S.T; const d = s.d[k] = { val: el.value, res: null };
-  const r = parsePolyAny(el.value);
+function evalDeriv(k) {
+  const d = S.dv[k] || (S.dv[k] = { val: '', res: null }); const r = parsePolyAny(d.val);
   if (r.empty) { d.res = 'err'; d.err = 'Gib den Term ein.'; }
   else if (r.err) { d.res = 'err'; d.err = r.err; }
-  else d.res = pEq(r.p, T.ders[k]) ? 'ok' : 'bad';
-  render(true);
+  else d.res = pEq(r.p, S.T.ders[k]) ? 'ok' : 'bad';
 }
+function checkDeriv(kind, k) { evalDeriv(k); render(true); }
+function checkAllDeriv(kind) { PCFG[kind].ders(S.T).forEach(k => { if (S.dv[k] && String(S.dv[k].val).trim()) evalDeriv(k); }); render(true); }
 
 /* ---------- Zeichen-Animation ---------- */
 function playCurve() {
@@ -1869,7 +2248,15 @@ document.addEventListener('click', e => {
   if (a === 'type') { const s = S.st[b.dataset.kind]; s.sel[+b.dataset.i] = b.dataset.k; render(); return; }
   if (a === 'chkT') { checkTypes(b.dataset.kind); return; }
   if (a === 'chkD') { checkDeriv(b.dataset.kind, +b.dataset.k); return; }
+  if (a === 'chkDall') { checkAllDeriv(b.dataset.kind); return; }
   if (a === 'draw') { playCurve(); return; }
+  if (a === 'zin') { zoomBy(1 / 1.5); return; }
+  if (a === 'zout') { zoomBy(1.5); return; }
+  if (a === 'zl') { panBy(-0.25, 0); return; }
+  if (a === 'zr') { panBy(0.25, 0); return; }
+  if (a === 'zu') { panBy(0, 0.25); return; }
+  if (a === 'zd') { panBy(0, -0.25); return; }
+  if (a === 'zreset') { S.view = null; draw(); return; }
   if (a === 'copy') {
     const txt = (S.code ? 'Aufgabe Nr. ' + fmtCode(S.code) + '\n' : '') + steckbrief(S.T).map(r => plain(r[0]) + ': ' + plain(r[1])).join('\n');
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = 'Kopiert ✓'; }, () => { b.textContent = 'Kopieren nicht möglich'; });
@@ -1885,6 +2272,7 @@ document.addEventListener('input', e => {
   else if (t.id === 'yin') S.st.y.val = t.value;
   else if (t.id === 'zin') S.st.zero.val = t.value;
   else if (t.id === 'pin') (UI.step === 5 ? S.st.stat : S.st.infl).val = t.value;
+  else if (/^d\d(stat|infl)$/.test(t.id) && S) { const k = +t.id[1], d = S.dv[k] || (S.dv[k] = { val: '', res: null }); d.val = t.value; d.res = null; }
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return; const t = e.target; if (!t.dataset || !t.dataset.enter) return;
@@ -1892,6 +2280,27 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- Koordinatensystem ---------- */
+const cvView = () => S.view || S.T.view;
+function zoomBy(f, mx, my) { // f < 1: hinein; (mx, my): fester Punkt (Standard: Mitte)
+  const v = cvView(), d = S.T.view, w = (v.xmax - v.xmin) * f, h = (v.ymax - v.ymin) * f, w0 = d.xmax - d.xmin;
+  if (w > w0 * 16 || w < w0 / 80) return;
+  if (mx === undefined) { mx = (v.xmin + v.xmax) / 2; my = (v.ymin + v.ymax) / 2; }
+  const rx = (mx - v.xmin) / (v.xmax - v.xmin), ry = (my - v.ymin) / (v.ymax - v.ymin);
+  S.view = { xmin: mx - rx * w, xmax: mx - rx * w + w, ymin: my - ry * h, ymax: my - ry * h + h }; draw();
+}
+function panBy(fx, fy) { const v = cvView(), w = v.xmax - v.xmin, h = v.ymax - v.ymin; S.view = { xmin: v.xmin + fx * w, xmax: v.xmax + fx * w, ymin: v.ymin + fy * h, ymax: v.ymax + fy * h }; draw(); }
+function cvPoint(e) { const c = $('#cv'), r = c.getBoundingClientRect(), v = cvView(); return { x: v.xmin + (e.clientX - r.left - 40) / (r.width - 56) * (v.xmax - v.xmin), y: v.ymax - (e.clientY - r.top - 14) / (r.height - 42) * (v.ymax - v.ymin) }; }
+(() => {
+  const c = $('#cv'); let drag = null;
+  c.addEventListener('wheel', e => { if (!S || !(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const p = cvPoint(e); zoomBy(e.deltaY > 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, { passive: false });
+  c.addEventListener('pointerdown', e => { if (!S || e.button) return; drag = { x: e.clientX, y: e.clientY, v: Object.assign({}, cvView()), moved: false }; try { c.setPointerCapture(e.pointerId); } catch (err) { } });
+  c.addEventListener('pointermove', e => {
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+    drag.moved = true; c.classList.add('dragging'); const v = drag.v, fx = dx / (c.clientWidth - 56) * (v.xmax - v.xmin), fy = dy / (c.clientHeight - 42) * (v.ymax - v.ymin);
+    S.view = { xmin: v.xmin - fx, xmax: v.xmax - fx, ymin: v.ymin + fy, ymax: v.ymax + fy }; draw();
+  });
+  ['pointerup', 'pointercancel'].forEach(t => c.addEventListener(t, () => { drag = null; c.classList.remove('dragging'); }));
+})();
 function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 function marker(g, kind, x, y, col, hollow, surf) {
   g.save(); g.lineWidth = 2; g.strokeStyle = col; g.fillStyle = hollow ? surf : col;
@@ -1925,7 +2334,8 @@ function draw() {
   const C = { surf: cssv('--surface'), ink: cssv('--ink'), muted: cssv('--muted'), grid: cssv('--grid'), axis: cssv('--axis'), f: cssv('--f'), f1: cssv('--f1'), f2: cssv('--f2'), left: cssv('--left'), right: cssv('--right'), sy: cssv('--sy'), accent: cssv('--accent') };
   g.fillStyle = C.surf; g.fillRect(0, 0, W, H);
   const T = S && UI.step > 0 || (S && UI.step === 0) ? S && S.T : null;
-  const v = T ? T.view : { xmin: -5, xmax: 5, ymin: -5, ymax: 5 };
+  const v = S && S.view ? S.view : T ? T.view : { xmin: -5, xmax: 5, ymin: -5, ymax: 5 };
+  document.querySelectorAll('#zoombar .btn').forEach(zb => { zb.disabled = !S || (zb.dataset.a === 'zreset' && !S.view); });
   const L = 40, R = 16, Tp = 14, B = 28; const pw = W - L - R, ph = H - Tp - B;
   const X = x => L + (x - v.xmin) / (v.xmax - v.xmin) * pw, Y = y => Tp + (v.ymax - y) / (v.ymax - v.ymin) * ph;
   g.font = '12.5px ' + cssv('--font-math'); g.textBaseline = 'middle';
