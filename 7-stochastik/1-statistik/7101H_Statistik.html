@@ -1236,8 +1236,24 @@ const EX=[
  {type:6,label:'«Herzmittel senkt Risiko um 40 %»',run:()=>genKrit(3,{level:3,N:2000,a:50,b:30,inc:false,hint:'Besonderheit: Die relative Senkung (40 %) klingt viel grösser als der absolute Nutzen (1 Prozentpunkt).'})},
  {type:3,label:'Bildschirmzeit, breite Randklassen',run:()=>genHist(2,{level:2,ctx:HCTX[3],bounds:[0,1,2,3,4,6,10],H:[3,6,9,9,9,4],n:40,hint:'Besonderheit: Die Klassen am Rand sind breiter, weil dort wenige Daten liegen. Die Balken sind deshalb flacher.'})}];
 const TYPES=[{id:1,name:'Merkmale',gen:genMerkmal},{id:2,name:'Häufigkeitstabelle',gen:genHaeuf},{id:3,name:'Histogramm vorbereiten',gen:genHist},{id:4,name:'Histogramm lesen',gen:genLesen},{id:5,name:'Summenkurve',gen:genSumme},{id:6,name:'Kritisch lesen',gen:genKrit}];
-const fmtCode=c=>c.slice(0,3)+'-'+c.slice(3);
+/* Aufgabennummer XX-XXXX (KONVENTIONEN §5): 71 = Werkzeug; 00nn = Beispiel nn; 1 bis 3 = Stufe, dann 3 Ziffern: Aufgabentyp (je 166 Nummern) und Zufall.
+   Intern bleibt die alte 6-stellige Nummer; alte Nummern (z. B. 214-821) werden weiter gelesen. */
+const NR='71',NM=166;
+const fmtCode=c=>{
+  if(/^9000\d\d$/.test(c)) return NR+'-00'+c.slice(4);
+  const m=/^([123])([1-6])(\d{4})$/.exec(c);if(m&&+m[3]<NM) return NR+'-'+m[1]+String((+m[2]-1)*NM+ +m[3]).padStart(3,'0');
+  return c.slice(0,3)+'-'+c.slice(3);
+};
+const nrRead=x=>{
+  const s=String(x).replace(/\D/g,'');
+  if(s.length===6&&s.startsWith(NR)){
+    if(s[2]==='0'&&s[3]==='0') return '9000'+s.slice(4);
+    const k=+s[2],n=+s.slice(3);if(k>=1&&k<=3&&n<6*NM) return k+String(Math.floor(n/NM)+1)+String(n%NM).padStart(4,'0');
+  }
+  return s;
+};
 function taskFromCode(c){
+  c=nrRead(c);
   if(!/^\d{6}$/.test(c))return null;
   if(c[0]==='9'){const i=+c.slice(1);if(c.slice(1,4)!=='000'||i>=EX.length)return null;const t=withSeed(i+1,EX[i].run);t.example=true;return t;}
   const l=+c[0],ty=+c[1];if(l<1||l>3||ty<1||ty>6)return null;
@@ -1245,7 +1261,7 @@ function taskFromCode(c){
 }
 function newCode(level,type){
   const l=level||1+Math.floor(Math.random()*3),t=type||1+Math.floor(Math.random()*6);
-  return String(l)+String(t)+String(Math.floor(Math.random()*10000)).padStart(4,'0');
+  return String(l)+String(t)+String(Math.floor(Math.random()*NM)).padStart(4,'0');
 }
 
 /* ================= Üben: Oberfläche ================= */
@@ -1257,7 +1273,7 @@ function renderUeben(){
     <div class="row"><span class="muted">Aufgabentyp:</span><span id="tyb" class="row" style="margin:0"></span></div>
     <div class="row"><span class="muted">Stufe:</span><span id="lvb" class="row" style="margin:0"></span><button class="btn primary small" id="neu">Neue Aufgabe</button></div>
     <div class="row"><span class="muted">Beispiele aus dem Theorieblatt:</span><span id="exb" class="row" style="margin:0"></span></div>
-    <form class="codeform" id="codeform"><label class="muted" for="codein">Aufgabe aufrufen:</label><input id="codein" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 214-821"><button class="btn small" type="submit">Los</button><span class="muted" id="codeerr" role="alert" style="color:var(--bad)"></span></form></div></div>
+    <form class="codeform" id="codeform"><label class="muted" for="codein">Aufgabe aufrufen:</label><input id="codein" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 71-1234"><button class="btn small" type="submit">Los</button><span class="muted" id="codeerr" role="alert" style="color:var(--bad)"></span></form></div></div>
   <div class="card" id="task"></div><div id="solbox"></div>`;
   $('#tyb',root).innerHTML=[['0','gemischt'],...TYPES.map(t=>[String(t.id),t.name])].map(([k,n])=>`<button class="btn small mt${+k===U.type?' on':''}" data-t="${k}">${n}</button>`).join('');
   $('#lvb',root).innerHTML=[1,2,3].map(l=>`<button class="btn small${l===U.level?' on':''}" data-l="${l}">${LVL[l]}</button>`).join('');
@@ -1266,13 +1282,13 @@ function renderUeben(){
   $$('#lvb button',root).forEach(b=>b.onclick=()=>{U.level=+b.dataset.l;renderUebenControls();loadTask(newCode(U.level,U.type||0));});
   $$('#exb button',root).forEach(b=>b.onclick=()=>loadTask('9000'+String(b.dataset.e).padStart(2,'0')));
   $('#neu',root).onclick=()=>loadTask(newCode(U.level,U.type||0));
-  $('#codeform',root).onsubmit=e=>{e.preventDefault();const c=$('#codein',root).value.replace(/\D/g,'');if(taskFromCode(c)){$('#codeerr',root).textContent='';$('#codein',root).value='';loadTask(c);}else $('#codeerr',root).textContent='Diese Nummer kenne ich nicht. Sie hat 6 Ziffern, zum Beispiel 214-821.';};
+  $('#codeform',root).onsubmit=e=>{e.preventDefault();const c=$('#codein',root).value.replace(/\D/g,'');if(taskFromCode(c)){$('#codeerr',root).textContent='';$('#codein',root).value='';loadTask(c);}else $('#codeerr',root).textContent='Diese Nummer kenne ich nicht. Sie sieht so aus: 71-1234.';};
   after(root);
 }
 function renderUebenControls(){const root=$('#ueben');$$('#tyb button',root).forEach(b=>b.classList.toggle('on',+b.dataset.t===U.type));$$('#lvb button',root).forEach(b=>b.classList.toggle('on',+b.dataset.l===U.level));}
 function loadTask(code){
-  const T=taskFromCode(code);if(!T)return;U.task=T;U.code=code;U.state='open';U.counted=false;
-  try{history.replaceState(null,'','#'+code);}catch(e){}
+  code=nrRead(code);const T=taskFromCode(code);if(!T)return;U.task=T;U.code=code;U.state='open';U.counted=false;
+  try{history.replaceState(null,'','#'+fmtCode(code).replace(/\D/g,''));}catch(e){}
   const root=$('#task');
   root.innerHTML=`<div class="task-head"><span class="badge">Aufgabe Nr. ${fmtCode(code)}</span><button class="btn small" id="cpy" title="Link zu dieser Aufgabe kopieren">Link kopieren</button><span class="score" id="score"></span></div>
     <h2>${T.title}</h2>${T.example&&T.hint?`<div class="hint mt">${T.hint}</div>`:''}<div id="body">${T.html}</div>
@@ -1282,7 +1298,7 @@ function loadTask(code){
   after(root);after($('#solbox'));
   $$('[data-mc]',root).forEach(b=>b.onclick=()=>{if(U.state!=='open')return;$$(`[data-mc="${b.dataset.mc}"]`,root).forEach(x=>x.classList.remove('sel','ok','bad'));b.classList.add('sel');});
   $('#chk',root).onclick=checkTask;$('#again',root).onclick=again;$('#next',root).onclick=()=>loadTask(U.example?newCode(U.level,U.type||0):newCode(U.level,U.type||0));
-  $('#cpy',root).onclick=()=>{const u=location.href.split('#')[0]+'#'+code;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{$('#cpy',root).textContent='Kopiert';},()=>{$('#cpy',root).textContent=fmtCode(code);});};
+  $('#cpy',root).onclick=()=>{const u=location.href.split('#')[0]+'#'+fmtCode(code).replace(/\D/g,'');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{$('#cpy',root).textContent='Kopiert';},()=>{$('#cpy',root).textContent=fmtCode(code);});};
   updScore();
 }
 const updScore=()=>{const s=$('#score');if(s)s.textContent=U.tot?`Auf Anhieb richtig: ${U.ok} von ${U.tot}`:'';};
@@ -1330,7 +1346,7 @@ $('#prev').onclick=()=>showChap(Math.max(0,SV.chap-1));
 $('#nxt').onclick=()=>{if(SV.chap===CH.length-1)setMode('u');else showChap(SV.chap+1);};
 showChap(0);
 if(/^#\d{6}$/.test(location.hash)&&taskFromCode(location.hash.slice(1)))setMode('u');
-addEventListener('hashchange',()=>{const h=location.hash.replace(/\D/g,'');if(h&&h!==U.code&&taskFromCode(h)){setMode('u');if(!$('#task').innerHTML)renderUeben();loadTask(h);}});
+addEventListener('hashchange',()=>{const h=location.hash.replace(/\D/g,'');if(h&&nrRead(h)!==U.code&&taskFromCode(h)){setMode('u');if(!$('#task').innerHTML)renderUeben();loadTask(h);}});
 
 </script>
 <script src="../../feedback.js" defer></script>

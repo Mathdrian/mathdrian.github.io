@@ -1945,6 +1945,15 @@ function genSpur(r,lvl,dim){
 }
 
 const GENS={vek:genVek,steig:genSteig,expl:genExpl,grund:genGrund,g2m:genG2m,vert:genVert,probe:genProbe,lage:genLage,winkel:genWinkel,koord:genKoord,spur:genSpur};
+/* Aufgabennummer 52-XXXX (KONVENTIONEN §5): erste Ziffer = Stufe (1 bis 3 in 2D, 4 bis 6 in 3D), dann Startwert 001 bis 999.
+   Der Aufgabentyp gehört nicht zur Nummer: gleiche Nummer plus gleicher eingestellter Typ = gleiche Aufgabe. Alte Nummern (nur der Startwert) werden weiter gelesen. */
+const NR='52';
+const nrShow=(dim,lvl,seed)=>NR+'-'+(lvl+3*(dim-2))+String(seed).padStart(3,'0');
+function nrParse(x){
+  const d=String(x).replace(/\D/g,'');if(!d) return null;
+  if(d.length===6&&d.startsWith(NR)){const k=+d[2],n=+d.slice(3);if(k>=1&&k<=6&&n>=1) return {dim:k>3?3:2,lvl:(k-1)%3+1,seed:n};}
+  const n=parseInt(d,10);return n>0?{seed:(n-1)%999+1}:null;
+}
 function makeTask(dim,lvl,type,seed){
   const r0=rng(seed*7919+lvl*104729+dim*13+hashStr(type));
   const r=rng(Math.floor(r0()*4294967296));
@@ -2046,7 +2055,7 @@ function show(){
     renderTabs();renderCardPts();renderCardOpts();renderSpecial();renderMain();
   }else{
     renderTypeSelect();$$('#segLvl button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lvl===S.lvl)));
-    $('#seedIn').value=S.seed;loadTask();
+    $('#seedIn').value=nrShow(S.dim,S.lvl,S.seed);loadTask();
   }
 }
 function renderTabs(){
@@ -2055,7 +2064,7 @@ function renderTabs(){
 
 /* ---- Karte «Punkte» ---- */
 const EXLV={'Standard':'leicht','Bruch als Steigung':'mittel','Steigung 2':'leicht','Waagrecht':'leicht','Senkrecht':'leicht','Beispiel 1':'leicht','Beispiel 2':'leicht','Beispiel 3':'mittel','Parallel zur z-Achse':'mittel','Schneidend':'leicht','Parallel':'mittel','Identisch':'mittel','Windschief':'schwer'};
-const EXBASE=()=>(S.tab==='lage'?(S.dim===2?'970':'971'):(S.dim===2?'972':'973'));
+const EXG=()=>(S.tab==='lage'?(S.dim===2?'3':'4'):(S.dim===2?'1':'2'));  /* 52-0Gnn: G = 1 Vektorform 2D, 2 Vektorform 3D, 3 Lage 2D, 4 Lage 3D */
 let EXCUR=-1,TCX=null;
 function exampleDesc(e){
   const m=v=>'('+v.map(x=>String(x).replace('-','−')).join(' | ')+')';
@@ -2066,7 +2075,7 @@ function mountEx(){
   const L=exampleList(),same=(a,b)=>a&&b&&[0,1,2].slice(0,S.dim).every(k=>Math.abs(qv(a[k])-b[k])<1e-9);
   EXCUR=L.findIndex(e=>same(S.A,e.A)&&same(S.B,e.B)&&(!e.C||(same(S.C,e.C)&&same(S.D,e.D))));
   TCX=TaskCombo.mount(h,{
-    items:()=>exampleList().map((e,i)=>({key:String(i),nr:EXBASE()+'-'+String(i).padStart(3,'0'),level:EXLV[e.n]||'leicht',fx:el=>{el.textContent=e.n;},desc:el=>{el.textContent=exampleDesc(e);}})),
+    items:()=>exampleList().map((e,i)=>({key:String(i),nr:NR+'-0'+EXG()+String(i).padStart(2,'0'),level:EXLV[e.n]||'leicht',fx:el=>{el.textContent=e.n;},desc:el=>{el.textContent=exampleDesc(e);}})),
     current:()=>EXCUR>=0?String(EXCUR):null,
     pick:k=>{EXCUR=+k;setPts(exampleList()[EXCUR]);updatePtInputs();updateRead();renderMain();},
     customLabel:'Eigene Eingabe',customDesc:'Punkte selbst eingeben'});
@@ -2225,12 +2234,12 @@ function loadTask(){
   QS={task:t,counted:false,solved:false,hints:0,sol:false,tries:0};
   const el=$('#qcard');
   if(!t){el.innerHTML='<p>Diese Aufgabe konnte nicht erzeugt werden. Wählen Sie eine andere Nummer.</p>';return;}
-  el.innerHTML=vecify('<div class="qhead"><span class="lvl l'+t.lvl+'">'+LVN[t.lvl]+'</span><span class="badge">Aufgabe Nr. '+t.seed+' · '+TYPES[t.type]+'</span></div>'+
+  el.innerHTML=vecify('<div class="qhead"><span class="lvl l'+t.lvl+'">'+LVN[t.lvl]+'</span><span class="badge">Aufgabe Nr. '+nrShow(t.dim,t.lvl,t.seed)+' · '+TYPES[t.type]+'</span></div>'+
     '<h2 style="font-size:19px">'+t.title+'</h2><div class="qtext">'+t.q+'</div>'+
     '<div class="form" id="qform">'+t.rows.map(rowHtml).join('')+'</div>'+
     '<div class="frow"><button class="btn primary" id="qCheck">Prüfen</button><button class="btn" id="qHint">Hinweis</button><button class="btn" id="qSol">Lösung zeigen</button><button class="btn" id="qNext">Nächste Aufgabe →</button></div>'+
     '<div class="fbox" id="qfb" aria-live="polite"></div><div class="hints" id="qhints"></div><div id="qsol"></div>');
-  $('#seedIn').value=t.seed;
+  $('#seedIn').value=nrShow(t.dim,t.lvl,t.seed);
   enh(el);
   drawQ();
 }
@@ -2300,7 +2309,7 @@ function showSol(){
   $('#qsol').innerHTML='<div class="explain"><div class="head"><span class="badge">Lösungsweg</span></div><div class="body">'+vecify(t.sol)+'</div></div>';
   fill(t.answer());drawQ();
 }
-function nextTask(){S.seed++;$('#seedIn').value=S.seed;loadTask();}
+function nextTask(){S.seed=S.seed%999+1;loadTask();}
 
 /* ============================================================
    11. Ereignisse
@@ -2436,7 +2445,11 @@ function init(){
   // Aufgaben
   $('#segLvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;S.lvl=+b.dataset.lvl;$$('#segLvl button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));loadTask();});
   $('#selType').addEventListener('change',e=>{S.type=e.target.value;loadTask();});
-  const go=()=>{const n=parseInt($('#seedIn').value,10);if(n>0){S.seed=n;loadTask();}else $('#seedIn').value=S.seed;};
+  const go=()=>{const r=nrParse($('#seedIn').value);
+    if(!r){$('#seedIn').value=nrShow(S.dim,S.lvl,S.seed);return;}
+    if(r.dim&&r.dim!==S.dim){S.dim=r.dim;setDefaults(r.dim);S.auto=false;}
+    if(r.lvl) S.lvl=r.lvl;
+    S.seed=r.seed;show();};
   $('#seedGo').addEventListener('click',go);
   $('#seedIn').addEventListener('keydown',e=>{if(e.key==='Enter') go();});
   $('#chkSketch').addEventListener('change',drawQ);

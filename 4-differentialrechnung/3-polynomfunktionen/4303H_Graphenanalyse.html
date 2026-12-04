@@ -367,7 +367,7 @@ code{font-family:var(--font-mono);font-size:.92em;background:var(--surface2);bor
     <summary>Hinweise für Lehrpersonen</summary>
     <div class="inner">
       <ul>
-        <li><b>Aufgabennummer:</b> Wie in der LGS-Werkstatt hat jede Aufgabe eine sechsstellige Nummer (zum Beispiel 104-821). Wer die Nummer eingibt oder den Link öffnet (Adresse mit <code>#104821</code> am Ende), rechnet genau dieselbe Funktion, so lassen sich Fehler oder Probleme gezielt nachvollziehen. Die zwölf Beispielaufgaben (vier pro Stufe) haben die Nummern 900-000 bis 900-011 und zeigen, was an ihnen speziell ist. Die zufälligen Aufgaben (Stufe leicht, mittel oder schwer) bekommen ebenfalls eine Nummer, aber keinen Hinweis. Leicht: Grad 2 bis 4, ohne Polynomdivision (Ausklammern, Mitternachtsformel, Substitution). Mittel und schwierig: ab Grad 3 sind die Lösungen von f, f′ und f″ so gewählt, dass man sie von Hand findet. Mittel: alle ganzzahlig im Bereich −3 bis 3 erratbar (oder Ausklammern bzw. Substitution z = x²). Schwierig: genug erratbare ganzzahlige Lösungen, um mit Polynomdivision auf Grad 2 zu kommen.</li>
+        <li><b>Aufgabennummer:</b> Jede Aufgabe hat eine Nummer der Form 43-XXXX (zum Beispiel 43-1234). Wer die Nummer eingibt oder den Link öffnet (Adresse mit <code>#431234</code> am Ende), rechnet genau dieselbe Funktion, so lassen sich Fehler oder Probleme gezielt nachvollziehen. Die zwölf Beispielaufgaben (vier pro Stufe) haben die Nummern 43-0300 bis 43-0311 und zeigen, was an ihnen speziell ist. Die zufälligen Aufgaben (Stufe leicht, mittel oder schwer) bekommen ebenfalls eine Nummer (43-1xxx leicht, 43-2xxx mittel, 43-3xxx schwer), aber keinen Hinweis. Alte Nummern wie 104-821 gelten weiter. Leicht: Grad 2 bis 4, ohne Polynomdivision (Ausklammern, Mitternachtsformel, Substitution). Mittel und schwierig: ab Grad 3 sind die Lösungen von f, f′ und f″ so gewählt, dass man sie von Hand findet. Mittel: alle ganzzahlig im Bereich −3 bis 3 erratbar (oder Ausklammern bzw. Substitution z = x²). Schwierig: genug erratbare ganzzahlige Lösungen, um mit Polynomdivision auf Grad 2 zu kommen.</li>
         <li><b>Eingaben:</b> Exakte Werte werden exakt verglichen (1/2 = 0.5 = 0,5). Wurzelwerte gelten als richtig, wenn sie auf 2 Nachkommastellen stimmen.</li>
         <li><b>Rückmeldung:</b> Bei Auswahlaufgaben (Verhalten im Unendlichen, Symmetrie) sind zwei Versuche möglich. Bei Berechnungen wird nach der Prüfung immer die Lösung gezeigt. Am Ende steht, wie viele Schritte im ersten Versuch richtig waren.</li>
         <li><b>Voraussetzungen:</b> Ableitungsregeln (Potenzregel). Grenzwerte sind nicht nötig, die Rechnung dazu ist optional.</li>
@@ -1899,14 +1899,29 @@ function generate(level, avoidSrc, seed) { // mit seed: gleiche Zahl = gleiche F
 }
 /* Aufgabennummer (wie in der LGS-Werkstatt): 6 Ziffern. 9000nn = Beispielaufgabe nn, sonst Stufe (1 bis 3), 0, vier Ziffern Zufall. Gleiche Nummer = gleiche Funktion. */
 const LCODE = ['leicht', 'mittel', 'schwer'];
-const fmtCode = c => c.slice(0, 3) + '-' + c.slice(3);
+/* Aufgabennummer XX-XXXX (KONVENTIONEN §5): 43 = Werkzeug; 0 + Gruppe + nn = Beispiel; 1 bis 3 + 3 Ziffern = Zufallsfunktion (leicht, mittel, schwer).
+   Intern bleibt die alte 6-stellige Nummer; alte Nummern (z. B. 104-821) werden weiter gelesen. */
+const NR = '43', NRG = {'9000':'3'};
+const fmtCode = c => {
+  if (NRG[c.slice(0, 4)] !== undefined) return NR + '-0' + NRG[c.slice(0, 4)] + c.slice(4);
+  const m = /^([123])00(\d{3})$/.exec(c); if (m) return NR + '-' + m[1] + m[2];
+  return c.slice(0, 3) + '-' + c.slice(3);
+};
+const nrRead = x => {
+  const s = String(x).replace(/\D/g, '');
+  if (s.length === 6 && s.startsWith(NR)) {
+    if (s[2] === '0') { const g = Object.keys(NRG).find(k => NRG[k] === s[3]); return g ? g + s.slice(4) : s; }
+    if ('123'.includes(s[2])) return s[2] + '00' + s.slice(3);
+  }
+  return s;
+};
 function taskFromCode(c) {
   if (!/^\d{6}$/.test(c)) return null;
   if (c[0] === '9') { const i = +c.slice(1); return (c.slice(1, 4) === '000' && i < PRESETS.length) ? { code: c, src: PRESETS[i].src, preset: i, level: PRESETS[i].lvl } : null; }
   const l = +c[0] - 1; if (l < 0 || l > 2 || c[1] !== '0') return null;
   const g = generate(LCODE[l], null, parseInt(c, 10)); return { code: c, src: g.src, preset: -1, level: LCODE[l] };
 }
-const newCode = level => String(LCODE.indexOf(level) + 1) + '0' + String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+const newCode = level => String(LCODE.indexOf(level) + 1) + '0' + String(Math.floor(Math.random() * 1000)).padStart(4, '0');
 
 /* ---- Vorgaben ---- */
 const PRESETS = [
@@ -2029,7 +2044,7 @@ function rFn() {
   h += '<div><div id="tcHost"></div></div>';
   h += '<div><label>Zufällige Aufgabe <span class="cm">(bekommt eine Nummer)</span></label><div class="gen">' +
     ['leicht', 'mittel', 'schwer'].map(l => '<button data-a="gen" data-l="' + l + '">' + LBL[l] + '<small>' + LEVELS[l].desc + '</small></button>').join('') + '</div></div>';
-  h += '<div><label for="codein">Aufgabe aufrufen <span class="cm">(Nummer eingeben, alle rechnen dieselbe Funktion)</span></label><div class="codeform"><input type="text" id="codein" class="mono" inputmode="numeric" autocomplete="off" placeholder="z. B. 104-821" data-enter="codeBtn"><button class="btn" id="codeBtn" data-a="codego">Los</button></div><p class="msg bad" id="codeerr" role="alert"></p></div>';
+  h += '<div><label for="codein">Aufgabe aufrufen <span class="cm">(Nummer eingeben, alle rechnen dieselbe Funktion)</span></label><div class="codeform"><input type="text" id="codein" class="mono" inputmode="numeric" autocomplete="off" placeholder="z. B. 43-1234" data-enter="codeBtn"><button class="btn" id="codeBtn" data-a="codego">Los</button></div><p class="msg bad" id="codeerr" role="alert"></p></div>';
   return h;
 }
 let fnTimer = 0;
@@ -2279,8 +2294,9 @@ function gotoStep(i) { UI.step = i; render(); const c = $('#card'); if (c.getBou
 function advance() { if (UI.step < 7) { S.maxStep = Math.max(S.maxStep, UI.step + 1); gotoStep(UI.step + 1); } }
 
 /* ---------- Aktionen ---------- */
-function setHash(c) { try { history.replaceState(null, '', c ? '#' + c : location.pathname + location.search); } catch (e) { } }
+function setHash(c) { try { history.replaceState(null, '', c ? '#' + fmtCode(c).replace(/\D/g, '') : location.pathname + location.search); } catch (e) { } }
 function loadCode(c, start) { // Nummer laden; start = Analyse sofort beginnen
+  c = nrRead(c);
   const t = taskFromCode(c); if (!t) return false;
   UI.code = c; UI.src = t.src; UI.preset = t.preset;
   if (start) startSession(t.src); else render();
@@ -2368,7 +2384,7 @@ document.addEventListener('click', e => {
   if (a === 'tip') { UI.tip[b.dataset.k] = !UI.tip[b.dataset.k]; render(true); return; }
   if (a === 'preset') { loadCode('9000' + String(+b.dataset.i).padStart(2, '0'), false); return; }
   if (a === 'gen') { loadCode(newCode(b.dataset.l), false); return; }
-  if (a === 'codego') { const c = ($('#codein').value || '').replace(/\D/g, ''); if (!loadCode(c, true)) $('#codeerr').textContent = 'Diese Nummer kenne ich nicht. Sie hat 6 Ziffern, zum Beispiel 104-821.'; return; }
+  if (a === 'codego') { const c = ($('#codein').value || '').replace(/\D/g, ''); if (!loadCode(c, true)) $('#codeerr').textContent = 'Diese Nummer kenne ich nicht. Sie sieht so aus: 43-1234.'; return; }
   if (a === 'copylink') { const u = location.href.split('#')[0] + '#' + S.code; const ok = () => { b.textContent = 'Link kopiert'; setTimeout(() => { b.textContent = 'Link kopieren'; }, 1800); }; try { navigator.clipboard.writeText(u).then(ok, () => window.prompt('Link kopieren:', u)); } catch (err) { window.prompt('Link kopieren:', u); } return; }
   if (a === 'start') { const r = parseFunction(UI.src); if (r.p && pDeg(r.p) >= 2) startSession(UI.src); return; }
   if (a === 'genstart') { loadCode(newCode(b.dataset.l), true); return; }
@@ -2547,7 +2563,7 @@ window.addEventListener('resize', draw);
 new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
 function fromHash() { const h = location.hash.replace(/\D/g, ''); return !!h && loadCode(h, true); }
-window.addEventListener('hashchange', () => { const h = location.hash.replace(/\D/g, ''); if (h && (!S || S.code !== h)) fromHash(); });
+window.addEventListener('hashchange', () => { const h = location.hash.replace(/\D/g, ''); if (h && (!S || S.code !== nrRead(h))) fromHash(); });
 if (!fromHash()) render();
 
 

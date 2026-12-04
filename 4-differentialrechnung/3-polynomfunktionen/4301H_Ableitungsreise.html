@@ -1067,19 +1067,19 @@ const PRESETS=[
   {n:'★ (x − 1)⁵  (Sattelpunkt erst bei f⁽⁵⁾)',s:'(x-1)^5',x:[-1,3],note:'Bei x = 1 sind f′, f″, f‴ und f⁽⁴⁾ alle 0. Erst f⁽⁵⁾(1) = 120 ist ungleich 0. Die Ordnung ist ungerade, also ein Sattelpunkt. Blende in der Zusammenschau weitere Ableitungen ein.'}
 ];
 const META=[
- ['950-000','leicht','x³ − 6x² + 9x + 1','Hochpunkt, Tiefpunkt und ein Wendepunkt'],
- ['950-001','leicht','x² − 4x + 3','Parabel: ein Tiefpunkt, kein Wendepunkt'],
- ['950-002','mittel','x⁴ − 8x² + 3','zwei Tiefpunkte, ein Hochpunkt, achsensymmetrisch'],
- ['950-003','mittel','x⁶ − 6x⁴ + 9x²','drei Tiefpunkte'],
- ['950-004','mittel','x⁵ − 5x³','punktsymmetrisch, Sattelpunkt im Ursprung'],
- ['950-005','leicht','sin(x)','Hoch- und Tiefpunkte wechseln sich ab'],
- ['950-006','mittel','x + 2·sin(x)','Trend plus Schwingung'],
- ['950-007','mittel','eˣ','alle Ableitungen sind gleich',1],
- ['950-008','schwer','x³ − 3x² + 3x + 1','Sattelpunkt',1],
- ['950-009','schwer','x⁴ − 4x³','Sattelpunkt und Tiefpunkt',1],
- ['950-010','schwer','x⁴ − 4x³ + 6x²','f″ = 0, aber kein Wendepunkt',1],
- ['950-011','schwer','x⁴','Tiefpunkt trotz f″(0) = 0',1],
- ['950-012','schwer','(x − 1)⁵','Sattelpunkt erst bei f⁽⁵⁾',1]];
+ ['43-0100','leicht','x³ − 6x² + 9x + 1','Hochpunkt, Tiefpunkt und ein Wendepunkt'],
+ ['43-0101','leicht','x² − 4x + 3','Parabel: ein Tiefpunkt, kein Wendepunkt'],
+ ['43-0102','mittel','x⁴ − 8x² + 3','zwei Tiefpunkte, ein Hochpunkt, achsensymmetrisch'],
+ ['43-0103','mittel','x⁶ − 6x⁴ + 9x²','drei Tiefpunkte'],
+ ['43-0104','mittel','x⁵ − 5x³','punktsymmetrisch, Sattelpunkt im Ursprung'],
+ ['43-0105','leicht','sin(x)','Hoch- und Tiefpunkte wechseln sich ab'],
+ ['43-0106','mittel','x + 2·sin(x)','Trend plus Schwingung'],
+ ['43-0107','mittel','eˣ','alle Ableitungen sind gleich',1],
+ ['43-0108','schwer','x³ − 3x² + 3x + 1','Sattelpunkt',1],
+ ['43-0109','schwer','x⁴ − 4x³','Sattelpunkt und Tiefpunkt',1],
+ ['43-0110','schwer','x⁴ − 4x³ + 6x²','f″ = 0, aber kein Wendepunkt',1],
+ ['43-0111','schwer','x⁴','Tiefpunkt trotz f″(0) = 0',1],
+ ['43-0112','schwer','(x − 1)⁵','Sattelpunkt erst bei f⁽⁵⁾',1]];
 PRESETS.forEach((p,i)=>{const m=META[i];if(m){p.nr=m[0];p.lvl=m[1];p.fx=m[2];p.tag=m[3];p.sp=!!m[4];}});
 let TC=null;
 const mx=(e,str)=>{const d=document.createElement('div');d.textContent=str;MATH.apply(d);e.textContent='';e.append(...d.childNodes);};

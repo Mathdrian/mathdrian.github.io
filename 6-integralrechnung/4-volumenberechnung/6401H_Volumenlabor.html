@@ -386,7 +386,7 @@ kbd{font-family:var(--font-mono);font-size:12.5px;border:1px solid var(--line);b
           <button type="button" class="btn small" id="nextT" title="nächste Aufgabe">weiter →</button>
           <button type="button" class="btn small" id="rndT">🎲 Zufallsaufgabe</button>
         </div>
-        <div class="fieldrow"><label for="noIn">Nr.</label><div class="btnrow" style="flex-wrap:nowrap"><input type="text" id="noIn" class="mono" inputmode="numeric" maxlength="7" placeholder="z. B. 900-001" autocomplete="off" style="width:130px"><button type="button" class="btn small" id="noGo">laden</button></div></div>
+        <div class="fieldrow"><label for="noIn">Nr.</label><div class="btnrow" style="flex-wrap:nowrap"><input type="text" id="noIn" class="mono" inputmode="numeric" maxlength="7" placeholder="z. B. 64-0001" autocomplete="off" style="width:130px"><button type="button" class="btn small" id="noGo">laden</button></div></div>
         <div class="task" id="taskBox"></div>
         <div class="note" id="advNote" hidden><b>Integrieren für Fortgeschrittene.</b> Hier braucht man partielle Integration oder die allgemeine Substitution. Das gehört nicht zum Schulstoff.</div>
         <div data-only="one">
@@ -407,7 +407,7 @@ kbd{font-family:var(--font-mono);font-size:12.5px;border:1px solid var(--line);b
         <li><b>Unter-, Obersumme, beliebige Stelle:</b> Untersumme und Obersumme schliessen den Wert ein. Bei «beliebig» wählt man mit <span class="tex" data-t="t"></span>, wo im Teilintervall der Radius abgelesen wird.</li>
         <li><b>Zwei Funktionen (Kreisringe):</b> Der Körper hat einen Hohlraum. Jeder Schnitt ist ein Kreisring mit der Fläche <span class="tex" data-t="\pi\left(R^2-r^2\right)"></span>. Mit dem Schieber <span class="tex" data-t="x_0"></span> schneidet man den Körper auf und sieht den Ring. Die Grenzen gibt man ein oder lässt sie aus den Schnittpunkten von <span class="tex" data-t="f"></span> und <span class="tex" data-t="g"></span> bestimmen.</li>
         <li><b>Lösung geschützt:</b> Im Zwei-Funktionen-Modus ist die Formel sichtbar, der Wert und der Lösungsweg erscheinen erst nach Klick auf «Lösung und Lösungsweg anzeigen». Das Feld «Dein Ergebnis» gibt Rückmeldung zu typischen Fehlern, zum Beispiel <span class="tex" data-t="(f-g)^2"></span> statt <span class="tex" data-t="f^2-g^2"></span>.</li>
-        <li><b>Aufgaben mit Nummer:</b> Jede Aufgabe hat eine sechsstellige Nummer (wie in der LGS-Werkstatt). Beispielaufgaben beginnen mit <span class="tex" data-t="900"></span>, Zufallsaufgaben mit <span class="tex" data-t="1"></span> (eine Funktion) oder <span class="tex" data-t="2"></span> (zwei Funktionen). Gleiche Nummer ergibt für alle dieselbe Aufgabe. Die Nummer steht auch in der Adresse (<code>#900106</code>).</li>
+        <li><b>Aufgaben mit Nummer:</b> Jede Aufgabe hat eine Nummer der Form 64-XXXX. Beispielaufgaben beginnen mit 64-0 (0001 bis 0025 eine Funktion, 0101 bis 0108 zwei Funktionen), Zufallsaufgaben mit 64-1 (eine Funktion) oder 64-2 (zwei Funktionen). Gleiche Nummer ergibt für alle dieselbe Aufgabe. Die Nummer steht auch in der Adresse (<code>#640101</code>). Alte Nummern wie 900-101 gelten weiter.</li>
         <li><b>Rechnung:</b> «Rechnung anzeigen» zeigt das Integral Schritt für Schritt. Bei der Summe wird bewusst nur der Wert gezeigt.</li>
         <li><b>Fortgeschrittene:</b> Funktionen wie <span class="tex" data-t="\sin(x)"></span>, <span class="tex" data-t="e^{x}"></span> oder <span class="tex" data-t="\ln(x)"></span> brauchen Integrationstricks. Sie sind ausgeblendet, bis man den Haken setzt.</li>
         <li><b>Eigene Funktionen:</b> Die Lernenden können Aufgaben aus dem Buch eingeben und ihr Ergebnis überprüfen. Im Feld «Dein Ergebnis» sind Brüche, Wurzeln und <span class="tex" data-t="\pi"></span> über die Symbolleiste möglich.</li>
@@ -1258,15 +1258,27 @@ function randomTwo(code){
 }
 const ALL=T1.concat(T2);
 function taskByCode(c){
-  c=String(c).replace(/\D/g,'');
+  c=nrRead(c);
   if(c.length!==6)return null;
   const t=ALL.find(x=>x.code===c);if(t)return t;
   if(c[0]==='1')return randomOne(c);
   if(c[0]==='2')return randomTwo(c);
   return null;
 }
-const newCode=kind=>(kind==='one'?'1':'2')+String(Math.floor(Math.random()*100000)).padStart(5,'0');
-const fmtCode=c=>c.slice(0,3)+'-'+c.slice(3);
+const newCode=kind=>(kind==='one'?'1':'2')+String(Math.floor(Math.random()*1000)).padStart(5,'0');
+/* Aufgabennummer XX-XXXX (KONVENTIONEN §5): 64 = Werkzeug; 0001 bis 0025 eine Funktion, 0101 bis 0108 zwei Funktionen; 1ddd bzw. 2ddd = Zufallsaufgabe (eine bzw. zwei Funktionen).
+   Intern bleibt die alte 6-stellige Nummer; alte Nummern (z. B. 900-001) werden weiter gelesen. */
+const NR='64';
+const fmtCode=c=>{
+  let m=/^900(\d{3})$/.exec(c);if(m) return NR+'-0'+m[1];
+  m=/^([12])00(\d{3})$/.exec(c);if(m) return NR+'-'+m[1]+m[2];
+  return c.slice(0,3)+'-'+c.slice(3);
+};
+const nrRead=x=>{
+  const s=String(x).replace(/\D/g,'');
+  if(s.length===6&&s.startsWith(NR)){if(s[2]==='0') return '900'+s.slice(3);if(s[2]==='1'||s[2]==='2') return s[2]+'00'+s.slice(3);}
+  return s;
+};
 
 /* ============================================================
    Zustand
@@ -1932,7 +1944,7 @@ function applyKind(){
 /* ============================================================
    Aufgaben-Steuerung
    ============================================================ */
-function setHash(c){try{history.replaceState(null,'',c?'#'+c:location.pathname+location.search);}catch(e){}}
+function setHash(c){try{history.replaceState(null,'',c?'#'+fmtCode(c).replace(/\D/g,''):location.pathname+location.search);}catch(e){}}
 function taskFx(t){
   let s='f(x)='+tx(parse(t.f),0);
   if(t.kind==='two')s+=',\\;g(x)='+tx(parse(t.g),0);
@@ -2070,7 +2082,7 @@ function init(){
   el.prevT.addEventListener('click',()=>neighbor(-1));
   el.nextT.addEventListener('click',()=>neighbor(1));
   el.rndT.addEventListener('click',()=>loadTask(taskByCode(newCode(S.kind))));
-  const go=()=>{const t=taskByCode(el.noIn.value);if(t)loadTask(t);else{el.taskBox.textContent='Diese Nummer gibt es nicht. Verwende 900-001 bis 900-025 (eine Funktion), 900-101 bis 900-108 (zwei Funktionen) oder Zufallsaufgaben mit 1xx-xxx bzw. 2xx-xxx.';}};
+  const go=()=>{const t=taskByCode(el.noIn.value);if(t)loadTask(t);else{el.taskBox.textContent='Diese Nummer gibt es nicht. Verwende 64-0001 bis 64-0025 (eine Funktion), 64-0101 bis 64-0108 (zwei Funktionen) oder Zufallsaufgaben mit 64-1xxx bzw. 64-2xxx.';}};
   el.noGo.addEventListener('click',go);
   el.noIn.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
   el.chkAdv.addEventListener('change',()=>{S.adv=el.chkAdv.checked;renderList();refresh();});
@@ -2121,7 +2133,7 @@ function init(){
   window.addEventListener('resize',draw);
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',draw):mq.addListener&&mq.addListener(draw));}
-  window.addEventListener('hashchange',()=>{const h=location.hash.replace(/\D/g,'');if(h.length===6&&(!S.task||S.task.code!==h)){const t=taskByCode(h);if(t)loadTask(t);}});
+  window.addEventListener('hashchange',()=>{const h=location.hash.replace(/\D/g,'');if(h.length===6&&(!S.task||S.task.code!==nrRead(h))){const t=taskByCode(h);if(t)loadTask(t);}});
   const h0=location.hash.replace(/\D/g,'');const t0=h0.length===6?taskByCode(h0):null;
   loadTask(t0||taskByCode('900002'));
   window.__VL={S,ALL,parse,ev,build:()=>M,tx,taskByCode,refresh,loadTask,sumVol,findCross,checkAnswer,el};
