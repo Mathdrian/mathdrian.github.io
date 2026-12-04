@@ -11,18 +11,15 @@
 <meta property="og:locale" content="de_CH">
 <meta property="og:title" content="mathdrian – Mathematik zum Ausprobieren">
 <meta property="og:description" content="Interaktive Lernwerkzeuge für den Mathematikunterricht. Läuft im Browser, ohne Anmeldung.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: ruhige Textseite. Kopf mit Wortmarke, Einstieg mit Suche und Kapitelfilter, danach die Kapitel 1 bis 8 einklappbar.
    Farben und Schriften stammen aus den Lernwerkzeugen (Blau, Türkis, Violett), damit Seite und Tools zusammengehören. */
 :root{
   --bg:#f5f6fa; --surface:#ffffff; --surface2:#eceff6; --ink:#161d2c; --muted:#566178; --line:#d9deea; --grid:#e3e7f1;
   --accent:#2d56e0; --accent-ink:#ffffff; --teal:#0a8a8a; --violet:#7048e8; --curve:#1b2a52;
-  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --font-body:system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:system-ui,sans-serif;
+  --font-mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -215,6 +212,9 @@ const TOOLS=[
   {k:1,u:'6 Logarithmen und Exponentialgleichungen',typ:'tool',nr:'1601H',titel:'Logarithmen und Exponentialgleichungen',
    text:'Logarithmen umschreiben, berechnen und Basiswechsel; Exponentialgleichungen mit Exponentenvergleich oder Logarithmieren lösen. Mit Beispielen, Fehlerjagd und Musterlösung zu jeder Aufgabe.',
    tags:['Logarithmen','Exponentialgleichungen','Basiswechsel'],href:'1-algebra/6-logarithmen_exponentialgleichungen/1601H_Logarithmen_Exponentialgleichungen.html'},
+  {k:4,u:'2 Differentialrechnung',typ:'tool',nr:'4201H',titel:'Graphenanalyse (erweitert)',
+   text:'Kurvendiskussion Schritt für Schritt für Polynome, gebrochenrationale und weitere Funktionen. Der Graph entsteht beim Lösen von selbst; mit nummerierten Aufgaben und Muster-Rechenweg.',
+   tags:['Kurvendiskussion','Rationale Funktionen','Extrema','Wendepunkte'],href:'4-differentialrechnung/2-differentialrechnung/4201H_Graphenanalyse.html'},
   {k:4,u:'3 Polynomfunktionen',typ:'tool',nr:'4301H',titel:'Ableitungs-Reise',
    text:'Als Wanderer die Steigung, als Autofahrer die Krümmung erleben. Ableitung und zweite Ableitung entstehen Punkt für Punkt, weitere Ableitungen lassen sich zum Vergleich einblenden.',
    tags:['Ableitung','Krümmung','Entdecken'],href:'4-differentialrechnung/3-polynomfunktionen/4301H_Ableitungsreise.html'},
@@ -241,7 +241,10 @@ const TOOLS=[
    tags:['Integral','Flächeninhalt','Flächenbilanz'],href:'6-integralrechnung/2-flaechenberechnung/6201H_Flaechenlabor.html'},
   {k:6,u:'4 Volumenberechnung',typ:'tool',nr:'6401H',titel:'Volumen-Labor',
    text:'Eine Fläche um die x-Achse drehen und den Körper in Kreisscheiben schneiden. Mit Ober- und Untersumme, n gegen unendlich und Rechnung bis zum Integral. Auch mit zwei Funktionen (Hohlkörper, Kreisring) und berühmten Beispielen wie dem Donut.',
-   tags:['Rotationskörper','Volumen','Summe und Integral','Zwei Funktionen'],href:'6-integralrechnung/4-volumenberechnung/6401H_Volumenlabor.html'}
+   tags:['Rotationskörper','Volumen','Summe und Integral','Zwei Funktionen'],href:'6-integralrechnung/4-volumenberechnung/6401H_Volumenlabor.html'},
+  {k:7,u:'1 Statistik',typ:'tool',nr:'7101H',titel:'Statistik: Grundbegriffe',
+   text:'Merkmale, Häufigkeiten, Histogramm und Summenhäufigkeit zum Ausprobieren, danach Übungsaufgaben, die jedes Mal neu erzeugt werden.',
+   tags:['Häufigkeiten','Histogramm','Summenkurve'],href:'7-stochastik/1-statistik/7101H_Statistik.html'}
   /* Beispiel für ein Blatt:
   ,{k:5,u:'2 Geraden',typ:'pdf',nr:'5201T',titel:'Theorieblatt Geraden',text:'Parameterform, Steigung, Lage zweier Geraden.',tags:['Theorie'],href:'5-vektorgeometrie/2-geraden/5201T_Geraden_Theorie.pdf'} */
 ];

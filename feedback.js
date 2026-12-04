@@ -52,7 +52,7 @@
 
   var s=document.createElement('style');
   s.textContent=
-    '.md-logo{display:inline-block;margin:0 0 12px;font:700 22px/1.1 var(--font-head,"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif);letter-spacing:-.02em;color:var(--ink,#161d2c);text-decoration:none}'+
+    '.md-logo{display:inline-block;margin:0 0 12px;font:700 22px/1.1 var(--font-head,system-ui,-apple-system,"Segoe UI",sans-serif);letter-spacing:-.02em;color:var(--ink,#161d2c);text-decoration:none}'+
     '.md-logo span{color:var(--accent,#2d56e0)}'+
     '.md-logo:hover span,.md-logo:focus-visible span{text-decoration:underline;text-underline-offset:3px}'+
     '.md-logo:focus-visible{outline:2px solid var(--accent,#2d56e0);outline-offset:3px;border-radius:6px}'+
