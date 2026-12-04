@@ -51,8 +51,10 @@ button{cursor:pointer}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
 .side{display:grid;gap:12px;min-width:0}
 .maincol{display:grid;gap:12px;min-width:0}
-.underrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-@media (max-width:600px){.underrow{grid-template-columns:minmax(0,1fr)}}
+.underrow{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.underrow>.card{flex:1 1 260px}
+.underrow>#excard{flex:0 1 292px}
+@media (max-width:600px){.underrow>#excard{flex:1 1 100%}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .grp{margin:0 0 12px}.grp:last-child{margin:0}
 .lab{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
@@ -162,18 +164,146 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
 .hintbox.stp .w{font-size:13.5px;color:var(--muted)}
 .btn.hl.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .tab .katex,.chip .katex{font-size:1em}
+/* ---------- Animations-Schalter ---------- */
+.topbar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px;margin:0 0 14px}
+.topbar .modes{margin:0}
+.animrow{display:flex;justify-content:flex-end;margin-left:auto;padding-top:6px}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--muted);user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .track{position:relative;width:38px;height:22px;border-radius:999px;background:var(--line);transition:background .15s;flex:none}
+.sw .knob{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+.sw input:checked+.track{background:var(--accent)}
+.sw input:checked+.track .knob{transform:translateX(16px)}
+.sw input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
+/* ---------- Prüfungs-Modus ---------- */
+.badge.examb{background:var(--accent);color:var(--accent-ink)}
+.exhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;font-size:14px}
+.exbar{display:flex;gap:3px;margin:2px 0 10px}
+.exbar i{flex:1;height:6px;border-radius:3px;background:var(--line);min-width:3px}
+.exbar i.d{background:var(--accent)}
+.exbar i.c{background:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.examh{font-size:22px;margin:6px 0 8px}
+.examrules{margin:0 0 6px 18px;padding:0;display:grid;gap:5px;font-size:14.5px}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.exres{margin:8px 0 12px;padding:14px 16px;border-radius:12px;border:1px solid;text-align:center}
+.exres.ok{background:var(--ok-bg);border-color:var(--ok)}
+.exres.bad{background:var(--warn-bg);border-color:var(--warn)}
+.exres .big{font-size:44px;line-height:1}
+.exres h2{font-size:26px;margin:4px 0 2px}
+.exres.ok h2{color:var(--ok)}.exres.bad h2{color:var(--warn)}
+.exres .sbtag{display:inline-block;margin-top:6px;padding:2px 14px;border-radius:999px;background:var(--ok);color:var(--bg);font:700 14px var(--font-head);letter-spacing:.08em}
+.exres p{margin:2px 0}
+.rev{margin-top:8px;padding:0 10px}
+.rev>summary{display:flex;align-items:center;gap:10px;padding:8px 0}
+.rev>summary .rn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font:600 12px var(--font-body)}
+.rev>summary .ric{flex:none;font-weight:700;width:18px;text-align:center}
+.rev>summary .rq{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;font-size:1.1em}
+.rev.correct{border-color:var(--ok)}.rev.correct .ric{color:var(--ok)}
+.rev.wrong,.rev.skipped{border-color:var(--bad)}.rev.wrong .ric,.rev.skipped .ric{color:var(--bad)}
+.rev.form{border-color:var(--warn)}.rev.form .ric{color:var(--warn)}
+.revans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 6px;font-size:14px}
+.revans .m{font-size:1.15em}
+.revst{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.revst ul{margin:2px 0 4px 18px}
+.exprog{margin-top:4px;padding-top:8px;border-top:1px dashed var(--line)}
+.exprog h4{margin:0 0 6px;font:600 13px var(--font-body);color:var(--muted)}
+.pexs{display:flex;flex-wrap:wrap;gap:6px}
+.pex{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500}
+.pex:hover{background:var(--surface2);border-color:var(--accent)}
+.pex b{font-family:var(--font-mono);font-weight:500;font-size:12px;color:var(--muted)}
+.pex.ok{border-color:var(--ok);background:var(--ok-bg)}.pex.ok b{color:var(--ok)}
+.pex.try{border-color:var(--warn)}.pex.try b{color:var(--warn)}
+.exprog small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+/* ---------- SUPERBRAIN ---------- */
+#superbrain{position:fixed;inset:0;z-index:70;display:grid;place-items:center;overflow:hidden;cursor:pointer;color:#f3f0e6;
+  background:radial-gradient(ellipse at 50% 38%,#26405c 0%,#142235 55%,#0a121d 100%)}
+#superbrain[hidden]{display:none}
+#superbrain::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);pointer-events:none}
+.sb-stage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;max-width:100%}
+.sb-head{height:min(46vh,86vw);width:auto;color:#f3f0e6;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,255,255,.18))}
+.sb-head .sp path{transform-box:fill-box;transform-origin:center}
+#superbrain.go .sk path,#superbrain.go .sk circle[pathLength]{animation:sbdraw 1.1s ease-out both;animation-delay:calc(var(--d,0)*1s)}
+#superbrain.go .sk .pu{animation:sbfade .4s 1.45s both}
+#superbrain.go .sp path{animation:sbtw 1.6s ease-in-out 2.4s infinite both}
+@keyframes sbdraw{from{stroke-dasharray:1;stroke-dashoffset:1}99%{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes sbfade{from{opacity:0}to{opacity:1}}
+@keyframes sbtw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.sbt{margin:0;font:800 clamp(34px,9.5vw,96px)/1 var(--font-head);letter-spacing:.04em;color:#ffd84d;text-shadow:0 0 18px rgba(255,216,77,.55),0 3px 0 #a8741a;white-space:nowrap}
+.sbt .w,.sbt .ex,.sbt .w span{display:inline-block}
+.sbt .ex{color:#ff7a59;text-shadow:0 0 18px rgba(255,122,89,.6),0 3px 0 #8a2d18}
+#superbrain.go .sbt .w span{animation:sbpop .6s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(2.3s + var(--i)*.07s)}
+#superbrain.go .sbt .ex{animation:sbpop .6s cubic-bezier(.2,1.7,.4,1) 3.1s both,sbwig 1.2s ease-in-out 3.8s infinite}
+@keyframes sbpop{from{opacity:0;transform:translateY(40px) scale(.3) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes sbwig{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.12)}}
+.sbsub{margin:0;font-size:clamp(15px,2.4vw,20px);color:#cfe4ff;text-align:center}
+#superbrain.go .sbsub,#superbrain.go .sbclose{animation:sbfade .6s 3.2s both}
+.sbclose{margin-top:6px;background:#ffd84d;border-color:#ffd84d;color:#1b1100;font-weight:700;padding:8px 22px}
+.sb-formulas{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.sbfm{position:absolute;white-space:nowrap;will-change:transform,opacity;text-shadow:0 0 14px currentColor}
+.sbfm.c0{color:#ffd84d}.sbfm.c1{color:#7fd4ff}.sbfm.c2{color:#ff8fb1}.sbfm.c3{color:#9bf29b}.sbfm.c4{color:#c9a7ff}.sbfm.c5{color:#ffb86b}
+.sbfm .katex{font-size:1em}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="trophy" hidden><div class="card"><div class="big">🏆</div><h2>Knaller! Schwere Aufgabe geknackt.</h2><p class="fact"></p><small>Tippen zum Weitermachen</small></div></div>
+<div id="superbrain" hidden role="dialog" aria-modal="true" aria-label="Prüfung bestanden">
+  <div id="sbf" class="sb-formulas" aria-hidden="true"></div>
+  <div class="sb-stage">
+    <svg class="sb-head" viewBox="0 0 400 440" aria-hidden="true">
+      <defs><filter id="sbwob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6"/></filter></defs>
+      <g class="sk" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" style="--d:0" d="M180 290 C180 322 178 340 172 358 C128 370 86 390 58 436"/>
+        <path pathLength="1" style="--d:0" d="M220 290 C220 322 222 340 228 358 C272 370 314 390 342 436"/>
+        <path pathLength="1" style="--d:0.1" d="M172 358 C186 384 214 384 228 358"/>
+        <path pathLength="1" style="--d:0.2" d="M126 297 C146 305 166 307 180 305 M274 297 C254 305 234 307 220 305" stroke-width="2.4"/>
+        <path pathLength="1" style="--d:0.3" d="M149 112 C142 124 128 144 122 166 C119 180 119 196 121 208 C124 252 154 294 200 294 C246 294 276 252 279 208 C281 190 281 168 276 150 C272 140 268 137 258 136 C238 134 222 138 206 137 C184 135 164 127 149 112"/>
+        <path pathLength="1" style="--d:0.5" d="M121 176 C98 166 94 212 126 234"/>
+        <path pathLength="1" style="--d:0.55" d="M114 192 C106 196 107 210 117 216" stroke-width="2.2"/>
+        <path pathLength="1" style="--d:0.5" d="M279 176 C302 166 306 212 274 234"/>
+        <path pathLength="1" style="--d:0.55" d="M286 192 C294 196 293 210 283 216" stroke-width="2.2"/>
+        <path pathLength="1" style="--d:0.65" d="M126 297 C100 289 86 262 86 232 C86 208 90 190 95 172 C98 156 98 142 101 127 C104 110 116 96 131 89 C150 70 170 56 191 56 C215 56 238 66 251 74 L263 70 L259 83 C266 80 270 80 271 82 C281 86 292 106 298 124 C300 142 302 156 305 172 C310 190 314 208 314 232 C314 262 300 289 274 297"/>
+        <path pathLength="1" style="--d:1.05" d="M143 166 C152 157 176 155 190 161 C178 163 156 166 143 166 Z" stroke-width="2.4"/>
+        <path pathLength="1" style="--d:1.05" d="M210 161 C224 155 248 157 257 166 C244 166 222 163 210 161 Z" stroke-width="2.4"/>
+        <path pathLength="1" style="--d:1.2" d="M166 198 m-6.5 0 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0"/>
+        <path pathLength="1" style="--d:1.2" d="M234 198 m-6.5 0 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0"/>
+        <circle cx="166" cy="199" r="2.4" fill="currentColor" stroke="none" class="pu"/>
+        <circle cx="234" cy="199" r="2.4" fill="currentColor" stroke="none" class="pu"/>
+        <path pathLength="1" style="--d:1.3" d="M155 192 C161 186 171 186 177 192" stroke-width="2.2"/>
+        <path pathLength="1" style="--d:1.3" d="M223 192 C229 186 239 186 245 192" stroke-width="2.2"/>
+        <path pathLength="1" style="--d:1.4" d="M201 193 C203 218 206 238 208 246 C203 250 196 250 192 247"/>
+        <path pathLength="1" style="--d:1.5" d="M168 268 C184 288 216 288 232 268"/>
+        <path pathLength="1" style="--d:1.75" d="M166 198 m-25 0 a25 25 0 1 0 50 0 a25 25 0 1 0 -50 0" stroke-width="2.4"/>
+        <path pathLength="1" style="--d:1.75" d="M234 198 m-25 0 a25 25 0 1 0 50 0 a25 25 0 1 0 -50 0" stroke-width="2.4"/>
+        <path pathLength="1" style="--d:1.9" d="M190 193 C196 188 204 188 210 193" stroke-width="2.4"/>
+        <path pathLength="1" style="--d:1.9" d="M141 196 L122 193" stroke-width="2.4"/>
+        <path pathLength="1" style="--d:1.9" d="M259 196 L278 193" stroke-width="2.4"/>
+      </g>
+      <g class="sk" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".38">
+        <path pathLength="1" style="--d:0.35" d="M151 115 C144 127 130 147 124 169 C121 183 121 199 123 211 C126 255 156 297 201 297 C247 297 277 255 281 211 C283 193 283 171 278 153 C274 143 270 140 260 139 C240 137 224 141 208 140 C186 138 166 130 151 115"/>
+        <path pathLength="1" style="--d:0.8" d="M128 300 C102 292 88 265 88 235 C88 211 92 193 97 175 C100 159 100 145 103 130 C106 113 118 99 133 92 C152 73 172 59 193 59 C217 59 240 69 253 77 L265 73 L261 86 C268 83 272 83 273 85 C283 89 294 109 300 127 C302 145 304 159 307 175 C312 193 316 211 316 235 C316 265 300 292 272 300"/>
+        <path pathLength="1" style="--d:1.8" d="M165 200 m-24 0 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0"/>
+        <path pathLength="1" style="--d:1.8" d="M235 197 m-24 0 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0"/>
+      </g>
+      <g class="sp" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none">
+        <path d="M335 52 v20 M325 62 h20"/><path d="M62 70 v14 M55 77 h14" style="animation-delay:.6s"/><path d="M350 130 v12 M344 136 h12" style="animation-delay:1.1s"/>
+      </g>
+    </svg>
+    <h2 class="sbt" aria-label="SUPERBRAIN !!"><span class="w"><span style="--i:0">S</span><span style="--i:1">U</span><span style="--i:2">P</span><span style="--i:3">E</span><span style="--i:4">R</span><span style="--i:5">B</span><span style="--i:6">R</span><span style="--i:7">A</span><span style="--i:8">I</span><span style="--i:9">N</span></span> <span class="ex" style="--i:11">!!</span></h2>
+    <p class="sbsub" id="sbsub"></p>
+    <button class="btn sbclose" id="sbclose" type="button">Weiter</button>
+  </div>
+</div>
 <div class="wrap">
   <header>
     <p class="eyebrow">Algebra · Potenzen und Wurzeln</p>
     <h1>Übungsraum</h1>
     <p class="lead">Wähle ein Thema, löse die Aufgabe und tippe deine Lösung ein. Du siehst sofort, wie dein Term gelesen wird, und bekommst bei jeder Aufgabe eine Musterlösung mit Hinweisen auf typische Fehler.</p>
   </header>
+  <div class="topbar">
   <nav class="modes" id="tabs" role="tablist" aria-label="Themenbereich"></nav>
+  <div class="animrow"><label class="sw" title="Konfetti, Pokal und andere Effekte ein- oder ausschalten"><input type="checkbox" id="animsw" role="switch" checked><span class="track"><span class="knob"></span></span><span class="swl">Animationen</span></label></div>
+  </div>
   <div class="layout">
     <div class="maincol">
       <main class="taskcard" id="task" aria-live="polite"></main>
@@ -195,7 +325,7 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
         <h3>Einstellungen</h3>
         <div class="grp"><span class="lab">Übungsart</span><div id="kinds" class="chips"></div></div>
         <div class="grp" id="catrow"><span class="lab">Sparte</span><div id="cats" class="chips"></div><p class="blurb" id="blurbrow"><span id="blurb"></span></p></div>
-        <div class="grp"><span class="lab">Niveau</span><div id="levels" class="chips"></div></div>
+        <div class="grp" id="levelrow"><span class="lab">Niveau</span><div id="levels" class="chips"></div></div>
       </section>
       <section class="card">
         <h3>Aufgabe aufrufen</h3>
@@ -307,6 +437,7 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
 const MathInput = (() => {
   'use strict';
   const NAMES = ['sqrt', 'sin', 'cos', 'tan', 'exp', 'abs', 'ln', 'log'];
+  const FNWORDS = ['arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'sqrt', 'wurzel', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'exp', 'log', 'abs', 'ln', 'lg'];
   const SHOW = { '-': '−', '*': '·' };
   const SUPD = { '²': '2', '³': '3', '¹': '1', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁰': '0' };
   const blk = par => ({ t: 'b', k: [], par });
@@ -458,10 +589,11 @@ const MathInput = (() => {
   const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
   function rBlock(ed, b) {
     const e = el('span', 'mi-b' + (b.k.length || !b.par ? '' : ' mi-e') + (b.par ? '' : ' mi-root')); e._b = b;
-    const lens = []; for (let i = 0; i < b.k.length;) { if (isLet(b.k[i])) { let j = i; while (j < b.k.length && isLet(b.k[j])) j++; for (let q = i; q < j; q++) lens[q] = j - i; i = j; } else lens[i++] = 0; }
+    /* Buchstaben sind Variablen (kursiv); nur bekannte Funktionsnamen wie sin, cos, ln stehen aufrecht */
+    const ital = []; for (let i = 0; i < b.k.length;) { if (isLet(b.k[i])) { let j = i; while (j < b.k.length && isLet(b.k[j])) j++; const w = b.k.slice(i, j).map(n => n.ch).join(''); let p = 0; while (p < w.length) { const f = FNWORDS.find(x => w.startsWith(x, p)); if (f) { for (let q = 0; q < f.length; q++) ital[i + p + q] = false; p += f.length; } else { ital[i + p] = true; p++; } } i = j; } else ital[i++] = false; }
     for (let i = 0; i <= b.k.length; i++) {
       if (ed.show && ed.cur.b === b && ed.cur.i === i) e.append(el('span', 'mi-caret'));
-      if (i < b.k.length) e.append(rNode(ed, b.k[i], lens[i] === 1));
+      if (i < b.k.length) e.append(rNode(ed, b.k[i], ital[i]));
     }
     return e;
   }
@@ -763,6 +895,7 @@ function tokenize(src) {
       continue;
     }
     if ((m = /^(sqrt|wurzel|wurz|root)/i.exec(rest))) { out.push({ k: 'fn', n: m[1].toLowerCase() === 'sqrt' ? 'sqrt' : 'root' }); i += m[1].length; continue; }
+    if ((m = /^(arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|sec|csc)/i.exec(rest))) { out.push({ k: 'fn', n: 'trig', name: m[1].toLowerCase() }); i += m[1].length; continue; }
     if ((m = /^(log|lg|ln)/i.exec(rest))) { out.push({ k: 'fn', n: m[1].toLowerCase() }); i += m[1].length; continue; }
     if (c === 'e') { out.push({ k: 'e' }); i++; continue; }
     if (c === '√') { out.push({ k: 'rt', idx: 2 }); i++; continue; }
@@ -872,6 +1005,13 @@ function parse(src) {
       if (t.n === 'lg' || !base) return { t: 'log', b: N.num(10), a: arg, kind: 'lg' };
       return { t: 'log', b: base, a: arg, kind: 'log' };
     }
+    if (t.k === 'fn' && t.n === 'trig') {   /* nur zur Anzeige: sin, cos, tan … stehen aufrecht; geprüft werden sie nicht */
+      let arg, nopar = false;
+      if (isOp('(')) { next(); arg = expr(); if (!isOp(')')) throw new ParseError('Eine Klammer wird nicht geschlossen.'); next(); }
+      else if (peek() && (peek().k === 'num' || peek().k === 'var' || peek().k === 'e')) { arg = atom(); nopar = true; }
+      else throw new ParseError('Nach «' + t.name + '» braucht es eine Klammer, z. B. ' + t.name + '(x).');
+      return { t: 'func', name: t.name, a: arg, nopar };
+    }
     if (t.k === 'fn' && t.n === 'root' && isOp('_')) {  /* root_(n)(a) aus der Mathe-Eingabe */
       next(); const o = next();
       if (!(o && o.k === 'op' && o.v === '(')) throw new ParseError('Schreibe die n-te Wurzel mit dem Symbolfeld oder als wurzel(n; Radikand).');
@@ -977,6 +1117,7 @@ function tex(n) {
       return W(b, need) + '^{' + tex(n.b) + '}';
     }
     case 'euler': return '\\mathrm{e}';
+    case 'func': return '\\' + n.name + (n.nopar ? '\\,' + tex(n.a) : '\\left(' + tex(n.a) + '\\right)');
     case 'log': return (n.kind === 'lg' ? '\\lg' : n.kind === 'ln' ? '\\ln' : '\\log_{' + tex(n.b) + '}') + '\\left(' + tex(n.a) + '\\right)';
     case 'root':
       return (n.n.t === 'num' && n.n.v === 2) ? '\\sqrt{' + tex(n.a) + '}' : '\\sqrt[' + tex(n.n) + ']{' + tex(n.a) + '}';
@@ -1221,6 +1362,7 @@ function checkAnswer(task, input) {
   let ast;
   try { ast = parse(input); } catch (e) { if (e instanceof ParseError) { out.status = 'invalid'; out.err = e.message; return out; } throw e; }
   out.ast = ast;
+  if (JSON.stringify(ast).includes('"t":"func"')) { out.status = 'invalid'; out.err = 'Funktionen wie sin, cos oder tan kommen in dieser Übung nicht vor.'; return out; }
   const tvars = new Set(task.vars || []);
   const svars = varsOf(ast);
   const stranger = [...svars].filter(v => !tvars.has(v));
@@ -1832,19 +1974,29 @@ function g_hier() {
     hint: 'Potenzen zuerst, dann Punkt, dann Strich.'
   });
 }
-function g_collect() {
+function g_collect(lv) {
   const x = R.pick(['a', 'b', 'x', 'y', 'z']);
-  const m1 = R.int(3, 5), m2 = R.int(2, m1 - 1);
-  const c = [R.int(2, 8), R.pick([-6, -5, -4, -3, -2, 2, 3, 4]), R.pick([-4, -3, -2, 1, 2, 3, 5]), R.pick([-4, -3, -2, -1, 1, 2, 3])];
-  const t1 = c[0] + c[2], t2 = c[1] + c[3];
-  if (t1 === 0 || t2 === 0) return g_collect();
-  const q = polyStr([{ c: c[0], m: `${x}^${m1}` }, { c: c[1], m: `${x}^${m2}` }, { c: c[2], m: `${x}^${m1}` }, { c: c[3], m: `${x}^${m2}` }]);
-  const par = v => (v < 0 ? `(${v})` : `${v}`);
-  const a = polyStr([{ c: t1, m: `${x}^${m1}` }, { c: t2, m: `${x}^${m2}` }]);
+  const mono = m => (m === 1 ? x : `${x}^${m}`), tx = m => (m === 1 ? x : `${x}^{${m}}`);
+  const ex = R.shuffle([1, 2, 3, 4, 5]).slice(0, 3).sort((p, q) => q - p);   /* m1 > m2 > m3 */
+  const cf = () => R.pick([-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 8]);
+  /* Muster: wie viele Terme je Potenz; die Reihenfolge wird danach gemischt */
+  const pats = lv === 3 ? [[2, 2, 1], [3, 1], [2, 1, 2], [3, 2], [2, 2, 2]] : [[2, 2], [3, 1], [2, 2], [1, 3], [2, 1, 1]];
+  const pat = R.pick(pats), groups = pat.map((k, g) => ({ m: ex[g % 3] + 0, cs: Array.from({ length: k }, cf) }));
+  /* bei [2,2,2] / [2,1,2] reichen drei verschiedene Exponenten; sonst sind zwei bzw. drei vorhanden */
+  groups.forEach((g, i) => { g.m = ex[Math.min(i, ex.length - 1)]; g.t = g.cs.reduce((p, q) => p + q, 0); });
+  if (groups.some(g => g.t === 0)) return g_collect(lv);
+  let flat = []; groups.forEach((g, gi) => g.cs.forEach(c => flat.push({ c, m: mono(g.m), g: gi })));
+  let tries = 0, sorted;
+  do { flat = R.shuffle(flat); tries++; sorted = flat.every((t, i) => i === 0 || t.g >= flat[i - 1].g) || flat.every((t, i) => i === 0 || t.g <= flat[i - 1].g); }
+  while (tries < 40 && (sorted || (groups.length === 2 && flat.length === 4 && flat.every((t, i) => t.g === i % 2) )));
+  const q = polyStr(flat), par = v => (v < 0 ? `(${v})` : `${v}`);
+  const a = polyStr(groups.map(g => ({ c: g.t, m: mono(g.m) })));
+  const st1 = groups.map(g => (g.cs.length > 1 ? `(${g.cs.map((c, i) => (i ? par(c) : c)).join('+')})${mono(g.m)}` : polyStr([{ c: g.cs[0], m: mono(g.m) }]))).reduce((p, q) => p + (q[0] === '-' ? '' : '+') + q);
+  const pair = groups.filter(g => g.cs.length > 1), g0 = pair[0] || groups[0], g1 = groups.find(g => g !== g0) || g0;
   return T({
     prompt: 'Fasse so weit wie möglich zusammen.', q, a, form: {},
-    steps: [ST(`(${c[0]}+${par(c[2])})${x}^${m1}+(${c[1]}+${par(c[3])})${x}^${m2}`, `Sortiere nach gleichen Potenzen: $${x}^{${m1}}$ und $${x}^{${m2}}$ sind **verschiedene** Potenzen und dürfen nicht zusammengefasst werden.`), ST(a, 'Die Zahlen vor den Potenzen zusammenzählen.')],
-    traps: [{ ex: `${t1 + t2}${x}^${m1 + m2}`, msg: `Nur Potenzen mit gleicher Basis **und** gleichem Exponenten kannst du zusammenfassen. $${x}^{${m1}}$ und $${x}^{${m2}}$ bleiben getrennt.` }, { ex: `${t1 + t2}${x}^${m1}`, msg: `$${x}^{${m1}}$ und $${x}^{${m2}}$ haben verschiedene Exponenten – sie dürfen nicht zu einer Potenz verschmolzen werden.` }],
+    steps: [ST(st1, `Sortiere nach gleichen Potenzen: ${groups.map(g => `$${tx(g.m)}$`).join(', ')} sind **verschiedene** Potenzen und dürfen nicht zusammengefasst werden. Fasse nur zusammen, was **gleiche Basis und gleichen Exponenten** hat.`), ST(a, 'Die Zahlen vor den gleichen Potenzen zusammenzählen.')],
+    traps: [{ ex: `${g0.t + g1.t}${x}^${g0.m + g1.m}`, msg: `Nur Potenzen mit gleicher Basis **und** gleichem Exponenten kannst du zusammenfassen. $${tx(g0.m)}$ und $${tx(g1.m)}$ bleiben getrennt.` }, { ex: `${g0.t + g1.t}${mono(g0.m)}`, msg: `$${tx(g0.m)}$ und $${tx(g1.m)}$ haben verschiedene Exponenten – sie dürfen nicht zu einer Potenz verschmolzen werden.` }],
     common: ['$x^3+x^2$ lässt sich nicht weiter zusammenfassen.'],
     hint: 'Sortiere zuerst nach gleichen Potenzen.'
   });
@@ -1890,8 +2042,8 @@ function g_dist() {
 }
 reg('pot', 'grund', 'Grundlagen', 'Basis, Klammern, Hierarchie, Potenzen addieren', {
   1: [g_powValue, g_sign, g_special, g_addlike],
-  2: [g_hier, g_collect, () => termsTask(3, false), g_sign],
-  3: [g_dist, () => termsTask(4, true), g_collect]
+  2: [g_hier, () => g_collect(2), () => termsTask(3, false), g_sign],
+  3: [g_dist, () => termsTask(4, true), () => g_collect(3)]
 }, 'Prüfe, was die Basis ist und in welcher Reihenfolge gerechnet wird.');
 
 /* ---------- Potenzgesetze (Engine) ---------- */
@@ -3187,16 +3339,88 @@ const FX = (() => {
       box.querySelector('.fact').innerHTML = rich(nextFact());
       box.hidden = false; box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
       const close = () => { box.hidden = true; box.removeEventListener('click', close); clearTimeout(tm); done && done(); };
-      const tm = setTimeout(close, 7000); box.addEventListener('click', close);
+      const tm = setTimeout(close, 10000); box.addEventListener('click', close);
     }
   }
   function play(level, el, done) {
+    if (!S.anim) return;
     if (!cv) init();
-    if (reduce()) { if (level === 3) { const b = document.getElementById('trophy'); if (b) { b.querySelector('.fact').innerHTML = rich(nextFact()); b.hidden = false; b.classList.add('in'); setTimeout(() => { b.hidden = true; }, 5000); } } return; }
+    if (reduce()) { if (level === 3) { const b = document.getElementById('trophy'); if (b) { b.querySelector('.fact').innerHTML = rich(nextFact()); b.hidden = false; b.classList.add('in'); setTimeout(() => { b.hidden = true; }, 10000); } } return; }
     let ox, oy; if (el) { const r = el.getBoundingClientRect(); ox = r.left + r.width / 2; oy = r.top + r.height / 2; }
     if (level === 1) level1(ox, oy); else if (level === 2) level2(ox, oy); else level3(ox, oy, done);
   }
   return { play };
+})();
+
+/* ============ superbrain.js : Belohnung für eine bestandene Prüfung ============ */
+const Superbrain = (() => {
+  const F = [
+    ['\\int_0^1 x^2\\,dx=\\tfrac13'], ['\\sum_{k=1}^{n}k=\\tfrac{n(n+1)}{2}'], ['e^{i\\pi}+1=0'], ['\\sqrt{a}\\cdot\\sqrt{b}=\\sqrt{ab}'],
+    ['a^{m}\\cdot a^{n}=a^{m+n}'], ['\\pi', 1], ['\\infty', 1], ['\\int', 1], ['\\sum', 1], ['\\oint', 1], ['\\lim_{x\\to0}\\tfrac{\\sin x}{x}=1'],
+    ['\\tfrac{d}{dx}x^{n}=n\\,x^{n-1}'], ['a^{-n}=\\tfrac{1}{a^{n}}'], ['\\sqrt[n]{a^{m}}=a^{m/n}'], ['\\ln(e)=1'], ['\\sin^{2}x+\\cos^{2}x=1'],
+    ['\\int e^{x}\\,dx=e^{x}+C'], ['x^{2}+y^{2}=r^{2}'], ['\\binom{n}{k}'], ['3.2\\cdot10^{5}'], ['\\partial', 1], ['\\nabla', 1],
+    ['\\sqrt[3]{27}=3'], ['\\int_a^b f(x)\\,dx'], ['\\Delta', 1], ['\\theta', 1], ['\\mathbb{R}', 1], ['\\tfrac{a^{m}}{a^{n}}=a^{m-n}'], ['(a\\cdot b)^{n}=a^{n}b^{n}'],
+    ['\\log_{a}(x)'], ['\\vec{v}'], ['\\tfrac{1}{\\sqrt{2\\pi}}e^{-x^{2}/2}'], ['\\lambda', 1], ['\\Omega', 1], ['\\forall\\,\\varepsilon>0']
+  ];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let iv = 0, timers = [], openAt = 0, n = 0;
+  const el = id => document.getElementById(id);
+  function tex(t) { try { return katex.renderToString(t, { throwOnError: false, strict: 'ignore' }); } catch (e) { return t; } }
+  function origin() {
+    const r = document.querySelector('#superbrain .sb-head').getBoundingClientRect();
+    return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.12 };
+  }
+  function make(layer) {
+    const f = F[Math.floor(Math.random() * F.length)], d = document.createElement('div');
+    d.className = 'sbfm c' + (n++ % 6); d.innerHTML = tex(f[0]);
+    d.style.fontSize = (f[1] ? rnd(3.4, 6.2) : rnd(1.15, 2.2)) + 'rem';
+    layer.appendChild(d); return d;
+  }
+  function fly() {
+    const layer = el('sbf'), o = origin(), d = make(layer), W = innerWidth, H = innerHeight;
+    d.style.left = o.x + 'px'; d.style.top = o.y + 'px';
+    const side = Math.random() < 0.32, ang = side ? (Math.random() < 0.5 ? rnd(-25, 15) : rnd(165, 205)) : rnd(205, 335);
+    const rad = ang * Math.PI / 180, dist = rnd(0.35, 0.75) * Math.max(W, H) * 0.62;
+    const dx = Math.cos(rad) * dist * (W > H ? 1.15 : 0.8), dy = Math.sin(rad) * dist * (H > W ? 1.1 : 0.85), rot = rnd(-40, 40), sc = rnd(0.9, 1.35);
+    const a = d.animate([
+      { transform: 'translate(-50%,-50%) scale(.15) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) translate(' + dx * 0.18 + 'px,' + dy * 0.18 + 'px) scale(1) rotate(' + rot * 0.2 + 'deg)', opacity: 1, offset: 0.14 },
+      { opacity: 1, offset: 0.72 },
+      { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ') rotate(' + rot + 'deg)', opacity: 0 }
+    ], { duration: rnd(3200, 5600), easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+    a.onfinish = () => d.remove();
+  }
+  function still() {   /* ohne Bewegung: Formeln stehen rund um den Kopf */
+    const layer = el('sbf');
+    for (let i = 0; i < 16; i++) {
+      const d = make(layer), a = (i / 16) * Math.PI * 2 + rnd(-0.2, 0.2), rr = rnd(0.7, 1.15) * Math.min(innerWidth, innerHeight) * 0.5;
+      d.style.left = (innerWidth / 2 + Math.cos(a) * rr * 1.5) + 'px'; d.style.top = (innerHeight * 0.4 + Math.sin(a) * rr * 0.8) + 'px';
+      d.style.transform = 'translate(-50%,-50%)'; d.style.opacity = '.85';
+    }
+  }
+  function close() {
+    const ov = el('superbrain'); if (!ov || ov.hidden) return;
+    clearInterval(iv); timers.forEach(clearTimeout); timers = [];
+    ov.hidden = true; ov.classList.remove('go'); el('sbf').innerHTML = '';
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e) { if (Date.now() - openAt < 1500) return; if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); close(); } }
+  function play(sub) {
+    const ov = el('superbrain'); if (!ov) return;
+    clearInterval(iv); timers.forEach(clearTimeout); timers = []; el('sbf').innerHTML = '';
+    el('sbsub').textContent = sub || '';
+    ov.hidden = false; ov.classList.remove('go'); void ov.offsetWidth; ov.classList.add('go'); openAt = Date.now();
+    ov.onclick = () => { if (Date.now() - openAt > 1500) close(); };
+    el('sbclose').onclick = e => { e.stopPropagation(); if (Date.now() - openAt > 1500) close(); };
+    document.addEventListener('keydown', onKey);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if (reduce()) { still(); return; }
+    timers.push(setTimeout(() => { for (let i = 0; i < 9; i++) timers.push(setTimeout(fly, i * 90)); iv = setInterval(fly, 170); }, 1500));
+    timers.push(setTimeout(() => clearInterval(iv), 14000));
+    timers.push(setTimeout(close, 45000));
+  }
+  return { play, close };
 })();
 
 /* ============ ui.js ============ */
@@ -3253,14 +3477,15 @@ const PAGE = {
 /* ---------- Zustand ---------- */
 const MODES = PAGE.modes, SP = PAGE.sparten, STORE = PAGE.store;
 const spIndex = (mode, cat) => SP.indexOf(mode + '/' + cat);
-const S = { mode: MODES[0][0], cat: 'alle', level: 0, kind: 'solve', task: null, done: false, tries: 0, helpStep: 0, helpUsed: false, streak: 0, best: 0, fails: 0, stats: { 1: [0, 0], 2: [0, 0], 3: [0, 0] } };
+const S = { anim: true, exam: null, exams: {}, mode: MODES[0][0], cat: 'alle', level: 0, kind: 'solve', task: null, done: false, tries: 0, helpStep: 0, helpUsed: false, streak: 0, best: 0, fails: 0, stats: { 1: [0, 0], 2: [0, 0], 3: [0, 0] } };
 try { const j = JSON.parse(localStorage.getItem(STORE + '_stats') || 'null'); if (j) S.stats = j; S.best = +localStorage.getItem(STORE + '_best') || 0; } catch (e) { }
+try { S.anim = localStorage.getItem(STORE + '_anim') !== '0'; const ex = JSON.parse(localStorage.getItem(STORE + '_exams') || 'null'); if (ex && typeof ex === 'object') S.exams = ex; } catch (e) { }
 const saveStats = () => { try { localStorage.setItem(STORE + '_stats', JSON.stringify(S.stats)); localStorage.setItem(STORE + '_best', String(S.best)); } catch (e) { } };
 const isMobile = () => window.matchMedia('(max-width:900px)').matches;
 
 function renderScore() {
   $('#score').innerHTML = [1, 2, 3].map(l => `<span class="pip"><i style="background:var(--l${l})"></i>${LV[l]}<b>${S.stats[l][0]} / ${S.stats[l][1]}</b></span>`).join('')
-    + `<span class="streak${S.streak >= 3 ? ' hot' : ''}" title="Richtige Aufgaben in Folge, ohne Fehlversuch und ohne Hilfe"><span class="flame" aria-hidden="true">${S.streak >= 3 ? '🔥' : '•'}</span>Serie<b>${S.streak}</b><small>Rekord ${S.best}</small></span>`;
+    + `<span class="streak${S.streak >= 3 ? ' hot' : ''}" title="Richtige Aufgaben in Folge, ohne Fehlversuch und ohne Hilfe"><span class="flame" aria-hidden="true">${S.streak >= 3 ? '🔥' : '•'}</span>Serie<b>${S.streak}</b><small>Rekord ${S.best}</small></span>` + examProgressHtml();
 }
 function bumpStreak() { S.streak++; if (S.streak > S.best) S.best = S.streak; }
 
@@ -3272,15 +3497,18 @@ function renderControls() {
   $('#cats').innerHTML = cats.map(c => `<button class="chip" aria-pressed="${S.cat === c.id}" data-cat="${c.id}">${rich(c.name)}</button>`).join('');
   $('#blurb').innerHTML = rich(cur.blurb || '');
   $('#levels').innerHTML = [[0, 'bunt gemischt'], [1, 'leicht'], [2, 'mittel'], [3, 'schwer']].map(([l, n]) => `<button class="chip l${l}" aria-pressed="${S.level === l}" data-lv="${l}">${n}</button>`).join('');
-  $('#kinds').innerHTML = [['solve', 'Aufgaben lösen'], ['hunt', 'Fehlerjagd']].map(([k, n]) => `<button class="chip" aria-pressed="${S.kind === k}" data-kind="${k}">${n}</button>`).join('');
+  $('#kinds').innerHTML = [['solve', 'Aufgaben lösen'], ['hunt', 'Fehlerjagd'], ['exam', 'Prüfung']].map(([k, n]) => `<button class="chip" aria-pressed="${S.kind === k}" data-kind="${k}">${n}</button>`).join('');
   $('#catrow').style.display = S.kind === 'hunt' ? 'none' : '';
+  $('#levelrow').style.display = S.kind === 'exam' ? 'none' : '';
   renderExamples();
+  renderScore();
 }
 
 /* Beispiele: pro Sparte (oder Fehlerjagd) drei feste Aufgaben mit Hinweis, was daran besonders ist */
 function exCode(sp, lv, k) { return '9' + String(sp).padStart(2, '0') + lv + (k || 0) + '0'; }
 function renderExamples() {
   const card = $('#excard'); let sp = -1;
+  if (S.kind === 'exam') { card.hidden = true; return; }
   if (S.kind === 'hunt') sp = 90 + MODES.findIndex(m => m[0] === S.mode);
   else if (S.cat !== 'alle') sp = spIndex(S.mode, S.cat);
   if (sp < 0 || (S.kind !== 'hunt' && !(PAGE.notes[S.mode + '/' + S.cat] || [])[0])) { card.hidden = true; return; }
@@ -3311,6 +3539,7 @@ function randomCode() {
 function showCode(t) { try { history.replaceState(null, '', '#' + t.code.replace('-', '')); } catch (e) { } }
 function resetTaskState() { S.done = false; S.tries = 0; S.helpStep = 0; S.helpUsed = false; }
 function newTask(scroll) {
+  if (S.kind === 'exam') { S.exam = null; renderExamStart(); if (scroll && isMobile()) $('#task').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   resetTaskState();
   let r = null;
   for (let k = 0; k < 6 && !r; k++) { try { r = buildFromCode(randomCode()); } catch (e) { console.error(e); } }
@@ -3319,6 +3548,7 @@ function newTask(scroll) {
   if (scroll && isMobile()) $('#task').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function openCode(raw, scroll) {
+  if (!leaveExam()) return false;
   const d = String(raw).replace(/\D/g, ''); let r = null;
   try { r = buildFromCode(d); } catch (e) { console.error(e); }
   const err = $('#codeerr');
@@ -3466,6 +3696,157 @@ function doCheck() {
   reveal(true, res);
 }
 
+/* ---------- Prüfungs-Modus ---------- */
+const EXAM_PASS = 0.8;
+const examSize = () => (S.cat === 'alle' ? 30 : 10);
+const examLevels = n => (n === 30 ? [1, 1, 1].concat(Array.from({ length: 27 }, (_, i) => (i % 2 ? 3 : 2))) : [1, 2, 2, 2, 3, 2, 3, 2, 3, 3]);
+const examNeed = n => Math.ceil(n * EXAM_PASS - 1e-9);
+const examKey = () => S.mode + '/' + S.cat;
+const examCatName = () => (S.cat === 'alle' ? 'Alles gemischt' : ((CATALOG[S.mode].cats.find(c => c.id === S.cat) || {}).name || S.cat));
+const saveExams = () => { try { localStorage.setItem(STORE + '_exams', JSON.stringify(S.exams)); } catch (e) { } };
+
+/* Wechsel aus einer laufenden Prüfung: erst nachfragen */
+function leaveExam() {
+  const E = S.exam; if (!E) return true;
+  if (!E.done && E.res.length > 0 && !confirm('Die Prüfung läuft noch. Wenn du jetzt wechselst, geht sie verloren. Wirklich abbrechen?')) return false;
+  S.exam = null; return true;
+}
+function examCode(lv) {
+  let cat = S.cat;
+  if (cat === 'alle') { const pool = CATALOG[S.mode].cats.filter(c => !c.skipInAll); cat = pool[Math.floor(Math.random() * pool.length)].id; }
+  return `${lv}${String(spIndex(S.mode, cat)).padStart(2, '0')}${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`;
+}
+function examBuild() {
+  const lv = examLevels(examSize()), tasks = [], seen = new Set();
+  for (let i = 0; i < lv.length; i++) {
+    let r = null;
+    for (let k = 0; k < 30 && !r; k++) { try { const c = buildFromCode(examCode(lv[i])); if (c && !seen.has(c.t.qTex)) r = c; } catch (e) { console.error(e); } }
+    if (!r) r = buildFromCode(examCode(lv[i]));
+    seen.add(r.t.qTex); r.t.ex = false; r.t.note = ''; tasks.push(r.t);
+  }
+  return tasks;
+}
+function examProgressHtml() {
+  const M = CATALOG[S.mode]; if (!M) return '';
+  const items = M.cats.map(c => [c.id, c.name]).concat([['alle', 'Alles gemischt']]);
+  let ok = 0;
+  const chips = items.map(([id, name]) => {
+    const p = S.exams[S.mode + '/' + id];
+    if (p && p.pass) ok++;
+    const cls = p ? (p.pass ? 'ok' : 'try') : '';
+    const val = p ? (p.pass ? '✓ ' : '') + p.best + ' %' : '–';
+    return `<button type="button" class="pex ${cls}" data-pcat="${id}" title="${p ? 'Bestes Ergebnis ' + p.best + ' %, ' + p.n + ' Versuch' + (p.n === 1 ? '' : 'e') : 'Noch nicht versucht'}. Tippen, um die Prüfung zu öffnen.">${rich(name)}<b>${val}</b></button>`;
+  }).join('');
+  return `<div class="exprog"><h4>Prüfungen · ${rich(M.title)}: ${ok} von ${items.length} bestanden</h4><div class="pexs">${chips}</div><small>Bestanden ab 80 %. Bestes Ergebnis pro Abschnitt.</small></div>`;
+}
+
+function renderExamStart() {
+  const box = $('#task'), n = examSize(), need = examNeed(n), prev = S.exams[examKey()];
+  box.innerHTML = `<div class="task-in exam">
+    <div class="meta"><span class="badge examb">Prüfung</span><span>${rich(CATALOG[S.mode].title)}</span></div>
+    <h2 class="examh">Prüfung: ${rich(examCatName())}</h2>
+    <ul class="examrules">
+      <li><b>${n} Aufgaben:</b> zuerst ${n === 30 ? 'drei leichte' : 'eine leichte'} zum Einstieg, danach mittel und schwer.</li>
+      <li><b>Bestanden</b> ab 80 %, das heisst ${need} von ${n} Aufgaben richtig.</li>
+      <li>Jede Aufgabe hat <b>einen Versuch</b>, ohne Tipps und ohne Musterlösung. Das Ergebnis siehst du am Schluss, dann mit allen Lösungswegen.</li>
+      <li>Dein bestes Ergebnis wird unter «Fortschritt» gespeichert (nur in diesem Browser).</li>
+    </ul>
+    ${prev ? `<p class="blurb">Bisher: ${prev.pass ? 'bestanden' : 'noch nicht bestanden'}, bestes Ergebnis ${prev.best} %, ${prev.n} Versuch${prev.n === 1 ? '' : 'e'}.</p>` : ''}
+    <div class="actions"><button class="btn go" id="examgo" type="button">Prüfung starten</button></div>
+  </div>`;
+  $('#examgo').onclick = examStart;
+  renderScore();
+}
+function examStart() {
+  let tasks;
+  try { tasks = examBuild(); } catch (e) { console.error(e); $('#task').insertAdjacentHTML('beforeend', '<div class="fb bad">Die Prüfung konnte nicht erstellt werden. Bitte nochmals versuchen.</div>'); return; }
+  S.exam = { key: examKey(), mode: S.mode, cat: S.cat, n: tasks.length, tasks, idx: 0, res: [], done: false };
+  renderExamTask();
+  if (isMobile()) $('#task').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderExamTask() {
+  const E = S.exam, t = E.tasks[E.idx], box = $('#task'); S.task = t;
+  const bar = E.tasks.map((_, i) => `<i class="${i < E.idx ? 'd' : i === E.idx ? 'c' : ''}"></i>`).join('');
+  box.innerHTML = `<div class="task-in exam">
+    <div class="exhead"><span class="badge examb">Prüfung</span><b>Aufgabe ${E.idx + 1} von ${E.n}</b><span class="nr" title="Mit dieser Nummer sieht man dieselbe Aufgabe im Übungsmodus">Nr. ${t.code}</span></div>
+    <div class="exbar" aria-hidden="true">${bar}</div>
+    <div class="meta"><span>${rich(t.catName || '')}</span></div>
+    <div class="prompt">${rich(t.prompt)}</div>
+    <div class="q">${kx(t.qTex, true)}</div>
+    <div class="ans"><input id="inp" data-math="all" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Lösung" placeholder="${esc(PAGE.placeholder(S.mode, t))}">
+      <button class="btn" id="exnext" type="button">${E.idx + 1 === E.n ? 'Abgeben' : 'Weiter'}</button></div>
+    <div class="prev" id="prev"><small>So lese ich deine Eingabe:</small><span id="prevt"></span></div>
+    <div id="out"></div>
+    <div class="actions"><span class="sp"></span><button class="btn sec" id="exskip" type="button">Überspringen</button></div>
+  </div>`;
+  MathInput.enhance(box);
+  const inp = $('#inp');
+  inp.addEventListener('input', livePrev);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); examSubmit(false); } });
+  $('#exnext').onclick = () => examSubmit(false);
+  $('#exskip').onclick = () => examSubmit(true);
+  livePrev(); focusInp(); renderScore();
+}
+function examSubmit(skip) {
+  const E = S.exam; if (!E || E.done) return;
+  const t = E.tasks[E.idx], out = $('#out'), v = skip ? '' : $('#inp').value;
+  let status = 'skipped', problems = [];
+  if (!skip) {
+    const res = checkAnswer(t, v);
+    if (res.status === 'empty') { out.innerHTML = '<div class="fb form">Gib eine Antwort ein oder tippe auf «Überspringen».</div>'; focusInp(); return; }
+    if (res.status === 'invalid') {
+      out.innerHTML = `<div class="fb form"><h3>Das verstehe ich noch nicht</h3>${esc(res.err)}</div>`;
+      const w = $('#inp')._mi.wrap; w.classList.add('shake'); setTimeout(() => w.classList.remove('shake'), 400); return;
+    }
+    status = res.status; problems = res.problems || [];
+  }
+  E.res.push({ input: v, status, problems });
+  E.idx++;
+  if (E.idx >= E.n) examFinish(); else renderExamTask();
+  if (isMobile()) $('#task').scrollIntoView({ block: 'start' });
+}
+function examFinish() {
+  const E = S.exam; E.done = true;
+  E.correct = E.res.filter(r => r.status === 'correct').length;
+  E.pct = Math.round(E.correct / E.n * 100);
+  E.pass = E.correct >= examNeed(E.n);
+  const p = S.exams[E.key] || { best: 0, pass: false, n: 0 };
+  p.n++; p.best = Math.max(p.best, E.pct); p.pass = p.pass || E.pass; S.exams[E.key] = p; saveExams();
+  renderScore(); renderExamResult(true);
+}
+function renderExamResult(fresh) {
+  const E = S.exam, box = $('#task'), need = examNeed(E.n), name = E.cat === 'alle' ? 'Alles gemischt' : ((CATALOG[E.mode].cats.find(c => c.id === E.cat) || {}).name || E.cat);
+  const ICON = { correct: '✓', form: '≈', wrong: '✗', skipped: '–' };
+  const LAB = { correct: 'Richtig.', form: 'Der Wert stimmt, aber der Term ist noch nicht fertig vereinfacht.', wrong: 'Das stimmt nicht.', skipped: 'Übersprungen.' };
+  const sub = `${E.correct} von ${E.n} richtig · ${E.pct} % · ${plain(name)}`;
+  const rows = E.tasks.map((t, i) => {
+    const r = E.res[i];
+    const ans = r.status === 'skipped' ? '<i>keine Antwort</i>' : (() => { const p = previewTex(r.input); return p.ok ? kx(p.tex) : esc(r.input); })();
+    const pr = r.status !== 'correct' && r.problems.length ? '<ul>' + r.problems.map(x => `<li>${rich(x)}</li>`).join('') + '</ul>' : '';
+    return `<details class="rev ${r.status}"><summary><span class="rn">${i + 1}</span><span class="ric">${ICON[r.status]}</span><span class="rq">${kx(t.qTex)}</span><span class="badge b${t.level}">${LV[t.level]}</span></summary>
+      <div class="revans"><span>Deine Antwort:</span><span class="m">${ans}</span><span class="nr">Nr. ${t.code}</span></div>
+      <div class="revst">${LAB[r.status]}${pr}</div>
+      ${solutionHtml(t, 'Musterlösung', r.status !== 'correct')}</details>`;
+  }).join('');
+  box.innerHTML = `<div class="task-in exam">
+    <div class="exhead"><span class="badge examb">Prüfung</span><b>${rich(CATALOG[E.mode].title)} · ${rich(name)}</b></div>
+    <div class="exres ${E.pass ? 'ok' : 'bad'}">
+      <div class="big">${E.pass ? '🧠' : '💪'}</div>
+      <h2>${E.pass ? 'Bestanden!' : 'Noch nicht bestanden'}</h2>
+      <p><b>${E.correct} von ${E.n}</b> richtig · ${E.pct} %</p>
+      ${E.pass ? '<span class="sbtag">SUPERBRAIN !!</span>' : `<p class="blurb">Für «bestanden» brauchst du ${need} von ${E.n} (80 %). Schau dir unten die Lösungswege an und versuche es nochmals.</p>`}
+    </div>
+    <div class="actions" style="justify-content:center"><button class="btn go" id="exagain" type="button">Neue Prüfung (neue Aufgaben)</button><button class="btn sec" id="exback" type="button">Zurück zum Üben</button>${E.pass && S.anim ? '<button class="btn sec" id="exsb" type="button">Animation nochmals</button>' : ''}</div>
+    <h3 style="margin-top:14px">Auswertung</h3>
+    ${rows}
+  </div>`;
+  $('#exagain').onclick = () => { S.exam = null; examStart(); };
+  $('#exback').onclick = () => { S.exam = null; S.kind = 'solve'; renderControls(); newTask(true); };
+  const sb = $('#exsb'); if (sb) sb.onclick = () => Superbrain.play(sub);
+  if (fresh) { if (isMobile()) $('#task').scrollIntoView({ block: 'start' }); if (E.pass && S.anim) Superbrain.play(sub); }
+}
+const plain = x => String(x).replace(/\$/g, '');
+
 /* ---------- Fehlerjagd ---------- */
 function renderHunt() {
   const t = S.task, box = $('#task');
@@ -3512,12 +3893,15 @@ function pickLine(i) {
 /* ---------- Events ---------- */
 function init() {
   seedRng((Math.random() * 1e9) | 0);
-  const pick = (id, attr, fn) => { $(id).onclick = e => { const b = e.target.closest('[' + attr + ']'); if (!b) return; fn(b.getAttribute(attr), b); }; };
+  const pick = (id, attr, fn) => { $(id).onclick = e => { const b = e.target.closest('[' + attr + ']'); if (!b) return; if (['#tabs', '#cats', '#levels', '#kinds'].includes(id) && !leaveExam()) return; fn(b.getAttribute(attr), b); }; };
   pick('#tabs', 'data-mode', v => { S.mode = v; S.cat = 'alle'; renderControls(); newTask(true); });
   pick('#cats', 'data-cat', v => { S.cat = v; renderControls(); newTask(true); });
   pick('#levels', 'data-lv', v => { S.level = +v; renderControls(); newTask(true); });
   pick('#kinds', 'data-kind', v => { S.kind = v; renderControls(); newTask(true); });
   pick('#exlist', 'data-ex', v => openCode(v, true));
+  $('#score').onclick = e => { const b = e.target.closest('[data-pcat]'); if (!b || !leaveExam()) return; S.kind = 'exam'; S.cat = b.dataset.pcat; renderControls(); newTask(true); };
+  const sw = $('#animsw'); sw.checked = S.anim;
+  sw.onchange = () => { S.anim = sw.checked; try { localStorage.setItem(STORE + '_anim', S.anim ? '1' : '0'); } catch (e) { } if (!S.anim) { const tb = document.getElementById('trophy'); if (tb) tb.hidden = true; Superbrain.close(); } };
   $('#task').addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     if (b.dataset.act === 'lv') { S.level = +b.dataset.v; renderControls(); newTask(); }
@@ -3526,6 +3910,7 @@ function init() {
   $('#resetstats').onclick = () => { S.stats = { 1: [0, 0], 2: [0, 0], 3: [0, 0] }; S.streak = 0; S.best = 0; S.fails = 0; saveStats(); renderScore(); };
   $('#codeform').onsubmit = e => { e.preventDefault(); if (openCode($('#codein').value, true)) $('#codein').value = ''; };
   $('#codecopy').onclick = () => {
+    if (!S.task) return;
     const url = location.href.split('#')[0] + '#' + S.task.code.replace('-', ''), b = $('#codecopy');
     const ok = () => { b.textContent = 'Link kopiert'; setTimeout(() => { b.textContent = 'Link zur Aufgabe kopieren'; }, 1800); };
     try { navigator.clipboard.writeText(url).then(ok, () => { window.prompt('Link kopieren:', url); }); } catch (e) { window.prompt('Link kopieren:', url); }
