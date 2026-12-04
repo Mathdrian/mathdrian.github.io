@@ -50,6 +50,9 @@ button{cursor:pointer}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
 .side{display:grid;gap:12px;min-width:0}
+.maincol{display:grid;gap:12px;min-width:0}
+.underrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:600px){.underrow{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .grp{margin:0 0 12px}.grp:last-child{margin:0}
 .lab{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
@@ -172,18 +175,27 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
   </header>
   <nav class="modes" id="tabs" role="tablist" aria-label="Themenbereich"></nav>
   <div class="layout">
-    <main class="taskcard" id="task" aria-live="polite"></main>
+    <div class="maincol">
+      <main class="taskcard" id="task" aria-live="polite"></main>
+      <div class="underrow">
+        <section class="card">
+          <h3>Fortschritt</h3>
+          <div class="score" id="score" aria-live="polite"></div>
+          <button class="btn small" id="resetstats" type="button">Zähler zurücksetzen</button>
+        </section>
+        <section class="card" id="excard" hidden>
+          <h3>Beispiele</h3>
+          <p class="blurb" style="margin:0 0 8px">Feste Aufgaben mit einem Hinweis, worauf es ankommt. Ideal zum Einstieg in eine neue Sparte.</p>
+          <div class="exlist" id="exlist"></div>
+        </section>
+      </div>
+    </div>
     <aside class="side" id="settings">
       <section class="card">
         <h3>Einstellungen</h3>
         <div class="grp"><span class="lab">Übungsart</span><div id="kinds" class="chips"></div></div>
         <div class="grp" id="catrow"><span class="lab">Sparte</span><div id="cats" class="chips"></div><p class="blurb" id="blurbrow"><span id="blurb"></span></p></div>
         <div class="grp"><span class="lab">Niveau</span><div id="levels" class="chips"></div></div>
-      </section>
-      <section class="card" id="excard" hidden>
-        <h3>Beispiele</h3>
-        <p class="blurb" style="margin:0 0 8px">Feste Aufgaben mit einem Hinweis, worauf es ankommt. Ideal zum Einstieg in eine neue Sparte.</p>
-        <div class="exlist" id="exlist"></div>
       </section>
       <section class="card">
         <h3>Aufgabe aufrufen</h3>
@@ -192,14 +204,9 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
         <p class="codeerr" id="codeerr" role="alert"></p>
         <button class="btn small" id="codecopy" type="button">Link zur Aufgabe kopieren</button>
       </section>
-      <section class="card">
-        <h3>Fortschritt</h3>
-        <div class="score" id="score" aria-live="polite"></div>
-        <button class="btn small" id="resetstats" type="button">Zähler zurücksetzen</button>
-      </section>
       <section class="card help">
         <h3>Eingabe</h3>
-        <p>Tippe wie im Heft: <span class="mono">/</span> macht einen Bruch, <span class="mono">^</span> eine Hochzahl, <span class="mono">sqrt(</span> eine Wurzel. Mit der <b>Leertaste</b> oder <b>▶</b> verlässt du Hochzahl, Bruch und Wurzel wieder. Alle Symbole findest du hinter dem Tastatur-Knopf rechts im Eingabefeld. Dezimalzahlen mit Punkt, z. B. <span class="mono">2.5</span>.</p>
+        <p>Tippe wie im Heft: <span class="mono">/</span> macht einen Bruch, <span class="mono">^</span> einen Exponenten, <span class="mono">sqrt(</span> eine Wurzel. Mit der <b>Leertaste</b> oder <b>▶</b> verlässt du den Exponenten, den Bruch und die Wurzel wieder. Alle Symbole findest du hinter dem Tastatur-Knopf rechts im Eingabefeld. Dezimalzahlen mit Punkt, z. B. <span class="mono">2.5</span>.</p>
       </section>
     </aside>
   </div>
@@ -209,7 +216,7 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
       <li><b>Sparten</b> sortieren das Thema, <b>Niveau</b> steuert die Schwierigkeit, «bunt gemischt» mischt beides.</li>
       <li><b>Fehlerjagd:</b> Die Lernenden suchen in einer fertigen Rechnung die erste fehlerhafte Zeile und lesen danach die Erklärung.</li>
       <li><b>Musterlösung</b> mit Begründung pro Schritt; typische Fehler werden bei falscher Antwort gezielt benannt.</li>
-      <li><b>Eingabe wie in GeoGebra:</b> Brüche, Hochzahlen und Wurzeln erscheinen sofort im Formelsatz, die Symbolleiste öffnet sich über den Tastatur-Knopf. Alles läuft ohne Internet.</li>
+      <li><b>Eingabe wie in GeoGebra:</b> Brüche, Exponenten und Wurzeln erscheinen sofort im Formelsatz, die Symbolleiste öffnet sich über den Tastatur-Knopf. Alles läuft ohne Internet.</li>
       <li>Der Fortschrittszähler bleibt nur im Browser der Lernenden gespeichert.</li>
     </ul></div></details>
   

@@ -49,6 +49,10 @@ button{cursor:pointer}
 .tab[aria-selected=true]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.leftcol{display:grid;gap:16px;min-width:0}
+.under{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.under>.card{flex:1 1 260px}
+.under>#excard{flex:1.6 1 300px}
 .side{display:grid;gap:12px;min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .grp{margin:0 0 12px}.grp:last-child{margin:0}
@@ -241,7 +245,21 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
   </header>
   <nav class="modes" id="tabs" role="tablist" aria-label="Themenbereich"></nav>
   <div class="layout">
-    <main class="taskcard" id="task" aria-live="polite"></main>
+    <div class="leftcol">
+      <main class="taskcard" id="task" aria-live="polite"></main>
+      <div class="under">
+        <section class="card">
+          <h3>Fortschritt</h3>
+          <div class="score" id="score" aria-live="polite"></div>
+          <button class="btn small" id="resetstats" type="button">Zähler zurücksetzen</button>
+        </section>
+        <section class="card" id="excard" hidden>
+          <h3>Beispiele</h3>
+          <p class="blurb" style="margin:0 0 8px">Feste Aufgaben mit einem Hinweis, worauf es ankommt. Ideal zum Einstieg in eine neue Sparte.</p>
+          <div class="exlist" id="exlist"></div>
+        </section>
+      </div>
+    </div>
     <aside class="side" id="settings">
       <section class="card">
         <h3>Einstellungen</h3>
@@ -249,22 +267,12 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
         <div class="grp" id="catrow"><span class="lab">Sparte</span><div id="cats" class="chips"></div><p class="blurb" id="blurbrow"><span id="blurb"></span></p></div>
         <div class="grp"><span class="lab">Niveau</span><div id="levels" class="chips"></div></div>
       </section>
-      <section class="card" id="excard" hidden>
-        <h3>Beispiele</h3>
-        <p class="blurb" style="margin:0 0 8px">Feste Aufgaben mit einem Hinweis, worauf es ankommt. Ideal zum Einstieg in eine neue Sparte.</p>
-        <div class="exlist" id="exlist"></div>
-      </section>
       <section class="card">
         <h3>Aufgabe aufrufen</h3>
         <p class="blurb">Jede Aufgabe hat eine Nummer. Wer dieselbe Nummer eingibt, sieht dieselbe Aufgabe.</p>
         <form id="codeform" class="codeform"><input id="codein" type="text" inputmode="numeric" autocomplete="off" aria-label="Aufgabennummer" placeholder="z. B. 214-307"><button class="btn small" type="submit">Los</button></form>
         <p class="codeerr" id="codeerr" role="alert"></p>
         <button class="btn small" id="codecopy" type="button">Link zur Aufgabe kopieren</button>
-      </section>
-      <section class="card">
-        <h3>Fortschritt</h3>
-        <div class="score" id="score" aria-live="polite"></div>
-        <button class="btn small" id="resetstats" type="button">Zähler zurücksetzen</button>
       </section>
       <section class="card help">
         <h3>Eingabe</h3>
