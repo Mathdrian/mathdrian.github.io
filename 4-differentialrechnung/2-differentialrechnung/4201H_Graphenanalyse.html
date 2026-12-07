@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Graphenanalyse</title>
+<html lang="de"><head>
+<script>/* THEME:BEGIN Hell/Dunkel: gemeinsame Wahl aller Seiten (Schlüssel «md-theme», wie die Startseite). Der Schalter oben rechts kommt aus feedback.js und erscheint nur auf Seiten mit diesem Block. Das Werkzeug zeichnet bei Wechsel neu: addEventListener('md-theme', draw). */
+(function(){try{var t=localStorage.getItem('md-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.setAttribute('data-md-theme','1');})();
+/* THEME:END */</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Graphenanalyse</title>
 
 <style>
 /* Aufbau: oben der Fortschritt, links das Koordinatensystem (wächst mit jedem Schritt), rechts die Aufgabe des aktuellen Schritts.
@@ -6341,6 +6344,7 @@ window.addEventListener('resize', draw);
 })();
 new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+addEventListener('md-theme',draw);
 function fromHash() { const h = location.hash.replace(/\D/g, ''); return !!h && loadCode(h, true); }
 window.addEventListener('hashchange', () => { const h = location.hash.replace(/\D/g, ''); if (h && (!S || S.code !== nrRead(h))) fromHash(); });
 if (!fromHash()) render();

@@ -1,7 +1,9 @@
 /* mathdrian: gemeinsames Skript für alle Seiten (Name bleibt feedback.js, damit bestehende Links weiter gehen).
-   Es macht zwei Dinge:
+   Es macht drei Dinge:
    1. Oben links: «mathdrian» als Link zurück zur Startseite (nicht auf der Startseite selbst).
    2. Unten rechts: kleiner Knopf «Fehler melden» (öffnet das Mailprogramm, speichert nichts).
+   3. Oben rechts: Schalter «Hell / Dunkel» (nur auf Seiten mit dem Baustein THEME, die Startseite hat einen eigenen Knopf).
+      Die Wahl steht im Browser unter «md-theme» (nur «hell» oder «dunkel», kein Cookie) und gilt für alle Seiten; offene Tabs folgen.
    Einbinden mit einer Zeile vor </body>:
    Startseite:  <script src="feedback.js" defer></script>
    Werkzeug (immer 2 Ebenen tief, z. B. 4-differentialrechnung/3-polynomfunktionen/):
@@ -50,6 +52,28 @@
   a.addEventListener('click',function(){ a.href=mailto(); });
   document.body.appendChild(a);
 
+  /* 3. Hell/Dunkel oben rechts. Nur auf Seiten, die den Baustein THEME enthalten (setzt data-md-theme auf <html>),
+        und nicht auf der Startseite (dort gibt es #themeBtn). Die Seite stellt beim Wechsel das Ereignis «md-theme» zu, damit Graphen neu zeichnen. */
+  var root=document.documentElement;
+  if(root.hasAttribute('data-md-theme')&&!document.getElementById('themeBtn')){
+    var tb=document.createElement('button');
+    tb.type='button'; tb.className='md-theme'; tb.textContent='Hell / Dunkel';
+    tb.title='Zwischen hellem und dunklem Aussehen wechseln (gilt für alle Seiten)';
+    tb.setAttribute('aria-label','Hell oder dunkel umschalten');
+    var istDunkel=function(){ var t=root.getAttribute('data-theme'); return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches); };
+    var melden=function(){ try{ window.dispatchEvent(new Event('md-theme')); }catch(e){} };
+    tb.addEventListener('click',function(){
+      var nx=istDunkel()?'light':'dark';
+      root.setAttribute('data-theme',nx);
+      try{ localStorage.setItem('md-theme',nx); }catch(e){}
+      melden();
+    });
+    window.addEventListener('storage',function(e){
+      if(e.key==='md-theme'&&(e.newValue==='dark'||e.newValue==='light')){ root.setAttribute('data-theme',e.newValue); melden(); }
+    });
+    document.body.appendChild(tb);
+  }
+
   var s=document.createElement('style');
   s.textContent=
     '.md-logo{display:inline-block;margin:0 0 12px;font:700 22px/1.1 var(--font-head,system-ui,-apple-system,"Segoe UI",sans-serif);letter-spacing:-.02em;color:var(--ink,#161d2c);text-decoration:none}'+
@@ -62,6 +86,9 @@
     '@media (prefers-color-scheme:dark){.md-feedback{color:#9aa5bc;background:rgba(21,28,43,.88);border-color:rgba(154,165,188,.35)}.md-feedback:hover,.md-feedback:focus-visible{color:#7f9fff;border-color:#7f9fff}}'+
     ':root[data-theme="dark"] .md-feedback{color:#9aa5bc;background:rgba(21,28,43,.88);border-color:rgba(154,165,188,.35)}'+
     ':root[data-theme="light"] .md-feedback{color:#566178;background:rgba(255,255,255,.88);border-color:rgba(86,97,120,.35)}'+
-    '@media print{.md-feedback,.md-logo{display:none}}';
+    '.md-theme{position:absolute;top:12px;right:max(12px,env(safe-area-inset-right,0px));z-index:60;border:0;background:transparent;border-radius:8px;padding:7px 12px;font:500 15px/1.2 var(--font-body,system-ui,-apple-system,"Segoe UI",sans-serif);color:var(--muted,#566178);cursor:pointer}'+
+    '.md-theme:hover,.md-theme:focus-visible{background:var(--surface2,#eceff6);color:var(--ink,#161d2c)}'+
+    '.md-theme:focus-visible{outline:2px solid var(--accent,#2d56e0);outline-offset:2px}'+
+    '@media print{.md-feedback,.md-logo,.md-theme{display:none}}';
   document.head.appendChild(s);
 })();

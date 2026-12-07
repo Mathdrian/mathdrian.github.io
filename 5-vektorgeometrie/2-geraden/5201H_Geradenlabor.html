@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script>/* THEME:BEGIN Hell/Dunkel: gemeinsame Wahl aller Seiten (Schlüssel «md-theme», wie die Startseite). Der Schalter oben rechts kommt aus feedback.js und erscheint nur auf Seiten mit diesem Block. Das Werkzeug zeichnet bei Wechsel neu: addEventListener('md-theme', draw). */
+(function(){try{var t=localStorage.getItem('md-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.setAttribute('data-md-theme','1');})();
+/* THEME:END */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Geraden-Labor</title>
@@ -306,7 +309,6 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
       <h1>Geraden-Labor</h1>
       <p class="lead">Sehen Sie, wie eine Geradengleichung aus zwei Punkten entsteht, und üben Sie danach mit Aufgaben, die sich sofort überprüfen lassen. Passend zum Theorieblatt «Geraden in der Vektorgeometrie».</p>
     </div>
-    <div class="btnrow"><button class="btn small" id="themeBtn" aria-label="Hell oder dunkel umschalten">◐ Hell / Dunkel</button></div>
   </header>
 
   <ol class="steps" id="steps"></ol>
@@ -2640,15 +2642,8 @@ function init(){
   document.addEventListener('click',zoomBarClick);
   setDefaults(2);
   S.seed=1+Math.floor(Math.random()*899);
-  // Thema
-  try{const th=localStorage.getItem('gl-theme');if(th) document.documentElement.setAttribute('data-theme',th);}catch(e){}
-  $('#themeBtn').addEventListener('click',()=>{
-    const root=document.documentElement,cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-    const nx=cur==='dark'?'light':'dark';root.setAttribute('data-theme',nx);
-    try{localStorage.setItem('gl-theme',nx);}catch(e){}
-    redrawAll();
-  });
   matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+  addEventListener('md-theme',redrawAll);
   // Auswahl
   $('#pick1').addEventListener('click',e=>{const b=e.target.closest('[data-dim]');if(!b) return;S.dim=+b.dataset.dim;setDefaults(S.dim);S.tab='vektor';S.step=2;show();});
   $('#pick2').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b) return;S.mode=b.dataset.mode;S.step=3;show();});

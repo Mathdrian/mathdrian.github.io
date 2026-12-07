@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script>/* THEME:BEGIN Hell/Dunkel: gemeinsame Wahl aller Seiten (Schlüssel «md-theme», wie die Startseite). Der Schalter oben rechts kommt aus feedback.js und erscheint nur auf Seiten mit diesem Block. Das Werkzeug zeichnet bei Wechsel neu: addEventListener('md-theme', draw). */
+(function(){try{var t=localStorage.getItem('md-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.setAttribute('data-md-theme','1');})();
+/* THEME:END */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flächen-Labor</title>
@@ -1720,6 +1723,7 @@ function init(){
   if(window.ResizeObserver){const ro=new ResizeObserver(()=>redraw());ro.observe(el.cvA);ro.observe(el.cvD);}
   window.addEventListener('resize',redraw);
   if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',redraw):mq.addListener&&mq.addListener(redraw));}
+  addEventListener('md-theme',redraw);
   new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   applyPreset(1);
 }

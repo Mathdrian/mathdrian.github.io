@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script>/* THEME:BEGIN Hell/Dunkel: gemeinsame Wahl aller Seiten (Schlüssel «md-theme», wie die Startseite). Der Schalter oben rechts kommt aus feedback.js und erscheint nur auf Seiten mit diesem Block. Das Werkzeug zeichnet bei Wechsel neu: addEventListener('md-theme', draw). */
+(function(){try{var t=localStorage.getItem('md-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.setAttribute('data-md-theme','1');})();
+/* THEME:END */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Potenzen und Wurzeln – Übungsraum</title>
@@ -18,10 +21,14 @@
   --l1:#2b8a3e; --l2:#e8890c; --l3:#7048e8;
   --font-body:system-ui,-apple-system,'Segoe UI',sans-serif; --font-head:system-ui,sans-serif; --font-mono:ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1420; --surface:#171e2e; --surface2:#1f2842; --ink:#e8ecf6; --muted:#9aa5bc; --line:#2c3752; --accent:#7f9fff; --accent-ink:#0c1226;
   --ok:#51cf66; --ok-bg:#16301f; --bad:#ff7b84; --bad-bg:#3a1c22; --warn:#ff922b; --warn-bg:#3a2a18; --hl:#6b5a1e;
   --l1:#51cf66; --l2:#ffa94d; --l3:#b39dfc; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1420; --surface:#171e2e; --surface2:#1f2842; --ink:#e8ecf6; --muted:#9aa5bc; --line:#2c3752; --accent:#7f9fff; --accent-ink:#0c1226;
+  --ok:#51cf66; --ok-bg:#16301f; --bad:#ff7b84; --bad-bg:#3a1c22; --warn:#ff922b; --warn-bg:#3a2a18; --hl:#6b5a1e;
+  --l1:#51cf66; --l2:#ffa94d; --l3:#b39dfc; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}

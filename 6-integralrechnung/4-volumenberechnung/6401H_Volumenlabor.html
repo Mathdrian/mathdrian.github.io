@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script>/* THEME:BEGIN Hell/Dunkel: gemeinsame Wahl aller Seiten (Schlüssel «md-theme», wie die Startseite). Der Schalter oben rechts kommt aus feedback.js und erscheint nur auf Seiten mit diesem Block. Das Werkzeug zeichnet bei Wechsel neu: addEventListener('md-theme', draw). */
+(function(){try{var t=localStorage.getItem('md-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.setAttribute('data-md-theme','1');})();
+/* THEME:END */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Volumen-Labor</title>
@@ -2133,6 +2136,7 @@ function init(){
   window.addEventListener('resize',draw);
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',draw):mq.addListener&&mq.addListener(draw));}
+  addEventListener('md-theme',draw);
   window.addEventListener('hashchange',()=>{const h=location.hash.replace(/\D/g,'');if(h.length===6&&(!S.task||S.task.code!==nrRead(h))){const t=taskByCode(h);if(t)loadTask(t);}});
   const h0=location.hash.replace(/\D/g,'');const t0=h0.length===6?taskByCode(h0):null;
   loadTask(t0||taskByCode('900002'));
