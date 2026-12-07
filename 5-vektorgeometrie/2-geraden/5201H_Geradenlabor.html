@@ -99,6 +99,10 @@ button{cursor:pointer}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
 .legend i.dot{width:11px;height:11px;border-radius:50%}
+.zoombar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.zoombar .zl{margin-right:2px}
+.zoombar .btn.small{min-width:34px;padding:3px 8px;font-size:15px;line-height:1.2}
+.zoombar .btn.small.txt{font-size:13px}
 .canvasbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .side{display:grid;gap:12px;min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
@@ -356,6 +360,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
       <div class="layout">
         <div class="stage">
           <div class="panel">
+            <div class="zoombar" id="zbT" data-k="T" role="group" aria-label="Ausschnitt des Koordinatensystems"></div>
             <canvas id="cvT" aria-label="Zeichnung der Geraden"></canvas>
             <div class="legend" id="legT"></div>
             <div class="canvasbar" id="barT"></div>
@@ -377,6 +382,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
         <div class="stage">
           <div class="qcard" id="qcard"></div>
           <div class="panel" id="panQ">
+            <div class="zoombar" id="zbQ" data-k="Q" role="group" aria-label="Ausschnitt des Koordinatensystems"></div>
             <canvas id="cvQ" aria-label="Skizze zur Aufgabe"></canvas>
             <div class="legend" id="legQ"></div>
             <div class="canvasbar" id="barQ"></div>
@@ -409,6 +415,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
       <ul>
         <li><b>Zum Theorieblatt:</b> Der Modus «Theorie» folgt den Rezepten des Blattes: Ortsvektor und Verbindungsvektor (Abschnitt 1), Parameterform und Punktprobe (Abschnitt 2), Steigung, explizite Form und Grundform (Abschnitt 3), Lage zweier Geraden und Schnittwinkel (Abschnitt 4).</li>
         <li><b>Farben:</b> Blau = Stützvektor, Rot = Richtungsvektor, Grün = Punkt auf der Geraden, Violett = Punkte A und B, Türkis = y-Achsenabschnitt, Orange = Normalenvektor.</li>
+        <li><b>Ausschnitt:</b> Über dem Koordinatensystem kann man hinein- und herauszoomen, den Ausschnitt verschieben und mit «Standard» zurücksetzen. Mit der Maus: Strg (am Mac auch ⌘) + Mausrad zoomt, in 2D verschiebt Ziehen im leeren Feld den Ausschnitt.</li>
         <li><b>Punkte ziehen:</b> In 2D lassen sich A und B mit der Maus (oder dem Finger) auf ganzzahlige Gitterpunkte ziehen. In 3D dreht man die Ansicht durch Ziehen.</li>
         <li><b>Aufgabennummer:</b> Jede Aufgabe hat eine Nummer. Wer dieselbe Nummer, Stufe und denselben Typ einstellt, bekommt dieselbe Aufgabe. So lässt sich im Plenum über eine Aufgabe sprechen.</li>
         <li><b>Mehrere richtige Antworten:</b> Eine Gerade hat unendlich viele Gleichungen. Die Prüfung akzeptiert jeden gültigen Stützpunkt und jeden passenden Richtungsvektor, jede Grundform in beliebigem ganzzahligem Vielfachem und Brüche oder Dezimalzahlen.</li>
@@ -1196,7 +1203,10 @@ function draw2D(cv,sc,key){
   const st=setup(cv);if(!st) return;
   const {g,W,H,C}=st;
   sc=resolveScene(sc,C);
-  let v=S.lock&&S.lock.key===key?S.lock.v:view2(sc,W,H);
+  let v;
+  if(S.lock&&S.lock.key===key) v=S.lock.v;
+  else{const zz=zvGet(key);v=zz?zvFit(zz,W,H):view2(sc,W,H);}
+  zbSync(key);
   const X=x=>v.L.ml+(x-v.x0)/(v.x1-v.x0)*v.pw,Y=y=>v.L.mt+(v.y1-y)/(v.y1-v.y0)*v.ph;
   T2[key]={v,X,Y,sc,W,H};
   g.fillStyle=C.surface;g.fillRect(0,0,W,H);
@@ -1273,6 +1283,7 @@ function draw2D(cv,sc,key){
 function draw3D(cv,sc){
   const st=setup(cv);if(!st) return;
   const {g,W,H,C}=st;
+  const zk=cv.id==='cvQ'?'Q':'T',ZZ=z3Get(zk)||{f:1,ox:0,oy:0};zbSync(zk);
   sc=resolveScene(sc,C);
   g.fillStyle=C.surface;g.fillRect(0,0,W,H);
   const xs=[0],ys=[0],zs=[0],add=p=>{xs.push(p[0]);ys.push(p[1]);zs.push(p[2]);};
@@ -1285,8 +1296,8 @@ function draw3D(cv,sc){
   // Skalierung: alle 8 Ecken müssen passen
   let mx=0,my=0;
   for(const i of [0,1])for(const j of [0,1])for(const k of [0,1]){const r=raw([B[0][i],B[1][j],B[2][k]]);mx=Math.max(mx,Math.abs(r[0]));my=Math.max(my,Math.abs(r[1]));}
-  const sc3=Math.min((W/2-34)/mx,(H/2-26)/my);
-  const P=p=>{const r=raw(p);return [W/2+r[0]*sc3,H/2-r[1]*sc3,r[2]];};
+  const sc3=Math.min((W/2-34)/mx,(H/2-26)/my)*ZZ.f,cx0=W/2+ZZ.ox*W,cy0=H/2+ZZ.oy*H;
+  const P=p=>{const r=raw(p);return [cx0+r[0]*sc3,cy0-r[1]*sc3,r[2]];};
   const zp=Math.min(Math.max(0,B[2][0]),B[2][1]);
   // Bodengitter
   const stp=niceStep(Math.max(B[0][1]-B[0][0],B[1][1]-B[1][0]),6);
@@ -1591,61 +1602,74 @@ function explizitStep(i){
     '<p class="why">Probe mit dem zweiten Punkt '+sp('c-ab','B')+': '+hQ(B[1])+' = '+hP(m)+' · '+hP(B[0])+' + '+hP(q)+' = '+hQ(qa(qm(m,B[0]),q))+' '+(prb?'<b class="c-p">✓</b>':'✗')+'</p>'+
     '<p class="tip">Umgekehrt: Die Steigung '+M+' ist die Richtung, und der Punkt (0 | '+tQ(q)+') ist ein Stützpunkt. Daraus entsteht die Vektorform r = '+hVec([qI(0),q])+' + t · '+hVec([qI(1),m])+'.</p>'};
 }
+/* TeX-Bausteine: ganze Zeilen werden in EINEM Formelsatz-Ausdruck gesetzt (keine Mischung aus Text und Formel-Elementen) */
+const tQ_=q=>texQ(q,true);
+const tPar=q=>q.n<0?'('+texQ(q,true)+')':texQ(q,true);
+const tVec=a=>'\\begin{pmatrix}'+a.map(x=>texQ(x,true)).join('\\\\')+'\\end{pmatrix}';
+const tCl=(c,t)=>'\\htmlClass{'+c+'}{'+t+'}';
+const tTermX=(c,v,first)=>{if(q0(c)) return '';const neg=c.n<0,ab=qabs(c),body=(qeq(ab,qI(1))?'':texQ(ab))+v;return first?(neg?'-':'')+body:(neg?'-':'+')+body;};
+const tTermC=c=>q0(c)?'':(c.n<0?'-':'+')+texQ(qabs(c));
+const rowT=t=>'<span class="row">'+kx(t)+'</span>';
+/* Herleitung der Grundform über den Normalenvektor: AB ablesen, Koordinaten tauschen und ein Vorzeichen wechseln, c mit einem Punkt berechnen */
+function grundHerleitung(pl){
+  const gf=grundform(pl),u=pl.u,A=pl.A,B=pl.B;
+  let n0=[u[1],qn(u[0])];                                       // Koordinaten tauschen, ein Vorzeichen wechseln
+  if(n0[0].n<0||(q0(n0[0])&&n0[1].n<0)) n0=[qn(u[1]),u[0]];     // Vorzeichen so, dass die erste Zahl positiv ist
+  const n=[gf.a,gf.b],kurz=!(qeq(n0[0],n[0])&&qeq(n0[1],n[1]));
+  const S=qa(qm(n[0],A[0]),qm(n[1],A[1])),c=qn(S),SB=qa(qa(qm(n[0],B[0]),qm(n[1],B[1])),c);
+  const gc=GC();
+  const eqC=tTermX(n[0],'x',true)+tTermX(n[1],'y',false)+'+'+gc+'=0';
+  const eqF=tTermX(n[0],'x',true)+tTermX(n[1],'y',false)+tTermC(c)+'=0';
+  return {gf,u,A,B,n0,n,kurz,S,c,SB,eqC,eqF,gc,
+    rAB:rowT(tCl('c-r','\\vv{AB}')+'=\\vv{OB}-\\vv{OA}='+tVec(B)+'-'+tVec(A)+'='+tCl('c-r',tVec(u))),
+    rN:rowT(tCl('c-r','\\vv{AB}')+'='+tCl('c-r',tVec(u))+'\\;\\longrightarrow\\;'+tCl('c-n','\\vv{n}')+'='+tCl('c-n',tVec(n0))),
+    rNk:rowT(tCl('c-n','\\vv{n}')+'='+tCl('c-n',tVec(n0))+'\\;\\longrightarrow\\;'+tCl('c-n','\\vv{n}')+'='+tCl('c-n',tVec(n))),
+    rSk:rowT('\\textbf{Kontrolle:}\\;'+tCl('c-n','\\vv{n}')+'\\cdot'+tCl('c-r','\\vv{AB}')+'='+tPar(n[0])+'\\cdot'+tPar(u[0])+'+'+tPar(n[1])+'\\cdot'+tPar(u[1])+'='+tCl('c-p',tQ_(vdot(n,u)))+'\\;\\Rightarrow\\;\\text{senkrecht}\\;'+tCl('c-p','\\checkmark')),
+    rEq:rowT('\\boldsymbol{'+eqC+'}'),
+    rIns:rowT(tPar(n[0])+'\\cdot'+tPar(A[0])+'+'+tPar(n[1])+'\\cdot'+tPar(A[1])+'+'+gc+'=0'),
+    rIns2:rowT(tQ_(S)+'+'+gc+'=0'+(q0(S)?'':'\\quad\\big|\\;'+(S.n<0?'+':'-')+texQ(qabs(S)))),
+    rC:rowT(gc+'='+tCl('c-q',tQ_(c))),
+    rF:'<div class="eq big"><span class="row">'+kx('\\text{Grundform:}\\quad\\boldsymbol{'+eqF+'}')+'</span></div>',
+    rProbe:rowT('\\textbf{Probe mit }B\\textbf{:}\\;'+tPar(n[0])+'\\cdot'+tPar(B[0])+'+'+tPar(n[1])+'\\cdot'+tPar(B[1])+tTermC(c)+'='+tQ_(SB)+'\\;'+(q0(SB)?tCl('c-p','\\checkmark'):'\\times'))};
+}
 const GSTEPS=[
- {t:'Ausgangspunkt: die explizite Form',ref:'Blatt Abschnitt 3: Rezept «Von der expliziten Form zur Grundform»'},
- {t:'Brüche beseitigen',ref:'Blatt Abschnitt 3: Rezept «Von der expliziten Form zur Grundform»'},
- {t:'Alles auf eine Seite bringen',ref:'Blatt Abschnitt 3: Rezept «Von der expliziten Form zur Grundform»'},
- {t:'Der Normalenvektor steckt in der Grundform',ref:'Blatt Abschnitt 3 und Skalarprodukt'}
+ {t:'Richtungsvektor AB ablesen',ref:'Blatt Abschnitt 1: Verbindungsvektor'},
+ {t:'Normalenvektor bilden',ref:'Blatt Abschnitt 3 und Skalarprodukt'},
+ {t:'Gleichung aufstellen',ref:'Blatt Abschnitt 3'},
+ {t:'Punkt einsetzen: c berechnen',ref:'Blatt Abschnitt 3'}
 ];
-const GVSTEPS=[
- {t:'Senkrechte Gerade',ref:'Blatt Abschnitt 3: «Spezialfall: senkrechte Gerade»'},
- {t:'Grundform: ax + by + c = 0',ref:'Blatt Abschnitt 3'},
- {t:'Der Normalenvektor steckt in der Grundform',ref:'Blatt Abschnitt 3 und Skalarprodukt'}
-];
-function grundSteps(){return planar().vert?GVSTEPS:GSTEPS;}
+function grundSteps(){return GSTEPS;}
 function grundStep(i){
   const pl=planar(),G={d:2,A:pl.A,B:pl.B,AB:pl.u,same:pl.same};
   const sc=baseScene(G,{thick:true});
-  const M=nm(),Qn=nq(),ga=GA(),gb=GB(),gc=GC();
+  const ga=GA(),gb=GB(),gc=GC();
   if(pl.same) return {sc,html:'<div class="warnbox"><b>Die Punkte A und B sind gleich.</b> Eine Gerade braucht zwei verschiedene Punkte.</div>'};
-  const gf=grundform(pl),N=vN;
-  const eqGF=termX(gf.a,'x',true)+termX(gf.b,'y',false)+termC(gf.c,false)+' = 0';
-  const lastI=pl.vert?2:3;
-  if(i===lastI){
-    const n=[gf.a,gf.b];
+  const H=grundHerleitung(pl),N=vN,n=H.n;
+  sc.vecs.push({a:N(pl.A),b:N(pl.B),color:'r',w:2.6,label:'AB',off:-14});
+  if(i>=1){
     sc.vecs.push({a:N(pl.A),b:[qv(pl.A[0])+qv(n[0]),qv(pl.A[1])+qv(n[1])],color:'n',w:3.2,label:'n',off:14});
     sc.focus.push([qv(pl.A[0])+qv(n[0]),qv(pl.A[1])+qv(n[1])]);
-    sc.vecs.push({a:N(pl.A),b:N(pl.B),color:'r',w:2.6,label:'u',off:-14});
-    const dot=vdot(n,pl.u);
-    return {sc,html:'<p>Die Zahlen vor x und y bilden den <b class="c-n">Normalenvektor n</b> der Geraden. Er steht <b>senkrecht</b> auf der Geraden und damit auf dem Richtungsvektor '+sp('c-r','u')+':</p>'+
-      '<div class="eq"><span class="row">'+sp('c-n','n')+' = '+hVec(n,'c-n')+' &nbsp;(aus '+eqGF+')</span><span class="row">'+sp('c-r','u')+' = '+hVec(pl.u,'c-r')+'</span><span class="row"><b>Kontrolle mit dem Skalarprodukt:</b> &nbsp;'+sp('c-n','n')+' ∙ '+sp('c-r','u')+' = '+hP(n[0])+' · '+hP(pl.u[0])+' + '+hP(n[1])+' · '+hP(pl.u[1])+' = '+sp('c-p',hQ(dot))+' &nbsp;→ senkrecht ✓</span></div>'+
-      '<p class="why">Darum kommt man auch zurück: Aus der Grundform '+eqGF+' liest man den Richtungsvektor ab, indem man die Koordinaten von n tauscht und ein Vorzeichen ändert: '+sp('c-r','u')+' = '+hVec([qn(gf.b),gf.a],'c-r')+'. Das ist der Normalenvektor in der Ebene vom Blatt «Anwendungen Skalarprodukt».</p>'};
-  }
-  const y=sp('c-q',Qn);
-  const explicit='y = '+sp('c-r',hQ(pl.m||qI(0)))+'x'+(pl.q&&!q0(pl.q)?(pl.q.n<0?' − ':' + ')+sp('c-q',hQ(qabs(pl.q))):'');
-  if(pl.vert){
-    if(i===0) return {sc,html:'<p>Die Gerade durch '+sp('c-ab','A')+' und '+sp('c-ab','B')+' ist <b>senkrecht</b>. Sie hat keine explizite Form, sondern direkt die Gleichung</p><div class="eq big"><span class="row"><b>x = '+hQ(pl.A[0])+'</b></span></div>'};
-    return {sc,html:'<p>Alles auf eine Seite bringen, sodass rechts <b>0</b> steht:</p><div class="eq big"><span class="row">x − '+hP(pl.A[0])+' = 0 &nbsp;→ &nbsp;<b>'+eqGF.replace('+ 0y','')+'</b></span></div>'+
-      '<p class="why">Als Grundform '+ga+'x + '+gb+'y + '+gc+' = 0 gelesen: '+ga+' = 1, '+gb+' = 0, '+gc+' = '+hQ(gf.c)+'. Weil '+gb+' = 0 ist, kommt das y nicht vor.</p>'};
   }
   if(i===0){
-    return {sc,html:'<p>Wir starten mit der expliziten Form der Geraden durch '+sp('c-ab','A')+' und '+sp('c-ab','B')+' (siehe Reiter «Explizite Form»):</p>'+
-      '<div class="eq big"><span class="row">'+explicit+'</span></div>'+
-      '<p class="why">Ziel ist die <b>Grundform</b> <b>'+ga+'x + '+gb+'y + '+gc+' = 0</b> mit <b>ganzen Zahlen</b> '+ga+', '+gb+', '+gc+'.</p>'};
+    return {sc,html:'<p>Wir lesen zuerst den <b class="c-r">Richtungsvektor AB</b> der Geraden durch '+sp('c-ab','A')+' und '+sp('c-ab','B')+' heraus. Er ist der Verbindungsvektor der beiden Punkte, «Spitze minus Fuss»:</p>'+
+      '<div class="eq">'+H.rAB+'</div>'+
+      '<p class="why">AB zeigt in die Richtung der Geraden. Im Bild ist er rot eingezeichnet.</p>'};
   }
   if(i===1){
-    const D=gf.D;
-    const nd=D.n===1;
-    return {sc,html:'<p>Zuerst die <b>Brüche beseitigen</b>: Man multipliziert die ganze Gleichung mit dem <b>Hauptnenner</b> '+(nd?'(hier 1: es kommen keine Brüche vor)':'= <b>'+D.n+'</b>')+'.</p>'+
-      '<div class="eq"><span class="row">y = '+hQ(pl.m)+'x'+termC(pl.q,false)+' &nbsp;&nbsp;|&nbsp; · '+D.n+'</span><span class="row">'+(D.n===1?'':D.n+'y')+(D.n===1?'y':'')+' = '+hQ(gf.a0)+'x'+termC(gf.c0,false)+'</span></div>'+
-      '<p class="why">Jeder Term wird mit '+D.n+' multipliziert, auch der ohne Bruch.</p>'};
+    const fl=H.kurz?'<p class="tip">Der Normalenvektor darf <b>gekürzt</b> werden, denn jedes Vielfache von '+sp('c-n','n')+' steht ebenfalls senkrecht auf der Geraden. So bleiben '+ga+', '+gb+' und '+gc+' klein:</p><div class="eq">'+H.rNk+'</div>':'';
+    return {sc,html:'<p>Ein <b class="c-n">Normalenvektor n</b> steht senkrecht auf der Geraden, also senkrecht auf AB. Man erhält ihn aus AB, indem man die <b>Koordinaten tauscht</b> und bei <b>einer</b> der beiden Koordinaten das <b>Vorzeichen wechselt</b>:</p>'+
+      '<div class="eq">'+H.rN+'</div>'+fl+
+      '<div class="eq">'+H.rSk+'</div>'+
+      '<p class="why">Das Vorzeichen wählt man so, dass die erste Zahl positiv ist (oder bei einer waagrechten Geraden die zweite). Im Bild ist '+sp('c-n','n')+' orange eingezeichnet.</p>'};
   }
-  const sgn=gf.flip?'<p class="tip">Damit die Zahl vor x positiv ist, wurde die ganze Gleichung noch mit <b>−1</b> multipliziert. Das ist erlaubt: Beide Seiten ändern das Vorzeichen.</p>':'';
-  const redt=gf.red>1?'<p class="why">Zusätzlich wurde mit '+gf.red+' gekürzt.</p>':'';
-  return {sc,html:'<p>Jetzt alles auf <b>eine</b> Seite bringen, sodass rechts <b>0</b> steht (y nach links, Rest bleibt):</p>'+
-    '<div class="eq"><span class="row">'+(gf.D.n===1?'':gf.D.n)+'y = '+hQ(gf.a0)+'x'+termC(gf.c0,false)+' &nbsp;&nbsp;|&nbsp; − '+(gf.D.n===1?'':gf.D.n)+'y</span><span class="row">0 = '+termX(gf.a0,'x',true)+termX(gf.b0,'y',false)+termC(gf.c0,false)+'</span></div>'+sgn+redt+
-    '<div class="eq big"><span class="row">Grundform: &nbsp;<b>'+eqGF+'</b></span></div>'+
-    '<p class="why">Also '+ga+' = '+hQ(gf.a)+', '+gb+' = '+hQ(gf.b)+', '+gc+' = '+hQ(gf.c)+'. Probe mit A: '+hQ(gf.a)+' · '+hP(pl.A[0])+' + '+hP(gf.b)+' · '+hP(pl.A[1])+' + '+hP(gf.c)+' = '+hQ(qa(qa(qm(gf.a,pl.A[0]),qm(gf.b,pl.A[1])),gf.c))+' ✓</p>'};
+  if(i===2){
+    return {sc,html:'<p>Die Koordinaten des Normalenvektors sind die Zahlen vor x und y: '+kx(tCl('c-n','\\vv{n}')+'=('+ga+'\\,|\\,'+gb+')')+'. Damit lautet die Gleichung der Geraden mit dem noch <b>unbekannten '+gc+'</b>:</p>'+
+      '<div class="eq big">'+H.rEq+'</div>'+
+      '<p class="why">'+(q0(n[1])?'Hier ist '+gb+' = 0, das y kommt in der Gleichung nicht vor.':q0(n[0])?'Hier ist '+ga+' = 0, das x kommt in der Gleichung nicht vor.':'Als nächstes fehlt nur noch '+gc+'. Jeder Punkt der Geraden verrät es uns.')+'</p>'};
+  }
+  return {sc,html:'<p>Die Gerade geht durch '+sp('c-ab','A')+'. Also müssen die Koordinaten von '+sp('c-ab','A')+' die Gleichung erfüllen. Wir setzen sie ein und lösen nach '+gc+' auf:</p>'+
+    '<div class="eq">'+H.rIns+H.rIns2+H.rC+'</div>'+H.rF+
+    '<div class="eq">'+H.rProbe+'</div>'};
 }
 
 /* ---------- Lage zweier Geraden ---------- */
@@ -1875,10 +1899,11 @@ function genGrund(r,lvl){
   const gf=grundform(pl);
   return {
     title:'Grundform aus zwei Punkten',
-    q:'Bestimmen Sie die Grundform <b>'+ga+'x + '+gb+'y + '+gc+' = 0</b> der Geraden durch '+sp('c-ab',tPt('A',A))+' und '+sp('c-ab',tPt('B',B))+'. '+ga+', '+gb+' und '+gc+' sollen <b>ganze Zahlen</b> sein.',
+    q:'Bestimmen Sie die Grundform <b>'+ga+'x + '+gb+'y + '+gc+' = 0</b> der Geraden durch '+sp('c-ab',tPt('A',A))+' und '+sp('c-ab',tPt('B',B))+'. Die Zahlen '+ga+', '+gb+' und '+gc+' sollen <b>ganze Zahlen</b> sein.',
     rows:[{label:'',fields:[{id:'a',type:'q',lab:ga+' ='},{id:'b',type:'q',lab:gb+' ='},{id:'c',type:'q',lab:gc+' ='}]}],
-    hints:[lvl===3?'Bei einer senkrechten oder waagrechten Geraden geht es auch direkt: x = konstant bzw. y = konstant, dann alles auf eine Seite.':'Variante 1: Erst die explizite Form y = '+nm()+'x + '+nq()+' bestimmen, dann Brüche beseitigen und alles auf eine Seite bringen.',
-           'Variante 2: Der Normalenvektor <b>n = ('+ga+' | '+gb+')</b> steht senkrecht auf dem Richtungsvektor AB = '+tPt('',u).replace(/^\(/,'(')+'. Tauschen Sie die Koordinaten von AB und ändern Sie ein Vorzeichen, dann bestimmen Sie '+gc+' mit einem Punkt.'],
+    hints:['Lesen Sie den Richtungsvektor <b>AB = OB − OA</b> heraus.',
+           'Normalenvektor: Tauschen Sie die Koordinaten von AB und wechseln Sie bei einer Koordinate das Vorzeichen. Das gibt <b>n = ('+ga+' | '+gb+')</b>, also die Zahlen vor x und y. Kürzen ist erlaubt.',
+           'Stellen Sie die Gleichung <b>'+ga+'x + '+gb+'y + '+gc+' = 0</b> auf und setzen Sie den Punkt A ein. Dann lösen Sie nach '+gc+' auf.'],
     check(v){
       const a=parseQ(v.a),b=parseQ(v.b),c=parseQ(v.c);
       if(!a||!b||!c) return {ok:false,msgs:[{ok:false,t:'Bitte '+ga+', '+gb+' und '+gc+' ausfüllen.'}]};
@@ -1891,8 +1916,10 @@ function genGrund(r,lvl){
         {ok:okB,t:okB?'Punkt B liegt auf der Geraden.':nOk?'Die Richtung stimmt, aber '+gc+' ist falsch. Setzen Sie A ein und lösen Sie nach '+gc+' auf.':'Punkt B erfüllt die Gleichung nicht.'}]};
     },
     answer:()=>({a:tQ(gf.a),b:tQ(gf.b),c:tQ(gf.c)}),
-    sol:pl.vert?'<div class="eq"><span class="row">Beide Punkte haben x = '+hQ(A[0])+': die Gerade ist senkrecht.</span><span class="row"><b>x '+(A[0].n>0?'− '+hQ(A[0]):'+ '+hQ(qabs(A[0])))+' = 0</b> &nbsp;also '+ga+' = 1, '+gb+' = 0, '+gc+' = '+hQ(gf.c)+'</span></div>':
-      '<div class="eq"><span class="row">'+nm()+' = <span class="frac"><span>'+hQ(u[1])+'</span><span>'+hQ(u[0])+'</span></span> = '+hQ(pl.m)+', &nbsp;'+nq()+' = '+hQ(pl.q)+' &nbsp;→ &nbsp;y = '+hQ(pl.m)+'x'+termC(pl.q,false)+'</span><span class="row">Mit '+hQ(gf.D)+' multiplizieren und alles auf eine Seite:</span><span class="row"><b>'+termX(gf.a,'x',true)+termX(gf.b,'y',false)+termC(gf.c,false)+' = 0</b></span></div><p class="why">Jedes ganzzahlige Vielfache ist ebenfalls richtig, zum Beispiel mit −1 multipliziert.</p>',
+    sol:(()=>{const H=grundHerleitung(pl);
+      return '<div class="eq">'+H.rAB+H.rN+(H.kurz?H.rNk:'')+'</div>'+
+        '<div class="eq">'+H.rEq+H.rIns+H.rIns2+H.rC+'</div>'+H.rF+
+        '<p class="why">Jedes ganzzahlige Vielfache ist ebenfalls richtig, zum Beispiel mit −1 multipliziert. Probe mit B: '+kx(tPar(H.n[0])+'\\cdot'+tPar(B[0])+'+'+tPar(H.n[1])+'\\cdot'+tPar(B[1])+tTermC(H.c)+'='+tQ_(H.SB))+'</p>';})(),
     draw:{pts:[ptDraw(A,'A'),ptDraw(B,'B')],lines:[lineDraw(A,u,'ink')]}
   };
 }
@@ -2352,8 +2379,8 @@ function renderMain(){
   const c=theorieContent();lastT=c;
   redrawT();
   $('#legT').innerHTML=legendHtml(c.sc,S.tab);
-  $('#barT').innerHTML=S.dim===3?'<button class="btn small" id="btnAuto">'+(S.auto?'❚❚ Drehung anhalten':'▶ Ansicht drehen')+'</button><button class="btn small" id="btnCam">Ansicht zurücksetzen</button><span>Ziehen mit der Maus dreht die Ansicht.</span>':
-    '<span>Tipp: '+(S.tab==='lage'?'Die Punkte A bis D':'Die Punkte A und B')+' lassen sich mit der Maus auf Gitterpunkte ziehen.</span>';
+  $('#barT').innerHTML=S.dim===3?'<button class="btn small" id="btnAuto">'+(S.auto?'❚❚ Drehung anhalten':'▶ Ansicht drehen')+'</button><button class="btn small" id="btnCam">Ansicht zurücksetzen</button><span>Ziehen mit der Maus dreht die Ansicht, Strg + Mausrad zoomt.</span>':
+    '<span>Tipp: '+(S.tab==='lage'?'Die Punkte A bis D':'Die Punkte A und B')+' lassen sich mit der Maus auf Gitterpunkte ziehen. Ziehen im leeren Feld verschiebt den Ausschnitt, Strg + Mausrad zoomt.</span>';
   renderExplain(c);
   syncOpts();
   const st=$('#spStat');drawSpecial();
@@ -2434,7 +2461,7 @@ function drawQ(){
   const cv=$('#cvQ');
   if(S.dim===2) draw2D(cv,sc,'Q'); else draw3D(cv,sc);
   $('#legQ').innerHTML=legendHtml(sc,'aufgabe');
-  $('#barQ').innerHTML=S.dim===3?'<span>Ziehen mit der Maus dreht die Ansicht.</span>':'<span>Skizze zur Aufgabe (nicht massstäblich beschriftet).</span>';
+  $('#barQ').innerHTML=S.dim===3?'<span>Ziehen mit der Maus dreht die Ansicht, Strg + Mausrad zoomt.</span>':'<span>Skizze zur Aufgabe (nicht massstäblich beschriftet).</span>';
 }
 function collect(){
   const v={};
@@ -2498,6 +2525,53 @@ function tick(){
   if(!S.auto||S.dim!==3||S.mode!=='theorie'||S.step!==3){S.auto=false;return;}
   S.cam.az+=0.008;redrawT();rafId=requestAnimationFrame(tick);
 }
+/* ============================================================
+   Zoom und Verschieben (2D und 3D), wie in der Graphenanalyse 4303H
+   ============================================================ */
+S.zv={};S.z3={};
+const zctx=()=>[S.dim,S.mode,S.tab,S.type,S.seed,S.lvl].join('|');   // neuer Kontext (Reiter, Aufgabe, 2D/3D) → Ausschnitt zurück auf Standard
+function zvGet(key){const z=S.zv[key];if(z&&z.ctx!==zctx()){delete S.zv[key];return null;}return z||null;}
+function z3Get(key){const z=S.z3[key];if(z&&z.ctx!==zctx()){delete S.z3[key];return null;}return z||null;}
+function zvFit(z,W,H){   // gleicher Massstab in x und y, Rechteck an das Zeichenfeld anpassen
+  const L={ml:34,mr:14,mt:12,mb:26},pw=W-L.ml-L.mr,ph=H-L.mt-L.mb,ratio=pw/ph;
+  let x0=z.x0,x1=z.x1,y0=z.y0,y1=z.y1;
+  if((x1-x0)/(y1-y0)<ratio){const nx=(y1-y0)*ratio,c=(x0+x1)/2;x0=c-nx/2;x1=c+nx/2;}
+  else{const ny=(x1-x0)/ratio,c=(y0+y1)/2;y0=c-ny/2;y1=c+ny/2;}
+  return {L,x0,x1,y0,y1,pw,ph};
+}
+function redrawKey(key){if(key==='T') redrawT(); else if(key==='Q') drawQ();}
+function setZv(key,r){r.ctx=zctx();S.zv[key]=r;redrawKey(key);}
+function zoom2(key,f,mx,my){   // f < 1: hinein; (mx, my): fester Punkt (Standard: Mitte)
+  const T=T2[key];if(!T) return;const v=T.v,w=(v.x1-v.x0)*f,h=(v.y1-v.y0)*f;
+  if(w>600||w<1.2) return;
+  if(mx===undefined){mx=(v.x0+v.x1)/2;my=(v.y0+v.y1)/2;}
+  const rx=(mx-v.x0)/(v.x1-v.x0),ry=(my-v.y0)/(v.y1-v.y0);
+  setZv(key,{x0:mx-rx*w,x1:mx-rx*w+w,y0:my-ry*h,y1:my-ry*h+h});
+}
+function pan2(key,fx,fy){const T=T2[key];if(!T) return;const v=T.v,w=v.x1-v.x0,h=v.y1-v.y0;setZv(key,{x0:v.x0+fx*w,x1:v.x1+fx*w,y0:v.y0+fy*h,y1:v.y1+fy*h});}
+function zoom3(key,f,mx,my){
+  const cv=$(key==='Q'?'#cvQ':'#cvT'),W=cv.clientWidth,H=cv.clientHeight,z=z3Get(key)||{f:1,ox:0,oy:0},nf=z.f*f;
+  if(nf>10||nf<0.3) return;
+  if(mx===undefined){mx=W/2;my=H/2;}
+  const sx=W/2+z.ox*W,sy=H/2+z.oy*H;
+  S.z3[key]={f:nf,ox:(mx+f*(sx-mx)-W/2)/W,oy:(my+f*(sy-my)-H/2)/H,ctx:zctx()};
+  redrawKey(key);
+}
+function pan3(key,fx,fy){const z=z3Get(key)||{f:1,ox:0,oy:0};S.z3[key]={f:z.f,ox:z.ox+fx,oy:z.oy+fy,ctx:zctx()};redrawKey(key);}
+function zbSync(key){const b=document.querySelector('#zb'+key+' [data-a="zreset"]');if(b) b.disabled=!(S.dim===2?zvGet(key):z3Get(key));}
+const ZB='<span class="zl">Ausschnitt:</span><button class="btn small" data-a="zout" aria-label="Herauszoomen" title="Herauszoomen">−</button><button class="btn small" data-a="zin" aria-label="Hineinzoomen" title="Hineinzoomen">+</button><button class="btn small" data-a="zl" aria-label="Nach links" title="Nach links">◀</button><button class="btn small" data-a="zr" aria-label="Nach rechts" title="Nach rechts">▶</button><button class="btn small" data-a="zu" aria-label="Nach oben" title="Nach oben">▲</button><button class="btn small" data-a="zd" aria-label="Nach unten" title="Nach unten">▼</button><button class="btn small txt" data-a="zreset" title="Ursprünglichen Ausschnitt wiederherstellen">Standard</button>';
+function zoomBarClick(e){
+  const b=e.target.closest('.zoombar [data-a]');if(!b) return;
+  const key=b.closest('.zoombar').dataset.k,a=b.dataset.a,d2=S.dim===2;
+  if(a==='zin') (d2?zoom2:zoom3)(key,1/1.5);
+  else if(a==='zout') (d2?zoom2:zoom3)(key,1.5);
+  else if(a==='zl') d2?pan2(key,-0.25,0):pan3(key,0.2,0);
+  else if(a==='zr') d2?pan2(key,0.25,0):pan3(key,-0.2,0);
+  else if(a==='zu') d2?pan2(key,0,0.25):pan3(key,0,0.2);
+  else if(a==='zd') d2?pan2(key,0,-0.25):pan3(key,0,-0.2);
+  else if(a==='zreset'){delete S.zv[key];delete S.z3[key];redrawKey(key);}
+}
+
 function bindCanvas(cv,key,getDim,onMove){
   let drag=null;
   const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
@@ -2508,6 +2582,7 @@ function bindCanvas(cv,key,getDim,onMove){
       let best=null,bd=20;
       T.sc.pts.forEach(o=>{if(!o.drag) return;const d=Math.hypot(T.X(o.p[0])-x,T.Y(o.p[1])-y);if(d<bd){bd=d;best=o;}});
       if(best){drag={pt:best.key};S.lock={key,v:T.v};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';e.preventDefault();}
+      else{drag={pan:true,x:e.clientX,y:e.clientY,v:Object.assign({},T.v),moved:false};cv.setPointerCapture(e.pointerId);e.preventDefault();}
     }else{
       drag={cam:true,x:e.clientX,y:e.clientY};S.auto=false;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';e.preventDefault();
     }
@@ -2515,9 +2590,14 @@ function bindCanvas(cv,key,getDim,onMove){
   cv.addEventListener('pointermove',e=>{
     const [x,y]=pos(e);
     if(!drag){
-      if(getDim()===2){const T=T2[key];let near=false;if(T) T.sc.pts.forEach(o=>{if(o.drag&&Math.hypot(T.X(o.p[0])-x,T.Y(o.p[1])-y)<20) near=true;});cv.style.cursor=near?'grab':'default';}
+      if(getDim()===2){const T=T2[key];let near=false;if(T) T.sc.pts.forEach(o=>{if(o.drag&&Math.hypot(T.X(o.p[0])-x,T.Y(o.p[1])-y)<20) near=true;});cv.style.cursor='grab';}
       else cv.style.cursor='grab';
       return;
+    }
+    if(drag.pan){
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<4) return;
+      drag.moved=true;cv.style.cursor='grabbing';const v=drag.v,fx=dx/v.pw*(v.x1-v.x0),fy=dy/v.ph*(v.y1-v.y0);
+      setZv(key,{x0:v.x0-fx,x1:v.x1-fx,y0:v.y0+fy,y1:v.y1+fy});return;
     }
     if(drag.pt){
       const v=S.lock.v;
@@ -2532,9 +2612,17 @@ function bindCanvas(cv,key,getDim,onMove){
   });
   const end=e=>{if(!drag) return;const was=drag;drag=null;S.lock=null;cv.style.cursor='';if(was.pt) onMove();};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{
+    if(!(e.ctrlKey||e.metaKey)) return;e.preventDefault();
+    const [x,y]=pos(e),f=e.deltaY>0?1.15:1/1.15;
+    if(getDim()===2){const T=T2[key];if(!T) return;const v=T.v;zoom2(key,f,v.x0+(x-v.L.ml)/v.pw*(v.x1-v.x0),v.y1-(y-v.L.mt)/v.ph*(v.y1-v.y0));}
+    else zoom3(key,f,x,y);
+  },{passive:false});
 }
 
 function init(){
+  document.querySelectorAll('.zoombar').forEach(z=>{z.innerHTML=ZB;});
+  document.addEventListener('click',zoomBarClick);
   setDefaults(2);
   S.seed=1+Math.floor(Math.random()*899);
   // Thema
