@@ -415,7 +415,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
       <ul>
         <li><b>Zum Theorieblatt:</b> Der Modus «Theorie» folgt den Rezepten des Blattes: Ortsvektor und Verbindungsvektor (Abschnitt 1), Parameterform und Punktprobe (Abschnitt 2), Steigung, explizite Form und Grundform (Abschnitt 3), Lage zweier Geraden und Schnittwinkel (Abschnitt 4).</li>
         <li><b>Farben:</b> Blau = Stützvektor, Rot = Richtungsvektor, Grün = Punkt auf der Geraden, Violett = Punkte A und B, Türkis = y-Achsenabschnitt, Orange = Normalenvektor.</li>
-        <li><b>Ausschnitt:</b> Über dem Koordinatensystem kann man hinein- und herauszoomen, den Ausschnitt verschieben und mit «Standard» zurücksetzen. Mit der Maus: Strg (am Mac auch ⌘) + Mausrad zoomt, in 2D verschiebt Ziehen im leeren Feld den Ausschnitt.</li>
+        <li><b>Ausschnitt:</b> Über dem Koordinatensystem kann man hinein- und herauszoomen, den Ausschnitt verschieben und mit «Standard» zurücksetzen. Mit der Maus: Strg (am Mac auch ⌘) + Mausrad zoomt, in 2D verschiebt Ziehen im leeren Feld den Ausschnitt. In 3D ändert das Zoomen den Bereich der Achsen, wie in GeoGebra.</li>
         <li><b>Punkte ziehen:</b> In 2D lassen sich A und B mit der Maus (oder dem Finger) auf ganzzahlige Gitterpunkte ziehen. In 3D dreht man die Ansicht durch Ziehen.</li>
         <li><b>Aufgabennummer:</b> Jede Aufgabe hat eine Nummer. Wer dieselbe Nummer, Stufe und denselben Typ einstellt, bekommt dieselbe Aufgabe. So lässt sich im Plenum über eine Aufgabe sprechen.</li>
         <li><b>Mehrere richtige Antworten:</b> Eine Gerade hat unendlich viele Gleichungen. Die Prüfung akzeptiert jeden gültigen Stützpunkt und jeden passenden Richtungsvektor, jede Grundform in beliebigem ganzzahligem Vielfachem und Brüche oder Dezimalzahlen.</li>
@@ -1283,22 +1283,39 @@ function draw2D(cv,sc,key){
 function draw3D(cv,sc){
   const st=setup(cv);if(!st) return;
   const {g,W,H,C}=st;
-  const zk=cv.id==='cvQ'?'Q':'T',ZZ=z3Get(zk)||{f:1,ox:0,oy:0};zbSync(zk);
+  const zk=cv.id==='cvQ'?'Q':'T',ZZ=z3Get(zk)||{f:1,o:[0,0,0]};zbSync(zk);
   sc=resolveScene(sc,C);
   g.fillStyle=C.surface;g.fillRect(0,0,W,H);
   const xs=[0],ys=[0],zs=[0],add=p=>{xs.push(p[0]);ys.push(p[1]);zs.push(p[2]);};
   sc.pts.forEach(o=>add(o.p));sc.vecs.forEach(a=>{add(a.a);add(a.b);});sc.segs.forEach(s=>{add(s.a);add(s.b);});(sc.focus||[]).forEach(add);
   let B=[[Math.min(...xs),Math.max(...xs)],[Math.min(...ys),Math.max(...ys)],[Math.min(...zs),Math.max(...zs)]];
   B=B.map(([a,b])=>{const pad=Math.max(1.5,(b-a)*.15);return [Math.floor(a-pad),Math.ceil(b+pad)];});
-  const c=B.map(([a,b])=>(a+b)/2);
+  /* Zoom wie in GeoGebra: Der sichtbare Bereich der Achsen ändert sich (Gitter, Zahlen und Achsen passen sich an) */
+  B=B.map(([a,b],k)=>{const m=(a+b)/2+ZZ.o[k],h=(b-a)/2/ZZ.f;return [m-h,m+h];});
+  const span=Math.max(...B.map(([a,b])=>b-a));T3[zk]={span};
+  const zp=Math.min(Math.max(0,B[2][0]),B[2][1]);
+  const cl=k=>Math.min(Math.max(0,B[k][0]),B[k][1]),o3=[cl(0),cl(1),cl(2)];   // Achsen bleiben im Bild, auch wenn der Ursprung ausserhalb liegt
+  // Hilfsfunktion: Gerade im Quader abschneiden
+  const mg=Math.min(1,0.08*span),lo=B.map(b=>b[0]-mg),hi=B.map(b=>b[1]+mg),inB=p=>p.every((v,k)=>v>=lo[k]-1e-9&&v<=hi[k]+1e-9);
+  const clip3=(p,u)=>{let ta=-1e9,tb=1e9;for(let k=0;k<3;k++){
+    if(Math.abs(u[k])<1e-12){if(p[k]<lo[k]||p[k]>hi[k]) return null;continue;}
+    let t1=(lo[k]-p[k])/u[k],t2=(hi[k]-p[k])/u[k];if(t1>t2){const t=t1;t1=t2;t2=t;}ta=Math.max(ta,t1);tb=Math.min(tb,t2);}
+    return ta<=tb?[ta,tb]:null;};
+  const clipSeg=(a,b)=>{const r=clip3(a,[b[0]-a[0],b[1]-a[1],b[2]-a[2]]);if(!r) return null;const t0=Math.max(r[0],0),t1=Math.min(r[1],1);if(t0>t1) return null;const at=t=>[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2])];return {a:at(t0),b:at(t1),end:t1>=1-1e-9};};
+  /* Was tatsächlich gezeichnet wird (Bodenplatte, Achsen, Punkte, abgeschnittene Geraden und Vektoren) bestimmt die Grösse: Die Zeichnung füllt das Feld */
+  const SP=[[B[0][0],B[1][0],zp],[B[0][1],B[1][0],zp],[B[0][1],B[1][1],zp],[B[0][0],B[1][1],zp],
+    [B[0][0],o3[1],o3[2]],[B[0][1],o3[1],o3[2]],[o3[0],B[1][0],o3[2]],[o3[0],B[1][1],o3[2]],[o3[0],o3[1],B[2][0]],[o3[0],o3[1],B[2][1]]];
+  sc.pts.forEach(o=>{if(inB(o.p)){SP.push(o.p);if(!o.nodrop) SP.push([o.p[0],o.p[1],zp]);}});
+  sc.lines.forEach(l=>{const r=clip3(l.p,l.u);if(r){SP.push([0,1,2].map(k=>l.p[k]+r[0]*l.u[k]));SP.push([0,1,2].map(k=>l.p[k]+r[1]*l.u[k]));}});
+  sc.segs.concat(sc.vecs).forEach(o=>{const cs=clipSeg(o.a||o.p,o.b);if(cs){SP.push(cs.a);SP.push(cs.b);}});
+  const c=[0,1,2].map(k=>(Math.min(...SP.map(p=>p[k]))+Math.max(...SP.map(p=>p[k])))/2);
   const ca=Math.cos(S.cam.az),sa=Math.sin(S.cam.az),ce=Math.cos(S.cam.el),se=Math.sin(S.cam.el);
   const raw=p=>{const x=p[0]-c[0],y=p[1]-c[1],z=p[2]-c[2];const d=ca*x+sa*y;return [-sa*x+ca*y,z*ce-d*se,d*ce+z*se];};
-  // Skalierung: alle 8 Ecken müssen passen
-  let mx=0,my=0;
-  for(const i of [0,1])for(const j of [0,1])for(const k of [0,1]){const r=raw([B[0][i],B[1][j],B[2][k]]);mx=Math.max(mx,Math.abs(r[0]));my=Math.max(my,Math.abs(r[1]));}
-  const sc3=Math.min((W/2-34)/mx,(H/2-26)/my)*ZZ.f,cx0=W/2+ZZ.ox*W,cy0=H/2+ZZ.oy*H;
+  // Skalierung und Lage: Die gezeichneten Punkte füllen das Feld bei der aktuellen Blickrichtung
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  SP.forEach(p=>{const r=raw(p);x0=Math.min(x0,r[0]);x1=Math.max(x1,r[0]);y0=Math.min(y0,r[1]);y1=Math.max(y1,r[1]);});
+  const sc3=Math.min((W-56)/Math.max(x1-x0,1e-9),(H-44)/Math.max(y1-y0,1e-9)),cx0=W/2-(x0+x1)/2*sc3,cy0=H/2+(y0+y1)/2*sc3;
   const P=p=>{const r=raw(p);return [cx0+r[0]*sc3,cy0-r[1]*sc3,r[2]];};
-  const zp=Math.min(Math.max(0,B[2][0]),B[2][1]);
   // Bodengitter
   const stp=niceStep(Math.max(B[0][1]-B[0][0],B[1][1]-B[1][0]),6);
   g.lineWidth=1;g.strokeStyle=C.grid;g.beginPath();
@@ -1315,27 +1332,21 @@ function draw3D(cv,sc){
     arrowHead(g,a[0],a[1],b[0],b[1],C.axis,9);
     halo(g,lab,b[0]+(b[0]-a[0])*.0+6,b[1]-6,C.muted,C,'italic 15px system-ui, sans-serif','left');
   };
-  axis([B[0][0],0,0],[B[0][1],0,0],'x');axis([0,B[1][0],0],[0,B[1][1],0],'y');axis([0,0,B[2][0]],[0,0,B[2][1]],'z');
+  axis([B[0][0],o3[1],o3[2]],[B[0][1],o3[1],o3[2]],'x');axis([o3[0],B[1][0],o3[2]],[o3[0],B[1][1],o3[2]],'y');axis([o3[0],o3[1],B[2][0]],[o3[0],o3[1],B[2][1]],'z');
   // Ticks
   g.font='11.5px '+mathFont();g.fillStyle=C.muted;g.textBaseline='middle';
   const ticks=(k)=>{
     for(let t=Math.ceil(B[k][0]/stp)*stp;t<=B[k][1]+1e-9;t+=stp){
-      if(Math.abs(t)<1e-9) continue;
-      const p=[0,0,0];p[k]=t;const a=P(p);
+      if(Math.abs(t-o3[k])<1e-9) continue;
+      const p=o3.slice();p[k]=t;const a=P(p);
       g.beginPath();g.arc(a[0],a[1],2,0,6.2832);g.fillStyle=C.axis;g.fill();
       g.fillStyle=C.muted;g.textAlign=k===2?'right':'center';g.fillText(nf(t),a[0]+(k===2?-6:0),a[1]+(k===2?0:11));
     }
   };
   ticks(0);ticks(1);ticks(2);
-  // Hilfsfunktion: Gerade im Quader abschneiden
-  const lo=B.map(b=>b[0]-1),hi=B.map(b=>b[1]+1);
-  const clip3=(p,u)=>{let ta=-1e9,tb=1e9;for(let k=0;k<3;k++){
-    if(Math.abs(u[k])<1e-12){if(p[k]<lo[k]||p[k]>hi[k]) return null;continue;}
-    let t1=(lo[k]-p[k])/u[k],t2=(hi[k]-p[k])/u[k];if(t1>t2){const t=t1;t1=t2;t2=t;}ta=Math.max(ta,t1);tb=Math.min(tb,t2);}
-    return ta<=tb?[ta,tb]:null;};
   // Lotlinien der Punkte auf die Bodenebene
   sc.pts.forEach(o=>{
-    if(o.nodrop) return;
+    if(o.nodrop||!inB(o.p)) return;
     const a=P(o.p),b=P([o.p[0],o.p[1],zp]);
     g.save();g.strokeStyle=o.color;g.globalAlpha=.35;g.setLineDash([3,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore();
     g.beginPath();g.arc(b[0],b[1],2.4,0,6.2832);g.fillStyle=o.color;g.globalAlpha=.4;g.fill();g.globalAlpha=1;
@@ -1347,17 +1358,19 @@ function draw3D(cv,sc){
     g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore();
     if(l.label) halo(g,l.label,b[0]-6,b[1]-8,l.color,C,'600 14px system-ui, sans-serif','right');
   });
-  sc.segs.forEach(s=>{const a=P(s.a),b=P(s.b);g.save();g.strokeStyle=s.color;g.lineWidth=s.w||1.8;if(s.dash)g.setLineDash(s.dash);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore();});
+  sc.segs.forEach(s=>{const cs=clipSeg(s.a,s.b);if(!cs) return;const a=P(cs.a),b=P(cs.b);g.save();g.strokeStyle=s.color;g.lineWidth=s.w||1.8;if(s.dash)g.setLineDash(s.dash);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore();});
   sc.vecs.forEach(v=>{
-    const a=P(v.a),b=P(v.b);
+    const cs=clipSeg(v.a,v.b);if(!cs) return;
+    const a=P(cs.a),b=P(cs.b);
     g.save();g.strokeStyle=v.color;g.lineWidth=v.w||3;g.lineCap='round';if(v.dash)g.setLineDash(v.dash);
-    const L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=L>1?Math.min(8,L*.5)/L:0;
+    const L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=cs.end&&L>1?Math.min(8,L*.5)/L:0;
     g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]-(b[0]-a[0])*k,b[1]-(b[1]-a[1])*k);g.stroke();g.restore();
-    arrowHead(g,a[0],a[1],b[0],b[1],v.color,11);
+    if(cs.end) arrowHead(g,a[0],a[1],b[0],b[1],v.color,11);
     if(v.label){const dx=b[0]-a[0],dy=b[1]-a[1],LL=Math.hypot(dx,dy)||1,off=v.off===undefined?14:v.off;
       halo(g,v.label,(a[0]+b[0])/2-dy/LL*off,(a[1]+b[1])/2+dx/LL*off,v.color,C,'600 13px system-ui, sans-serif','center','middle');}
   });
   sc.pts.forEach(o=>{
+    if(!inB(o.p)) return;
     const a=P(o.p);
     g.beginPath();g.arc(a[0],a[1],o.r||6,0,6.2832);
     if(o.hollow){g.fillStyle=C.surface;g.fill();g.lineWidth=3;g.strokeStyle=o.color;g.stroke();}
@@ -2528,7 +2541,7 @@ function tick(){
 /* ============================================================
    Zoom und Verschieben (2D und 3D), wie in der Graphenanalyse 4303H
    ============================================================ */
-S.zv={};S.z3={};
+S.zv={};S.z3={};const T3={};
 const zctx=()=>[S.dim,S.mode,S.tab,S.type,S.seed,S.lvl].join('|');   // neuer Kontext (Reiter, Aufgabe, 2D/3D) → Ausschnitt zurück auf Standard
 function zvGet(key){const z=S.zv[key];if(z&&z.ctx!==zctx()){delete S.zv[key];return null;}return z||null;}
 function z3Get(key){const z=S.z3[key];if(z&&z.ctx!==zctx()){delete S.z3[key];return null;}return z||null;}
@@ -2549,15 +2562,17 @@ function zoom2(key,f,mx,my){   // f < 1: hinein; (mx, my): fester Punkt (Standar
   setZv(key,{x0:mx-rx*w,x1:mx-rx*w+w,y0:my-ry*h,y1:my-ry*h+h});
 }
 function pan2(key,fx,fy){const T=T2[key];if(!T) return;const v=T.v,w=v.x1-v.x0,h=v.y1-v.y0;setZv(key,{x0:v.x0+fx*w,x1:v.x1+fx*w,y0:v.y0+fy*h,y1:v.y1+fy*h});}
-function zoom3(key,f,mx,my){
-  const cv=$(key==='Q'?'#cvQ':'#cvT'),W=cv.clientWidth,H=cv.clientHeight,z=z3Get(key)||{f:1,ox:0,oy:0},nf=z.f*f;
-  if(nf>10||nf<0.3) return;
-  if(mx===undefined){mx=W/2;my=H/2;}
-  const sx=W/2+z.ox*W,sy=H/2+z.oy*H;
-  S.z3[key]={f:nf,ox:(mx+f*(sx-mx)-W/2)/W,oy:(my+f*(sy-my)-H/2)/H,ctx:zctx()};
-  redrawKey(key);
+function zoom3(key,f){   // f wie in 2D: f < 1: hinein, f > 1: heraus. Der sichtbare Bereich der Achsen ändert sich.
+  const z=z3Get(key)||{f:1,o:[0,0,0]},nf=z.f/f;
+  if(nf>25||nf<0.25) return;
+  S.z3[key]={f:nf,o:z.o.slice(),ctx:zctx()};redrawKey(key);
 }
-function pan3(key,fx,fy){const z=z3Get(key)||{f:1,ox:0,oy:0};S.z3[key]={f:z.f,ox:z.ox+fx,oy:z.oy+fy,ctx:zctx()};redrawKey(key);}
+function pan3(key,fx,fy){   // verschiebt den Bereich in der Bildebene (fx, fy: Anteil des Bereichs; Inhalt wandert nach rechts bzw. unten)
+  const z=z3Get(key)||{f:1,o:[0,0,0]},sp=(T3[key]&&T3[key].span)||10,az=S.cam.az,el=S.cam.el;
+  const R=[-Math.sin(az),Math.cos(az),0],U=[-Math.cos(az)*Math.sin(el),-Math.sin(az)*Math.sin(el),Math.cos(el)];
+  const o=z.o.map((v,k)=>v-fx*sp*R[k]+fy*sp*U[k]);
+  S.z3[key]={f:z.f,o,ctx:zctx()};redrawKey(key);
+}
 function zbSync(key){const b=document.querySelector('#zb'+key+' [data-a="zreset"]');if(b) b.disabled=!(S.dim===2?zvGet(key):z3Get(key));}
 const ZB='<span class="zl">Ausschnitt:</span><button class="btn small" data-a="zout" aria-label="Herauszoomen" title="Herauszoomen">−</button><button class="btn small" data-a="zin" aria-label="Hineinzoomen" title="Hineinzoomen">+</button><button class="btn small" data-a="zl" aria-label="Nach links" title="Nach links">◀</button><button class="btn small" data-a="zr" aria-label="Nach rechts" title="Nach rechts">▶</button><button class="btn small" data-a="zu" aria-label="Nach oben" title="Nach oben">▲</button><button class="btn small" data-a="zd" aria-label="Nach unten" title="Nach unten">▼</button><button class="btn small txt" data-a="zreset" title="Ursprünglichen Ausschnitt wiederherstellen">Standard</button>';
 function zoomBarClick(e){
@@ -2565,10 +2580,10 @@ function zoomBarClick(e){
   const key=b.closest('.zoombar').dataset.k,a=b.dataset.a,d2=S.dim===2;
   if(a==='zin') (d2?zoom2:zoom3)(key,1/1.5);
   else if(a==='zout') (d2?zoom2:zoom3)(key,1.5);
-  else if(a==='zl') d2?pan2(key,-0.25,0):pan3(key,0.2,0);
-  else if(a==='zr') d2?pan2(key,0.25,0):pan3(key,-0.2,0);
-  else if(a==='zu') d2?pan2(key,0,0.25):pan3(key,0,0.2);
-  else if(a==='zd') d2?pan2(key,0,-0.25):pan3(key,0,-0.2);
+  else if(a==='zl') d2?pan2(key,-0.25,0):pan3(key,0.25,0);
+  else if(a==='zr') d2?pan2(key,0.25,0):pan3(key,-0.25,0);
+  else if(a==='zu') d2?pan2(key,0,0.25):pan3(key,0,0.25);
+  else if(a==='zd') d2?pan2(key,0,-0.25):pan3(key,0,-0.25);
   else if(a==='zreset'){delete S.zv[key];delete S.z3[key];redrawKey(key);}
 }
 
@@ -2616,7 +2631,7 @@ function bindCanvas(cv,key,getDim,onMove){
     if(!(e.ctrlKey||e.metaKey)) return;e.preventDefault();
     const [x,y]=pos(e),f=e.deltaY>0?1.15:1/1.15;
     if(getDim()===2){const T=T2[key];if(!T) return;const v=T.v;zoom2(key,f,v.x0+(x-v.L.ml)/v.pw*(v.x1-v.x0),v.y1-(y-v.L.mt)/v.ph*(v.y1-v.y0));}
-    else zoom3(key,f,x,y);
+    else zoom3(key,f);
   },{passive:false});
 }
 
