@@ -208,6 +208,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
    typ = 'tool' (interaktives Werkzeug) oder 'pdf' (Blatt).
    b = (optional) Bereich: 'bms', 'pass' (Passerelle) oder eine Liste wie ['bms','pass']. Ohne b gehört der Eintrag zu «Allgemein» und erscheint in allen Bereichen.
        Bereichs-Einträge erscheinen nur, wenn oben der passende Bereich gewählt ist (zusätzlich zum Allgemeinen). Neuer Bereich (z. B. Gymnasium): Zeile in BEREICHE einkommentieren.
+   kap in BEREICHE = (optional) nur diese Kapitel anzeigen (Passerelle: 4 bis 7, die übrigen stehen nicht im Stoffplan; Allgemein zeigt alle).
    ===================================================================== */
 const KAPITEL=[
   {n:1,t:'Algebra'},{n:2,t:'Funktionen'},{n:3,t:'Geometrie'},{n:4,t:'Differentialrechnung'},
@@ -216,7 +217,7 @@ const KAPITEL=[
 const BEREICHE=[
   {id:'allg',t:'Allgemein'},
   {id:'bms',t:'BMS'},
-  {id:'pass',t:'Passerelle'}
+  {id:'pass',t:'Passerelle',kap:[4,5,6,7]}
   /* ,{id:'gym',t:'Gymnasium'} */
 ];
 const TOOLS=[
@@ -235,7 +236,7 @@ const TOOLS=[
   {k:4,u:'3 Polynomfunktionen',typ:'tool',nr:'4301H',titel:'Ableitungs-Reise',
    text:'Als Wanderer die Steigung, als Autofahrer die Krümmung erleben. Ableitung und zweite Ableitung entstehen Punkt für Punkt, weitere Ableitungen lassen sich zum Vergleich einblenden.',
    tags:['Ableitung','Krümmung','Entdecken'],href:'4-differentialrechnung/3-polynomfunktionen/4301H_Ableitungsreise.html'},
-  {k:4,u:'3 Polynomfunktionen',typ:'pdf',nr:'4302T',titel:'Theorie Extrema und Wendepunkte',
+  {k:4,u:'3 Polynomfunktionen',b:'pass',typ:'pdf',nr:'4302T',titel:'Theorie Extrema und Wendepunkte',
    text:'Mögliche Extrempunkte, Hoch- und Tiefpunkte, Wende- und Sattelpunkte. Mit Definitionen, Beispielen und Rechenverfahren.',
    tags:['Theorie','Extrema','Wendepunkte'],loesung:'4-differentialrechnung/3-polynomfunktionen/4302T_Extrema_Wendepunkte_L.pdf',
    href:'4-differentialrechnung/3-polynomfunktionen/4302T_Extrema_Wendepunkte.pdf'},
@@ -265,7 +266,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let kapitel=0,query='',showSol=false,bereich='allg';
 const inB=(t,id)=>[].concat(t.b||'allg').includes(id);
-const sichtbar=t=>inB(t,'allg')||(bereich!=='allg'&&inB(t,bereich));
+const kapOk=n=>{const b=BEREICHE.find(x=>x.id===bereich);return !(b&&b.kap)||b.kap.includes(n);};
+const sichtbar=t=>kapOk(t.k)&&(inB(t,'allg')||(bereich!=='allg'&&inB(t,bereich)));
 /* Im Material (es gibt unveröffentlichte Einträge) sind alle Bereiche wählbar, auf der Website nur die mit Inhalt. */
 const bereicheDa=()=>BEREICHE.filter(x=>x.id==='allg'||TOOLS.some(t=>t.unpub||inB(t,x.id)));
 const bBadge=t=>{if(bereich==='allg'||inB(t,'allg'))return '';const b=BEREICHE.find(x=>x.id===bereich);return b?'<span class="kind bk">'+esc(b.t)+'</span>':'';};
@@ -283,6 +285,7 @@ function render(){
   let shown=0,html='';
   KAPITEL.forEach(c=>{
     if(kapitel&&c.n!==kapitel) return;
+    if(!kapOk(c.n)) return;
     const items=TOOLS.filter(t=>t.k===c.n&&matches(t));
     const total=TOOLS.filter(t=>t.k===c.n&&sichtbar(t)).length;
     if(query&&!items.length) return;
@@ -310,11 +313,12 @@ function setBereich(id,speichern){
   bereich=id;
   try{if(speichern) localStorage.setItem('md-bereich',id);}catch(e){}
   try{const u=new URL(location.href);if(id==='allg') u.searchParams.delete('bereich'); else u.searchParams.set('bereich',id);history.replaceState(null,'',u);}catch(e){}
-  renderBereich();render();
+  if(!kapOk(kapitel)) kapitel=0;
+  renderBereich();renderChips();render();
 }
 function renderChips(){
   $('#chips').innerHTML='<button type="button" class="chip" data-k="0" aria-pressed="'+(kapitel===0)+'">Alle</button>'+
-    KAPITEL.map(c=>'<button type="button" class="chip" data-k="'+c.n+'" aria-pressed="'+(kapitel===c.n)+'"><span class="n">'+c.n+'</span>'+esc(c.t)+'</button>').join('');
+    KAPITEL.filter(c=>kapOk(c.n)).map(c=>'<button type="button" class="chip" data-k="'+c.n+'" aria-pressed="'+(kapitel===c.n)+'"><span class="n">'+c.n+'</span>'+esc(c.t)+'</button>').join('');
 }
 
 /* Titelbild: Skifahrer auf f, gestrichelt f′ darunter (wird aus der Funktion berechnet) */
