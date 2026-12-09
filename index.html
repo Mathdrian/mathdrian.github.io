@@ -147,6 +147,14 @@ details.sub .chev{width:8px;height:8px}
 details.sub>.cards{padding:2px 12px 14px}
 details.sub .card{background:var(--surface)}
 
+/* Bereich-Umschalter (Allgemein, BMS, Passerelle, später Gymnasium) */
+.bereich{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:7px 16px;font-weight:600;font-size:15px;color:var(--muted)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.kind.bk{color:var(--violet)}
+
 /* Fuss */
 footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -172,6 +180,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
   </section>
 
   <section class="tools" id="kapitel" aria-label="Suche und Filter">
+    <div class="bereich" id="bereichBar" hidden><div class="seg" id="seg" role="group" aria-label="Bereich wählen"></div></div>
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Werkzeug oder Thema suchen, zum Beispiel «Ableitung»" autocomplete="off" aria-label="Suchen"></label>
     <div class="chips" id="chips" role="group" aria-label="Kapitel filtern"></div>
@@ -197,10 +206,18 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
    nr = Nummer wie im Ordner Material, z. B. '1401H' (H = HTML-Werkzeug, T = Theorie). Sortiert und durchsuchbar.
    loesung = (optional) Pfad zur Lösungsdatei. Sie erscheint erst, wenn «Lösungen anzeigen» angehakt ist.
    typ = 'tool' (interaktives Werkzeug) oder 'pdf' (Blatt).
+   b = (optional) Bereich: 'bms', 'pass' (Passerelle) oder eine Liste wie ['bms','pass']. Ohne b gehört der Eintrag zu «Allgemein» und erscheint in allen Bereichen.
+       Bereichs-Einträge erscheinen nur, wenn oben der passende Bereich gewählt ist (zusätzlich zum Allgemeinen). Neuer Bereich (z. B. Gymnasium): Zeile in BEREICHE einkommentieren.
    ===================================================================== */
 const KAPITEL=[
   {n:1,t:'Algebra'},{n:2,t:'Funktionen'},{n:3,t:'Geometrie'},{n:4,t:'Differentialrechnung'},
   {n:5,t:'Vektorgeometrie'},{n:6,t:'Integralrechnung'},{n:7,t:'Stochastik'},{n:8,t:'Höhere Mathematik'}
+];
+const BEREICHE=[
+  {id:'allg',t:'Allgemein'},
+  {id:'bms',t:'BMS'},
+  {id:'pass',t:'Passerelle'}
+  /* ,{id:'gym',t:'Gymnasium'} */
 ];
 const TOOLS=[
   {k:1,u:'4 Gleichungssysteme',typ:'tool',nr:'1401H',titel:'LGS-Werkstatt',
@@ -236,17 +253,26 @@ const TOOLS=[
    tags:['Integral','Flächeninhalt','Flächenbilanz'],href:'6-integralrechnung/2-flaechenberechnung/6201H_Flaechenlabor.html'},
   {k:6,u:'4 Volumenberechnung',typ:'tool',nr:'6401H',titel:'Volumen-Labor',
    text:'Eine Fläche um die x-Achse drehen und den Körper in Kreisscheiben schneiden. Mit Ober- und Untersumme, n gegen unendlich und Rechnung bis zum Integral. Auch mit zwei Funktionen (Hohlkörper, Kreisring) und berühmten Beispielen wie dem Donut.',
-   tags:['Rotationskörper','Volumen','Summe und Integral','Zwei Funktionen'],href:'6-integralrechnung/4-volumenberechnung/6401H_Volumenlabor.html'}
+   tags:['Rotationskörper','Volumen','Summe und Integral','Zwei Funktionen'],href:'6-integralrechnung/4-volumenberechnung/6401H_Volumenlabor.html'},
+  {k:4,u:'3 Polynomfunktionen',b:'pass',typ:'tool',nr:'4306H',titel:'Interpolation Speerwurf',
+   text:'Interpolationsaufgabe Speerwurf für die Passerelle: Schritt für Schritt abspielbar, mit Zoom und Vollbild.',
+   tags:['Interpolation','Polynomfunktionen'],href:'4-differentialrechnung/3-polynomfunktionen/4306H_Interpolation_Speerwurf.html'}
   /* Beispiel für ein Blatt:
   ,{k:5,u:'2 Geraden',typ:'pdf',nr:'5201T',titel:'Theorieblatt Geraden',text:'Parameterform, Steigung, Lage zweier Geraden.',tags:['Theorie'],href:'5-vektorgeometrie/2-geraden/5201T_Geraden_Theorie.pdf'} */
 ];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let kapitel=0,query='',showSol=false;
+let kapitel=0,query='',showSol=false,bereich='allg';
+const inB=(t,id)=>[].concat(t.b||'allg').includes(id);
+const sichtbar=t=>inB(t,'allg')||(bereich!=='allg'&&inB(t,bereich));
+/* Im Material (es gibt unveröffentlichte Einträge) sind alle Bereiche wählbar, auf der Website nur die mit Inhalt. */
+const bereicheDa=()=>BEREICHE.filter(x=>x.id==='allg'||TOOLS.some(t=>t.unpub||inB(t,x.id)));
+const bBadge=t=>{if(bereich==='allg'||inB(t,'allg'))return '';const b=BEREICHE.find(x=>x.id===bereich);return b?'<span class="kind bk">'+esc(b.t)+'</span>':'';};
 
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');}
 function matches(t){
+  if(!sichtbar(t)) return false;
   if(kapitel&&t.k!==kapitel) return false;
   if(!query) return true;
   const hay=norm([t.nr||'',t.titel,t.text,t.u,t.tags.join(' '),KAPITEL[t.k-1].t].join(' '));
@@ -258,7 +284,7 @@ function render(){
   KAPITEL.forEach(c=>{
     if(kapitel&&c.n!==kapitel) return;
     const items=TOOLS.filter(t=>t.k===c.n&&matches(t));
-    const total=TOOLS.filter(t=>t.k===c.n).length;
+    const total=TOOLS.filter(t=>t.k===c.n&&sichtbar(t)).length;
     if(query&&!items.length) return;
     shown+=items.length;
     const label=total?(items.length===total?total+(total===1?' Eintrag':' Einträge'):items.length+' von '+total):'in Vorbereitung';
@@ -267,13 +293,24 @@ function render(){
       const subs={};items.forEach(t=>{(subs[t.u]=subs[t.u]||[]).push(t);});
       Object.keys(subs).sort((a,b)=>a.localeCompare(b,'de',{numeric:true})).forEach(u=>{
         const m=/^(\d+)\s+(.*)$/.exec(u),num=m?m[1]:'',name=m?m[2]:u,n=subs[u].length;
-        html+='<details class="sub" open><summary>'+(num?'<span class="sn">'+esc(num)+'</span>':'')+'<span>'+esc(name)+'</span><span class="count">'+n+(n===1?' Eintrag':' Einträge')+'</span><span class="chev" aria-hidden="true"></span></summary>'+'<div class="cards">'+subs[u].slice().sort((a,b)=>(a.nr||'~').localeCompare(b.nr||'~')||a.titel.localeCompare(b.titel,'de')).map(t=>'<a class="card" href="'+esc(t.href)+'" title="'+esc(t.text)+'"><span class="nr">'+esc(t.nr||'')+'</span><h3>'+(t.typ==='pdf'?'<span class="kind">Blatt</span>':'')+esc(t.titel)+'</h3><p>'+esc(t.text)+'</p><span class="tags">'+t.tags.slice(0,4).map(g=>'<span class="tag">'+esc(g)+'</span>').join('')+'<span class="getbtn" role="link" tabindex="0" data-get="'+esc(t.href)+'" title="Datei herunterladen">⬇ Download</span></span><span class="open">Öffnen →</span>'+(showSol&&t.loesung?'<span class="solbtn" role="link" tabindex="0" data-sol="'+esc(t.loesung)+'">Lösung</span>':'')+'</a>').join('')+'</div></details>';
+        html+='<details class="sub" open><summary>'+(num?'<span class="sn">'+esc(num)+'</span>':'')+'<span>'+esc(name)+'</span><span class="count">'+n+(n===1?' Eintrag':' Einträge')+'</span><span class="chev" aria-hidden="true"></span></summary>'+'<div class="cards">'+subs[u].slice().sort((a,b)=>(a.nr||'~').localeCompare(b.nr||'~')||a.titel.localeCompare(b.titel,'de')).map(t=>'<a class="card" href="'+esc(t.href)+'" title="'+esc(t.text)+'"><span class="nr">'+esc(t.nr||'')+'</span><h3>'+(t.typ==='pdf'?'<span class="kind">Blatt</span>':'')+bBadge(t)+esc(t.titel)+'</h3><p>'+esc(t.text)+'</p><span class="tags">'+t.tags.slice(0,4).map(g=>'<span class="tag">'+esc(g)+'</span>').join('')+'<span class="getbtn" role="link" tabindex="0" data-get="'+esc(t.href)+'" title="Datei herunterladen">⬇ Download</span></span><span class="open">Öffnen →</span>'+(showSol&&t.loesung?'<span class="solbtn" role="link" tabindex="0" data-sol="'+esc(t.loesung)+'">Lösung</span>':'')+'</a>').join('')+'</div></details>';
       });
     }else html+='<p class="empty">Hier folgen Werkzeuge und Blätter.</p>';
     html+='</details>';
   });
   list.innerHTML=html;
   $('#none').hidden=!(query&&shown===0);
+}
+function renderBereich(){
+  const da=bereicheDa(),bar=$('#bereichBar');
+  bar.hidden=da.length<2;
+  $('#seg').innerHTML=da.map(x=>'<button type="button" data-b="'+x.id+'" aria-pressed="'+(x.id===bereich)+'">'+esc(x.t)+'</button>').join('');
+}
+function setBereich(id,speichern){
+  bereich=id;
+  try{if(speichern) localStorage.setItem('md-bereich',id);}catch(e){}
+  try{const u=new URL(location.href);if(id==='allg') u.searchParams.delete('bereich'); else u.searchParams.set('bereich',id);history.replaceState(null,'',u);}catch(e){}
+  renderBereich();render();
 }
 function renderChips(){
   $('#chips').innerHTML='<button type="button" class="chip" data-k="0" aria-pressed="'+(kapitel===0)+'">Alle</button>'+
@@ -324,6 +361,12 @@ function init(){
   $('#list').addEventListener('click',e=>{const g=e.target.closest('[data-get]');if(g){e.preventDefault();e.stopPropagation();getFile(g);return;}const b=e.target.closest('[data-sol]');if(!b)return;e.preventDefault();e.stopPropagation();openSol(b);});
   $('#list').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-get]');if(g){e.preventDefault();getFile(g);return;}const b=e.target.closest('[data-sol]');if(!b)return;e.preventDefault();openSol(b);});
   setV(v);
+  /* Bereich: Link (?bereich=pass) vor gemerkter Wahl vor «Allgemein» */
+  const da=bereicheDa().map(x=>x.id);let b0='allg';
+  try{const q=new URLSearchParams(location.search).get('bereich');if(q&&da.includes(q)) b0=q; else{const s=localStorage.getItem('md-bereich');if(s&&da.includes(s)) b0=s;}}catch(e){}
+  bereich=b0;
+  $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b) setBereich(b.dataset.b,true);});
+  renderBereich();
   renderChips();render();
 }
 init();
