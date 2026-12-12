@@ -620,7 +620,7 @@ function check(idx) {
   render();
 }
 function checkWord() {
-  const v = document.getElementById('wordin').value.toUpperCase().replace(/[^A-ZÄÖÜ]/g, '');
+  const v = document.getElementById('wordin').value.toUpperCase().replace(/Ä/g, 'AE').replace(/Ö/g, 'OE').replace(/Ü/g, 'UE').replace(/ß/g, 'SS').replace(/[^A-Z]/g, '');
   const fb = document.getElementById('wordfb');
   if (!v) { fb.hidden = false; fb.textContent = 'Schreibe zuerst dein Lösungswort ins Feld.'; return; }
   if (v === CFG.word) { solved.word = true; save(); fb.hidden = true; render(); return; }
