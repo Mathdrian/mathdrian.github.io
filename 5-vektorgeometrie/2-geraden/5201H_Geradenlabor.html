@@ -142,6 +142,11 @@ input.num{text-align:center;font-family:var(--font-mono)}
 .why{color:var(--muted);font-size:14px}
 .tip{border-left:3px solid var(--accent);padding:4px 10px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-radius:0 8px 8px 0;font-size:14px}
 .warnbox{border-left:3px solid var(--warn);padding:6px 10px;background:color-mix(in srgb,var(--warn) 9%,var(--surface));border-radius:0 8px 8px 0;font-size:14px}
+.tsl{flex:1 1 100%;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:10px 0;background:var(--surface)}
+.tsl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:22px;min-height:34px}
+.tsl input[type=range]{width:100%;margin:8px 0 6px;accent-color:var(--punkt);height:28px}
+.tsl-pre{display:flex;flex-wrap:wrap;gap:6px}
+.hint{margin:8px 0;padding:8px 12px;border-left:4px solid var(--punkt);background:var(--surface2);border-radius:0 8px 8px 0;font-size:14px;line-height:1.45}
 table.tv{border-collapse:collapse;font-size:14px}
 table.tv th,table.tv td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:center}
 table.tv th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
@@ -1426,6 +1431,7 @@ const VSTEPS=[
  {t:'Stützvektor: Ortsvektor eines Punktes der Geraden',ref:'Blatt Abschnitt 1 und 2'},
  {t:'Richtungsvektor: Verbindungsvektor',ref:'Blatt Abschnitt 1 und 2'},
  {t:'Geradengleichung zusammensetzen',ref:'Blatt Abschnitt 2: Rezept «Gerade durch zwei Punkte»'},
+ {t:'Der Parameter t: Der Punkt wandert',ref:'Blatt Abschnitt 2'},
  {t:'Probe: Liegt ein Punkt auf der Geraden?',ref:'Blatt Abschnitt 2: Rezept «Punktprobe»'}
 ];
 function vektorStep(i){
@@ -1480,11 +1486,36 @@ function vektorStep(i){
     html='<p>Jeder Punkt der Geraden entsteht so: Man startet im Stützpunkt (<b class="c-s">blau</b>) und läuft <b>t-mal</b> den Richtungsvektor (<b class="c-r">rot</b>) weiter.</p>'+
       '<div class="eq big"><span class="row">g: &nbsp;r = '+sp('c-s','OS')+' + t · '+sp('c-r','u')+' &nbsp;=&nbsp; '+vS+' + t · '+vU+'</span></div>'+
       '<div class="eq"><span class="row">Für <b>t = '+hQ(G.t)+'</b>: &nbsp;r = '+vS+' + '+hP(G.t)+' · '+vU+' = '+hVec(G.P,'c-p')+' &nbsp;→ Punkt '+sp('c-p','P')+'</span></div>'+
-      '<p class="why">Bewegen Sie in der Karte «Selbst wählen» den Regler für <b>t</b>: Der grüne Punkt P wandert über die Gerade. Bei t = 0 liegt er im Stützpunkt, bei t &gt; 0 in Richtung von u, bei t &lt; 0 in der Gegenrichtung.</p>'+
+      '<p class="why">Im nächsten Schritt bewegen Sie <b>t</b> mit einem Regler und sehen, wie der grüne Punkt P über die Gerade wandert.</p>'+
       '<table class="tv"><tr><th>t</th><th>Punkt der Geraden</th></tr>'+rows+'</table>'+
       '<p class="tip">Dieselbe Gerade hat <b>viele</b> Gleichungen (anderer Stützpunkt, anderer Richtungsvektor). Probieren Sie in der Karte «Selbst wählen» andere Wahlen aus: Die Gerade bleibt gleich.&nbsp; <button class="btn small" id="btnOther">Andere Darstellung zeigen</button></p>';
   }
+
   if(i===4){
+    const T3n=3;
+    for(let k=-T3n;k<=T3n;k++){
+      const pk=vadd(G.Sp,vscale(qI(k),G.u));
+      if(k===0) continue;
+      sc.pts.push({p:vN(pk),label:String(k),color:'muted',r:3.4,dx:6,dy:(d===2?16:-8)});
+    }
+    sc.focus.push(vN(vadd(G.Sp,vscale(qI(-T3n),G.u))),vN(vadd(G.Sp,vscale(qI(T3n),G.u))));
+    if(!q0(G.t)){
+      sc.vecs.push({a:vN(G.Sp),b:vN(G.P),color:'r',w:5,label:'t·u',off:-16});
+    }
+    sc.vecs.push({a:dim0(d),b:vN(G.P),color:'muted',label:'OP',w:2.2,dash:[2,5],off:12});
+    sc.pts.push({p:vN(G.P),label:'P',color:'p',r:8,dx:10,dy:-10});
+    sc.focus.push(vN(G.P));
+    const presets=[['−1',qI(-1)],['0',qI(0)],['½',Q(1,2)],['1',qI(1)],['2',qI(2)]].map(a=>'<button class="btn small" data-tset="'+a[1].n+'/'+a[1].d+'">t = '+a[0]+'</button>').join('');
+    const bar='<div class="tsl"><div class="tsl-top"><b class="c-p mono" id="tVal"></b><span class="tsl-act"><button class="btn small" id="btnTAnim">▶ Animieren</button></span></div>'+
+      '<input type="range" id="rngT2" min="-3" max="3" step="0.25" aria-label="Parameter t" value="'+qv(S.t)+'">'+
+      '<div class="tsl-pre">'+presets+'</div></div>';
+    html='<p>Der Parameter <b class="c-p">t</b> ist eine <b>beliebige Zahl</b>. Jede Zahl liefert genau einen Punkt <b class="c-p">P</b> der Geraden. Ziehen Sie den Regler unter der Zeichnung:</p>'+
+      '<div class="eq" id="liveT"></div>'+
+      '<p class="hint" id="hintT"></p>'+
+      '<p class="tip"><b>Vorhersage vor dem Ziehen:</b> Wo liegt '+kx('P')+' für '+kx('t=2')+'? Und für '+kx('t=-1')+'? Stellen Sie die Zahl am Regler ein und prüfen Sie Ihre Vermutung.</p>';
+    return {sc,html,live:true,bar};
+  }
+  if(i===5){
     const Pt=S.P.slice(0,d);
     const on=pointOn(Pt,G.Sp,G.u);
     sc.pts.push({p:vN(Pt),label:'P',color:on.ok?'p':'bad',r:7,hollow:!on.ok,dx:10,dy:-10});
@@ -1496,6 +1527,55 @@ function vektorStep(i){
       '<p class="why">Ändern Sie in der Karte «Selbst wählen» die Koordinaten von P. Tipp: Aus der ersten Gleichung, in der u nicht null ist, berechnet man t und setzt es in die übrigen ein.</p>';
   }
   return {sc,html};
+}
+/* ---------- Live-Teil des Schritts «Parameter t» ---------- */
+function liveEq(G){
+  const tp=tCl('c-p',tPar(G.t)),tu=vscale(G.t,G.u);
+  return rowT(tCl('c-p','\\vv{OP}')+'='+tCl('c-s','\\vv{OS}')+'+'+tCl('c-p','t')+'\\cdot'+tCl('c-r','\\vv{u}'))+
+    rowT(tCl('c-p','\\vv{OP}')+'='+tCl('c-s',tVec(G.Sp))+'+'+tp+'\\cdot'+tCl('c-r',tVec(G.u)))+
+    rowT('\\phantom{\\vv{OP}}='+tCl('c-s',tVec(G.Sp))+'+'+tVec(tu)+'='+tCl('c-p',tVec(G.P)));
+}
+function liveHint(G){
+  const t=qv(G.t),eqQ=(a,b)=>a.length===b.length&&a.every((x,k)=>qeq(x,b[k]));
+  const nm=eqQ(G.P,G.A)?'A':eqQ(G.P,G.B)?'B':'';
+  let s;
+  if(t===0) s='Bei <b>t = 0</b> macht man gar keinen Schritt: P liegt im Stützpunkt <b class="c-s">S</b>.';
+  else if(t>0&&t<1) s='Bei <b>0 &lt; t &lt; 1</b> läuft man nur ein Stück von <b class="c-s">S</b> in Richtung von <b class="c-r">u</b>: P liegt zwischen S und der Spitze von u.';
+  else if(t===1) s='Bei <b>t = 1</b> läuft man genau einmal den Richtungsvektor: P liegt an der Spitze von <b class="c-r">u</b>.';
+  else if(t>1) s='Bei <b>t &gt; 1</b> läuft man mehr als einmal den Richtungsvektor: P liegt hinter der Spitze von <b class="c-r">u</b>.';
+  else s='Bei <b>t &lt; 0</b> läuft man <b>rückwärts</b>, entgegen der Richtung von <b class="c-r">u</b>: P liegt auf der anderen Seite von <b class="c-s">S</b>.';
+  if(nm) s+=' <b class="c-p">P ist hier der Punkt '+nm+'.</b>';
+  return s;
+}
+function liveFill(){
+  const G=geo();
+  const L=$('#liveT');if(!L) return;
+  L.innerHTML=liveEq(G);
+  $('#hintT').innerHTML=liveHint(G);
+  $('#tVal').innerHTML=kx('t='+tQ_(S.t)+(S.t.d!==1?'\\;=\\;'+String(Math.round(qv(S.t)*100)/100).replace('.','{,}'):''));
+  const r=$('#rngT2');if(r&&document.activeElement!==r) r.value=qv(S.t);
+  const r1=$('#rngT');if(r1) r1.value=qv(S.t);const v1=$('#valT');if(v1) v1.textContent=' t = '+tQ(S.t);
+}
+let tAnim=null;
+function tAnimStop(){if(tAnim){clearInterval(tAnim);tAnim=null;}const b=$('#btnTAnim');if(b) b.textContent='▶ Animieren';}
+function setT(q,keepAnim){
+  if(!keepAnim) tAnimStop();
+  const v=qv(q);if(v<-3) q=qI(-3);else if(v>3) q=qI(3);
+  S.t=q;
+  const c=theorieContent();lastT=c;redrawT();
+  $('#legT').innerHTML=legendHtml(c.sc,S.tab);
+  liveFill();
+}
+function tAnimToggle(){
+  if(tAnim){tAnimStop();return;}
+  let dir=1;if(qv(S.t)>=3) dir=-1;
+  $('#btnTAnim').textContent='❚❚ Anhalten';
+  tAnim=setInterval(()=>{
+    if(S.tab!=='vektor'||S.tstep!==4||!$('#rngT2')){tAnimStop();return;}
+    let v=Math.round(qv(S.t)*4)+dir;
+    if(v>=12){v=12;dir=-1;} if(v<=-12){v=-12;dir=1;}
+    setT(Q(v,4),true);
+  },130);
 }
 /* Punktprobe für P bei g: S + t·u */
 function pointOn(P,Sp,u){
@@ -2338,7 +2418,7 @@ function renderCardOpts(){
     '<label><input type="radio" name="ri" value="kurz"> AB gekürzt</label>'+
     '<label><input type="radio" name="ri" value="frei"> k · AB mit k =</label>'+
     '<label style="padding-left:30px"><input type="text" id="inK" class="num" data-math="frac,minus" style="width:90px" inputmode="decimal" autocomplete="off" aria-label="Faktor k"></label></div></div>'+
-  '<div id="blkT"><label class="l">Parameter t: Punkt '+sp('c-p','P')+' auf der Geraden</label><div class="radios"><label><input type="range" id="rngT" min="-4" max="4" step="0.5" aria-label="Parameter t"><b id="valT" class="mono"></b></label></div></div>'+
+  '<div id="blkT"><label class="l">Parameter t: Punkt '+sp('c-p','P')+' auf der Geraden</label><div class="radios"><label><input type="range" id="rngT" min="-3" max="3" step="0.25" aria-label="Parameter t"><b id="valT" class="mono"></b></label></div></div>'+
   '<div id="blkP"><label class="l">Punkt '+sp('c-p','P')+' für die Punktprobe</label><div class="pt'+(d===2?' d2':'')+'"><b class="A" style="color:var(--punkt)">P</b>'+NAMES.slice(0,d).map((n,k)=>'<input type="text" class="num" inputmode="decimal" autocomplete="off" data-p="P" data-k="'+k+'" aria-label="P, '+n+'-Koordinate" value="'+tQ(S.P[k])+'">').join('')+'</div>'+
     '<div class="opts2" style="margin-top:8px"><button class="btn small" id="pOn">Punkt auf g</button><button class="btn small" id="pOff">Punkt neben g</button></div></div>';
   c.innerHTML=vecify(c.innerHTML);
@@ -2352,7 +2432,7 @@ function syncOpts(){
   $('#rngS').value=qv(S.sfree);$('#valS').textContent=tQ(S.sfree);$('#rngS').disabled=S.stuetz!=='frei';
   if(!typing($('#inK'))) setField($('#inK'),tQ(S.kfac));$('#inK').disabled=S.richt!=='frei';
   $('#rngT').value=qv(S.t);$('#valT').textContent=' t = '+tQ(S.t);
-  $('#blkS').hidden=S.tstep<1;$('#blkU').hidden=S.tstep<2;$('#blkT').hidden=S.tstep<3;$('#blkP').hidden=S.tstep!==4;c.hidden=S.tstep<1;
+  $('#blkS').hidden=S.tstep<1;$('#blkU').hidden=S.tstep<2;$('#blkT').hidden=S.tstep<3;$('#blkP').hidden=S.tstep!==5;c.hidden=S.tstep<1;
 }
 
 /* ---- Spezialfall-Karte ---- */
@@ -2394,9 +2474,10 @@ function renderMain(){
   const c=theorieContent();lastT=c;
   redrawT();
   $('#legT').innerHTML=legendHtml(c.sc,S.tab);
-  $('#barT').innerHTML=S.dim===3?'<button class="btn small" id="btnAuto">'+(S.auto?'❚❚ Drehung anhalten':'▶ Ansicht drehen')+'</button><button class="btn small" id="btnCam">Ansicht zurücksetzen</button><span>Ziehen mit der Maus dreht die Ansicht, Strg + Mausrad zoomt.</span>':
-    '<span>Tipp: '+(S.tab==='lage'?'Die Punkte A bis D':'Die Punkte A und B')+' lassen sich mit der Maus auf Gitterpunkte ziehen. Ziehen im leeren Feld verschiebt den Ausschnitt, Strg + Mausrad zoomt.</span>';
-  renderExplain(c);
+  $('#barT').innerHTML=(c.bar||'')+(S.dim===3?'<button class="btn small" id="btnAuto">'+(S.auto?'❚❚ Drehung anhalten':'▶ Ansicht drehen')+'</button><button class="btn small" id="btnCam">Ansicht zurücksetzen</button><span>Ziehen mit der Maus dreht die Ansicht, Strg + Mausrad zoomt.</span>':
+    '<span>Tipp: '+(S.tab==='lage'?'Die Punkte A bis D':'Die Punkte A und B')+' lassen sich mit der Maus auf Gitterpunkte ziehen. Ziehen im leeren Feld verschiebt den Ausschnitt, Strg + Mausrad zoomt.</span>');
+  tAnimStop();renderExplain(c);
+  if(c.live) liveFill();
   syncOpts();
   const st=$('#spStat');drawSpecial();
 }
@@ -2692,7 +2773,7 @@ function init(){
   oc.addEventListener('input',e=>{
     const t=e.target;
     if(t.id==='rngS'){S.sfree=Q(Math.round(+t.value*2),2);}
-    else if(t.id==='rngT'){S.t=Q(Math.round(+t.value*2),2);}
+    else if(t.id==='rngT'){S.t=Q(Math.round(+t.value*4),4);}
     else if(t.id==='inK'){const q=parseQ(t.value);if(!q||q.n===0) return;S.kfac=q;}
     else if(t.dataset.p==='P'){const q=parseQ(t.value);if(!q) return;S.P[+t.dataset.k]=q;}
     else return;
@@ -2712,7 +2793,10 @@ function init(){
   $('#barT').addEventListener('click',e=>{
     if(e.target.closest('#btnAuto')){S.auto=!S.auto;if(S.auto) rafId=requestAnimationFrame(tick);renderMain();}
     if(e.target.closest('#btnCam')){S.cam={az:0.55,el:0.4};S.auto=false;renderMain();}
+    if(e.target.closest('#btnTAnim')) tAnimToggle();
+    const ts=e.target.closest('[data-tset]');if(ts){const q=ts.dataset.tset.split('/');setT(Q(+q[0],+q[1]));}
   });
+  $('#barT').addEventListener('input',e=>{if(e.target.id==='rngT2') setT(Q(Math.round(+e.target.value*4),4));});
   bindCanvas($('#cvT'),'T',()=>S.dim,(camOnly)=>{if(camOnly) redrawT(); else renderMain();});
   bindCanvas($('#cvQ'),'Q',()=>S.dim,()=>drawQ());
   // Aufgaben

@@ -325,6 +325,18 @@ table.vn-table th:first-child,table.vn-table td:first-child{font-weight:600;whit
   .vn-table tr>th:first-child{white-space:normal;font-size:14px;color:var(--ink)}
   .vn-table td::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 }
+
+.sbar{display:grid;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface)}
+.sbar[hidden]{display:none}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.srow>label{font-family:var(--font-math);font-style:italic;font-size:19px;min-width:22px;color:var(--richt)}
+.srow input[type=range]{flex:1 1 180px;min-width:150px;height:32px;margin:0;accent-color:var(--richt)}
+.srow output{font-family:var(--font-math);min-width:54px;text-align:center;font-size:17px;font-weight:600}
+.srow .qb{display:flex;flex-wrap:wrap;gap:6px}
+.srow .qb .btn{min-width:38px;padding:4px 9px}
+#tgtMsg{font-size:14px;color:var(--muted)}
+#tgtMsg.hit{color:var(--ok);font-weight:600}
+.live{margin:6px 0 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--punkt) 11%,transparent);border-left:4px solid var(--punkt)}
 </style>
 </head>
 <body>
@@ -370,6 +382,7 @@ table.vn-table th:first-child,table.vn-table td:first-child{font-weight:600;whit
           <div class="panel">
             <div class="zoombar" id="zbT" data-k="T" role="group" aria-label="Ausschnitt des Koordinatensystems"></div>
             <canvas id="cvT" aria-label="Zeichnung der Ebene im Raum"></canvas>
+            <div class="sbar" id="barS" hidden></div>
             <div class="legend" id="legT"></div>
             <div class="canvasbar" id="barT"></div>
           </div>
@@ -424,6 +437,7 @@ table.vn-table th:first-child,table.vn-table td:first-child{font-weight:600;whit
         <li><b>Zum Theorieblatt:</b> Der Modus «Theorie» hat fünf Reiter: Parameterform (Stützvektor und zwei Richtungsvektoren, Punktprobe), Koordinatenform (Normalenvektor, Spurpunkte, Punktprobe), Umrechnen in beide Richtungen, Vor- und Nachteile im direkten Vergleich und die Hesse-Form mit Abstand und Seite der Ebene.</li>
         <li><b>Hesse-Form:</b> Der Zähler liefert den <b>vorzeichenbehafteten</b> Abstand. Das Vorzeichen bezieht sich auf den Normalenvektor, der aus der Gleichung abgelesen wird: Positiv heisst, der Punkt liegt auf der Seite, in die dieser Vektor zeigt. Wird die Gleichung mit −1 multipliziert, kehrt sich die Seite um.</li>
         <li><b>Farben:</b> Blau = Stützvektor, Rot = Richtungsvektoren, Grün = Punkt P, Violett = Punkte A, B, C und Q, Türkis = Ebene, Orange = Normalenvektor und Spurpunkte.</li>
+        <li><b>Regler im Reiter «Parameterform»:</b> In den Schritten «Eine Richtung» und «Zwei Richtungen» streckt der Regler s (und t) die Richtungsvektoren, und der Punkt X wandert dabei auf der Geraden bzw. in der Ebene. Die Knöpfe setzen typische Werte (0, ½, 1, −1, 2). «Zielpunkt zeigen» blendet einen orangen Zielpunkt ein, den die Klasse mit den Reglern treffen soll. Das eignet sich gut als Einstieg beim ersten Kontakt mit der Parameterform.</li>
         <li><b>Ausschnitt:</b> Über dem Koordinatensystem kann man hinein- und herauszoomen, den Ausschnitt verschieben und mit «Standard» zurücksetzen. Strg (am Mac auch ⌘) + Mausrad zoomt; das Zoomen ändert den Bereich der Achsen, wie in GeoGebra. Ziehen mit der Maus dreht die Ansicht.</li>
         <li><b>Aufgabennummer:</b> Jede Aufgabe hat eine Nummer. Wer dieselbe Nummer, Stufe und denselben Typ einstellt, bekommt dieselbe Aufgabe. So lässt sich im Plenum über eine Aufgabe sprechen.</li>
         <li><b>Mehrere richtige Antworten:</b> Eine Ebene hat unendlich viele Gleichungen. Die Prüfung akzeptiert jeden gültigen Stützpunkt und alle passenden Richtungsvektoren, jedes Vielfache einer Koordinatenform und Brüche oder Dezimalzahlen.</li>
@@ -1063,7 +1077,7 @@ const S={
   step:1,mode:'theorie',tab:'pf',tstep:0,
   A:P3([3,0,0]),B:P3([0,3,0]),C:P3([0,0,3]),P:P3([1,1,1]),Q:P3([3,2,-3]),
   K:[2,1,-2,-6].map(qI),
-  s:Q(1,2),t:Q(1,2),
+  s:Q(1,2),t:Q(1,2),tgt:null,
   cam:{az:0.55,el:0.4},auto:false,z3:{},
   lvl:1,type:'zufall',seed:1,showSketch:true,
   score:{solved:0,tried:0}
@@ -1197,7 +1211,8 @@ const LEGDEF={
   ABC:['ab','dot','Punkte A, B, C'],P:['p','dot','Punkt P'],Q:['ab','dot','Punkt Q'],
   n:['n','line','Normalenvektor n'],n0:['n','line','Einheitsnormalenvektor n₀'],
   F:['ink','dot','Lotfusspunkt F'],Sp:['n','dot','Spurpunkte'],X:['p','dot','Punkt X der Ebene'],
-  dist:['ink','dash','Abstand'],S0:['s','dot','Stützpunkt']};
+  dist:['ink','dash','Abstand'],S0:['s','dot','Stützpunkt'],
+  g:['r','dash','Gerade g'],AB:['ab','dot','Punkte A, B'],net:['r','dash','Parameternetz (s, t ganzzahlig)'],Z:['n','dot','Zielpunkt']};
 function legendHtml(sc){
   return (sc.leg||[]).map(k=>{
     const d=LEGDEF[k];if(!d) return '';
@@ -1395,6 +1410,7 @@ function draw3D(cv,sc){
     g.beginPath();pp.forEach((a,i)=>{if(i)g.lineTo(a[0],a[1]);else g.moveTo(a[0],a[1]);});g.closePath();
     g.globalAlpha=.16;g.fillStyle=col;g.fill();
     g.globalAlpha=.9;g.lineWidth=1.8;g.strokeStyle=col;g.lineJoin='round';g.stroke();
+    if(o.pl.net!==false){
     const n=o.pl.n,big=n.map(Math.abs).indexOf(Math.max(...n.map(Math.abs)));
     g.globalAlpha=.4;g.lineWidth=1;g.beginPath();
     [0,1,2].filter(k=>k!==big).forEach(k=>{
@@ -1409,7 +1425,8 @@ function draw3D(cv,sc){
         if(hit.length===2){const a=P(hit[0]),b=P(hit[1]);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);}
       }
     });
-    g.stroke();g.restore();
+    g.stroke();}
+    g.restore();
   });
   sc.lines.forEach(l=>{
     const r=clip3(l.p,l.u);if(!r) return;
@@ -1456,13 +1473,21 @@ function pfBase(G){
   return sc;
 }
 const sFmt=q=>tQ(q);
+/* Reglerwerte: ganze Zahlen exakt, sonst als Dezimalzahl (lesbarer beim Schieben) */
+const decQ=q=>Number.isInteger(qv(q))?null:fmtNum(qv(q),2);
+const sNum=q=>{const d=decQ(q);return d===null?tPar(q):(qv(q)<0?'('+d+')':d);};
+const vNum=v=>tVec(v.map(x=>{const d=decQ(x);return d===null?texQ(x,true):d;}));
+const decTex=q=>{const d=decQ(q);return d===null?texQ(q,true):d;};
+const sTxt=q=>{const d=decQ(q);return d===null?tQ(q):d.replace('{,}',',');};
+const tgtPoint=(A,u,v)=>vadd(vadd(A,vscale(S.tgt.s,u)),vscale(S.tgt.t,v));
 
 /* ---------- Parameterform ---------- */
 const PSTEPS=[
  {t:'Drei Punkte legen eine Ebene fest',ref:'Blatt Abschnitt 2'},
  {t:'Stützvektor: Ortsvektor eines Punktes',ref:'Blatt Abschnitt 2'},
  {t:'Richtungsvektoren: Verbindungsvektoren',ref:'Blatt Abschnitt 1 und 2'},
- {t:'Parametergleichung zusammensetzen',ref:'Blatt Abschnitt 2: Rezept «Parameterform aus drei Punkten»'},
+ {t:'Eine Richtung: die Gerade',ref:'Blatt Abschnitt 2 (Vorbereitung)'},
+ {t:'Zwei Richtungen: die Parametergleichung der Ebene',ref:'Blatt Abschnitt 2: Rezept «Parameterform aus drei Punkten»'},
  {t:'Punktprobe in der Parameterform',ref:'Blatt Abschnitt 2'}];
 function pfStep(i){
   const G=planeOf(S.A,S.B,S.C),sc=pfBase(G),A=S.A,B=S.B,C=S.C;
@@ -1487,16 +1512,52 @@ function pfStep(i){
              rowT(TX`${cR('\\vv{AC}')}=\vv{OC}-\vv{OA}=${tVec(C)}-${tVec(A)}=${cR(tVec(v))}`)])+
       '<p class="why"><b>Wichtig:</b> Die beiden Vektoren dürfen <b>nicht parallel</b> sein, sonst liegen A, B und C auf einer Geraden. Hier ist das erfüllt: Kein Vektor ist ein Vielfaches des anderen.</p>'};
   }
-  const sU=vscale(S.s,u),tV=vscale(S.t,v),X=vadd(vadd(A,sU),tV);
   if(i===3){
-    sc.vecs.push(vecS(O3,A,'s','OA',{w:2.2}),vecS(A,vadd(A,sU),'r',null,{w:2.6}),vecS(vadd(A,sU),X,'r',null,{w:2.6}));
-    sc.segs.push(segS(A,vadd(A,tV),'r'),segS(vadd(A,tV),X,'r'));
-    sc.pts.push(ptS(X,'X','p'));sc.leg=['E','ABC','stz','ri','X'];
-    return {sc,html:'<p>Stützvektor und Richtungsvektoren ergeben die <b>Parametergleichung</b> der Ebene. Die Zahlen <b>s</b> und <b>t</b> sind die <b>Parameter</b>:</p>'+
+    /* Eine Richtung: Regler s streckt den Richtungsvektor AB, der Punkt X wandert auf der Geraden g */
+    const s=S.s,sU=vscale(s,u),X=vadd(A,sU);
+    sc.planes.length=0;sc.pts.length=0;sc.focus.length=0;
+    sc.pts.push(ptS(A,'A'),ptS(B,'B'));
+    sc.focus.push(vN(A),vN(B),vN(vadd(A,vscale(qI(-1),u))),vN(vadd(A,vscale(qI(2),u))));
+    sc.lines.push({p:vN(A),u:vN(u),color:'r',w:1.6,dash:[8,6],label:'g'});
+    sc.vecs.push(vecS(O3,A,'s','OA',{w:2,dash:[4,4]}));
+    sc.segs.push(segS(A,B,'r',{dash:[2,5],w:1.2}));
+    if(!q0(s)) sc.vecs.push(vecS(A,X,'r',null,{w:3}));
+    sc.pts.push(ptS(X,'X','p'));
+    sc.leg=['g','AB','stz','X'];
+    if(S.tgt){sc.pts.push(ptS(tgtPoint(A,u,v),'Ziel','n'));sc.leg.push('Z');}
+    const pos=q0(s)?'<b>s = 0:</b> X liegt im Stützpunkt A. Der Vektor hat die Länge 0.':
+      qeq(s,qI(1))?'<b>s = 1:</b> X ist der Punkt B. Der Richtungsvektor reicht genau von A bis B.':
+      (s.n>0&&qv(s)<1)?'<b>0 &lt; s &lt; 1:</b> X liegt zwischen A und B. Der Vektor ist ein Bruchteil von '+kx('\\vv{AB}')+'.':
+      qv(s)>1?'<b>s &gt; 1:</b> X liegt hinter B. Der Vektor ist länger als '+kx('\\vv{AB}')+'.':
+      '<b>s &lt; 0:</b> X liegt auf der anderen Seite von A. Bei negativem s zeigt der Vektor in die Gegenrichtung.';
+    return {sc,html:'<p>Wir beginnen mit <b>einer</b> Richtung. Der Richtungsvektor '+kx(TX`${cR('\\vv{AB}')}=${cR(tVec(u))}`)+' zeigt von A nach B. Der <b>Regler s</b> unter der Zeichnung streckt oder staucht diesen Vektor. Die Spitze des gestreckten Vektors ist der Punkt X, vom Stützpunkt A aus gemessen:</p>'+
+      eqBox([rowT(TX`g:\;\vv{r}=${cS('\\vv{OA}')}+s\cdot${cR('\\vv{AB}')}`),
+             rowT(TX`\vv{OX}=${tVec(A)}+${sNum(s)}\cdot${tVec(u)}=${cP(vNum(X))}`)])+
+      '<div class="live">'+pos+'</div>'+
+      '<p class="why"><b>Beobachten Sie:</b> Der Regler ändert nur <b>Länge und Richtung</b> des Vektors. Die Gerade g bleibt immer dieselbe. Jede Zahl s liefert <b>genau einen</b> Punkt auf g, und jeder Punkt von g gehört zu genau einem s.</p>'+
+      tip('<b>Auftrag:</b> Stellen Sie s auf 0, 1, ½ und −1 und beschreiben Sie, wo X liegt. Mit «Zielpunkt zeigen» suchen Sie das passende s selbst.')};
+  }
+  const sU=vscale(S.s,u),tV=vscale(S.t,v),X=vadd(vadd(A,sU),tV);
+  if(i===4){
+    /* zwei Richtungen: zwei Regler, Parameternetz */
+    sc.focus.push(vN(vadd(vadd(A,vscale(qI(-1),u)),vscale(qI(-1),v))),vN(vadd(vadd(A,vscale(qI(2),u)),vscale(qI(2),v))),vN(vadd(vadd(A,vscale(qI(2),u)),vscale(qI(-1),v))),vN(vadd(vadd(A,vscale(qI(-1),u)),vscale(qI(2),v))));
+    if(sc.planes[0]) sc.planes[0].net=false;
+    for(let k=-2;k<=3;k++){
+      const th=k===0;
+      sc.lines.push({p:vN(vadd(A,vscale(qI(k),v))),u:vN(u),color:'r',w:th?1.8:1,dash:th?null:[3,5]});
+      sc.lines.push({p:vN(vadd(A,vscale(qI(k),u))),u:vN(v),color:'r',w:th?1.8:1,dash:th?null:[3,5]});
+    }
+    sc.leg=['E','ABC','stz','ri','X','net'];
+    if(S.tgt){sc.pts.push(ptS(tgtPoint(A,u,v),'Ziel','n'));sc.leg.push('Z');}
+    sc.vecs.push(vecS(O3,A,'s','OA',{w:2.2}));
+    if(!q0(S.s)) sc.vecs.push(vecS(A,vadd(A,sU),'r',null,{w:2.8}));
+    if(!q0(S.t)) sc.vecs.push(vecS(vadd(A,sU),X,'r',null,{w:2.8}));
+    sc.pts.push(ptS(X,'X','p'));
+    return {sc,html:'<p>Jetzt kommt die <b>zweite Richtung</b> dazu: Vom Punkt auf der Geraden aus gehen Sie noch '+kx(TX`t\cdot${cR('\\vv{AC}')}`)+' weiter. Mit <b>zwei Reglern</b> (s und t) erreichen Sie jeden Punkt der Ebene. Stützvektor und Richtungsvektoren ergeben die <b>Parametergleichung</b>, die Zahlen <b>s</b> und <b>t</b> sind die <b>Parameter</b>:</p>'+
       eqBox([rowT(TX`E:\;\vv{r}=${cS('\\vv{OA}')}+s\cdot${cR('\\vv{AB}')}+t\cdot${cR('\\vv{AC}')}`),
              rowT(TX`E:\;\vv{r}=${cS(tVec(A))}+s\cdot${cR(tVec(u))}+t\cdot${cR(tVec(v))}`)])+
-      '<p class="why">Für jedes Paar (s | t) ergibt sich ein Punkt der Ebene. Mit den Reglern in der Karte «Parameter» sehen Sie, wie man von A aus s·AB und dann t·AC läuft. Für s = '+tQ(S.s)+' und t = '+tQ(S.t)+' erhalten Sie:</p>'+
-      eqBox([rowT(TX`\vv{OX}=${tVec(A)}+${tPar(S.s)}\cdot${tVec(u)}+${tPar(S.t)}\cdot${tVec(v)}=${cP(tVec(X))}`)])+
+      '<p class="why">Für jedes Paar (s | t) ergibt sich ein Punkt der Ebene. Die roten Linien bilden das <b>Parameternetz</b>: Sie gehören zu ganzzahligen Werten von s und t. Mit den Reglern unter der Zeichnung laufen Sie von A aus erst s·AB und dann t·AC. Für '+kx('s='+decTex(S.s))+' und '+kx('t='+decTex(S.t))+' erhalten Sie:</p>'+
+      eqBox([rowT(TX`\vv{OX}=${tVec(A)}+${sNum(S.s)}\cdot${tVec(u)}+${sNum(S.t)}\cdot${tVec(v)}=${cP(vNum(X))}`)])+
       tip('Jeden Punkt der Ebene erreichen Sie mit passenden Zahlen s und t. Jede Wahl von s und t liefert einen Punkt der Ebene.')};
   }
   /* i===4: Punktprobe */
@@ -2336,16 +2397,41 @@ const pickR=a=>a[Math.floor(Math.random()*a.length)];
 /* ---- Karte «Parameter / Punkt» ---- */
 function renderCardOpts(){
   const c=$('#cardOpts');
-  c.innerHTML='<div id="blkST"><h3>Parameter s und t</h3><div class="radios"><label><span>s =</span><input type="range" id="rngS" min="-2" max="2" step="0.5" aria-label="Parameter s"><b id="valS" class="mono"></b></label>'+
-    '<label><span>t =</span><input type="range" id="rngT" min="-2" max="2" step="0.5" aria-label="Parameter t"><b id="valT" class="mono"></b></label></div></div>'+
-    '<div id="blkP"><h3>Punkt P für die Punktprobe</h3>'+ptRowHtml('P')+'<div class="opts2" style="margin-top:8px"><button class="btn small" id="pOn">Punkt in E</button><button class="btn small" id="pOff">Punkt neben E</button></div></div>';
+  c.innerHTML='<div id="blkP"><h3>Punkt P für die Punktprobe</h3>'+ptRowHtml('P')+'<div class="opts2" style="margin-top:8px"><button class="btn small" id="pOn">Punkt in E</button><button class="btn small" id="pOff">Punkt neben E</button></div></div>';
   enh(c);syncOpts();
 }
 function syncOpts(){
   const c=$('#cardOpts');if(!c.firstChild) return;
-  const stOn=S.tab==='pf'&&S.tstep===3,pOn=(S.tab==='pf'&&S.tstep===4)||(S.tab==='kf'&&S.tstep===4)||(S.tab==='vergl'&&S.tstep===1);
-  $('#blkST').hidden=!stOn;$('#blkP').hidden=!pOn;c.hidden=!(stOn||pOn);
-  $('#rngS').value=qv(S.s);$('#valS').textContent=tQ(S.s);$('#rngT').value=qv(S.t);$('#valT').textContent=tQ(S.t);
+  const pOn=(S.tab==='pf'&&S.tstep===5)||(S.tab==='kf'&&S.tstep===4)||(S.tab==='vergl'&&S.tstep===1);
+  $('#blkP').hidden=!pOn;c.hidden=!pOn;
+}
+
+/* ---- Regler s und t (unter der Zeichnung) ---- */
+const SV=[['-1','−1'],['0','0'],['1/2','½'],['1','1'],['2','2']];
+const slOut=q=>{const v=qv(q);return Number.isInteger(v)?String(v).replace('-','−'):(Math.round(v*100)/100).toString().replace('.',',').replace('-','−');};
+function sbarHtml(two){
+  const row=(id,l)=>'<div class="srow"><label for="rng'+id+'">'+l+'</label><input type="range" id="rng'+id+'" min="-1" max="2" step="0.25" aria-label="Parameter '+l+'"><output id="val'+id+'" for="rng'+id+'"></output><span class="qb">'+SV.map(a=>'<button type="button" class="btn small" data-set="'+id+'" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</span></div>';
+  return row('S','s')+(two?row('T','t'):'')+'<div class="srow"><button type="button" class="btn small" id="btnTgt"></button><span id="tgtMsg" aria-live="polite"></span></div>';
+}
+function tgtHit(){return S.tgt&&qeq(S.s,S.tgt.s)&&(S.tstep===3||qeq(S.t,S.tgt.t));}
+function syncSbar(){
+  const el=$('#barS');if(!el) return;
+  const on=S.mode==='theorie'&&S.tab==='pf'&&(S.tstep===3||S.tstep===4);
+  el.hidden=!on;
+  if(!on){el.dataset.k='';S.tgt=null;return;}
+  if(el.dataset.k!==String(S.tstep)){el.innerHTML=sbarHtml(S.tstep===4);el.dataset.k=String(S.tstep);S.tgt=null;}
+  const rs=$('#rngS');if(+rs.value!==qv(S.s)) rs.value=qv(S.s);$('#valS').textContent=slOut(S.s);
+  const rt=$('#rngT');if(rt){if(+rt.value!==qv(S.t)) rt.value=qv(S.t);$('#valT').textContent=slOut(S.t);}
+  const hit=tgtHit(),two=S.tstep===4;
+  $('#btnTgt').textContent=S.tgt?'Zielpunkt ausblenden':'🎯 Zielpunkt zeigen';
+  const m=$('#tgtMsg');m.className=hit?'hit':'';
+  m.textContent=!S.tgt?'':hit?'✓ Treffer! s = '+slOut(S.tgt.s)+(two?' und t = '+slOut(S.tgt.t):'')+'.':(two?'Stellen Sie s und t so ein, dass X den orangen Zielpunkt trifft.':'Stellen Sie s so ein, dass X den orangen Zielpunkt trifft.');
+}
+const TGV=[qI(-1),Q(-1,2),Q(1,4),Q(1,2),Q(3,4),Q(3,2),qI(2)];
+function newTarget(){
+  const pk=()=>TGV[Math.floor(Math.random()*TGV.length)];
+  let k=0,s,t;do{s=pk();t=S.tstep===4?pk():qI(0);k++;}while(k<50&&qeq(s,S.s)&&(S.tstep===3||qeq(t,S.t)));
+  S.tgt={s,t};
 }
 
 /* ---- Spezialfälle (Koordinatenform) ---- */
@@ -2364,6 +2450,7 @@ function renderMain(){
   $('#legT').innerHTML=legendHtml(c.sc);
   $('#barT').innerHTML='<button class="btn small" id="btnAuto">'+(S.auto?'❚❚ Drehung anhalten':'▶ Ansicht drehen')+'</button><button class="btn small" id="btnCam">Ansicht zurücksetzen</button><span>Ziehen mit der Maus dreht die Ansicht, Strg + Mausrad zoomt.</span>';
   renderExplain(c);
+  syncSbar();
   syncOpts();
 }
 function redrawT(){if(lastT) draw3D($('#cvT'),lastT.sc);}
@@ -2566,8 +2653,6 @@ function init(){
   };
   $('#cardPts').addEventListener('input',onIn);$('#cardOpts').addEventListener('input',e=>{
     const t=e.target;
-    if(t.id==='rngS'){S.s=Q(Math.round(+t.value*2),2);renderMain();return;}
-    if(t.id==='rngT'){S.t=Q(Math.round(+t.value*2),2);renderMain();return;}
     onIn(e);
   });
   $('#cardPts').addEventListener('click',e=>{
@@ -2581,6 +2666,16 @@ function init(){
     let P=vadd(vadd(G.A,G.u),G.v);
     if(t.id==='pOff'){const kk=G.n.findIndex(x=>!q0(x));P=P.slice();P[kk]=qa(P[kk],qI(1));}
     S.P=P;updatePtInputs();renderMain();
+  });
+  $('#barS').addEventListener('input',e=>{
+    const t=e.target;
+    if(t.id==='rngS'){S.s=Q(Math.round(+t.value*4),4);renderMain();}
+    else if(t.id==='rngT'){S.t=Q(Math.round(+t.value*4),4);renderMain();}
+  });
+  $('#barS').addEventListener('click',e=>{
+    const b=e.target.closest('[data-set]');
+    if(b){const [n,d]=b.dataset.v.split('/').map(Number),q=Q(n,d||1);if(b.dataset.set==='S') S.s=q;else S.t=q;renderMain();return;}
+    if(e.target.closest('#btnTgt')){if(S.tgt) S.tgt=null;else newTarget();renderMain();}
   });
   $('#special').addEventListener('click',e=>{
     const b=e.target.closest('[data-sp]');if(!b) return;
