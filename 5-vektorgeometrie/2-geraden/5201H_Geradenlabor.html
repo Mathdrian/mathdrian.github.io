@@ -250,9 +250,12 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
 .mi-p.mi-big{opacity:1}
 .mi-bs{margin:0 .16em 0 .12em}
 .mi-fi .mi-bc{display:inline-block;transform:scale(.92,2.15);transform-origin:50% 56%;margin:0 .07em;font-weight:300}
-.mi-btn{flex:none;width:44px;height:44px;align-self:flex-start;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;display:grid;place-items:center;cursor:pointer;padding:0}
+.mi-fbox{position:relative;flex:1;min-width:0;display:flex}
+.mi-fbox>.mi-field{padding-right:25px}
+.mi-btn{position:absolute;top:3px;right:4px;width:19px;height:19px;border:0;background:transparent;color:var(--muted);border-radius:5px;display:grid;place-items:center;cursor:pointer;padding:0;font:600 13px/1 var(--font-math);opacity:.5;transition:opacity .15s}
+.mi-fbox:hover .mi-btn,.mi-btn:focus-visible,.mi-btn[aria-expanded="true"]{opacity:1}
 .mi-btn:hover{color:var(--ink);background:var(--surface2)}
-.mi-btn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mi-btn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
 .mi-pal{position:absolute;z-index:40;right:0;top:calc(100% + 6px);display:grid;grid-template-columns:repeat(5,minmax(42px,1fr));gap:5px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(10,20,50,.22);width:min(300px,calc(100vw - 32px))}
 .mi-pal[hidden]{display:none}
 .mi-tipline{grid-column:1/-1;font:13px/1.35 var(--font-body);color:var(--muted);padding:3px 4px 1px;min-height:4em;border-top:1px solid var(--line);margin-top:2px}
@@ -491,7 +494,7 @@ const TaskCombo = (() => {
 
 /* MATHINPUT:BEGIN v2
    Mathe-Eingabe wie in GeoGebra: Brüche, Exponenten und Wurzeln erscheinen sofort im Formelsatz, dazu ein Symbolfeld (Tastatur-Knopf).
-   Funktioniert ohne Internet. Verwendung: <input type="text" class="mono" data-math="all" (oder fn | num, siehe SETS)>; optional data-before="D = ℝ ∖ {" und data-after="}" für feste Zeichen vor und hinter dem Feld (Symbolleiste steht dann hinter data-after) und nach dem Zeichnen MathInput.enhance(Wurzelelement).
+   Funktioniert ohne Internet. Verwendung: <input type="text" class="mono" data-math="all">; optional data-before="D = ℝ ∖ {" und data-after="}" für feste Zeichen vor und hinter dem Feld (Symbolleiste steht dann hinter data-after) und nach dem Zeichnen MathInput.enhance(Wurzelelement).
    Das ursprüngliche Eingabefeld bleibt unsichtbar bestehen und enthält den Text für den Parser (z. B. (1)/(2)x^(4)); bei jeder Änderung wird ein «input»-Ereignis ausgelöst. */
 const MathInput = (() => {
   'use strict';
@@ -722,7 +725,7 @@ const MathInput = (() => {
     all: ['frac', 'sqrt', 'nroot', 'pow', 'sq', 'epow', 'logb', 'lg', 'ln', 'sin', 'cos', 'tan', 'abs', 'paren', 'x', 'pi', 'plus', 'minus', 'mul', 'eq', 'semi', 'lt', 'gt', 'le', 'ge', 'ne'],
     allk: ['frac', 'sqrt', 'nroot', 'pow', 'sq', 'epow', 'logb', 'lg', 'ln', 'sin', 'cos', 'tan', 'abs', 'paren', 'x', 'pi', 'k', 'plus', 'minus', 'mul', 'eq', 'semi', 'lt', 'gt', 'le', 'ge', 'ne'],
   };
-  const KB = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.6"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8.5 16h7"/></svg>';
+  const KB = 'Ω';   // kleines Omega oben rechts im Feld öffnet die (immer grosse) Symbolleiste
 
   const tipOf = K => K.tip + (K.how ? ' (Eingabe: ' + K.how + ')' : '');
   let openEd = null;
@@ -738,9 +741,9 @@ const MathInput = (() => {
     const ta = ed.ta = el('textarea', 'mi-kb'); ta.rows = 1; ta.setAttribute('autocapitalize', 'off'); ta.setAttribute('autocomplete', 'off'); ta.setAttribute('autocorrect', 'off'); ta.spellcheck = false;
     ta.setAttribute('aria-label', (lab ? lab.textContent.trim() + ' ' : '') + '(Mathe-Eingabe)'); if (input.id) ta.id = input.id + '-mi'; ta.disabled = ed.dis; ta.value = '​';
     field.append(view, ph, ta);
-    const btn = ed.btn = el('button', 'mi-btn'); btn.type = 'button'; btn.innerHTML = KB; btn.title = 'Symbole einblenden'; btn.setAttribute('aria-label', 'Symbole einblenden'); btn.setAttribute('aria-expanded', 'false'); btn.disabled = ed.dis;
+    const btn = ed.btn = el('button', 'mi-btn'); btn.type = 'button'; btn.textContent = KB; btn.title = 'Symbolleiste öffnen'; btn.setAttribute('aria-label', 'Symbole einblenden'); btn.setAttribute('aria-expanded', 'false'); btn.disabled = ed.dis;
     const pal = ed.palEl = el('div', 'mi-pal'); pal.hidden = true; pal.setAttribute('role', 'toolbar'); pal.setAttribute('aria-label', 'Symbole');
-    const spec = input.dataset.math || 'all', ids = (SETS[spec] || spec.split(',')).filter(k => KEYS[k]).concat(['left', 'right', 'back']);
+    const spec = input.dataset.math === 'allk' ? 'allk' : 'all', ids = (SETS[spec] || spec.split(',')).filter(k => KEYS[k]).concat(['left', 'right', 'back']);
     ids.forEach(id => { const K = KEYS[id], b = el('button', 'mi-k' + (K.nav ? ' nav' : '') + (['lg', 'ln', 'log', 'logb', 'sin', 'cos', 'tan'].includes(id) ? ' fn' : '')); b.type = 'button'; b.setAttribute('aria-label', tipOf(K)); const fc = el('span', 'mi-face'); K.f().forEach(x => fc.append(x)); b.append(fc); b.dataset.k = id; pal.append(b); });
     const tl = el('div', 'mi-tipline'); const defTip = 'Direkt tippen: ' + ids.map(id => KEYS[id]).filter(K => K.how && K.dsh).map(K => K.how + ' = ' + K.dsh).join(' · ') + '. Mit Leertaste oder ▶ verlässt du Exponent, Bruch und Wurzel. Fahre über eine Taste für den Tipp.'; tl.textContent = defTip; pal.append(tl);
     const showTip = b => { const K = b && KEYS[b.dataset.k]; tl.textContent = K ? tipOf(K) : defTip; };
@@ -748,7 +751,8 @@ const MathInput = (() => {
     pal.addEventListener('focusin', e => showTip(e.target.closest('.mi-k'))); pal.addEventListener('focusout', () => showTip(null));
     pal.addEventListener('click', e => showTip(e.target.closest('.mi-k')));
     const mk2 = (a, cls) => { if (!input.dataset[a]) return null; const e = el('span', cls); input.dataset[a].split(/([{}\\])/).forEach(q => { if (q === '{' || q === '}') { const b = el('span', 'mi-bc'); b.textContent = q; e.append(b); } else if (q === '\\') { const b = el('span', 'mi-bs'); b.textContent = q; e.append(b); } else if (q) e.append(document.createTextNode(q)); }); return e; };
-    wrap.append(...[mk2('before', 'mi-before'), field, mk2('after', 'mi-after'), btn, pal].filter(Boolean)); input.parentNode.insertBefore(wrap, input);
+    const fbox = ed.fbox = el('div', 'mi-fbox'); fbox.append(field, btn);
+    wrap.append(...[mk2('before', 'mi-before'), fbox, mk2('after', 'mi-after'), pal].filter(Boolean)); input.parentNode.insertBefore(wrap, input);
     input.classList.add('mi-src'); input.tabIndex = -1; input.setAttribute('aria-hidden', 'true'); input.addEventListener('focus', () => { if (!ed.dis) ta.focus(); });
     input._mi = ed;
 
@@ -758,7 +762,7 @@ const MathInput = (() => {
       view.textContent = ''; view.append(rBlock(ed, ed.root)); wrap.classList.toggle('mi-fi', !!view.querySelector('.mi-f')); field.classList.toggle('mi-0', !ed.root.k.length); field.classList.toggle('mi-all', ed.all && !!ed.root.k.length); field.classList.toggle('mi-on', !!ed.focus);
       const c = view.querySelector('.mi-caret'); if (c && ed.show) { const f = field.getBoundingClientRect(), r = c.getBoundingClientRect(); if (r.right > f.right - 8) field.scrollLeft += r.right - f.right + 16; else if (r.left < f.left + 8) field.scrollLeft -= f.left - r.left + 16; }
     };
-    ed.setPal = on => { ed.pal = on; pal.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) { if (openEd && openEd !== ed) openEd.setPal(false); openEd = ed; } else if (openEd === ed) openEd = null; ed.draw(); };
+    ed.setPal = on => { ed.pal = on; pal.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) { if (openEd && openEd !== ed) openEd.setPal(false); openEd = ed; } else if (openEd === ed) openEd = null; if (on) { pal.style.transform = ''; const r = pal.getBoundingClientRect(); let dx = 0; if (r.left < 8) dx = 8 - r.left; else if (r.right > innerWidth - 8) dx = innerWidth - 8 - r.right; if (dx) pal.style.transform = 'translateX(' + dx + 'px)'; } ed.draw(); };
     const act = (fn, ins) => { if (ed.dis) return; if (ins && ed.all) clear(ed); fn(ed); ed.all = false; ed.sync(); };
 
     btn.addEventListener('mousedown', e => e.preventDefault());
@@ -2381,7 +2385,7 @@ function exampleList(){return S.tab==='lage'?EXL[S.dim]:EXV[S.dim];}
 function renderCardPts(){
   const d=S.dim,names=S.tab==='lage'?['A','B','C','D']:['A','B'];
   const rows=names.map(n=>'<div class="pt'+(d===2?' d2':'')+'"><b class="'+n+'">'+n+'</b>'+NAMES.slice(0,d).map((c,k)=>
-    '<input type="text" class="num" data-math="frac,minus" inputmode="decimal" autocomplete="off" spellcheck="false" data-p="'+n+'" data-k="'+k+'" aria-label="'+n+', '+c+'-Koordinate" value="'+tQ(S[n][k])+'">').join('')+'</div>').join('');
+    '<input type="text" class="num" data-math="all" inputmode="decimal" autocomplete="off" spellcheck="false" data-p="'+n+'" data-k="'+k+'" aria-label="'+n+', '+c+'-Koordinate" value="'+tQ(S[n][k])+'">').join('')+'</div>').join('');
   $('#cardPts').innerHTML='<h3>'+(S.tab==='lage'?'Zwei Geraden: Punkte':'Zwei Punkte eingeben')+'</h3>'+rows+
     '<div class="read" id="readAB"></div><label class="l">Aufgabe wählen</label><div id="tcEx"></div><div class="opts2" style="margin-top:8px"><button class="btn small" data-ex="rand">Zufällig</button></div>';
   enh($('#cardPts'));
@@ -2417,7 +2421,7 @@ function renderCardOpts(){
     '<label><input type="radio" name="ri" value="AB"> AB (von A nach B)</label><label><input type="radio" name="ri" value="BA"> BA (von B nach A)</label>'+
     '<label><input type="radio" name="ri" value="kurz"> AB gekürzt</label>'+
     '<label><input type="radio" name="ri" value="frei"> k · AB mit k =</label>'+
-    '<label style="padding-left:30px"><input type="text" id="inK" class="num" data-math="frac,minus" style="width:90px" inputmode="decimal" autocomplete="off" aria-label="Faktor k"></label></div></div>'+
+    '<label style="padding-left:30px"><input type="text" id="inK" class="num" data-math="all" style="width:90px" inputmode="decimal" autocomplete="off" aria-label="Faktor k"></label></div></div>'+
   '<div id="blkT"><label class="l">Parameter t: Punkt '+sp('c-p','P')+' auf der Geraden</label><div class="radios"><label><input type="range" id="rngT" min="-3" max="3" step="0.25" aria-label="Parameter t"><b id="valT" class="mono"></b></label></div></div>'+
   '<div id="blkP"><label class="l">Punkt '+sp('c-p','P')+' für die Punktprobe</label><div class="pt'+(d===2?' d2':'')+'"><b class="A" style="color:var(--punkt)">P</b>'+NAMES.slice(0,d).map((n,k)=>'<input type="text" class="num" inputmode="decimal" autocomplete="off" data-p="P" data-k="'+k+'" aria-label="P, '+n+'-Koordinate" value="'+tQ(S.P[k])+'">').join('')+'</div>'+
     '<div class="opts2" style="margin-top:8px"><button class="btn small" id="pOn">Punkt auf g</button><button class="btn small" id="pOff">Punkt neben g</button></div></div>';
@@ -2517,7 +2521,7 @@ function renderTypeSelect(){
 function fieldHtml(f,rowIdx){
   if(f.type==='radio') return f.opts.map(o=>'<label class="chk"><input type="radio" name="r_'+f.id+'" value="'+o[0]+'"> '+o[1]+'</label>').join('');
   if(f.type==='fixed') return (f.lab?'<span class="fl">'+f.lab+'</span>':'')+'<span class="fx">'+f.val+'</span>';
-  return (f.lab?'<span class="fl">'+f.lab+'</span>':'')+'<input type="text" data-math="frac,minus" data-f="'+f.id+'" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="'+esc((f.lab||'Eingabe')+'')+'">'+(f.suf?'<span class="fl">'+f.suf+'</span>':'');
+  return (f.lab?'<span class="fl">'+f.lab+'</span>':'')+'<input type="text" data-math="all" data-f="'+f.id+'" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="'+esc((f.lab||'Eingabe')+'')+'">'+(f.suf?'<span class="fl">'+f.suf+'</span>':'');
 }
 function rowHtml(r){
   if(r.fmt==='pt') return '<div class="frow"><span class="fl">'+r.label.replace(/ P$/,'')+'</span><span class="sep">(</span>'+r.fields.map(f=>fieldHtml(f)).join('<span class="sep">|</span>')+'<span class="sep">)</span></div>';
