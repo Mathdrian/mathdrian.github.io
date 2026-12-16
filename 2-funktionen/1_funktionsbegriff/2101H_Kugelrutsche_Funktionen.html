@@ -1907,6 +1907,7 @@ function status() {
   const el = $('#status'), n = S.lv.stars.length, got = S.sim ? S.sim.stars.filter(s => s.got).length : 0;
   el.innerHTML = '<b>Sterne: ' + got + ' von ' + n + '</b>' + (S.mode === 'run' ? ' · Kugeln rollen …' : S.mode === 'idle' ? ' · bereit' : '');
 }
+const MAXROWS = 6;   // so viele Funktionen kann man in jedem Level eintippen; das Level nennt nur die Anzahl, mit der es lösbar ist
 function renderTask() {
   const lv = S.lv, tt = { leicht: 'l1', mittel: 'l2', schwer: 'l3' }[lv.t];
   const open = !!S.taskOpen;
@@ -1921,7 +1922,7 @@ function renderTask() {
   h += '</div>';
   $('#task').innerHTML = h;
   let lg = '<span><i class="dot" style="background:var(--marble)"></i>Kugel</span><span><i class="dot" style="background:var(--star)"></i>Stern</span>';
-  lg += lv.max > 1 ? '<span><i style="background:var(--l1)"></i>Ihre Funktionen</span>' : '<span><i style="background:var(--l1)"></i>Ihre Funktion</span>';
+  lg += '<span><i style="background:var(--l1)"></i>Ihre Funktionen</span>';
   if (lv.help) lg += '<span><i class="dash"></i>Hilfskurve ' + kx('h') + '</span>';
   if (lv.obst && lv.obst.length) { const ks = new Set(); lv.obst.forEach(o => o.parts.forEach(p => ks.add(p.k))); ['hart', 'feder', 'polster', 'zone', 'klebt'].filter(k => ks.has(k)).forEach(k => { lg += '<span><i class="ob" style="background:var(--' + OBC[k].slice(2) + ')"></i>' + OBT[k] + '</span>'; }); }
   $('#leg').innerHTML = lg;
@@ -1957,8 +1958,8 @@ function renderRows(focusIdx) {
   root.querySelectorAll('input[data-r]').forEach(inp => setField(inp, S.rows[+inp.dataset.r].fn));
   root.querySelectorAll('input[data-c]').forEach(inp => setField(inp, S.rows[+inp.dataset.c].cond));
   S.rows.forEach((r, i) => renderRead(i));
-  const lv = S.lv, can = S.rows.length < lv.max;
-  $('#add').hidden = !can; $('#addrow').hidden = lv.max < 2;
+  const can = S.rows.length < MAXROWS;
+  $('#add').hidden = !can; $('#addrow').hidden = false;
   $$('#rows .del').forEach(b => { b.disabled = S.rows.length === 1 && !S.rows[0].text; });
   if (focusIdx !== undefined) focusRow(focusIdx);
 }
@@ -2099,13 +2100,13 @@ function insertAtCursor(ed, str) { ed.ta.value = '​' + str; ed.ta.dispatchEven
 function addRow(focus) {
   const lastR = S.rows[S.rows.length - 1];
   if (lastR && !isDone(lastR) && isEmptyRow(lastR)) { if (focus) focusRow(S.rows.length - 1); return true; }   // leere Zeile ist schon da
-  if (S.rows.length >= S.lv.max) return false;
+  if (S.rows.length >= MAXROWS) return false;
   collapseValid();
   S.rows.push(mkRow()); renderRows(focus ? S.rows.length - 1 : undefined); if (S.mode !== 'idle') resetRun(); draw(); return true;
 }
 function deleteRow(i) {
   if (S.rows.length === 1) { S.rows[0].text = ''; S.rows[0].edit = true; } else S.rows.splice(i, 1);
-  if (S.rows.every(isDone) && S.rows.length < S.lv.max) S.rows.push(mkRow());   // es soll immer eine offene Zeile geben
+  if (S.rows.every(isDone) && S.rows.length < MAXROWS) S.rows.push(mkRow());   // es soll immer eine offene Zeile geben
   renderRows(); onChange();
 }
 function editRow(i) {   // bestätigte Zeile zum Bearbeiten öffnen
@@ -2118,7 +2119,7 @@ function confirmRow(i) {
   if (!okRow(S.rows[i])) return;
   S.rows[i].edit = false;
   let open = S.rows.findIndex(r => !isDone(r));
-  if (open < 0 && S.rows.length < S.lv.max) { S.rows.push(mkRow()); open = S.rows.length - 1; }
+  if (open < 0 && S.rows.length < MAXROWS) { S.rows.push(mkRow()); open = S.rows.length - 1; }
   renderRows(open >= 0 ? open : undefined); onChange();
   if (open < 0) start();
 }
@@ -2189,7 +2190,7 @@ function init() {
   $('#solBtn').addEventListener('click', () => { S.sol = !S.sol; if (S.sol) S.solUsed = true; renderTip(); });
   $('#solbox').addEventListener('click', e => {
     if (e.target.id !== 'solUse') return;
-    S.rows = S.lv.sol.map(s => { const r = mkRow(solToMI(s)); r.edit = false; return r; }); if (S.rows.length < S.lv.max) S.rows.push(mkRow()); renderRows(); onChange();
+    S.rows = S.lv.sol.map(s => { const r = mkRow(solToMI(s)); r.edit = false; return r; }); if (S.rows.length < MAXROWS) S.rows.push(mkRow()); renderRows(); onChange();
   });
   $('#result').addEventListener('click', e => {
     if (e.target.id === 'nextLv') setLevel(S.n + 1);

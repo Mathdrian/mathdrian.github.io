@@ -147,6 +147,48 @@ input.num{text-align:center;font-family:var(--font-mono)}
 .tsl input[type=range]{width:100%;margin:8px 0 6px;accent-color:var(--punkt);height:28px}
 .tsl-pre{display:flex;flex-wrap:wrap;gap:6px}
 .hint{margin:8px 0;padding:8px 12px;border-left:4px solid var(--punkt);background:var(--surface2);border-radius:0 8px 8px 0;font-size:14px;line-height:1.45}
+/* Theorie: Zeichnung links, Schritte rechts, Eingabe unter der Zeichnung */
+.tlayout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"g e" "i e";gap:14px 16px;align-items:start}
+.tlayout>.tg{grid-area:g}.tlayout>.tin{grid-area:i;display:grid;gap:12px;min-width:0}
+.tlayout>.te{grid-area:e;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+.tlayout .tg canvas{height:360px}
+#cardOpts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}
+#cardOpts[hidden]{display:none}
+#cardOpts>h3,#cardOpts>#blkT{grid-column:1/-1}
+@media (max-width:620px){#cardOpts{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.tlayout{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "e" "i"}.tlayout>.te{position:static;max-height:none;overflow:visible}}
+@media (max-width:560px){.tlayout .tg canvas{height:320px}}
+/* Punkte: A ( x | y ) mit grossen Klammern */
+.pcols{display:flex;flex-wrap:wrap;gap:10px 38px;margin-top:4px}
+.pcol{display:grid;gap:4px;align-content:start}
+.pcol>.l{margin:0 0 2px}
+.pr{display:flex;align-items:center;gap:5px}
+.pr>b{font-family:var(--font-head);font-size:20px;min-width:1.3ch;text-align:right}
+.pr>b.A,.pr>b.B{color:var(--ab)}.pr>b.C,.pr>b.D{color:var(--qc)}.pr>b.P{color:var(--punkt)}
+.pr .bp{font-family:var(--font-math);font-size:44px;font-weight:300;line-height:1;color:var(--muted);margin:-3px -1px 0;transform:scaleY(1.05)}
+.pr .bs{font-family:var(--font-math);font-size:24px;color:var(--muted);line-height:1}
+.pr .mi-wrap{width:68px;flex:none}
+.pr input.num{width:68px}
+.pcol .opts2{margin-top:6px}
+.pcols.d3{gap:10px 26px}.pcols.d3 .pr .mi-wrap,.pcols.d3 .pr input.num{width:58px}.pcols.d3 .pr{gap:4px}
+/* Start-Seite und Schrittleiste */
+.start{display:grid;gap:12px;padding:4px 2px}
+.start h2{font-size:20px}
+.start .lead{font-size:15.5px;line-height:1.5}
+.start .steps{margin:0;padding-left:22px;list-style:decimal;display:grid;gap:4px;font-size:14.5px}
+.btn.big{font-size:18px;padding:12px 28px;justify-self:start}
+.explain .c-s,.explain .c-r,.explain .c-p,.explain .c-ab,.explain .c-q,.explain .c-n{cursor:pointer}
+.explain b.c-s,.explain b.c-r,.explain b.c-p,.explain b.c-ab,.explain b.c-q,.explain b.c-n{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px}
+.legend span[data-col]{cursor:pointer}
+/* Vollbild (Theorie): nur Koordinatensystem links, Schritte rechts */
+body.fs-open{overflow:hidden}
+.zoombar #btnFs{margin-left:auto}
+.tlayout.fs{position:fixed;inset:0;z-index:50;background:var(--bg);padding:14px;gap:14px;overflow:hidden;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"g e";grid-template-rows:minmax(0,1fr);align-items:stretch}
+.tlayout.fs>.tin{display:none}
+.tlayout.fs>.tg{display:flex;flex-direction:column;min-height:0}
+.tlayout.fs .tg canvas{height:auto;flex:1 1 0;min-height:0}
+.tlayout.fs>.te{align-content:start;position:static;max-height:none;height:100%;overflow:auto;font-size:1.12em;align-self:stretch}
+@media (max-width:760px){.tlayout.fs{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "e";grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}}
 table.tv{border-collapse:collapse;font-size:14px}
 table.tv th,table.tv td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:center}
 table.tv th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
@@ -367,20 +409,18 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
     <!-- THEORIE -->
     <div id="theorie">
       <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="layout">
-        <div class="stage">
-          <div class="panel">
-            <div class="zoombar" id="zbT" data-k="T" role="group" aria-label="Ausschnitt des Koordinatensystems"></div>
-            <canvas id="cvT" aria-label="Zeichnung der Geraden"></canvas>
-            <div class="legend" id="legT"></div>
-            <div class="canvasbar" id="barT"></div>
-          </div>
-          <div class="explain" id="explain" aria-live="polite"></div>
+      <div class="tlayout" id="tlay">
+        <div class="panel tg">
+          <div class="zoombar" id="zbT" data-k="T" role="group" aria-label="Ausschnitt des Koordinatensystems"></div>
+          <canvas id="cvT" aria-label="Zeichnung der Geraden"></canvas>
+          <div class="legend" id="legT"></div>
+          <div class="canvasbar" id="barT"></div>
         </div>
-        <aside class="side">
+        <div class="tin">
           <section class="card" id="cardPts"></section>
           <section class="card" id="cardOpts" hidden></section>
-        </aside>
+        </div>
+        <div class="explain te" id="explain" aria-live="polite"></div>
       </div>
 
       <section class="card special" id="special"></section>
@@ -424,6 +464,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
       <p>Die Seite ist eine einzige HTML-Datei und läuft offline in jedem aktuellen Browser, ohne Anmeldung.</p>
       <ul>
         <li><b>Zum Theorieblatt:</b> Der Modus «Theorie» folgt den Rezepten des Blattes: Ortsvektor und Verbindungsvektor (Abschnitt 1), Parameterform und Punktprobe (Abschnitt 2), Steigung, explizite Form und Grundform (Abschnitt 3), Lage zweier Geraden und Schnittwinkel (Abschnitt 4).</li>
+        <li><b>Ablauf der Theorie:</b> Zeichnung links, Schritte rechts, Eingabe unter der Zeichnung. «Start» zeigt den ersten Schritt, die Punkte blinken. Bei jedem neuen Schritt blinken die neu erklärten Teile. Fährt man mit der Maus über einen farbigen Begriff im Text oder in der Legende (oder tippt darauf), blinkt der zugehörige Teil im Koordinatensystem. Der Punkt P für die Punktprobe steht in der Eingabe rechts neben A und B.</li>
         <li><b>Farben:</b> Blau = Stützvektor, Rot = Richtungsvektor, Grün = Punkt auf der Geraden, Violett = Punkte A und B, Türkis = y-Achsenabschnitt, Orange = Normalenvektor.</li>
         <li><b>Ausschnitt:</b> Über dem Koordinatensystem kann man hinein- und herauszoomen, den Ausschnitt verschieben und mit «Standard» zurücksetzen. Mit der Maus: Strg (am Mac auch ⌘) + Mausrad zoomt, in 2D verschiebt Ziehen im leeren Feld den Ausschnitt. In 3D ändert das Zoomen den Bereich der Achsen, wie in GeoGebra.</li>
         <li><b>Punkte ziehen:</b> In 2D lassen sich A und B mit der Maus (oder dem Finger) auf ganzzahlige Gitterpunkte ziehen. In 3D dreht man die Ansicht durch Ziehen.</li>
@@ -1084,7 +1125,7 @@ function lagen(p,u,q,v){
    ============================================================ */
 const S={
   step:1,dim:2,mode:'theorie',nota:'mq',
-  tab:'vektor',tstep:0,
+  tab:'vektor',tstep:0,started:false,
   A:[qI(-1),qI(1)],B:[qI(3),qI(4)],C:[qI(0),qI(5)],D:[qI(4),qI(2)],
   stuetz:'A',sfree:Q(1,2),richt:'AB',kfac:qI(2),t:Q(1,1),
   P:[qI(7),qI(-2),qI(7)],
@@ -1206,7 +1247,7 @@ function clipLine(p,u,v){
 
 const COLK=['ink','muted','s','r','p','ab','q','n','accent','bad','ok'];
 function resolveScene(sc,C){
-  const f=o=>Object.assign({},o,{color:C[o.color]||o.color});
+  const f=o=>Object.assign({},o,{color:C[o.color]||o.color,ck:o.color});
   return {pts:sc.pts.map(f),lines:sc.lines.map(f),vecs:sc.vecs.map(f),segs:sc.segs.map(f),texts:sc.texts.map(f),focus:sc.focus};
 }
 const T2={};   // Zuordnung für Interaktion pro Canvas
@@ -1286,6 +1327,11 @@ function draw2D(cv,sc,key){
     if(o.label) halo(g,o.label,px+(o.dx===undefined?9:o.dx),py+(o.dy===undefined?-9:o.dy),o.color,C,'700 15px system-ui, sans-serif','left');
   });
   sc.texts.forEach(t=>halo(g,t.text,X(t.at[0])+(t.dx||0),Y(t.at[1])+(t.dy||0),t.color,C,'600 13px system-ui, sans-serif',t.align||'center','middle'));
+  if(key==='T'&&PU.cols){
+    g.save();g.beginPath();g.rect(v.L.ml,v.L.mt,v.pw,v.ph);g.clip();
+    pulseDraw(g,sc,p=>[X(p[0]),Y(p[1])],(a,b)=>[[X(a[0]),Y(a[1])],[X(b[0]),Y(b[1])]],l=>{const r=clipLine(l.p,l.u,v);return r?[[X(l.p[0]+r[0]*l.u[0]),Y(l.p[1]+r[0]*l.u[1])],[X(l.p[0]+r[1]*l.u[0]),Y(l.p[1]+r[1]*l.u[1])]]:null;});
+    g.restore();
+  }
 }
 
 /* ============================================================
@@ -1388,6 +1434,50 @@ function draw3D(cv,sc){
     else{g.fillStyle=o.color;g.fill();g.lineWidth=2.2;g.strokeStyle=C.surface;g.stroke();}
     if(o.label) halo(g,o.label,a[0]+(o.dx===undefined?9:o.dx),a[1]+(o.dy===undefined?-9:o.dy),o.color,C,'700 15px system-ui, sans-serif','left');
   });
+  if(cv.id==='cvT'&&PU.cols){
+    pulseDraw(g,sc,p=>inB(p)?P(p):null,(a,b)=>{const cs=clipSeg(a,b);return cs?[P(cs.a),P(cs.b)]:null;},l=>{const r=clip3(l.p,l.u);return r?[P([0,1,2].map(k=>l.p[k]+r[0]*l.u[k])),P([0,1,2].map(k=>l.p[k]+r[1]*l.u[k]))]:null;});
+  }
+}
+/* ---------- Blinken: hebt Teile der Zeichnung hervor (nach Start, bei neuem Schritt, beim Überfahren farbiger Begriffe) ---------- */
+const PU={cols:null,t0:0,dur:0,raf:0};
+function pulseAmt(){
+  if(!PU.cols) return 0;
+  const t=(performance.now()-PU.t0)/PU.dur;if(t>=1) return 0;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return 0.7*(1-t);
+  return (0.5+0.5*Math.sin(t*Math.PI*2*3-Math.PI/2))*Math.sqrt(1-t);
+}
+function pulseTick(){
+  PU.raf=0;
+  if(!PU.cols||performance.now()-PU.t0>=PU.dur){PU.cols=null;redrawT();return;}
+  redrawT();PU.raf=requestAnimationFrame(pulseTick);
+}
+function pulseGo(cols,dur){
+  if(!cols||!cols.length) return;
+  PU.cols=new Set(cols);PU.t0=performance.now();PU.dur=dur||2200;
+  if(!PU.raf) PU.raf=requestAnimationFrame(pulseTick);
+}
+function pulseDraw(g,sc,tp,ts,tl){
+  const a=pulseAmt();if(!a||!PU.cols) return;
+  g.save();g.lineCap='round';g.setLineDash([]);
+  [].concat(sc.lines,sc.segs,sc.vecs).forEach(o=>{
+    if(!PU.cols.has(o.ck)) return;
+    const q=o.p&&o.u?tl(o):ts(o.a,o.b);if(!q) return;
+    g.strokeStyle=o.color;g.globalAlpha=.16+.34*a;g.lineWidth=(o.w||2.4)+4+7*a;
+    g.beginPath();g.moveTo(q[0][0],q[0][1]);g.lineTo(q[1][0],q[1][1]);g.stroke();
+  });
+  sc.pts.forEach(o=>{
+    if(!PU.cols.has(o.ck)) return;
+    const q=tp(o.p);if(!q) return;
+    const r=(o.r||6);
+    g.beginPath();g.arc(q[0],q[1],r+8+7*a,0,6.2832);g.fillStyle=o.color;g.globalAlpha=.10+.20*a;g.fill();
+    g.beginPath();g.arc(q[0],q[1],r+6+6*a,0,6.2832);g.strokeStyle=o.color;g.globalAlpha=.35+.55*a;g.lineWidth=3;g.stroke();
+  });
+  g.restore();
+}
+function colorsOf(sc){
+  const c=new Set();
+  [].concat(sc.pts,sc.lines,sc.segs,sc.vecs).forEach(o=>{if(o.color&&o.color!=='muted') c.add(o.color);});
+  return c;
 }
 const emptyScene=()=>({pts:[],lines:[],vecs:[],segs:[],texts:[],focus:[]});
 
@@ -1450,7 +1540,7 @@ function vektorStep(i){
     html='<p>Eine Gerade ist durch <b>zwei verschiedene Punkte</b> eindeutig festgelegt. Gegeben sind</p>'+
       '<div class="eq">'+sp('c-ab',tPt('A',G.A))+' &nbsp;und&nbsp; '+sp('c-ab',tPt('B',G.B))+'</div>'+
       '<p class="why">Die gestrichelte Linie zeigt die Gerade <b>g</b> durch beide Punkte. Jetzt wird daraus eine <b>Gleichung</b>: Man braucht einen Punkt, bei dem man startet, und eine Richtung, in die man läuft.</p>'+
-      '<p class="tip">'+(d===2?'Ziehen Sie A und B im Bild auf andere Gitterpunkte, oder geben Sie in der Karte «Zwei Punkte eingeben» Koordinaten ein.':'Geben Sie in der Karte «Zwei Punkte eingeben» die Koordinaten ein. Ziehen Sie im Bild, um die Ansicht zu drehen.')+'</p>';
+      '<p class="tip">'+(d===2?'Ziehen Sie A und B im Bild auf andere Gitterpunkte, oder geben Sie unter der Zeichnung Koordinaten ein.':'Geben Sie unter der Zeichnung die Koordinaten ein. Ziehen Sie im Bild, um die Ansicht zu drehen.')+'</p>';
   }
   if(i>=1){
     sc.vecs.push({a:dim0(d),b:vN(G.Sp),color:'s',label:'OS',w:3.2,off:-14});
@@ -1458,7 +1548,7 @@ function vektorStep(i){
     sc.focus.push(vN(G.Sp));
   }
   if(i===1){
-    html='<p>Wählen Sie in der Karte «Selbst wählen» einen <b class="c-s">Stützpunkt S</b> auf der Geraden. Der <b class="c-s">Ortsvektor OS</b> zeigt vom Ursprung O zu S. Seine Koordinaten sind die Koordinaten des Punktes:</p>'+
+    html='<p>Wählen Sie unter der Zeichnung im Feld «Selbst wählen» einen <b class="c-s">Stützpunkt S</b> auf der Geraden. Der <b class="c-s">Ortsvektor OS</b> zeigt vom Ursprung O zu S. Seine Koordinaten sind die Koordinaten des Punktes:</p>'+
       '<div class="eq big">'+sp('c-s','OS')+' = '+vS+' &nbsp;<span class="why">(S = '+tPt('',G.Sp).replace(/^\(/,'(')+')</span></div>'+
       (S.stuetz==='frei'?'<p class="why">Dieser Punkt liegt auf der Geraden: S = A + '+tQ(S.sfree)+'·AB. Jeder Punkt der Geraden ist als Stützpunkt erlaubt.</p>':'<p class="why">Nehmen Sie A oder B oder einen beliebigen anderen Punkt der Geraden: Alle sind als Stützpunkt erlaubt.</p>');
   }
@@ -1477,7 +1567,14 @@ function vektorStep(i){
     else if(S.richt==='frei') more='<div class="eq"><span class="row">'+sp('c-r','u')+' = '+hQ(S.kfac)+' · AB = '+vU+'</span></div><p class="why">Jedes Vielfache (ausser 0) von AB zeigt in dieselbe oder die Gegenrichtung.</p>';
     else more='<div class="eq"><span class="row">'+sp('c-r','u')+' = AB = '+vU+'</span></div>';
     html='<p>Der <b class="c-r">Richtungsvektor u</b> gibt an, in welche Richtung die Gerade läuft. Man nimmt den <b>Verbindungsvektor</b> der beiden Punkte: Ortsvektor der Spitze minus Ortsvektor des Fusses.</p>'+first+more+
-      '<p class="why">Der rote Pfeil beginnt im Stützpunkt S und zeigt in Richtung der Geraden. Wählen Sie in der Karte «Selbst wählen» eine andere Richtung.</p>';
+      '<p class="why">Der rote Pfeil beginnt im Stützpunkt S und zeigt in Richtung der Geraden. Wählen Sie unter der Zeichnung eine andere Richtung.</p>'+(d===2?'<p class="why">Die gestrichelten Wege im Bild zeigen die Zahlen des Vektors: erst <b class="c-r">Δx</b> nach rechts (bei Minus nach links), dann <b class="c-r">Δy</b> nach oben (bei Minus nach unten).</p>':'');
+  if(i===2&&d===2){
+    const S0=G.Sp.map(qv),u0=G.u.map(qv),cor=[S0[0]+u0[0],S0[1]];
+    sc.segs.push({a:S0,b:cor,color:'r',dash:[6,5],w:2.4});
+    sc.segs.push({a:cor,b:[S0[0]+u0[0],S0[1]+u0[1]],color:'r',dash:[6,5],w:2.4});
+    if(u0[0]!==0) sc.texts.push({at:[S0[0]+u0[0]/2,S0[1]],text:'Δx = '+tQ(G.u[0]),color:'r',dy:(u0[1]>=0?16:-16)});
+    if(u0[1]!==0) sc.texts.push({at:[cor[0],S0[1]+u0[1]/2],text:'Δy = '+tQ(G.u[1]),color:'r',dx:(u0[0]>=0?34:-34)});
+  }
   }
   if(i===3){
     sc.vecs.push({a:vN(G.Sp),b:vN(G.P),color:'r',w:2.2,dash:[4,4]});
@@ -1492,7 +1589,7 @@ function vektorStep(i){
       '<div class="eq"><span class="row">Für <b>t = '+hQ(G.t)+'</b>: &nbsp;r = '+vS+' + '+hP(G.t)+' · '+vU+' = '+hVec(G.P,'c-p')+' &nbsp;→ Punkt '+sp('c-p','P')+'</span></div>'+
       '<p class="why">Im nächsten Schritt bewegen Sie <b>t</b> mit einem Regler und sehen, wie der grüne Punkt P über die Gerade wandert.</p>'+
       '<table class="tv"><tr><th>t</th><th>Punkt der Geraden</th></tr>'+rows+'</table>'+
-      '<p class="tip">Dieselbe Gerade hat <b>viele</b> Gleichungen (anderer Stützpunkt, anderer Richtungsvektor). Probieren Sie in der Karte «Selbst wählen» andere Wahlen aus: Die Gerade bleibt gleich.&nbsp; <button class="btn small" id="btnOther">Andere Darstellung zeigen</button></p>';
+      '<p class="tip">Dieselbe Gerade hat <b>viele</b> Gleichungen (anderer Stützpunkt, anderer Richtungsvektor). Probieren Sie unter der Zeichnung im Feld «Selbst wählen» andere Wahlen aus: Die Gerade bleibt gleich.&nbsp; <button class="btn small" id="btnOther">Andere Darstellung zeigen</button></p>';
   }
 
   if(i===4){
@@ -1517,20 +1614,21 @@ function vektorStep(i){
       '<div class="eq" id="liveT"></div>'+
       '<p class="hint" id="hintT"></p>'+
       '<p class="tip"><b>Vorhersage vor dem Ziehen:</b> Wo liegt '+kx('P')+' für '+kx('t=2')+'? Und für '+kx('t=-1')+'? Stellen Sie die Zahl am Regler ein und prüfen Sie Ihre Vermutung.</p>';
-    return {sc,html,live:true,bar};
+    return {sc,html,live:true,bar,pulse:['p']};
   }
   if(i===5){
     const Pt=S.P.slice(0,d);
     const on=pointOn(Pt,G.Sp,G.u);
     sc.pts.push({p:vN(Pt),label:'P',color:on.ok?'p':'bad',r:7,hollow:!on.ok,dx:10,dy:-10});
+    if(on.ok&&d===2) sc.texts.push({at:vN(Pt),text:'t = '+tQ(on.t),color:'p',dx:0,dy:22});
     sc.focus.push(vN(Pt));
     const rows=on.rows.map((r,k)=>'<span class="row">('+['I','II','III'][k]+') &nbsp;'+nmz[k]+':&nbsp; '+r+'</span>').join('');
     html='<p>Liegt der Punkt <b>'+sp(on.ok?'c-p':'','P')+'</b> auf der Geraden? Man setzt den Ortsvektor von P gleich der Geradengleichung und rechnet <b>Koordinate für Koordinate</b>:</p>'+
       '<div class="eq"><span class="row">'+hVec(Pt)+' = '+vS+' + t · '+vU+'</span>'+rows+'</div>'+
       (on.ok?'<div class="tip"><b>Alle Gleichungen stimmen</b> mit demselben t = '+hQ(on.t)+': P liegt auf g.</div>':'<div class="warnbox"><b>'+on.why+'</b> P liegt nicht auf g.</div>')+
-      '<p class="why">Ändern Sie in der Karte «Selbst wählen» die Koordinaten von P. Tipp: Aus der ersten Gleichung, in der u nicht null ist, berechnet man t und setzt es in die übrigen ein.</p>';
+      '<p class="why">Ändern Sie unter der Zeichnung die Koordinaten von P (rechts neben A und B). Tipp: Aus der ersten Gleichung, in der u nicht null ist, berechnet man t und setzt es in die übrigen ein.</p>';
   }
-  return {sc,html};
+  return {sc,html,pulse:i===5?['p','bad']:undefined};
 }
 /* ---------- Live-Teil des Schritts «Parameter t» ---------- */
 function liveEq(G){
@@ -1796,7 +1894,7 @@ function lageStep(i){
     return {sc,html:'<p>Gegeben sind zwei Geraden: <b>g</b> durch '+sp('c-ab','A')+' und '+sp('c-ab','B')+', <b style="color:var(--qc)">h</b> durch '+sp('','C')+' und '+sp('','D')+'.</p>'+
       '<div class="eq"><span class="row">g: &nbsp;r = '+hVec(A)+' + t · '+hVec(u)+'</span><span class="row"><span style="color:var(--qc);font-weight:600">h</span>: &nbsp;r = '+hVec(C)+' + s · '+hVec(v)+'</span></div>'+
       '<p class="why">Es gibt vier Möglichkeiten: identisch, parallel, schneidend'+(d===3?' oder windschief':' (windschief gibt es nur im Raum)')+'. Mit dem Rezept entscheiden Sie, welche vorliegt.</p>'+
-      '<p class="tip">'+(d===2?'Ziehen Sie die Punkte im Bild.':'Geben Sie in der Karte «Zwei Punkte eingeben» Koordinaten ein und drehen Sie die Ansicht.')+'</p>'};
+      '<p class="tip">'+(d===2?'Ziehen Sie die Punkte im Bild.':'Geben Sie unter der Zeichnung Koordinaten ein und drehen Sie die Ansicht.')+'</p>'};
   }
   const ratios=u.map((_,k)=>q0(u[k])?(q0(v[k])?'0 / 0':'<span style="color:var(--bad)">'+hQ(v[k])+' / 0</span>'):hQ(qd(v[k],u[k])));
   const par=parallel(u,v);
@@ -2294,7 +2392,7 @@ function setPts(e){['A','B','C','D'].forEach(k=>{if(e[k]) S[k]=P3(e[k]);});}
 function setDefaults(dim){
   if(dim===2){setPts({A:[-1,1],B:[3,4],C:[0,5],D:[4,2]});S.P=P3([7,7]);}
   else{setPts({A:[1,2,3],B:[4,0,5],C:[2,-2,5],D:[3,-1,5]});S.P=P3([7,-2,7]);}
-  S.stuetz='A';S.richt='AB';S.t=qI(1);S.sfree=Q(1,2);S.kfac=qI(2);S.tstep=0;
+  S.stuetz='A';S.richt='AB';S.t=qI(1);S.sfree=Q(1,2);S.kfac=qI(2);S.tstep=0;S.started=false;
 }
 const TABS=dim=>{
   const base=[['vektor','Vektorform']];
@@ -2320,7 +2418,7 @@ function legendHtml(sc,tab){
     if(k==='p'&&tab==='lage') lab='Schnittpunkt S';
     if(k==='ink'&&S.mode==='aufgabe') lab='Gerade g';
     const colv={ink:'var(--ink)',s:'var(--stuetz)',r:'var(--richt)',p:'var(--punkt)',ab:'var(--ab)',q:'var(--qc)',n:'var(--normal)',bad:'var(--bad)'}[k];
-    out.push('<span><i'+(kind==='dot'?' class="dot"':'')+' style="background:'+colv+'"></i>'+lab+'</span>');
+    out.push('<span data-col="'+k+'"><i'+(kind==='dot'?' class="dot"':'')+' style="background:'+colv+'"></i>'+lab+'</span>');
   });
   return out.join('');
 }
@@ -2343,6 +2441,7 @@ function renderSteps(){
   }).join('');
 }
 function show(){
+  if(typeof fsOn==='function'&&fsOn()&&(S.step!==3||S.mode!=='theorie')) setFs(false);
   $('#pick1').hidden=S.step!==1;$('#pick2').hidden=S.step!==2;$('#work').hidden=S.step!==3;
   renderSteps();
   if(S.step!==3) return;
@@ -2382,11 +2481,19 @@ function mountEx(){
     customLabel:'Eigene Eingabe',customDesc:'Punkte selbst eingeben'});
 }
 function exampleList(){return S.tab==='lage'?EXL[S.dim]:EXV[S.dim];}
+function ptRow(n,d){
+  return '<div class="pr"><b class="'+n+'">'+n+'</b><span class="bp" aria-hidden="true">(</span>'+NAMES.slice(0,d).map((c,k)=>
+    '<input type="text" class="num" data-math="all" inputmode="decimal" autocomplete="off" spellcheck="false" data-p="'+n+'" data-k="'+k+'" aria-label="'+n+', '+c+'-Koordinate" value="'+tQ(S[n][k])+'">').join('<span class="bs" aria-hidden="true">|</span>')+
+    '<span class="bp" aria-hidden="true">)</span></div>';
+}
 function renderCardPts(){
-  const d=S.dim,names=S.tab==='lage'?['A','B','C','D']:['A','B'];
-  const rows=names.map(n=>'<div class="pt'+(d===2?' d2':'')+'"><b class="'+n+'">'+n+'</b>'+NAMES.slice(0,d).map((c,k)=>
-    '<input type="text" class="num" data-math="all" inputmode="decimal" autocomplete="off" spellcheck="false" data-p="'+n+'" data-k="'+k+'" aria-label="'+n+', '+c+'-Koordinate" value="'+tQ(S[n][k])+'">').join('')+'</div>').join('');
-  $('#cardPts').innerHTML='<h3>'+(S.tab==='lage'?'Zwei Geraden: Punkte':'Zwei Punkte eingeben')+'</h3>'+rows+
+  const d=S.dim,lage=S.tab==='lage',vek=S.tab==='vektor';
+  const col=(lab,names,extra)=>'<div class="pcol"><label class="l">'+lab+'</label>'+names.map(n=>ptRow(n,d)).join('')+(extra||'')+'</div>';
+  let cols;
+  if(lage) cols=col('Gerade g durch A und B',['A','B'])+col('Gerade h durch C und D',['C','D']);
+  else if(vek) cols=col('Gerade g durch A und B',['A','B'])+col('Punktprobe: Liegt '+sp('c-p','P')+' auf g?',['P'],'<div class="opts2"><button class="btn small" id="pOn">Punkt auf g</button><button class="btn small" id="pOff">Punkt neben g</button></div>');
+  else cols=col('Gerade g durch A und B',['A','B']);
+  $('#cardPts').innerHTML='<h3>'+(lage?'Zwei Geraden: Punkte':'Punkte eingeben')+'</h3><div class="pcols'+(d===3?' d3':'')+'">'+cols+'</div>'+
     '<div class="read" id="readAB"></div><label class="l">Aufgabe wählen</label><div id="tcEx"></div><div class="opts2" style="margin-top:8px"><button class="btn small" data-ex="rand">Zufällig</button></div>';
   enh($('#cardPts'));
   mountEx();
@@ -2422,21 +2529,22 @@ function renderCardOpts(){
     '<label><input type="radio" name="ri" value="kurz"> AB gekürzt</label>'+
     '<label><input type="radio" name="ri" value="frei"> k · AB mit k =</label>'+
     '<label style="padding-left:30px"><input type="text" id="inK" class="num" data-math="all" style="width:90px" inputmode="decimal" autocomplete="off" aria-label="Faktor k"></label></div></div>'+
-  '<div id="blkT"><label class="l">Parameter t: Punkt '+sp('c-p','P')+' auf der Geraden</label><div class="radios"><label><input type="range" id="rngT" min="-3" max="3" step="0.25" aria-label="Parameter t"><b id="valT" class="mono"></b></label></div></div>'+
-  '<div id="blkP"><label class="l">Punkt '+sp('c-p','P')+' für die Punktprobe</label><div class="pt'+(d===2?' d2':'')+'"><b class="A" style="color:var(--punkt)">P</b>'+NAMES.slice(0,d).map((n,k)=>'<input type="text" class="num" inputmode="decimal" autocomplete="off" data-p="P" data-k="'+k+'" aria-label="P, '+n+'-Koordinate" value="'+tQ(S.P[k])+'">').join('')+'</div>'+
-    '<div class="opts2" style="margin-top:8px"><button class="btn small" id="pOn">Punkt auf g</button><button class="btn small" id="pOff">Punkt neben g</button></div></div>';
+  '<div id="blkT"><label class="l">Parameter t: Punkt '+sp('c-p','P')+' auf der Geraden</label><div class="radios"><label><input type="range" id="rngT" min="-3" max="3" step="0.25" aria-label="Parameter t"><b id="valT" class="mono"></b></label></div></div>';
   c.innerHTML=vecify(c.innerHTML);
   enh(c);
   syncOpts();
 }
 function syncOpts(){
-  const c=$('#cardOpts');if(c.hidden) return;
+  const c=$('#cardOpts');
+  const show=S.tab==='vektor'&&S.started&&S.tstep>=1;
+  c.hidden=!show;
+  if(!show||!$('#rngS')) return;
   $$('#cardOpts input[name=stz]').forEach(r=>r.checked=r.value===S.stuetz);
   $$('#cardOpts input[name=ri]').forEach(r=>r.checked=r.value===S.richt);
   $('#rngS').value=qv(S.sfree);$('#valS').textContent=tQ(S.sfree);$('#rngS').disabled=S.stuetz!=='frei';
   if(!typing($('#inK'))) setField($('#inK'),tQ(S.kfac));$('#inK').disabled=S.richt!=='frei';
   $('#rngT').value=qv(S.t);$('#valT').textContent=' t = '+tQ(S.t);
-  $('#blkS').hidden=S.tstep<1;$('#blkU').hidden=S.tstep<2;$('#blkT').hidden=S.tstep<3;$('#blkP').hidden=S.tstep!==5;c.hidden=S.tstep<1;
+  $('#blkS').hidden=S.tstep<1;$('#blkU').hidden=S.tstep<2;$('#blkT').hidden=S.tstep<3;
 }
 
 /* ---- Spezialfall-Karte ---- */
@@ -2479,7 +2587,7 @@ function renderMain(){
   redrawT();
   $('#legT').innerHTML=legendHtml(c.sc,S.tab);
   $('#barT').innerHTML=(c.bar||'')+(S.dim===3?'<button class="btn small" id="btnAuto">'+(S.auto?'❚❚ Drehung anhalten':'▶ Ansicht drehen')+'</button><button class="btn small" id="btnCam">Ansicht zurücksetzen</button><span>Ziehen mit der Maus dreht die Ansicht, Strg + Mausrad zoomt.</span>':
-    '<span>Tipp: '+(S.tab==='lage'?'Die Punkte A bis D':'Die Punkte A und B')+' lassen sich mit der Maus auf Gitterpunkte ziehen. Ziehen im leeren Feld verschiebt den Ausschnitt, Strg + Mausrad zoomt.</span>');
+    '<span>'+(S.tab==='lage'?'Punkte A bis D':'Punkte A und B')+' im Bild ziehen · leeres Feld ziehen verschiebt · Strg + Mausrad zoomt</span>');
   tAnimStop();renderExplain(c);
   if(c.live) liveFill();
   syncOpts();
@@ -2490,22 +2598,60 @@ function redrawT(){
   const cv=$('#cvT');
   if(S.dim===2) draw2D(cv,lastT.sc,'T'); else draw3D(cv,lastT.sc);
 }
+const TABINTRO={
+  vektor:['Vektorform der Geraden','Gegeben sind zwei Punkte A und B. Sie bauen daraus die Gleichung der Geraden in der Form <b>r = OS + t · u</b> und prüfen am Schluss, ob ein dritter Punkt P auf der Geraden liegt.'],
+  explizit:['Explizite Form','Gegeben sind zwei Punkte A und B. Sie bestimmen die <b>Steigung m</b> und den <b>y-Achsenabschnitt q</b> und erhalten die Gleichung der Geraden in der Form y = mx + q.'],
+  grund:['Grundform','Gegeben sind zwei Punkte A und B. Sie leiten die Gleichung <b>ax + by + c = 0</b> über den Normalenvektor her.'],
+  lage:['Lage zweier Geraden','Die Gerade g geht durch A und B, die Gerade h durch C und D. Sie finden heraus, wie die beiden Geraden zueinander liegen, und berechnen wenn möglich den Schnittpunkt und den Schnittwinkel.']
+};
+function renderStart(c){
+  const n=c.meta.length,T=TABINTRO[S.tab]||TABINTRO.vektor;
+  $('#explain').innerHTML='<div class="start"><div class="head"><span class="badge">Start</span><h2>'+T[0]+'</h2></div>'+
+    '<p class="lead">'+T[1]+'</p>'+
+    '<ol class="steps"><li>Stellen Sie unter der Zeichnung die Punkte ein, oder ziehen Sie sie im Bild.</li><li>Klicken Sie auf <b>Start</b>. Die Erklärung läuft in '+n+' Schritten ab.</li><li>Farbige Begriffe im Text blinken im Koordinatensystem, wenn Sie darüberfahren oder darauf tippen.</li></ol>'+
+    '<button class="btn primary big" id="btnStart">▶ Start</button></div>';
+}
 function renderExplain(c){
+  if(!S.started){renderStart(c);return;}
   const meta=c.meta,n=meta.length,i=Math.min(S.tstep,n-1),m=meta[i];
   const dots=meta.map((_,k)=>'<button data-go="'+k+'" aria-label="Schritt '+(k+1)+'" title="'+esc(meta[k].t)+'"'+(k===i?' aria-current="step"':'')+(k<i?' class="done"':'')+'></button>').join('');
-  $('#explain').innerHTML=vecify('<div class="head"><span class="badge">Schritt '+(i+1)+' von '+n+'</span><h2 style="font-size:18px">'+m.t+'</h2><span class="sheetref">'+m.ref+'</span></div>'+
-    '<div class="body">'+c.html+'</div><div class="nav"><button class="btn" id="prevS"'+(i===0?' disabled':'')+'>← Zurück</button><div class="dots">'+dots+'</div><button class="btn primary" id="nextS"'+(i===n-1?' disabled':'')+'>Weiter →</button></div>');
+  $('#explain').innerHTML=vecify('<div class="head"><span class="badge">Schritt '+(i+1)+' von '+n+'</span><h2 style="font-size:18px">'+m.t+'</h2></div>'+
+    '<div class="body">'+c.html+'</div><div class="nav"><button class="btn" id="prevS">← Zurück</button><div class="dots">'+dots+'</div><button class="btn primary" id="nextS"'+(i===n-1?' disabled':'')+'>Weiter →</button></div>');
 }
 function goStep(k){
+  const prev=lastT?colorsOf(lastT.sc):new Set();
   const n=(theorieContent().meta||[]).length;
+  if(k<0){S.started=false;S.tstep=0;PU.cols=null;renderMain();return;}
   S.tstep=Math.max(0,Math.min(n-1,k));renderMain();
+  const cols=lastT.pulse||[...colorsOf(lastT.sc)].filter(x=>!prev.has(x));
+  pulseGo(cols);
+}
+function startTheorie(){
+  S.started=true;S.tstep=0;renderMain();
+  pulseGo(['ab','ink'],2000);
+}
+/* Farbige Begriffe im Text und in der Legende lassen die zugehörigen Teile der Zeichnung blinken */
+function colKey(el,root){
+  for(;el&&el!==root;el=el.parentElement){
+    if(el.dataset&&el.dataset.col) return el.dataset.col;
+    if(el.classList) for(const c of el.classList){const m=/^c-(s|r|p|ab|q|n)$/.exec(c);if(m) return m[1];}
+  }
+  return null;
+}
+let lastHov={k:'',t:0};
+function hoverPulse(e,root){
+  const k=colKey(e.target,root);if(!k) return;
+  const now=performance.now();
+  if(lastHov.k===k&&now-lastHov.t<1400) return;
+  lastHov={k,t:now};
+  pulseGo(k==='p'?['p','bad']:[k],1800);
 }
 function other(){
   const sOpts=['A','B','frei'],rOpts=['AB','BA','kurz','frei'];
   const sF=[Q(-1,2),Q(1,2),Q(3,2),qI(2),qI(-1)],kF=[qI(2),qI(-1),qI(3),qI(-2)];
   const r=a=>a[Math.floor(Math.random()*a.length)];
   let s,u;do{s=r(sOpts);u=r(rOpts);}while(s===S.stuetz&&u===S.richt);
-  S.stuetz=s;S.richt=u;S.sfree=r(sF);S.kfac=r(kF);S.tstep=Math.max(S.tstep,3);
+  S.stuetz=s;S.richt=u;S.sfree=r(sF);S.kfac=r(kF);S.started=true;S.tstep=Math.max(S.tstep,3);
   syncOpts();renderMain();
 }
 
@@ -2662,6 +2808,17 @@ function pan3(key,fx,fy){   // verschiebt den Bereich in der Bildebene (fx, fy: 
 }
 function zbSync(key){const b=document.querySelector('#zb'+key+' [data-a="zreset"]');if(b) b.disabled=!(S.dim===2?zvGet(key):z3Get(key));}
 const ZB='<span class="zl">Ausschnitt:</span><button class="btn small" data-a="zout" aria-label="Herauszoomen" title="Herauszoomen">−</button><button class="btn small" data-a="zin" aria-label="Hineinzoomen" title="Hineinzoomen">+</button><button class="btn small" data-a="zl" aria-label="Nach links" title="Nach links">◀</button><button class="btn small" data-a="zr" aria-label="Nach rechts" title="Nach rechts">▶</button><button class="btn small" data-a="zu" aria-label="Nach oben" title="Nach oben">▲</button><button class="btn small" data-a="zd" aria-label="Nach unten" title="Nach unten">▼</button><button class="btn small txt" data-a="zreset" title="Ursprünglichen Ausschnitt wiederherstellen">Standard</button>';
+/* ---------- Vollbild ---------- */
+function fsOn(){return $('#tlay').classList.contains('fs');}
+function setFs(on){
+  const L=$('#tlay');L.classList.toggle('fs',on);document.body.classList.toggle('fs-open',on);
+  const b=$('#btnFs');if(b){b.textContent=on?'✕ Vollbild beenden':'⛶ Vollbild';b.setAttribute('aria-pressed',String(on));}
+  try{
+    if(on&&L.requestFullscreen&&!document.fullscreenElement) L.requestFullscreen().catch(()=>{});
+    if(!on&&document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+  }catch(e){}
+  setTimeout(()=>{try{redrawAll();}catch(e){}},60);
+}
 function zoomBarClick(e){
   const b=e.target.closest('.zoombar [data-a]');if(!b) return;
   const key=b.closest('.zoombar').dataset.k,a=b.dataset.a,d2=S.dim===2;
@@ -2724,6 +2881,10 @@ function bindCanvas(cv,key,getDim,onMove){
 
 function init(){
   document.querySelectorAll('.zoombar').forEach(z=>{z.innerHTML=ZB;});
+  $('#zbT').insertAdjacentHTML('beforeend','<button class="btn small txt" id="btnFs" aria-pressed="false" title="Nur Koordinatensystem und Schritte anzeigen">⛶ Vollbild</button>');
+  $('#btnFs').addEventListener('click',()=>setFs(!fsOn()));
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsOn()) setFs(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn()) setFs(false);});
   document.addEventListener('click',zoomBarClick);
   setDefaults(2);
   S.seed=1+Math.floor(Math.random()*899);
@@ -2738,24 +2899,38 @@ function init(){
   $('#segMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.mode===S.mode) return;S.mode=b.dataset.mode;S.auto=false;show();});
   $('#segNota').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;S.nota=b.dataset.nota;show();});
   // Tabs
-  $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b) return;S.tab=b.dataset.tab;S.tstep=0;renderTabs();renderCardPts();renderCardOpts();renderMain();});
+  $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b) return;S.tab=b.dataset.tab;S.tstep=0;S.started=false;PU.cols=null;renderTabs();renderCardPts();renderCardOpts();renderMain();});
   // Erklärung
   $('#explain').addEventListener('click',e=>{
     const t=e.target;
-    if(t.closest('#prevS')) goStep(S.tstep-1);
+    if(t.closest('#btnStart')) startTheorie();
+    else if(t.closest('#prevS')) goStep(S.tstep-1);
     else if(t.closest('#nextS')) goStep(S.tstep+1);
     else if(t.closest('[data-go]')) goStep(+t.closest('[data-go]').dataset.go);
     else if(t.closest('#btnOther')) other();
+    else hoverPulse(e,$('#explain'));
   });
+  $('#explain').addEventListener('mouseover',e=>hoverPulse(e,$('#explain')));
+  $('#legT').addEventListener('mouseover',e=>hoverPulse(e,$('#legT')));
+  $('#legT').addEventListener('click',e=>{lastHov={k:'',t:0};hoverPulse(e,$('#legT'));});
   // Punkte
   $('#cardPts').addEventListener('input',e=>{
     const i=e.target.closest('input[data-p]');if(!i) return;
     const q=parseQ(i.value);
     if(!q||Math.abs(qv(q))>1000){i.setAttribute('aria-invalid','true');i.style.borderColor='var(--bad)';return;}
     i.removeAttribute('aria-invalid');i.style.borderColor='';
-    S[i.dataset.p][+i.dataset.k]=q;if(EXCUR>=0){EXCUR=-1;if(TCX)TCX.refresh();}updateRead();renderMain();
+    S[i.dataset.p][+i.dataset.k]=q;if(EXCUR>=0&&i.dataset.p!=='P'){EXCUR=-1;if(TCX)TCX.refresh();}updateRead();renderMain();
   });
   $('#cardPts').addEventListener('click',e=>{
+    const pb=e.target.closest('#pOn,#pOff');
+    if(pb){
+      const G=geo(),P0=vadd(G.Sp,vscale(qI(2),G.u));
+      if(pb.id==='pOff') P0[1]=qa(P0[1],qI(1));
+      S.P=S.dim===2?[P0[0],P0[1],qI(0)]:P0.slice(0,3);
+      updatePtInputs();renderMain();
+      if(S.started&&S.tab==='vektor'&&S.tstep<5) goStep(5); else pulseGo(['p','bad'],1800);
+      return;
+    }
     const b=e.target.closest('[data-ex]');if(!b) return;
     if(b.dataset.ex==='rand'){
       const d=S.dim,R=()=>qI(Math.floor(Math.random()*13)-6);
@@ -2779,18 +2954,12 @@ function init(){
     if(t.id==='rngS'){S.sfree=Q(Math.round(+t.value*2),2);}
     else if(t.id==='rngT'){S.t=Q(Math.round(+t.value*4),4);}
     else if(t.id==='inK'){const q=parseQ(t.value);if(!q||q.n===0) return;S.kfac=q;}
-    else if(t.dataset.p==='P'){const q=parseQ(t.value);if(!q) return;S.P[+t.dataset.k]=q;}
     else return;
     renderMain();
   });
-  oc.addEventListener('click',e=>{
-    const t=e.target;
-    if(t.id==='pOn'){const G=geo();S.P=P3(vadd(G.Sp,vscale(qI(2),G.u)).map(qv));if(S.dim===2)S.P[2]=qI(0);renderMain();$$('#cardOpts input[data-p="P"]').forEach(i=>{setField(i,tQ(S.P[+i.dataset.k]));});}
-    if(t.id==='pOff'){const G=geo();const P=vadd(G.Sp,vscale(qI(2),G.u));P[1]=qa(P[1],qI(1));S.P=P.concat(S.dim===2?[qI(0)]:[]);renderMain();$$('#cardOpts input[data-p="P"]').forEach(i=>{setField(i,tQ(S.P[+i.dataset.k]));});}
-  });
   // Spezialfall
   $('#special').addEventListener('click',e=>{
-    if(e.target.closest('#btnVert')){setPts({A:[3,1],B:[3,4]});if(S.tab==='vektor'||S.tab==='lage') {S.tab='explizit';S.tstep=0;renderTabs();renderCardPts();renderCardOpts();} updatePtInputs();updateRead();renderMain();}
+    if(e.target.closest('#btnVert')){setPts({A:[3,1],B:[3,4]});if(S.tab==='vektor'||S.tab==='lage') {S.tab='explizit';S.tstep=0;S.started=true;renderTabs();renderCardPts();renderCardOpts();} updatePtInputs();updateRead();renderMain();}
     if(e.target.closest('#btnAxis')){setPts({A:[1,1,0],B:[1,1,4]});S.tab='vektor';renderTabs();renderCardPts();renderCardOpts();renderMain();}
   });
   // Leiste unter der Zeichnung
@@ -2834,6 +3003,7 @@ function init(){
 /* ============================================================
    12. Selbsttest (Konsole: __selftest())
    ============================================================ */
+window.__pulse=function(){return PU.cols?Array.from(PU.cols):null;};
 window.__selftest=function(nSeeds){
   nSeeds=nSeeds||40;
   const fails=[];let n=0;
