@@ -185,9 +185,11 @@ button{cursor:pointer}
 .eqrow .tx{display:inline-flex;align-items:center;min-height:44px}
 .eqrow .mi-wrap{width:112px;flex:none}
 .eqrow .vin{display:inline-flex;flex-direction:column;gap:5px;padding:5px 7px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px/14px}
-.eqrow .vin .mi-wrap{width:116px}
+.eqrow .vin .mi-wrap{width:78px}
 .eqrow .mi-field{min-height:38px}
 /* Grundform: a·x + b·y + c = 0 in einer Zeile, die Felder schrumpfen bei Bedarf */
+.eqrow.ez .mi-wrap{width:100%;flex:1 1 100%;max-width:none}
+.eqrow.ez .mi-field{font-size:19px}
 .eqrow.kz{flex-wrap:nowrap;gap:4px;font-size:18px}
 .eqrow.kz .mi-wrap{width:auto;flex:1 1 0;min-width:52px;max-width:82px}
 .eqrow.kz .tx{flex:none}
@@ -368,6 +370,7 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
           <button class="btn" id="reset">↺ Zurücksetzen</button>
           <span class="seg" id="spd" role="group" aria-label="Tempo"><button data-s="1" aria-pressed="true">Normal</button><button data-s="2" aria-pressed="false">Schnell</button></span>
           <label class="sw" title="Töne ein- oder ausschalten"><input type="checkbox" id="sndsw" role="switch"><span class="track"><span class="knob"></span></span><span class="swl">Ton</span></label>
+          <label class="sw" title="Stützpunkt und Richtungsvektor der Parameterform im Koordinatensystem andeuten"><input type="checkbox" id="auxsw" role="switch" checked><span class="track"><span class="knob"></span></span><span class="swl">Hilfsobjekte anzeigen</span></label>
           <span class="grow" id="status"></span>
         </div>
       </div>
@@ -393,7 +396,7 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
     <div class="inner">
       <p>Die Seite ist eine einzige HTML-Datei und läuft offline in jedem aktuellen Browser, ohne Anmeldung. Der Spielstand (geschaffte Levels und die zuletzt gewählte Form) bleibt im Browser des Geräts gespeichert.</p>
       <ul>
-        <li><b>Aufgabe:</b> Aus den Sternen (Koordinaten ablesen) die Gerade bestimmen. Die Eingabe ist in drei Formen möglich: explizit <span data-tex="y=mx+q"></span>, Parameterform <span data-tex="\vv{r}=\vv{OP}+t\cdot\vv{u}"></span> und Koordinatengleichung <span data-tex="ax+by+c=0"></span>. Beim Wechseln der Form wird die eingegebene Gerade exakt umgerechnet (Normalenvektor <span data-tex="\vv{n}=(u_2\,|\,-u_1)"></span>), die Lernenden sehen also dieselbe Gerade in einer anderen Darstellung.</li>
+        <li><b>Aufgabe:</b> Aus den Sternen (Koordinaten ablesen) die Gerade bestimmen. Die Eingabe ist in drei Formen möglich (explizit und Koordinatenform als ganze Gleichung in einem Feld, die Parameterform mit Zahlenfeldern; stimmt die Form nicht, erscheint eine Meldung, zum Beispiel bei y = 2x + 5 in der Koordinatenform): explizit <span data-tex="y=mx+q"></span>, Parameterform <span data-tex="\vv{r}=\vv{OP}+t\cdot\vv{u}"></span> und Koordinatengleichung <span data-tex="ax+by+c=0"></span> (auch <span data-tex="2x+y=5"></span> oder <span data-tex="x=5"></span> ist erlaubt). Bei der Parameterform werden Stützpunkt <span data-tex="P"></span> und Richtungsvektor <span data-tex="\vv{u}"></span> schon beim Eingeben leicht transparent im Koordinatensystem angedeutet (Schalter «Hilfsobjekte anzeigen» unter dem Koordinatensystem, standardmässig an); sobald die Kugeln fallen, verschwinden sie. Beim Wechseln der Form wird die eingegebene Gerade exakt umgerechnet (Normalenvektor <span data-tex="\vv{n}=(u_2\,|\,-u_1)"></span>), die Lernenden sehen also dieselbe Gerade in einer anderen Darstellung.</li>
         <li><b>Physik:</b> Die Kugeln fallen senkrecht, prallen leicht ab und rollen reibungsfrei abwärts. Ein Stern zählt als eingesammelt, wenn eine Kugel ihn berührt. Eine senkrechte Gerade (<span data-tex="x=c"></span>, in der Parameterform mit <span data-tex="u_x=0"></span>, in der Grundform mit <span data-tex="b=0"></span>) wirkt als Wand: Die Kugeln prallen von beiden Seiten ab. Mit einer Einschränkung in <span data-tex="y"></span> (oder <span data-tex="t"></span>) wird daraus eine Wand von bestimmter Höhe; über ihrem oberen Ende rollt die Kugel weiter.</li>
         <li><b>Mehrere Geraden:</b> Zeilen für beliebig viele Geraden (bis 6): Mit Enter in der letzten Zeile oder «＋ Gerade hinzufügen» entsteht eine neue Zeile, mit ✕ wird sie gelöscht. Jede Zeile hat ihre eigene Form.</li>
         <li><b>Einschränkung:</b> Jede Gerade kann beschränkt werden. Explizit wie bei «Kugelrutsche mit Funktionen» mit einer Bedingung in geschweiften Klammern (<span class="mono">{x&lt;5}</span>, <span class="mono">{−2≤x≤3}</span>). In Parameterform und Grundform stehen zwei Felder «… von … bis …» (leer = <span data-tex="-\infty"></span> bzw. <span data-tex="\infty"></span>); auch die Intervallschreibweise <span class="mono">[−2; 5]</span> wird gelesen. Ein Klick auf die Variable vor «von» wählt, was eingeschränkt wird: in der Parameterform <span data-tex="x"></span>, <span data-tex="y"></span> oder der Parameter <span data-tex="t"></span>, in der Grundform <span data-tex="x"></span> oder <span data-tex="y"></span>; senkrechte Geraden beschränkt man in <span data-tex="y"></span> (oder <span data-tex="t"></span>). Eingeschränkte Geraden haben im Bild runde Endpunkte (ausgefüllt: gehört dazu, hohl: gehört nicht dazu), Kugeln rollen über das Ende hinaus und fallen weiter.</li>
@@ -1357,23 +1360,101 @@ const FX = (() => {
 })();
 
 S.anim = true; try { S.anim = localStorage.getItem(STORE + '_anim') !== '0'; } catch (e) { }
-const FIELDS = { explizit: ['m', 'q'], param: ['px', 'py', 'ux', 'uy'], koord: ['a', 'b', 'c'] };
+S.aux = true; try { S.aux = localStorage.getItem('md-kr-aux') !== '0'; } catch (e) { }   // Hilfsobjekte (Stützpunkt, Richtungsvektor)
+const FIELDS = { explizit: ['eq'], param: ['px', 'py', 'ux', 'uy'], koord: ['eq'] };
+/* Lineare Ausdrücke in x und y lesen: Zahlen, x, y, + − · / ( ), Zahl vor x oder y auch ohne Malzeichen. Ergebnis {x, y, c} = x·X + y·Y + c. */
+function linParse(str) {
+  const s = String(str).replace(/[−–]/g, '-').replace(/[·∙×⋅]/g, '*').replace(/π/g, 'pi').replace(/\s+/g, '').replace(/,/g, '.').replace(/√/g, 'sqrt').replace(/X/g, 'x').replace(/Y/g, 'y');
+  let i = 0; const E = k => { throw { k }; };
+  const isC = v => Math.abs(v.x) < 1e-12 && Math.abs(v.y) < 1e-12;
+  const C = c => ({ x: 0, y: 0, c });
+  const mul = (a, b) => { if (isC(a)) return { x: a.c * b.x, y: a.c * b.y, c: a.c * b.c }; if (isC(b)) return { x: b.c * a.x, y: b.c * a.y, c: b.c * a.c }; return E('nonlin'); };
+  const div = (a, b) => { if (!isC(b)) E('divvar'); if (Math.abs(b.c) < 1e-12) E('div0'); return { x: a.x / b.c, y: a.y / b.c, c: a.c / b.c }; };
+  function expr() { let v = term(); while (s[i] === '+' || s[i] === '-') { const o = s[i++] === '+' ? 1 : -1, r = term(); v = { x: v.x + o * r.x, y: v.y + o * r.y, c: v.c + o * r.c }; } return v; }
+  function term() {
+    let v = unary();
+    for (;;) {
+      const ch = s[i];
+      if (ch === '*') { i++; v = mul(v, unary()); }
+      else if (ch === '/') { i++; v = div(v, unary()); }
+      else if (ch !== undefined && /[0-9.(xyps]/.test(ch)) v = mul(v, pow());   // Malzeichen weggelassen: 2x, 3(x+1), (1)/(2)x
+      else break;
+    }
+    return v;
+  }
+  function unary() { if (s[i] === '-') { i++; const v = unary(); return { x: -v.x, y: -v.y, c: -v.c }; } if (s[i] === '+') { i++; return unary(); } return pow(); }
+  function pow() { const b = atom(); if (s[i] === '^') { i++; const e = unary(); if (!isC(b) || !isC(e)) E('nonlin'); const r = Math.pow(b.c, e.c); if (!isFinite(r)) E('syn'); return C(r); } return b; }
+  function atom() {
+    if (i >= s.length) E('end');
+    if (s[i] === '(') { i++; const v = expr(); if (s[i] !== ')') E(i >= s.length ? 'end' : 'syn'); i++; return v; }
+    if (s.startsWith('sqrt(', i)) { i += 5; const v = expr(); if (s[i] !== ')') E(i >= s.length ? 'end' : 'syn'); i++; if (!isC(v)) E('nonlin'); if (v.c < 0) E('syn'); return C(Math.sqrt(v.c)); }
+    if (s.startsWith('pi', i)) { i += 2; return C(Math.PI); }
+    if (s[i] === 'x') { i++; return { x: 1, y: 0, c: 0 }; }
+    if (s[i] === 'y') { i++; return { x: 0, y: 1, c: 0 }; }
+    const m = /^\d+\.?\d*|^\.\d+/.exec(s.slice(i)); if (m) { i += m[0].length; return C(parseFloat(m[0])); }
+    return E(/[a-z]/i.test(s[i]) ? 'sym' : 'syn');
+  }
+  const v = expr(); if (i !== s.length) E(/[a-z]/i.test(s[i]) ? 'sym' : 'syn'); return v;
+}
+function linErr(e) {
+  const M = {
+    end: ['unvollständig', 'Die Gleichung ist noch nicht vollständig.'],
+    nonlin: ['form', 'Erlaubt sind nur x und y mit einer Zahl davor, keine Potenzen und keine Produkte aus x und y.'],
+    divvar: ['form', 'Im Nenner darf kein x oder y stehen. Mit der Pfeiltaste → verlassen Sie den Bruch.'],
+    sym: ['ungültig', 'Erlaubt sind nur Zahlen, x und y.'],
+    div0: ['ungültig', 'Durch null kann man nicht teilen.'],
+    syn: ['ungültig', 'Die Gleichung kann nicht gelesen werden.']
+  }[e && e.k] || ['ungültig', 'Die Gleichung kann nicht gelesen werden.'];
+  return { ok: false, why: M[0], msg: M[1] };
+}
+/* Eingabetexte für die Gleichungsfelder (Brüche als (a)/(b), so versteht sie das Eingabefeld) */
+function eqNum(v) { const a = Math.abs(v), f = fracOf(a); if (!f) return decStr(a); return f[1] === 1 ? String(f[0]) : '(' + f[0] + ')/(' + f[1] + ')'; }
+function eqExplicit(m, q) {
+  const nz = v => Math.abs(v) > 1e-9; let t = 'y=', first = true;
+  if (nz(m)) { t += (m < 0 ? '-' : '') + (Math.abs(Math.abs(m) - 1) < 1e-9 ? '' : eqNum(m)) + 'x'; first = false; }
+  if (nz(q) || first) t += first ? (q < 0 ? '-' : '') + eqNum(q) : (q < 0 ? '-' : '+') + eqNum(q);
+  return t;
+}
+function eqKoord(a, b, c) {
+  const nz = v => Math.abs(v) > 1e-9; let t = '', first = true;
+  const term = (v, sy) => { if (!nz(v)) return; const co = sy ? (Math.abs(Math.abs(v) - 1) < 1e-9 ? '' : eqNum(v)) : eqNum(v); t += (v < 0 ? '-' : (first ? '' : '+')) + co + sy; first = false; };
+  term(a, 'x'); term(b, 'y'); term(c, '');
+  return (t || '0') + '=0';
+}
 function parseLineBase(ln) {
+  if (ln.form === 'explizit' || ln.form === 'koord') {
+    const raw = String(ln.f.eq || '').trim(), ex = ln.form === 'explizit' ? 'y = 2x + 5' : '2x + y − 5 = 0';
+    if (!raw) return { ok: false, why: 'leer' };
+    const parts = raw.split('=');
+    if (parts.length === 1) return { ok: false, why: 'unvollständig', msg: 'Schreiben Sie die ganze Gleichung mit Gleichheitszeichen, zum Beispiel ' + ex + '.' };
+    if (parts.length > 2) return { ok: false, why: 'form', msg: 'Eine Gleichung hat nur ein Gleichheitszeichen.' };
+    let L, R;
+    try { L = linParse(parts[0]); R = linParse(parts[1]); } catch (e) { return linErr(e); }
+    const small = v => Math.abs(v) < 1e-12;
+    if (ln.form === 'explizit') {
+      const lt = parts[0].replace(/\s+/g, '').toLowerCase();
+      if (lt !== 'y') return { ok: false, why: 'form', msg: lt === 'x' && small(R.x) && small(R.y) ? 'Eine senkrechte Gerade x = c hat keine explizite Form. Wählen Sie die Koordinatengleichung oder die Parameterform.' : 'In der expliziten Form steht links nur y, zum Beispiel y = 2x + 5.' };
+      if (!small(R.y)) return { ok: false, why: 'form', msg: 'Rechts darf kein y mehr stehen, zum Beispiel y = 2x + 5.' };
+      return { ok: true, m: R.x + 0, q: R.c + 0 };
+    }
+    if (!small(R.x) || !small(R.y)) return { ok: false, why: 'form', msg: 'In der Koordinatenform steht rechts nur eine Zahl, zum Beispiel 2x + y − 5 = 0 oder 2x + y = 5.' };
+    const a = L.x, b = L.y, c = L.c - R.c;
+    if (small(a) && small(b)) return { ok: false, why: 'null', msg: 'In der Gleichung muss x oder y vorkommen.' };
+    if (small(b)) return { ok: true, vert: true, x: -c / a, abc: [a, b, c] };
+    return { ok: true, m: -a / b + 0, q: -c / b + 0, abc: [a, b, c] };
+  }
   const ks = FIELDS[ln.form], raw = ks.map(k => (ln.f[k] || '').trim());
   if (raw.every(v => !v)) return { ok: false, why: 'leer' };
   const v = {}; let bad = false, miss = false;
   ks.forEach((k, i) => { if (!raw[i]) { miss = true; return; } const x = evalNum(raw[i]); if (isNaN(x)) bad = true; v[k] = x; });
   if (miss) return { ok: false, why: 'unvollständig' };
   if (bad) return { ok: false, why: 'ungültig' };
-  if (ln.form === 'explizit') return { ok: true, m: v.m, q: v.q };
   if (ln.form === 'param') {
     if (Math.abs(v.ux) < 1e-12 && Math.abs(v.uy) < 1e-12) return { ok: false, why: 'null' };
     if (Math.abs(v.ux) < 1e-12) return { ok: true, vert: true, x: v.px, P: [v.px, v.py], u: [v.ux, v.uy] };
     const m = v.uy / v.ux; return { ok: true, m, q: v.py - m * v.px, P: [v.px, v.py], u: [v.ux, v.uy] };
   }
-  if (Math.abs(v.a) < 1e-12 && Math.abs(v.b) < 1e-12) return { ok: false, why: 'null' };
-  if (Math.abs(v.b) < 1e-12) return { ok: true, vert: true, x: -v.c / v.a, abc: [v.a, v.b, v.c] };
-  return { ok: true, m: -v.a / v.b, q: -v.c / v.b, abc: [v.a, v.b, v.c] };
+  return { ok: false, why: 'ungültig' };
 }
 /* ---------- Einschränkung des x-Bereichs ---------- */
 const INF = Infinity;
@@ -1499,13 +1580,13 @@ function convert(pl, src, tgt) {
   const out = {};
   if (src === tgt) return null;
   if (pl.vert) {
-    if (tgt === 'koord') { out.a = '1'; out.b = '0'; out.c = fieldStr(-pl.x); }
+    if (tgt === 'koord') { out.eq = eqKoord(1, 0, -pl.x); }
     else if (tgt === 'param') { out.px = fieldStr(pl.x); out.py = '0'; out.ux = '0'; out.uy = '1'; }
     else return {};
     return out;
   }
   const m = pl.m, q = pl.q;
-  if (tgt === 'explizit') { out.m = fieldStr(m); out.q = fieldStr(q); return out; }
+  if (tgt === 'explizit') { out.eq = eqExplicit(m, q); return out; }
   if (tgt === 'param') {
     if (src === 'koord') {
       const [a, b, c] = pl.abc; let u = [b, -a]; if (u[0] < 0) u = [-u[0], -u[1]];
@@ -1525,7 +1606,7 @@ function convert(pl, src, tgt) {
       else { a = m; b = -1; c = q; }
     }
     if (a < -1e-12 || (Math.abs(a) < 1e-12 && b < 0)) { a = -a; b = -b; c = -c; }
-    return { a: fieldStr(a), b: fieldStr(b), c: fieldStr(c) };
+    return { eq: eqKoord(a, b, c) };
   }
   return {};
 }
@@ -1658,6 +1739,33 @@ function draw() {
     }
   };
   S.lines.forEach(drawLine);
+  // Hilfsobjekte der Parameterform: Stützpunkt P und Richtungsvektor u, leicht transparent, nur vor dem Start
+  if (S.aux && S.mode === 'idle') S.lines.forEach((ln, i) => {
+    if (ln.form !== 'param') return;
+    const f = ln.f || {}, px = evalNum(f.px || ''), py = evalNum(f.py || ''), ux = evalNum(f.ux || ''), uy = evalNum(f.uy || '');
+    const hasP = !isNaN(px) && !isNaN(py), hasU = !isNaN(ux) && !isNaN(uy) && (Math.abs(ux) > 1e-12 || Math.abs(uy) > 1e-12);
+    if (!hasP && !hasU) return;
+    const col = C(LCOL[i % LCOL.length]), ox = hasP ? px : 0, oy = hasP ? py : 0, nm = S.lines.length > 1 ? String(i + 1) : '';
+    g.save(); g.globalAlpha = .42; g.fillStyle = col; g.strokeStyle = col; g.lineCap = 'round';
+    if (hasU) {
+      const x1 = X(ox), y1 = Y(oy), x2 = X(ox + ux), y2 = Y(oy + uy), len = Math.hypot(x2 - x1, y2 - y1);
+      if (len > 2) {
+        const dx = (x2 - x1) / len, dy = (y2 - y1) / len, hl = Math.min(18, len * .6), hw = hl * .5;
+        g.lineWidth = 7; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - dx * hl * .7, y2 - dy * hl * .7); g.stroke();
+        g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - dx * hl - dy * hw, y2 - dy * hl + dx * hw); g.lineTo(x2 - dx * hl + dy * hw, y2 - dy * hl - dx * hw); g.closePath(); g.fill();
+        // Beschriftung u mit kleinem Pfeil darüber, seitlich neben der Mitte des Pfeils
+        const lx = (x1 + x2) / 2 + dy * 15, ly = (y1 + y2) / 2 - dx * 15;
+        g.globalAlpha = .75; mtFill(g, 'u', lx, ly + 5, 16, 'center');
+        g.lineWidth = 1.3; g.beginPath(); g.moveTo(lx - 5, ly - 9); g.lineTo(lx + 5, ly - 9); g.moveTo(lx + 2.5, ly - 11.5); g.lineTo(lx + 5, ly - 9); g.lineTo(lx + 2.5, ly - 6.5); g.stroke();
+      }
+    }
+    if (hasP) {
+      const cx = X(px), cy = Y(py);
+      g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); g.strokeStyle = C('--surface'); g.lineWidth = 1.6; g.stroke();
+      g.globalAlpha = .75; g.fillStyle = col; mtFill(g, 'P' + nm, cx - 9, cy - 9, 16, 'right');
+    }
+    g.restore();
+  });
   // Spuren
   if (sim) sim.marbles.forEach(mb => {
     if (mb.trail.length < 2) return;
@@ -1766,16 +1874,17 @@ const isDone = ln => !ln.edit && okLine(ln);
 const isEmptyLine = ln => Object.values(ln.f).every(v => !(v || '').trim()) && Object.values(ln.d).every(v => !(v || '').trim());
 function collapseValid(except) { let ch = false; S.lines.forEach((l, j) => { if (j !== except && l.edit && okLine(l)) { l.edit = false; ch = true; } }); return ch; }
 const fld = (k, lab) => '<input type="text" class="num" data-math="all" data-f="' + k + '" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="' + lab + '">';
+const efld = (lab, ph) => '<input type="text" class="num" data-math="all" data-f="eq" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + ph + '" aria-label="' + lab + '">';
 const dfld = (k, lab, ph, extra) => '<input type="text" class="num" data-math="all" data-d="' + k + '" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="' + ph + '" aria-label="' + lab + '"' + (extra || '') + '>';
 function fieldsHTML(ln, i) {
   const T = t => '<span class="tx">' + kx(t) + '</span>', first = i === 0;
   if (ln.form === 'explizit') {
-    return '<div class="eqrow">' + T('y=') + fld('m', 'Steigung m') + T('\\cdot x+') + fld('q', 'Achsenabschnitt q') + '</div>' + (first ? '<p class="cap">' + tx('$m$ = Steigung, $q$ = Achsenabschnitt auf der $y$-Achse.') + '</p>' : '');
+    return '<div class="eqrow ez">' + efld('Gleichung der Geraden in expliziter Form, zum Beispiel y=2x+5', 'y = 2x + 5') + '</div>' + (first ? '<p class="cap">' + tx('Ganze Gleichung eingeben, links steht nur $y$: zum Beispiel $y=2x+5$. $m$ ist die Steigung, $q$ der Achsenabschnitt.') + '</p>' : '');
   }
   if (ln.form === 'param') {
     return '<div class="eqrow">' + T('\\vv{r}=') + '<span class="vin">' + fld('px', 'Stützvektor, x-Koordinate') + fld('py', 'Stützvektor, y-Koordinate') + '</span>' + T('+\\,t\\cdot') + '<span class="vin">' + fld('ux', 'Richtungsvektor, x-Koordinate') + fld('uy', 'Richtungsvektor, y-Koordinate') + '</span></div>' + (first ? '<p class="cap">' + tx('Stützvektor $\\vv{OP}$ (ein Punkt der Geraden) und Richtungsvektor $\\vv{u}$.') + '</p>' : '');
   }
-  return '<div class="eqrow kz">' + fld('a', 'Zahl a') + T('\\cdot x+') + fld('b', 'Zahl b') + T('\\cdot y+') + fld('c', 'Zahl c') + T('=0') + '</div>' + (first ? '<p class="cap">' + tx('Die Zahlen $a$, $b$ und $c$ der Grundform. Der Normalenvektor ist $\\vv{n}=(a\\,|\\,b)$.') + '</p>' : '');
+  return '<div class="eqrow ez">' + efld('Gleichung der Geraden in Koordinatenform, zum Beispiel 2x+y-5=0', '2x + y − 5 = 0') + '</div>' + (first ? '<p class="cap">' + tx('Ganze Gleichung eingeben, rechts steht nur eine Zahl: zum Beispiel $2x+y-5=0$ oder $2x+y=5$. Auch $x=5$ ist möglich (senkrechte Gerade).') + '</p>' : '');
 }
 function domHTML(ln, i) {
   const first = i === 0;
@@ -1841,8 +1950,8 @@ function renderRead(i) {
   const el = row.querySelector('.read'), ln = S.lines[i], p = parseLine(ln); if (!el) return;
   el.classList.remove('bad');
   if (!p.ok) {
-    const msg = p.why === 'bereich' ? p.msg : { 'leer': 'Geben Sie die Gerade ein.', 'unvollständig': 'Es fehlen noch Zahlen.', 'ungültig': 'Eine Eingabe kann nicht gelesen werden.', 'null': 'Der Nullvektor ergibt keine Gerade.' }[p.why];
-    if (p.why !== 'leer' && p.why !== 'unvollständig') el.classList.add('bad');
+    const msg = p.msg || { 'leer': 'Geben Sie die Gerade ein.', 'unvollständig': 'Es fehlen noch Zahlen.', 'ungültig': 'Eine Eingabe kann nicht gelesen werden.', 'null': 'Der Nullvektor ergibt keine Gerade.' }[p.why];
+    if (p.why !== 'leer' && p.why !== 'unvollständig') el.classList.add('bad');   // p.msg: Hinweis zur Form
     el.innerHTML = '<span>' + esc(msg) + '</span>'; return;
   }
   el.innerHTML = '<span class="rl">Gelesen</span>' + kx(texLine(p)) + '<button type="button" class="btn small ok" data-ok title="Bestätigen (Enter)">OK</button>';
@@ -2015,6 +2124,7 @@ function init() {
   $('#prev').addEventListener('click', () => setLevel(S.n - 1));
   $('#next').addEventListener('click', () => setLevel(S.n + 1));
   const ss = $('#sndsw'); ss.checked = SND.on; ss.onchange = () => SND.set(ss.checked);
+  const ax_ = $('#auxsw'); ax_.checked = S.aux; ax_.onchange = () => { S.aux = ax_.checked; try { localStorage.setItem('md-kr-aux', S.aux ? '1' : '0'); } catch (e) { } draw(); };
   const sw = $('#animsw'); sw.checked = S.anim;
   sw.onchange = () => { S.anim = sw.checked; try { localStorage.setItem(STORE + '_anim', S.anim ? '1' : '0'); } catch (e) { } if (!S.anim) { const tb = $('#trophy'); if (tb) tb.hidden = true; } };
   $('#go').addEventListener('click', start);
@@ -2056,7 +2166,7 @@ function init() {
   $('#solBtn').addEventListener('click', () => { S.sol = !S.sol; if (S.sol) S.solUsed = true; renderTip(); });
   $('#solbox').addEventListener('click', e => {
     if (e.target.id !== 'solUse') return;
-    S.lines = S.lv.sol.map(([m, q, slo, shi]) => { const ln = newRow(S.form); ln.f = convert({ ok: true, m, q }, 'explizit', S.form) || { m: fieldStr(m), q: fieldStr(q) }; if (slo != null) ln.d = domToFields({ ok: true, lo: slo, hi: shi, loC: true, hiC: true }, S.form); ln.edit = false; return ln; });
+    S.lines = S.lv.sol.map(([m, q, slo, shi]) => { const ln = newRow(S.form); ln.f = convert({ ok: true, m, q }, 'explizit', S.form) || { eq: eqExplicit(m, q) }; if (slo != null) ln.d = domToFields({ ok: true, lo: slo, hi: shi, loC: true, hiC: true }, S.form); ln.edit = false; return ln; });
     if (S.lines.length < MAXROWS) S.lines.push(newRow(S.form));
     renderRows(); onChange();
   });

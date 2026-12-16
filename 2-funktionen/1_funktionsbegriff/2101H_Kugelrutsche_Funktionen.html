@@ -19,7 +19,7 @@
 :root{
   --bg:#f3f5f9; --surface:#ffffff; --surface2:#eceff6; --ink:#18202f; --muted:#576277; --line:#d5dbe7; --grid:#e7ebf3; --axis:#8791a6;
   --accent:#2d56e0; --accent-ink:#ffffff; --ok:#2b8a3e; --bad:#d6303a; --warn:#e8590c;
-  --l1:#1c64f2; --l2:#7048e8; --l3:#0c8599; --l4:#c2255c; --l5:#a0522d; --l6:#5c940d; --help:#7d879c; --marble:#d6303a; --star:#f2a900; --starline:#b07a00; --got:#2b8a3e;
+  --l1:#1c64f2; --l2:#7048e8; --l3:#0c8599; --l4:#c2255c; --l5:#a0522d; --l6:#5c940d; --help:#7d879c; --marble:#d6303a; --star:#f2a900; --starline:#b07a00; --got:#2b8a3e; --ob1:#5c677d; --ob2:#2f9e44; --ob3:#f08c00; --ob4:#7048e8;
   --lv1:#5f9171; --lv2:#4a7fb5; --lv3:#b5645f;
   --font-body:system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-head:system-ui,sans-serif;
@@ -30,7 +30,7 @@
   :root:not([data-theme="light"]){
     --bg:#0f1420; --surface:#171e2e; --surface2:#1f2842; --ink:#e8ecf6; --muted:#9aa5bc; --line:#2c3752; --grid:#222c45; --axis:#6d7995;
     --accent:#7f9fff; --accent-ink:#0c1226; --ok:#51cf66; --bad:#ff7b84; --warn:#ff922b;
-    --l1:#6ea8ff; --l2:#b39dfc; --l3:#3bc9db; --l4:#f783ac; --l5:#e0a370; --l6:#a9e34b; --help:#98a3bb; --marble:#ff6b6b; --star:#ffd43b; --starline:#e6b800; --got:#51cf66;
+    --l1:#6ea8ff; --l2:#b39dfc; --l3:#3bc9db; --l4:#f783ac; --l5:#e0a370; --l6:#a9e34b; --help:#98a3bb; --marble:#ff6b6b; --star:#ffd43b; --starline:#e6b800; --got:#51cf66; --ob1:#98a3bb; --ob2:#51cf66; --ob3:#ffa94d; --ob4:#9775fa;
     --lv1:#7fb592; --lv2:#74a6d9; --lv3:#d98c87;
     color-scheme:dark;
   }
@@ -38,7 +38,7 @@
 :root[data-theme="dark"]{
   --bg:#0f1420; --surface:#171e2e; --surface2:#1f2842; --ink:#e8ecf6; --muted:#9aa5bc; --line:#2c3752; --grid:#222c45; --axis:#6d7995;
   --accent:#7f9fff; --accent-ink:#0c1226; --ok:#51cf66; --bad:#ff7b84; --warn:#ff922b;
-  --l1:#6ea8ff; --l2:#b39dfc; --l3:#3bc9db; --l4:#f783ac; --l5:#e0a370; --l6:#a9e34b; --help:#98a3bb; --marble:#ff6b6b; --star:#ffd43b; --starline:#e6b800; --got:#51cf66;
+  --l1:#6ea8ff; --l2:#b39dfc; --l3:#3bc9db; --l4:#f783ac; --l5:#e0a370; --l6:#a9e34b; --help:#98a3bb; --marble:#ff6b6b; --star:#ffd43b; --starline:#e6b800; --got:#51cf66; --ob1:#98a3bb; --ob2:#51cf66; --ob3:#ffa94d; --ob4:#9775fa;
   --lv1:#7fb592; --lv2:#74a6d9; --lv3:#d98c87;
   color-scheme:dark;
 }
@@ -123,6 +123,10 @@ button{cursor:pointer}
 .qnr{font-size:12px;color:var(--muted)}
 .qtitle{font-size:18px;font-family:var(--font-head);font-weight:600}
 .qtext{margin-top:4px}
+.obt{margin-top:8px;padding:6px 10px;border-left:3px solid var(--ob4);background:color-mix(in srgb,var(--ob4) 8%,var(--surface));border-radius:0 8px 8px 0;font-size:14px}
+.obt .ob{display:inline-flex;align-items:center;gap:6px;margin:2px 10px 2px 0}
+.obt .ob i,.legend i.ob{display:inline-block;width:12px;height:12px;border-radius:4px}
+.modebar .seg.off button[aria-pressed="true"]{background:var(--surface);color:inherit}
 .helpnote{margin-top:8px;border-left:3px solid var(--help);padding:5px 10px;background:color-mix(in srgb,var(--help) 10%,var(--surface));border-radius:0 8px 8px 0;font-size:14px}
 
 /* Geradeneingabe */
@@ -351,7 +355,7 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
   <header>
     <p class="eyebrow">Funktionen · Allgemeine Funktionen</p>
     <h1>Kugelrutsche mit Funktionen</h1>
-    <p class="lead">Geben Sie Funktionen ein, sodass die fallenden Kugeln darauf landen und beim Abrollen alle Sterne einsammeln. Jede Funktion können Sie auf einen x-Bereich beschränken, wie in Desmos. Oben wählen Sie, ob die Kugeln <b>von einem Ort</b> (wie aus einem Rohr) oder <b>zerstreut</b> von mehreren Stellen fallen.</p>
+    <p class="lead">Geben Sie Funktionen ein, sodass die fallenden Kugeln darauf landen und beim Abrollen alle Sterne einsammeln. Jede Funktion können Sie auf einen x-Bereich beschränken, wie in Desmos, und mit <span class="mono">x=3</span> gibt es senkrechte Wände. Oben wählen Sie, ob die Kugeln <b>von einem Ort</b> (wie aus einem Rohr) oder <b>zerstreut</b> von mehreren Stellen fallen. Mit <b>Hindernisse: ein</b> stehen Mathe-Symbole im Weg.</p>
   </header>
 
   <div class="modebar" role="group" aria-label="Art des Abwurfs">
@@ -359,6 +363,8 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
     <span class="seg" id="modeSw"><button data-m="B" aria-pressed="true">von einem Ort</button><button data-m="A" aria-pressed="false">zerstreut</button></span>
     <span class="pgrp"><span class="mlabel">Treffer:</span>
     <span class="seg" id="precSw" role="group" aria-label="Wie genau man die Sterne treffen muss"><button data-p="2" aria-pressed="false" title="Grosszügig: Die Kugel muss den Stern nur knapp berühren.">grob</button><button data-p="1.4" aria-pressed="true" title="Normal">mittel</button><button data-p="1" aria-pressed="false" title="Streng: Die Kugel muss den Stern fast in der Mitte treffen.">genau</button></span></span>
+    <span class="pgrp"><span class="mlabel">Hindernisse:</span>
+    <span class="seg" id="obSw" role="group" aria-label="Spielfeld mit Hindernissen"><button data-o="0" aria-pressed="true" title="Normale Levels ohne Hindernisse">aus</button><button data-o="1" aria-pressed="false" title="10 Levels mit Mathe-Symbolen als Hindernissen">ein</button></span></span>
   </div>
   <div class="topbar">
     <div id="lvPick"></div>
@@ -407,8 +413,11 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
         <li><b>Zwei Spielarten:</b> Der Umschalter oben wählt «von einem Ort» (8 Kugeln fallen nacheinander wie aus einem Rohr, immer an derselben Stelle, und nehmen alle denselben Weg: eine Kette aus mehreren Funktionen, bei der jede Kugel vom Ende eines Stücks auf das nächste fällt) oder «zerstreut» (mehrere Kugeln fallen an verschiedenen Stellen). «Zerstreut» hat 30 Levels, «von einem Ort» 35. Jede Spielart hat einen eigenen Spielstand.</li>
         <li><b>Aufgabe:</b> Aus den Sternen (Koordinaten ablesen) passende Funktionen finden und eingeben. Pro Level sind 1 bis 5 Funktionen möglich. Jede Funktion steht in einer eigenen Zeile, Enter behält sie und öffnet die nächste. Jede Zeile lässt sich nachträglich ändern oder mit ✕ löschen.</li>
         <li><b>Einschränkung:</b> Unter jeder Funktion steht ein eigenes Feld «nur für» mit der Bedingung in geschweiften Klammern, zum Beispiel <span data-tex="\{x<5\}"></span>, <span data-tex="\{-8<x<5\}"></span> oder <span data-tex="\{-2\le x\le 3\}"></span> (leer = die Funktion gilt überall). Kugeln rollen über das Ende einer eingeschränkten Funktion hinaus und fallen weiter.</li>
+        <li><b>Hindernisse (Modus):</b> Der Schalter «Hindernisse» neben «Treffer» wechselt zu 10 eigenen Levels (Nr. 21-03NN), in denen Mathe-Symbole im Weg stehen (π mit Partyhut, ∞ mit Augen, √, Fakultätszeichen, Gleichheitszeichen, Winkel, Parallelzeichen, Geteiltzeichen, Integral). Vier Eigenschaften, die an der Farbe erkennbar und unter dem Koordinatensystem erklärt sind: <i>hart</i> (die Kugel prallt ab), <i>Trampolin</i> (grün: schleudert die Kugel kräftig zurück, auch als Schanze nutzbar), <i>Polster</i> (violett: die Kugel verliert ihre Bewegung gegen das Hindernis und fällt senkrecht weiter) und <i>Honig</i> (orange, gestrichelte Fläche: bremst die Kugel stark, auch beim Fallen). Die Kurven der Schülerinnen und Schüler laufen durch Hindernisse hindurch; nur die Kugeln prallen an ihnen ab. Alle Hindernis-Levels sind «von einem Ort» (Rohr); die Sterne liegen auf der Bahn der Musterlösung. Jeder Modus hat einen eigenen Spielstand.</li>
+        <li><b>Senkrechte Geraden:</b> Mit <span data-tex="x=3"></span> entsteht eine senkrechte Wand, von der die Kugeln von beiden Seiten abprallen. Im Feld «nur für» begrenzen Sie die Wand in y, zum Beispiel <span data-tex="\{-1<y<2\}"></span> oder <span data-tex="\{y<2\}"></span>; über ihrem oberen Ende rollt die Kugel weiter. Kugeln können durch keine Kurve und keine Wand hindurchfliegen. Eine Kugel, die sich länger als anderthalb Sekunden kaum bewegt (zum Beispiel zwischen zwei Wänden), scheidet aus.</li>
+        <li><b>Ausschnitt:</b> Die Standardansicht zeigt alle Sterne, den Startort und das Rohr. Beim Hineinzoomen oder Verschieben erscheint am Rand ein Pfeil mit Stern und der Anzahl der Sterne, die in dieser Richtung ausserhalb des Bildes liegen. «Standard» stellt die Ansicht wieder her.</li>
         <li><b>Eingabe:</b> Die Symbolleiste (Ω im Feld) bietet Brüche, Potenzen, Wurzeln, Betrag, Winkelfunktionen und mehr. Unter jeder Zeile steht die gelesene Funktion im Formelsatz, bei Fehlern eine Meldung.</li>
-        <li><b>Physik:</b> Die Kugeln fallen senkrecht, prallen leicht ab und rollen mit kleiner Reibung abwärts. Ein Stern zählt nur, wenn eine Kugel ihn genau trifft (Toleranz etwa 0,2 Einheiten). Senkrechte Sprünge und Polstellen unterbrechen die Kurve, die Kugeln rollen nicht darüber. Es zählt, was die Simulation ergibt, nicht die Form der Gleichung. Mit einer einzigen Geraden oder Parabel lässt sich kein Level mit mehreren Funktionen lösen.</li>
+        <li><b>Physik:</b> Die Kugeln stecken in einem Rohr mit Luke und fallen nach dem Start nacheinander heraus (bei «zerstreut» fallen sie von mehreren Stellen). Sie fallen senkrecht, prallen leicht ab und rollen mit kleiner Reibung abwärts. Ein Stern zählt nur, wenn eine Kugel ihn genau trifft (Toleranz etwa 0,2 Einheiten). Senkrechte Sprünge und Polstellen unterbrechen die Kurve, die Kugeln rollen nicht darüber. Es zählt, was die Simulation ergibt, nicht die Form der Gleichung. Mit einer einzigen Geraden oder Parabel lässt sich kein Level mit mehreren Funktionen lösen.</li>
         <li><b>Aufbau der Levels:</b> 1 bis 10 leicht, 11 bis 20 mittel, 21 bis 30 schwer; bei «von einem Ort» zusätzlich 31 bis 35 schwer (Schanzen: einzelne Sterne hängen in der Luft und sind nur erreichbar, wenn eine abgeschnittene Parabel die Kugeln als Sprungschanze in die Luft schleudert). «Zerstreut» hat 30 Levels, «von einem Ort» 35. «Zerstreut»: von einer Funktion (Gerade, Parabel, Betrag, Wurzel, Exponential-, Logarithmus-, Sinusfunktion) bis zu fünf stückweisen Funktionen mit Bedingungen. «Von einem Ort»: von einer Funktion über Ketten aus zwei und drei Stücken bis zu Ketten aus vier und fünf Stücken (Gerade, Parabel, Betrag, Wurzel, Exponential, Sinus), bei denen die Kugel von Stück zu Stück fällt.</li>
         <li><b>Hilfskurve:</b> Auf einigen Levels ist eine gestrichelte graue Kurve <span data-tex="h"></span> eingezeichnet, aus der die gesuchte Funktion durch Verschieben, Spiegeln oder Strecken entsteht.</li>
         <li><b>Wertung und Ton:</b> Jedes Level wird mit 1 bis 3 Sternen gewertet: 3 Sterne gibt es beim ersten Versuch ohne Tipp, 2 Sterne mit höchstens zwei Fehlversuchen, 1 Stern sonst oder mit der Lösung. Die beste Wertung bleibt im Browser gespeichert und steht in der Aufgabenwahl. Der Schalter «Ton» unter dem Koordinatensystem spielt kurze Töne (jeder eingesammelte Stern klingt etwas höher); er ist standardmässig aus.</li>
@@ -986,6 +995,14 @@ function readFn(text) {
     let body = raw, cstr = '';
     const b = raw.indexOf('{');
     if (b >= 0) { body = raw.slice(0, b); cstr = raw.slice(b + 1); const e = cstr.indexOf('}'); if (e >= 0) { if (cstr.slice(e + 1)) throw ExprErr('Nach der Bedingung «}» darf nichts mehr stehen'); cstr = cstr.slice(0, e); } }
+    if (/^x=/.test(body)) {   // senkrechte Gerade x = c: wirkt als Wand; die Bedingung darf y enthalten, zum Beispiel {y<2}
+      const rhs = body.slice(2); if (!rhs) return { ok: false, why: 'leer' };
+      if (/\}/.test(rhs)) throw ExprErr('Die Klammer «}» hat kein «{»');
+      const wast = exprParse(rhs.replace(/,/g, '.'), false), wf = exprCompile(wast), x0 = wf(0, 0);
+      if (!Number.isFinite(x0) || Math.abs(wf(1, 0) - x0) > 1e-12) throw ExprErr('Bei einer senkrechten Geraden steht nach «x=» eine feste Zahl');
+      const wch = cstr ? condParse(cstr) : [];
+      return { ok: true, wall: true, x0, ast: wast, chains: wch, f: () => NaN, cond: wch.length ? condCompile(wch) : null, cut: wch.length > 0 };
+    }
     body = body.replace(/^(?:[a-z]\(x\)|y)=/, '');
     if (!body) return { ok: false, why: 'leer' };
     if (/\}/.test(body)) throw ExprErr('Die Klammer «}» hat kein «{»');
@@ -1045,7 +1062,7 @@ function condTex(chains) {
 }
 /* ganze Zeile als TeX: f(x)=… {…} */
 function lineTex(rf, name) {
-  let t = (name || 'f') + '(x)=' + exprTex(rf.ast);
+  let t = rf.wall ? 'x=' + exprTex(rf.ast) : (name || 'f') + '(x)=' + exprTex(rf.ast);
   if (rf.chains && rf.chains.length) t += '\\quad\\left\\{' + condTex(rf.chains) + '\\right\\}';
   return t;
 }
@@ -1053,6 +1070,12 @@ function lineTex(rf, name) {
 /* ---------- Kurven (Abtastung) ---------- */
 const GX0 = -25, GDX = 0.01, GN = 5001, YMAX = 60, JUMP = 1.5;
 function sampleCurve(rf) {
+  if (rf.wall) {   // Wand x = x0: die Bedingung wird entlang y geprüft; ok[i] = Stück von y_i bis y_(i+1) gehört dazu
+    const ok = new Uint8Array(GN - 1), pv = new Uint8Array(GN);
+    for (let i = 0; i < GN; i++) { const y = Math.round((GX0 + i * GDX) * 1e6) / 1e6; pv[i] = !rf.cond || rf.cond(rf.x0, y) ? 1 : 0; }
+    for (let i = 0; i < GN - 1; i++) ok[i] = pv[i] && pv[i + 1] ? 1 : 0;
+    return { wall: true, x0: rf.x0, ok };
+  }
   const Y = new Float64Array(GN), pv = new Uint8Array(GN), ok = new Uint8Array(GN - 1), cb = new Int32Array(GN);
   for (let i = 0; i < GN; i++) {
     const x = Math.round((GX0 + i * GDX) * 1e6) / 1e6;
@@ -1071,6 +1094,7 @@ const KW = {
   eMin: 0.8,       // unterhalb dieser Aufprallgeschwindigkeit rollt die Kugel einfach weiter
   roll: 0.10,      // kleiner Rollwiderstand (1/s), damit Kugeln in Mulden zur Ruhe kommen
   dt: 1 / 240,
+  pipeD: 0.37,     // Abstand der Kugeln im Rohr (Anzeige): etwas mehr als ein Durchmesser
   startY: 5.5,     // Höhe, aus der die Kugeln fallen
   killY: -14, killX: 24,
   starF: 1.4,      // Genauigkeit: Faktor auf den Fangradius (grob 2, mittel 1.4, genau 1)
@@ -1082,9 +1106,9 @@ const KW = {
 function kwNew(level, curves) {
   return {
     t: 0, step: 0, ended: false, hitAt: null, contacts: 0, lastGot: 0,
-    marbles: level.xs.map((x, k) => ({ x, y: KW.startY, vx: 0, vy: 0, alive: true, still: 0, t0: level.t0 ? level.t0[k] : 0, trail: [[x, KW.startY]] })),
+    marbles: level.xs.map((x, k) => ({ x, y: KW.startY, vx: 0, vy: 0, alive: true, still: 0, t0: level.t0 ? level.t0[k] : 0, ax: x, ay: KW.startY, at: level.t0 ? level.t0[k] : 0, trail: [[x, KW.startY]] })),
     stars: level.stars.map(s => ({ x: s[0], y: s[1], got: false })),
-    curves,
+    curves, obs: obSegs(level.obst), zones: obZones(level.obst),
   };
 }
 
@@ -1111,6 +1135,65 @@ function kwTouch(mb, C, S) {
   return true;
 }
 
+/* Senkrechte Wand: nächster Punkt auf den Wandstücken; die Kugel prallt von beiden Seiten ab, an den Enden gibt es eine runde Kappe */
+function kwTouchWall(mb, W, S) {
+  const r = KW.r;
+  let i0 = Math.floor((mb.y - r - GX0) / GDX) - 1, i1 = Math.floor((mb.y + r - GX0) / GDX) + 1;
+  if (i0 < 0) i0 = 0; if (i1 > GN - 2) i1 = GN - 2;
+  if (Math.abs(mb.x - W.x0) >= r) return false;
+  let bd2 = r * r, bdx = 0, bdy = 0, found = false;
+  for (let i = i0; i <= i1; i++) {
+    if (!W.ok[i]) continue;
+    const ay = GX0 + i * GDX; let t = (mb.y - ay) / GDX; t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const dx = mb.x - W.x0, dy = mb.y - (ay + t * GDX), d2 = dx * dx + dy * dy;
+    if (d2 < bd2) { bd2 = d2; bdx = dx; bdy = dy; found = true; }
+  }
+  if (!found) return false;
+  let d = Math.sqrt(bd2), nx, ny;
+  if (d < 1e-9) { nx = mb.vx > 0 ? -1 : 1; ny = 0; d = 0; } else { nx = bdx / d; ny = bdy / d; }
+  mb.x += nx * (r - d); mb.y += ny * (r - d);
+  const vn = mb.vx * nx + mb.vy * ny;
+  if (vn < 0) { const e = (-vn) < KW.eMin ? 0 : KW.e; mb.vx += -vn * (1 + e) * nx; mb.vy += -vn * (1 + e) * ny; }
+  S.contacts++;
+  return true;
+}
+
+/* ---------- Hindernisse ----------
+   Ein Hindernis besteht aus Teilen {k, pts, w, closed}: ein Linienzug mit der Strichstärke 2w (Kapseln). Ein einzelner Punkt ist eine Scheibe.
+   Eigenschaften k: 'hart' prallt ab, 'feder' schleudert zurück (Trampolin, Schanze), 'klebt' bremst, 'polster' stoppt. */
+const OB = { hart: { e: 0.55 }, feder: { e: 1.0, kick: 5.2 }, klebt: { e: 0, drag: 3 }, polster: { e: 0, drag: 0 } };
+function obSegs(obst) {
+  const out = [];
+  (obst || []).forEach(o => (o.parts || []).forEach(p => {
+    if (p.k === 'zone') return;
+    const P = p.pts, n = P.length, w = p.w || 0.13;
+    if (n === 1) out.push({ ax: P[0][0], ay: P[0][1], bx: P[0][0], by: P[0][1], w, k: p.k });
+    for (let i = 0; i + 1 < n; i++) out.push({ ax: P[i][0], ay: P[i][1], bx: P[i + 1][0], by: P[i + 1][1], w, k: p.k });
+    if (p.closed && n > 2) out.push({ ax: P[n - 1][0], ay: P[n - 1][1], bx: P[0][0], by: P[0][1], w, k: p.k });
+  }));
+  return out;
+}
+/* Zähe Zonen (Honig): Rechteck [x0,y0,x1,y1]; darin wird die Kugel stark gebremst, auch beim Fallen */
+function obZones(obst) { const z = []; (obst || []).forEach(o => (o.parts || []).forEach(p => { if (p.k === 'zone') z.push({ x0: p.rect[0], y0: p.rect[1], x1: p.rect[2], y1: p.rect[3], drag: p.drag || 3 }); })); return z; }
+function kwTouchSeg(mb, sg) {
+  const r = KW.r + sg.w, abx = sg.bx - sg.ax, aby = sg.by - sg.ay, L2 = abx * abx + aby * aby;
+  let t = L2 > 0 ? ((mb.x - sg.ax) * abx + (mb.y - sg.ay) * aby) / L2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+  const cx = sg.ax + t * abx, cy = sg.ay + t * aby, dx = mb.x - cx, dy = mb.y - cy, d2 = dx * dx + dy * dy;
+  if (d2 >= r * r) return false;
+  let d = Math.sqrt(d2), nx, ny;
+  if (d < 1e-9) { const L = Math.sqrt(L2) || 1; nx = -aby / L; ny = abx / L; if (nx * mb.vx + ny * mb.vy > 0) { nx = -nx; ny = -ny; } d = 0; } else { nx = dx / d; ny = dy / d; }
+  mb.x += nx * (r - d); mb.y += ny * (r - d);
+  const vn = mb.vx * nx + mb.vy * ny, o = OB[sg.k] || OB.hart;
+  if (vn < 0) {
+    let vo = -vn * o.e;
+    if (o.kick && -vn > 0.35) vo = Math.max(vo, o.kick);
+    else if (!o.kick && vo < KW.eMin * (o.e > 0.3 ? 0.5 : 1)) vo = 0;
+    mb.vx += (vo - vn) * nx; mb.vy += (vo - vn) * ny;
+  }
+  if (o.drag) { const k = Math.max(0, 1 - o.drag * KW.dt); const tx = -ny, ty = nx, vt = mb.vx * tx + mb.vy * ty; mb.vx -= vt * (1 - k) * tx; mb.vy -= vt * (1 - k) * ty; }
+  return true;
+}
+
 function kwStep(S) {
   const { g, dt } = KW;
   let alive = 0;
@@ -1120,8 +1203,13 @@ function kwStep(S) {
     mb.vy -= g * dt;
     mb.x += mb.vx * dt; mb.y += mb.vy * dt;
     let touch = false;
-    for (let pass = 0; pass < 2; pass++) for (const C of S.curves) if (kwTouch(mb, C, S)) touch = true;
+    for (let pass = 0; pass < 2; pass++) for (const C of S.curves) if (C.wall ? kwTouchWall(mb, C, S) : kwTouch(mb, C, S)) touch = true;
     if (touch) { const k = 1 - KW.roll * dt; mb.vx *= k; mb.vy *= k; }
+    for (const z of S.zones) if (mb.x > z.x0 && mb.x < z.x1 && mb.y > z.y0 && mb.y < z.y1) { const k = 1 - z.drag * dt; mb.vx *= k; mb.vy *= k; }
+    if (S.obs.length) for (let pass = 0; pass < 2; pass++) for (const sg of S.obs) {
+      if (mb.x < Math.min(sg.ax, sg.bx) - sg.w - 0.5 || mb.x > Math.max(sg.ax, sg.bx) + sg.w + 0.5 || mb.y < Math.min(sg.ay, sg.by) - sg.w - 0.5 || mb.y > Math.max(sg.ay, sg.by) + sg.w + 0.5) continue;
+      kwTouchSeg(mb, sg);
+    }
     const R2 = (KW.starR * KW.starF) * (KW.starR * KW.starF);
     for (const st of S.stars) {
       if (st.got) continue;
@@ -1131,6 +1219,7 @@ function kwStep(S) {
     if ((S.step & 3) === 0) { mb.trail.push([mb.x, mb.y]); if (mb.trail.length > 900) mb.trail.shift(); }
     const sp = Math.hypot(mb.vx, mb.vy);
     mb.still = sp < 0.04 ? mb.still + 1 : 0;
+    if (Math.hypot(mb.x - mb.ax, mb.y - mb.ay) > 0.08) { mb.ax = mb.x; mb.ay = mb.y; mb.at = S.t; } else if (S.t - mb.at > 1.5) mb.alive = false;   // steckt fest (zum Beispiel zwischen Wänden)
     if (mb.y < KW.killY || Math.abs(mb.x) > KW.killX || mb.still > 240) mb.alive = false;
     else alive++;
   }
@@ -1265,6 +1354,17 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const MINUS = '−';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* LEVELS-DATA Modus «Hindernisse» (10 Levels, Kugeln aus dem Rohr; Hindernisse aus Mathe-Symbolen) */
+const LEVELS_DATA_C = [{"n":1,"t":"leicht","topic":"Partyhut-π als Prallbock","sol":["-x/2+0.75{1<x<4.5}"],"stars":[[-1.85,1.7],[0.3,2.3],[1.8,0.2],[3.85,-1.15],[6,-2.45]],"launch":[{"c":-2.3,"sp":0,"n":8,"stag":0.3}],"max":1,"cutNeeded":true,"help":null,"tip":"Die Kugeln fallen auf den Partyhut des π, prallen ab und fliegen im Bogen nach rechts. Fangen Sie sie rechts mit einer Geraden auf. Wo die Gerade endet, bestimmt, wie die Kugel weiterfliegt.","obst":[{"name":"π mit Partyhut","label":"π mit Partyhut","info":"hart: prallt ab","parts":[{"k":"hart","pts":[[-3.43,1.54],[-0.57,1.54]],"w":0.14},{"k":"hart","pts":[[-2.78,1.54],[-2.78,-0.54]],"w":0.14},{"k":"hart","pts":[[-1.22,1.54],[-1.22,-0.02],[-0.895,-0.54]],"w":0.14},{"k":"hart","pts":[[-2.975,1.6800000000000002],[-2.195,1.6800000000000002],[-2.65,3.1100000000000003]],"w":0.07,"closed":true,"fill":"#e64980"}],"deco":[{"t":"dot","x":-2.65,"y":3.1300000000000003,"r":0.16,"c":"#fcc419"},{"t":"dot","x":-2.7925,"y":2.3950000000000005,"r":0.07,"c":"#ffffff"},{"t":"dot","x":-2.4425,"y":2.2950000000000004,"r":0.07,"c":"#74c0fc"}]}]},
+{"n":2,"t":"leicht","topic":"Plus-Trampolin","sol":["-x/2-0.5{x<-6}","-x/2+3.5{5.5<x<9}"],"stars":[[-5.15,1.95],[-2.75,-1.6],[-1.05,-2.75],[1,1],[4.65,2.5],[7.75,-0.35]],"launch":[{"c":-8,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Die erste Gerade endet so, dass die Kugel auf den waagrechten Balken des Pluszeichens fällt. Das Trampolin wirft sie im Bogen nach rechts, wo die zweite Gerade sie auffängt.","obst":[{"name":"+","label":"Pluszeichen","info":"waagrechter Balken: Trampolin","parts":[{"k":"hart","pts":[[-3.3,-5.84],[-3.3,-2.76]],"w":0.14},{"k":"feder","pts":[[-5.12,-4.3],[-1.48,-4.3]],"w":0.14}],"deco":[]}]},
+{"n":3,"t":"mittel","topic":"Unendlich prallt zurück","sol":["-x/2+1{x<-2}","-x/2-3{-2<x<6}"],"stars":[[-2.55,2.3],[-0.05,0.35],[-0.4,0],[-0.25,-2.8],[2.6,-4.3],[5.45,-5.7]],"launch":[{"c":-5,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Die Kugel rollt von der ersten Geraden auf das ∞ zu, prallt an dessen oberem Bogen zurück und fällt nach links unten. Die zweite Gerade muss dort stehen, wo sie landet, und unter dem ∞ hindurch nach rechts führen.","obst":[{"name":"∞","label":"∞ mit Augen","info":"hart: prallt ab","parts":[{"k":"hart","pts":[[3.92,-1],[3.851,-0.71],[3.667,-0.485],[3.418,-0.356],[3.154,-0.321],[2.905,-0.36],[2.682,-0.448],[2.486,-0.567],[2.312,-0.704],[2.152,-0.85],[2,-1],[1.848,-1.15],[1.688,-1.296],[1.514,-1.433],[1.318,-1.552],[1.095,-1.64],[0.846,-1.679],[0.582,-1.644],[0.333,-1.515],[0.149,-1.29],[0.08,-1],[0.149,-0.71],[0.333,-0.485],[0.582,-0.356],[0.846,-0.321],[1.095,-0.36],[1.318,-0.448],[1.514,-0.567],[1.688,-0.704],[1.848,-0.85],[2,-1],[2.152,-1.15],[2.312,-1.296],[2.486,-1.433],[2.682,-1.552],[2.905,-1.64],[3.154,-1.679],[3.418,-1.644],[3.667,-1.515],[3.851,-1.29]],"w":0.12,"closed":true}],"deco":[{"t":"eye","x":1.04,"y":-0.94,"r":0.33999999999999997},{"t":"eye","x":2.96,"y":-0.94,"r":0.33999999999999997}]}]},
+{"n":4,"t":"mittel","topic":"Fakultätszeichen als Wand","sol":["-x/2+1{x<-1}","-x/2-3.5{1<x<6}"],"stars":[[-2.8,2.4],[-0.4,1.15],[1.55,-0.7],[2.95,-2.95],[2.35,-4.65],[4.75,-5.85]],"launch":[{"c":-5,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Das Fakultätszeichen ist ein Polster: Die Kugel verliert ihre Bewegung nach rechts und fällt senkrecht nach unten. Fangen Sie sie unterhalb auf.","obst":[{"name":"!","label":"Fakultätszeichen !","info":"Polster: stoppt die Kugel","parts":[{"k":"polster","pts":[[3.2,-2.37],[3.2,1.14]],"w":0.17},{"k":"polster","pts":[[3.2,-3.41]],"w":0.3}],"deco":[]}]},
+{"n":5,"t":"mittel","topic":"Honig-Integral","sol":["-x/2+1{x<-1}","-x/2-4.25{1<x<6}"],"stars":[[-2.95,2.5],[-0.85,1.45],[0.95,0.05],[2.25,-1.8],[2.7,-4.1],[3.45,-5.95]],"launch":[{"c":-5,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Im Honig wird die Kugel stark gebremst und sinkt nur langsam. Sie fällt fast senkrecht aus der Zone heraus; die zweite Gerade muss darunter liegen.","obst":[{"name":"∫","label":"Honig-Integral ∫","info":"zäh wie Honig: bremst die Kugel","parts":[{"k":"zone","rect":[1.2,-3,3.2,1],"drag":3}],"deco":[{"t":"zonesym","s":"∫","x":2.2,"y":-1,"h":2.6}]}]},
+{"n":6,"t":"mittel","topic":"Wurzeldach","sol":["-x/2+1{x<-3.5}","-x/2-4.45{0.5<x<5}"],"stars":[[-4.45,3.25],[-1.65,1.35],[0.55,-0.25],[3.8,0.15],[6.4,-2.05],[8.25,-4.95]],"launch":[{"c":-7.5,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Die Kugel springt vom Dach des Wurzelzeichens ab und fliegt im flachen Bogen nach rechts. Fangen Sie sie im Landebereich mit einer Geraden auf.","obst":[{"name":"√","label":"Wurzelzeichen √","info":"hart: prallt ab","parts":[{"k":"hart","pts":[[-2.6,-1.8],[-2.3,-2],[-1.9,-2.9],[-1.5,-0.9],[0,-0.9]],"w":0.14}],"deco":[]}]},
+{"n":7,"t":"schwer","topic":"Schanze und Honig","sol":["-x/4-0.25{x<-5}","-x/2-2{2<x<8}"],"stars":[[-5.1,1],[-3.25,-0.65],[-1.1,-0.7],[1.4,-0.85],[3.45,-2.2],[4.5,-4.25]],"launch":[{"c":-7,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Die erste Gerade lässt die Kugel auf die schräge Seite des Winkels fallen: Das Trampolin schleudert sie flach nach rechts. Im Honig wird sie gebremst und sinkt; unterhalb des Honigs fängt die zweite Gerade sie auf.","obst":[{"name":"∠","label":"Winkel ∠","info":"schräge Seite: Trampolin","parts":[{"k":"hart","pts":[[-4.54,-1.99],[-1.66,-1.99]],"w":0.14},{"k":"feder","pts":[[-4.18,-0.67],[-1.66,-1.99]],"w":0.14}],"deco":[]},{"name":"∫","label":"Honig ∫","info":"zäh wie Honig: bremst die Kugel","parts":[{"k":"zone","rect":[1.5,-2,4.5,1],"drag":3}],"deco":[{"t":"zonesym","s":"∫","x":3,"y":-0.5,"h":2.6}]}]},
+{"n":8,"t":"schwer","topic":"Geteiltzeichen-Flipper","sol":["x/2+0.9{-3.5<x<0.8}","x/2-0.25{-7.5<x<-4.5}"],"stars":[[3.6,2.25],[1.05,1.35],[-0.85,0.5],[-3.25,-0.7],[-5.4,-2.3],[-7.4,-3.95]],"launch":[{"c":6.52,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Die Kugeln fallen auf den oberen Punkt des ÷, der wie ein Flipper-Bumper wirkt, und fliegen in einem weiten Bogen nach links. Fangen Sie sie zweimal auf: zuerst bei der Landung, dann weiter links unten.","obst":[{"name":"÷","label":"Geteiltzeichen ÷","info":"Punkte: Trampolin, Balken: hart","parts":[{"k":"hart","pts":[[5.26,0.5],[8.34,0.5]],"w":0.14},{"k":"feder","pts":[[6.8,1.83]],"w":0.3},{"k":"feder","pts":[[6.8,-0.83]],"w":0.3}],"deco":[]}]},
+{"n":9,"t":"schwer","topic":"Partyhut und Fakultät","sol":["-x/2+0.75{1<x<4.5}","-x/2-2.3{3<x<8}"],"stars":[[-1.9,1.75],[0.1,2.4],[1.6,0.55],[3.35,-0.9],[5.45,-2.05],[6.95,-3.5],[7.5,-5.85]],"launch":[{"c":-2.3,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Das π wirft die Kugeln nach rechts, die erste Gerade fängt sie auf und lässt sie beim Verlassen gegen das Fakultätszeichen fliegen. Dort verlieren sie ihre Bewegung und fallen senkrecht auf die zweite Gerade.","obst":[{"name":"π mit Partyhut","label":"π mit Partyhut","info":"hart: prallt ab","parts":[{"k":"hart","pts":[[-3.43,1.54],[-0.57,1.54]],"w":0.14},{"k":"hart","pts":[[-2.78,1.54],[-2.78,-0.54]],"w":0.14},{"k":"hart","pts":[[-1.22,1.54],[-1.22,-0.02],[-0.895,-0.54]],"w":0.14},{"k":"hart","pts":[[-2.975,1.6800000000000002],[-2.195,1.6800000000000002],[-2.65,3.1100000000000003]],"w":0.07,"closed":true,"fill":"#e64980"}],"deco":[{"t":"dot","x":-2.65,"y":3.1300000000000003,"r":0.16,"c":"#fcc419"},{"t":"dot","x":-2.7925,"y":2.3950000000000005,"r":0.07,"c":"#ffffff"},{"t":"dot","x":-2.4425,"y":2.2950000000000004,"r":0.07,"c":"#74c0fc"}]},{"name":"!","label":"Fakultätszeichen !","info":"Polster: stoppt die Kugel","parts":[{"k":"polster","pts":[[6,-1.37],[6,2.14]],"w":0.17},{"k":"polster","pts":[[6,-2.41]],"w":0.3}],"deco":[]}]},
+{"n":10,"t":"schwer","topic":"Mathe-Party","sol":["-x/2+2.25{1<x<4.5}","x/2-6.2{4<x<7}","x/2-2.4{-6.5<x<-2.5}"],"stars":[[-0.45,3.15],[2.4,1.05],[5.6,-0.65],[5.95,-3.2],[2.85,-5.05],[0.25,-3.25],[-2.25,-4.65]],"launch":[{"c":-2.3,"sp":0,"n":8,"stag":0.3}],"max":3,"cutNeeded":true,"help":null,"tip":"Drei Stationen: Das π wirft die Kugeln nach rechts. Eine Gerade fängt sie auf und lässt sie in den Honig fliegen. Eine zweite Gerade fängt die Kugel unter dem Honig auf, sie landet auf dem Minuszeichen-Trampolin und fliegt nach links. Dort braucht es die dritte Gerade.","obst":[{"name":"π mit Partyhut","label":"π mit Partyhut","info":"hart: prallt ab","parts":[{"k":"hart","pts":[[-3.43,3.04],[-0.57,3.04]],"w":0.14},{"k":"hart","pts":[[-2.78,3.04],[-2.78,0.96]],"w":0.14},{"k":"hart","pts":[[-1.22,3.04],[-1.22,1.48],[-0.895,0.96]],"w":0.14},{"k":"hart","pts":[[-2.975,3.18],[-2.195,3.18],[-2.65,4.609999999999999]],"w":0.07,"closed":true,"fill":"#e64980"}],"deco":[{"t":"dot","x":-2.65,"y":4.629999999999999,"r":0.16,"c":"#fcc419"},{"t":"dot","x":-2.7925,"y":3.8949999999999996,"r":0.07,"c":"#ffffff"},{"t":"dot","x":-2.4425,"y":3.7949999999999995,"r":0.07,"c":"#74c0fc"}]},{"name":"Σ","label":"Honig-Summe Σ","info":"zäh wie Honig: bremst die Kugel","parts":[{"k":"zone","rect":[5.2,-2.5,7.4,0.7],"drag":3}],"deco":[{"t":"zonesym","s":"Σ","x":6.300000000000001,"y":-0.9,"h":2.6}]},{"name":"−","label":"Minuszeichen −","info":"Trampolin: schleudert zurück","parts":[{"k":"feder","pts":[[0.6,-5.5],[3.4,-5.5]],"w":0.14}],"deco":[]}]}];
 const mkSet = (data, pre) => data.map(L => Object.assign({}, L, {
   nr: pre + String(L.n).padStart(2, '0'),
   xs: launchXs(L.launch),
@@ -1272,7 +1372,7 @@ const mkSet = (data, pre) => data.map(L => Object.assign({}, L, {
   pipe: L.launch.length === 1 && L.launch[0].sp === 0,
   helpRf: L.help ? L.help.fns.map(s => readFn(s)) : null,
 }));
-const SETS = { B: mkSet(LEVELS_DATA_B, '21-02'), A: mkSet(LEVELS_DATA, '21-01') };
+const SETS = { B: mkSet(LEVELS_DATA_B, '21-02'), A: mkSet(LEVELS_DATA, '21-01'), C: mkSet(LEVELS_DATA_C, '21-03') };
 let LEVELS = SETS.B, NLEV = LEVELS.length;
 const NCOL = 5;
 const NOSOL = /[?&]loesung=0\b/.test(location.search);
@@ -1335,7 +1435,7 @@ function solToMI(s) {
 
 /* ---------- Zustand ---------- */
 const S = {
-  set: 'B', doneBy: { A: new Set(), B: new Set() }, nBy: { A: 1, B: 1 }, rateBy: { A: {}, B: {} }, rate: {},
+  set: 'B', lastAB: 'B', doneBy: { A: new Set(), B: new Set(), C: new Set() }, nBy: { A: 1, B: 1, C: 1 }, rateBy: { A: {}, B: {}, C: {} }, rate: {},
   n: 1, lv: null, rows: [], mode: 'idle', sim: null, speed: 1, fails: 0, tip: false, sol: false,
   done: new Set(), view: null, M: null, curves: [], cache: new Map(),
 };
@@ -1345,17 +1445,33 @@ function load() {
     const o = JSON.parse(localStorage.getItem(STORE) || '{}');
     // ältere Version: nur «zerstreut», Felder done und n direkt
     const A = o.A || (o.done ? { done: o.done, n: o.n } : null), B = o.B;
-    [['A', A], ['B', B]].forEach(([k, v]) => { if (!v) return; (v.done || []).forEach(n => S.doneBy[k].add(n)); if (v.n >= 1 && v.n <= SETS[k].length) S.nBy[k] = v.n; if (v.rate) Object.keys(v.rate).forEach(n => { if (S.doneBy[k].has(+n)) S.rateBy[k][n] = v.rate[n]; }); });
-    S.set = o.set === 'A' || (o.set === undefined && A && !B) ? 'A' : 'B';
+    [['A', A], ['B', B], ['C', o.C]].forEach(([k, v]) => { if (!v) return; (v.done || []).forEach(n => S.doneBy[k].add(n)); if (v.n >= 1 && v.n <= SETS[k].length) S.nBy[k] = v.n; if (v.rate) Object.keys(v.rate).forEach(n => { if (S.doneBy[k].has(+n)) S.rateBy[k][n] = v.rate[n]; }); });
+    S.set = o.set === 'C' ? 'C' : o.set === 'A' || (o.set === undefined && A && !B) ? 'A' : 'B';
+    S.lastAB = o.last === 'A' ? 'A' : 'B'; if (S.set !== 'C') S.lastAB = S.set;
   } catch (e) { }
   useSet(S.set);
 }
 function save() {
   S.nBy[S.set] = S.n;
-  try { localStorage.setItem(STORE, JSON.stringify({ set: S.set, A: { done: [...S.doneBy.A], n: S.nBy.A, rate: S.rateBy.A }, B: { done: [...S.doneBy.B], n: S.nBy.B, rate: S.rateBy.B } })); } catch (e) { }
+  try { localStorage.setItem(STORE, JSON.stringify({ set: S.set, last: S.lastAB, A: { done: [...S.doneBy.A], n: S.nBy.A, rate: S.rateBy.A }, B: { done: [...S.doneBy.B], n: S.nBy.B, rate: S.rateBy.B }, C: { done: [...S.doneBy.C], n: S.nBy.C, rate: S.rateBy.C } })); } catch (e) { }
 }
 function useSet(k) { S.set = k; LEVELS = SETS[k]; NLEV = LEVELS.length; S.done = S.doneBy[k]; S.rate = S.rateBy[k]; S.n = S.nBy[k]; }
-const defView = () => ({ x0: -8, x1: 8, y0: -6, y1: 6 });
+/* Standardansicht: mindestens −8…8 × −6…6, wird aber so erweitert, dass alle Sterne, der Startort und das Rohr im Bild sind */
+function levelView(lv) {
+  const b = { x0: -8, x1: 8, y0: -6, y1: 6 };
+  const inc = (x0, y0, x1, y1) => { b.x0 = Math.min(b.x0, x0); b.x1 = Math.max(b.x1, x1); b.y0 = Math.min(b.y0, y0); b.y1 = Math.max(b.y1, y1); };
+  if (lv) {
+    lv.stars.forEach(s => inc(s[0] - 0.8, s[1] - 0.8, s[0] + 0.8, s[1] + 0.8));
+    (lv.pipe ? [lv.launch[0].c] : (lv.xs || [])).forEach(x => inc(x - 0.6, KW.startY - 0.5, x + 0.6, KW.startY + 0.7));
+    (lv.obst || []).forEach(o => o.parts.forEach(p => {
+      if (p.k === 'zone') { inc(p.rect[0], p.rect[1], p.rect[2], p.rect[3]); return; }
+      p.pts.forEach(q => inc(q[0] - (p.w || 0.13) - 0.3, q[1] - (p.w || 0.13) - 0.3, q[0] + (p.w || 0.13) + 0.3, q[1] + (p.w || 0.13) + 0.3));
+    }));
+    if (lv.pipe) inc(lv.launch[0].c - 0.6, KW.startY, lv.launch[0].c + 0.6, KW.startY + (lv.xs.length - 1) * KW.pipeD + 0.6);
+  }
+  return { x0: Math.floor(b.x0), x1: Math.ceil(b.x1), y0: Math.floor(b.y0), y1: Math.ceil(b.y1) };
+}
+const defView = () => levelView(S.lv);
 /* Eine Zeile = Funktion + eigenes Feld für den x-Bereich; text setzt beides zur Schreibweise f{Bedingung} zusammen */
 function mkRow(t) {
   const r = {
@@ -1584,6 +1700,69 @@ function plotFn(M, rf, col, lw, dash) {
   g.stroke(); g.restore();
   return lab || (first && [first[0], first[1]]);
 }
+/* Senkrechte Gerade (Wand): ausgefüllte Stücke entlang y, runde Endpunkte, Name links neben dem oberen sichtbaren Ende */
+function plotWall(M, rf, col, i, named) {
+  const { g, X, Y } = M, x = rf.x0;
+  if (!rf._runs) {
+    const W = sampleCurve(rf), runs = []; let a = -1;
+    for (let k = 0; k < GN - 1; k++) { if (W.ok[k]) { if (a < 0) a = k; } else if (a >= 0) { runs.push([a, k]); a = -1; } }
+    if (a >= 0) runs.push([a, GN - 1]);
+    rf._runs = runs.map(([p, q]) => [GX0 + p * GDX, GX0 + q * GDX, p > 0, q < GN - 1]);   // [y von, y bis, Anfang endlich, Ende endlich]
+  }
+  if (x < M.x0 - 0.5 || x > M.x1 + 0.5) return;
+  g.save(); g.strokeStyle = col; g.lineWidth = 3.4; g.lineCap = 'round';
+  let top = null;
+  rf._runs.forEach(([ya, yb, fa, fb]) => {
+    const va = Math.max(M.y0 - 1, ya), vb = Math.min(M.y1 + 1, yb); if (vb <= va) return;
+    g.beginPath(); g.moveTo(X(x), Y(va)); g.lineTo(X(x), Y(vb)); g.stroke();
+    [[ya, fa], [yb, fb]].forEach(([ey, fin]) => { if (!fin || ey < M.y0 || ey > M.y1) return; g.save(); g.beginPath(); g.arc(X(x), Y(ey), 5.5, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = col; g.lineWidth = 2.4; g.stroke(); g.restore(); });
+    if (!top || vb > top) top = Math.min(vb, M.y1);
+  });
+  if (named && top !== null) { g.fillStyle = col; const ty = Y(top - (M.y1 - M.y0) * 0.06); mtFill(g, 'f', X(x) - 17, ty + 5, 16, 'center'); mtFill(g, String(i + 1), X(x) - 9, ty + 9, 11, 'left'); }
+  g.restore();
+}
+/* Hindernisse: Mathe-Symbole aus dicken Linien; die gezeichnete Form ist genau die Form der Kollision */
+const OBC = { hart: '--ob1', feder: '--ob2', klebt: '--ob3', polster: '--ob4', zone: '--ob3' };
+const OBT = { hart: 'hart: prallt ab', feder: 'Trampolin: schleudert zurück', klebt: 'klebrig: bremst', polster: 'Polster: stoppt', zone: 'zäh wie Honig: bremst' };
+function drawObstacles(M, sim) {
+  const lv = S.lv; if (!lv.obst || !lv.obst.length) return;
+  const { g, X, Y, sc } = M, C = n => cssv(n);
+  const alive = sim ? sim.marbles.filter(m => m.alive && sim.t >= m.t0) : [];
+  lv.obst.forEach(o => {
+    o.parts.forEach(p => {
+      const col = C(OBC[p.k] || '--ob1');
+      if (p.k === 'zone') {
+        const x0 = X(p.rect[0]), x1 = X(p.rect[2]), y0 = Y(p.rect[3]), y1 = Y(p.rect[1]);
+        g.save(); g.beginPath(); g.roundRect ? g.roundRect(x0, y0, x1 - x0, y1 - y0, 14) : g.rect(x0, y0, x1 - x0, y1 - y0);
+        g.globalAlpha = .26; g.fillStyle = col; g.fill(); g.globalAlpha = .9; g.strokeStyle = col; g.lineWidth = 2; g.setLineDash([7, 5]); g.stroke(); g.restore();
+        return;
+      }
+      const P = p.pts, lw = Math.max(4, 2 * (p.w || 0.13) * sc);
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); P.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](X(q[0]), Y(q[1]))); if (p.closed) g.closePath();
+      if (P.length === 1) { g.beginPath(); g.arc(X(P[0][0]), Y(P[0][1]), lw / 2, 0, 7); g.fillStyle = col; g.fill(); g.restore(); return; }
+      if (p.fill) { g.fillStyle = p.fill; g.fill(); }
+      g.strokeStyle = p.fill ? p.fill : col; g.lineWidth = lw; g.stroke();
+      if (!p.fill && lw >= 8) {   // Glanzlinie bzw. Federspirale
+        g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = Math.max(2, lw * 0.28); if (p.k === 'feder') g.setLineDash([lw * 0.5, lw * 0.5]); g.stroke();
+      }
+      g.restore();
+    });
+    (o.deco || []).forEach(d => {
+      if (d.t === 'dot') { g.beginPath(); g.arc(X(d.x), Y(d.y), Math.max(2, d.r * sc), 0, 7); g.fillStyle = d.c; g.fill(); }
+      else if (d.t === 'eye') {
+        const cx = X(d.x), cy = Y(d.y), r = Math.max(5, d.r * sc);
+        let tx = lv.launch[0].c, ty = KW.startY, best = 1e9; alive.forEach(m => { const q = (m.x - d.x) ** 2 + (m.y - d.y) ** 2; if (q < best) { best = q; tx = m.x; ty = m.y; } });
+        let dx = X(tx) - cx, dy = Y(ty) - cy; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+        g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = C('--ink'); g.lineWidth = 1.6; g.stroke();
+        g.beginPath(); g.arc(cx + dx * r * 0.42, cy + dy * r * 0.42, r * 0.45, 0, 7); g.fillStyle = '#111'; g.fill();
+      } else if (d.t === 'zonesym') {
+        const px = Math.max(20, d.h * sc * 0.95);
+        g.save(); g.font = mtFont(false, px); g.textAlign = 'center'; g.globalAlpha = .38; g.fillStyle = C('--ob3'); g.fillText(d.s, X(d.x), Y(d.y) + px * 0.3); g.restore();
+      }
+    });
+  });
+}
 function draw() {
   const M = metrics(); if (!M || !S.lv) return;
   const { g, W, H, L, pw, ph, X, Y, sc } = M, C = n => cssv(n), lv = S.lv;
@@ -1624,19 +1803,26 @@ function draw() {
     const lab = plotFn(M, rf, C('--help'), 2, [8, 6]);
     if (lab) { g.fillStyle = C('--help'); mtFill(g, 'h', lab[0] + 6, lab[1] - 10, 16, 'left'); }
   });
+  drawObstacles(M, S.sim);
   // Abwurf
   const SY = KW.startY, xs = lv.xs, sim = S.sim;
   g.fillStyle = C('--axis');
-  if (lv.pipe) {   // Rohr: die Kugeln kommen nacheinander von derselben Stelle
-    const px = X(lv.launch[0].c), hw = (KW.r + 0.09) * sc, yb = Y(SY - 0.2);
-    g.save(); g.strokeStyle = C('--axis'); g.globalAlpha = .6; g.lineWidth = 5; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(px - hw, L.mt); g.lineTo(px - hw, yb); g.moveTo(px + hw, L.mt); g.lineTo(px + hw, yb); g.stroke(); g.restore();
+  const pgap = lv.pipe ? (lv.launch[0].stag || 0.3) : 1;
+  if (lv.pipe) {   // Rohr: enthält alle Kugeln, unten durch eine Luke verschlossen; mit Start öffnet sich die Luke
+    const px = X(lv.launch[0].c), hw = (KW.r + 0.09) * sc, nPipe = xs.length, dP = KW.pipeD;
+    const yHatch = SY - KW.r - 0.02, yTop = SY + (nPipe - 1) * dP + KW.r + 0.14;
+    g.save(); g.strokeStyle = C('--axis'); g.globalAlpha = .6; g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(px - hw, Y(yTop)); g.lineTo(px - hw, Y(yHatch)); g.moveTo(px + hw, Y(yTop)); g.lineTo(px + hw, Y(yHatch)); g.stroke(); g.restore();
+    const open = sim ? Math.min(1, sim.t / 0.15) : 0;   // Luke verschwindet in 0,15 s
+    if (open < 1) { g.save(); g.globalAlpha = 1 - open; g.strokeStyle = C('--ink'); g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(px - hw - 3, Y(yHatch)); g.lineTo(px + hw + 3 - open * 2 * (hw + 3), Y(yHatch)); g.stroke(); g.restore(); }
   } else lv.launch.forEach(a => { const xa = a.c - 1.5 * a.sp, xb = a.c + 1.5 * a.sp, x0 = X(xa) - 12, w = X(xb) - X(xa) + 24; g.globalAlpha = .55; g.beginPath(); g.roundRect ? g.roundRect(x0, Y(SY) - 24, w, 7, 3) : g.rect(x0, Y(SY) - 24, w, 7); g.fill(); g.globalAlpha = 1; });
   if (S.mode === 'idle') { g.save(); g.strokeStyle = C('--axis'); g.globalAlpha = .35; g.setLineDash([2, 5]); g.lineWidth = 1; (lv.pipe ? [lv.launch[0].c] : xs).forEach(x => { g.beginPath(); g.moveTo(X(x), Y(SY)); g.lineTo(X(x), L.mt + ph); g.stroke(); }); g.restore(); }
   // Funktionen
   S.rows.forEach((r, i) => {
     const rf = readRow(r.text); if (!rf.ok) return;
-    const col = C(LCOL[i % NCOL]), lab = plotFn(M, rf, col, 3.4);
+    const col = C(LCOL[i % NCOL]);
+    if (rf.wall) { plotWall(M, rf, col, i, usedRows().length > 1); return; }
+    const lab = plotFn(M, rf, col, 3.4);
     if (lab && usedRows().length > 1) { g.fillStyle = col; mtFill(g, 'f', lab[0] + 2, lab[1] - 11, 16, 'left'); mtFill(g, String(i + 1), lab[0] + 10, lab[1] - 7, 11, 'left'); }
   });
   // Spuren
@@ -1659,17 +1845,51 @@ function draw() {
   });
   // Kugeln
   const mr = Math.max(4, KW.r * sc);
-  const marbles = sim ? sim.marbles.filter(m => m.alive && sim.t >= m.t0) : (lv.pipe ? [{ x: xs[0], y: SY }] : xs.map(x => ({ x, y: SY })));
-  if (lv.pipe) {   // wie viele Kugeln noch im Rohr warten
-    const left = sim ? sim.marbles.filter(m => sim.t < m.t0).length : xs.length - 1;
-    g.save(); g.fillStyle = C('--axis'); g.font = '600 13px system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
-    g.fillText(left ? '+ ' + left + ' im Rohr' : 'Rohr leer', X(xs[0]) + (KW.r + 0.09) * sc + 10, Y(SY) - 6); g.restore();
-  }
+  // «von einem Ort»: die wartenden Kugeln stecken gestapelt im Rohr und rutschen im Takt der Freigabe nach
+  const marbles = sim
+    ? sim.marbles.filter(m => m.alive).map(m => (lv.pipe && sim.t < m.t0) ? { x: m.x, y: SY + (m.t0 - sim.t) / pgap * KW.pipeD } : (sim.t >= m.t0 ? m : null)).filter(Boolean)
+    : (lv.pipe ? xs.map((x, k) => ({ x, y: SY + k * KW.pipeD })) : xs.map(x => ({ x, y: SY })));
   marbles.forEach(m => {
     const cx = X(m.x), cy = Y(m.y);
     g.beginPath(); g.arc(cx, cy, mr, 0, 7); g.fillStyle = C('--marble'); g.fill(); g.strokeStyle = C('--surface'); g.lineWidth = 1.6; g.stroke();
     g.beginPath(); g.arc(cx - mr * .3, cy - mr * .3, mr * .28, 0, 7); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill();
   });
+  // Hinweis auf Sterne ausserhalb des Ausschnitts: Pfeil, Stern und Anzahl in Klammern am Rand
+  {
+    const cxv = (M.x0 + M.x1) / 2, cyv = (M.y0 + M.y1) / 2, hwv = (M.x1 - M.x0) / 2, hhv = (M.y1 - M.y0) / 2, out = { l: [], r: [], u: [], d: [] };
+    stars.forEach(s => {
+      if (s.got || (s.x >= M.x0 && s.x <= M.x1 && s.y >= M.y0 && s.y <= M.y1)) return;
+      const dx = (s.x - cxv) / hwv, dy = (s.y - cyv) / hhv;
+      out[Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 'd' : 'u')].push(s);
+    });
+    Object.keys(out).forEach(k => {
+      const list = out[k]; if (!list.length) return;
+      const txt = '(' + list.length + ')', h = 28, ar = 7;
+      g.save(); g.font = '700 14px system-ui, sans-serif';
+      const tw = g.measureText(txt).width, w = 12 + 2 * ar + 6 + 18 + 4 + tw + 6;
+      const mx = list.reduce((a, s) => a + X(s.x), 0) / list.length, my = list.reduce((a, s) => a + Y(s.y), 0) / list.length;
+      const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      let bx, by;
+      if (k === 'l' || k === 'r') { by = cl(my - h / 2, L.mt + 6, L.mt + ph - h - 6); bx = k === 'l' ? L.ml + 6 : L.ml + pw - w - 6; }
+      else { bx = cl(mx - w / 2, L.ml + 6, L.ml + pw - w - 6); by = k === 'u' ? L.mt + 6 : L.mt + ph - h - 6; }
+      g.globalAlpha = .94; g.beginPath(); g.roundRect ? g.roundRect(bx, by, w, h, h / 2) : g.rect(bx, by, w, h);
+      g.fillStyle = C('--surface'); g.fill(); g.strokeStyle = C('--starline'); g.lineWidth = 1.6; g.stroke(); g.globalAlpha = 1;
+      const cy = by + h / 2; let x = bx + 10;
+      const arrow = (ax) => {   // Dreieck in Blickrichtung
+        g.beginPath();
+        if (k === 'l') { g.moveTo(ax, cy); g.lineTo(ax + ar, cy - ar); g.lineTo(ax + ar, cy + ar); }
+        else if (k === 'r') { g.moveTo(ax + ar, cy); g.lineTo(ax, cy - ar); g.lineTo(ax, cy + ar); }
+        else if (k === 'u') { g.moveTo(ax + ar / 2, cy - ar * .8); g.lineTo(ax - ar * .5, cy + ar * .6); g.lineTo(ax + ar * 1.5, cy + ar * .6); }
+        else { g.moveTo(ax + ar / 2, cy + ar * .8); g.lineTo(ax - ar * .5, cy - ar * .6); g.lineTo(ax + ar * 1.5, cy - ar * .6); }
+        g.closePath(); g.fillStyle = C('--ink'); g.fill();
+      };
+      if (k !== 'r') { arrow(x); x += 2 * ar + 4; }
+      starPath(g, x + 9, cy, 8.5); g.fillStyle = C('--star'); g.fill(); g.strokeStyle = C('--starline'); g.lineWidth = 1.2; g.stroke(); x += 22;
+      g.fillStyle = C('--ink'); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, x, cy + 0.5); x += tw + 6;
+      if (k === 'r') arrow(x);
+      g.restore();
+    });
+  }
   g.restore();
   g.strokeStyle = C('--line'); g.lineWidth = 1; g.strokeRect(L.ml + .5, L.mt + .5, pw - 1, ph - 1);
   status();
@@ -1688,11 +1908,13 @@ function renderTask() {
   h += '<p class="qtext">' + nf1 + (lv.pipe
     ? ' Alle <b>' + lv.launch[0].n + ' Kugeln</b> fallen nacheinander wie aus einem Rohr, immer an derselben Stelle (<b>' + kx('x=' + fnum(lv.launch[0].c)) + '</b>), und nehmen denselben Weg.'
     : ' Die Kugeln fallen von den grauen Balken oben und rollen auf Ihren Kurven abwärts.') + ' Ein Stern zählt nur, wenn er genau getroffen wird.</p>';
+  if (lv.obst && lv.obst.length) h += '<div class="obt"><b>Hindernisse:</b> ' + lv.obst.map(o => '<span class="ob"><i style="background:var(--' + (OBC[o.parts[0].k] || '--ob1').slice(2) + ')"></i><b>' + esc(o.label || o.name) + '</b> (' + esc(o.info || OBT[o.parts[0].k]) + ')</span>').join('') + '</div>';
   if (lv.help) h += '<div class="helpnote">Die gestrichelte Kurve ' + kx(lv.help.name) + ' ist als Hilfe eingezeichnet.</div>';
   $('#task').innerHTML = h;
   let lg = '<span><i class="dot" style="background:var(--marble)"></i>Kugel</span><span><i class="dot" style="background:var(--star)"></i>Stern</span>';
   lg += lv.max > 1 ? '<span><i style="background:var(--l1)"></i>Ihre Funktionen</span>' : '<span><i style="background:var(--l1)"></i>Ihre Funktion</span>';
   if (lv.help) lg += '<span><i class="dash"></i>Hilfskurve ' + kx('h') + '</span>';
+  if (lv.obst && lv.obst.length) { const ks = new Set(); lv.obst.forEach(o => o.parts.forEach(p => ks.add(p.k))); ['hart', 'feder', 'polster', 'zone', 'klebt'].filter(k => ks.has(k)).forEach(k => { lg += '<span><i class="ob" style="background:var(--' + OBC[k].slice(2) + ')"></i>' + OBT[k] + '</span>'; }); }
   $('#leg').innerHTML = lg;
 }
 function renderProg() {
@@ -1832,6 +2054,7 @@ function finish() {
     else text = 'Sie haben ' + got + ' von ' + n + ' Sternen eingesammelt. Die Kugeln rollen nur abwärts. Liegen alle Sterne auf Kurven, und landen die Kugeln oberhalb der Sterne? Ein Stern muss genau getroffen werden.';
     const used = usedRows();
     if (S.lv.max > 1 && used.length < S.lv.max) text += ' Dieses Level braucht ' + S.lv.max + ' Funktionen.';
+    if (S.set === 'C') text += ' Die Hindernisse lenken die Kugeln ab: Beobachten Sie, wo die Kugel nach dem Aufprall landet, und fangen Sie sie dort mit einer Kurve auf.';
     if (S.lv.cutNeeded && !used.some(u => u.rf.cut)) text += ' Manchmal muss eine Kurve abgeschnitten werden, damit sie die Kugeln der anderen nicht auffängt, zum Beispiel mit {x<5}.';
     renderResult({ kind: 'no', title: 'Noch nicht ganz', text });
   }
@@ -1851,9 +2074,13 @@ function setLevel(n) {
 }
 
 function setMode(k) {
-  if (k === S.set) return; save(); stopAnim(); useSet(k); renderModeSw(); if (S.tc) S.tc.refresh(); setLevel(S.n);
+  if (k === S.set) return; if (k !== 'C') S.lastAB = k; save(); stopAnim(); useSet(k); renderModeSw(); if (S.tc) S.tc.refresh(); setLevel(S.n);
 }
-function renderModeSw() { $$('#modeSw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === S.set))); }
+function renderModeSw() {
+  $$('#modeSw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === S.set)));
+  $('#modeSw').classList.toggle('off', S.set === 'C');
+  $$('#obSw button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.o === '1') === (S.set === 'C'))));
+}
 
 /* ---------- Eingabe: Enter, Löschen, Einschränkung ---------- */
 function leaveBlocks(ed) {   // Cursor aus Exponent, Bruch oder Wurzel herausführen (Pfeil rechts)
@@ -1909,6 +2136,7 @@ function init() {
   { let v = '1.4'; try { v = localStorage.getItem('md-kr-genau') || '1.4'; } catch (e) { } precSet(v); }
   $('#precSw').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) precSet(b.dataset.p); });
   $('#modeSw').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) setMode(b.dataset.m); });
+  $('#obSw').addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if (b) setMode(b.dataset.o === '1' ? 'C' : (S.lastAB || 'B')); });
   renderModeSw();
   const ss = $('#sndsw'); ss.checked = SND.on; ss.onchange = () => SND.set(ss.checked);
   const sw = $('#animsw'); sw.checked = S.anim;
