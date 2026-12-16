@@ -117,7 +117,13 @@ button{cursor:pointer}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-.qhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.qtoggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.qtoggle .qcar{font-size:13px;color:var(--muted);transition:transform .15s}
+.qtoggle[aria-expanded="true"] .qcar{transform:rotate(180deg)}
+.qtoggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.qbody{margin-top:8px}
+.qbody[hidden]{display:none}
 .lvl{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff}
 .lvl.l1{background:var(--lv1)}.lvl.l2{background:var(--lv2)}.lvl.l3{background:var(--lv3)}
 .qnr{font-size:12px;color:var(--muted)}
@@ -153,7 +159,7 @@ button{cursor:pointer}
 .lrow.done .ldel{flex:none}
 .read .ok{margin-left:auto}
 .lrow .read{margin-top:10px}
-.ldom{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.ldom{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
 .rvw{position:relative;display:inline-flex}
 .rvb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:3px 8px 3px 11px;min-height:34px;font-size:17px;cursor:pointer;color:var(--ink)}
 .rvb:hover,.rvb[aria-expanded="true"]{border-color:var(--accent)}
@@ -200,6 +206,7 @@ button{cursor:pointer}
 .drow:has(.rvw) .dwl{flex:1 1 0;min-width:56px;max-width:92px;display:block}
 .drow:has(.rvw) .dl,.drow:has(.rvw) .rvw{flex:none}
 .cap{font-size:13px;color:var(--muted);margin-top:8px}
+.lfields .cap{margin:0 0 6px}
 .read{margin-top:12px;padding:9px 12px;background:var(--surface2);border-radius:9px;font-size:15px;min-height:42px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .read .rl{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .read.bad{color:var(--bad)}
@@ -1360,6 +1367,7 @@ const FX = (() => {
 })();
 
 S.anim = true; try { S.anim = localStorage.getItem(STORE + '_anim') !== '0'; } catch (e) { }
+S.taskOpen = false; try { S.taskOpen = localStorage.getItem('md-kr-task') === '1'; } catch (e) { }   // Aufgabentext: eingeklappt, ausser man hat ihn ausgeklappt
 S.aux = true; try { S.aux = localStorage.getItem('md-kr-aux') !== '0'; } catch (e) { }   // Hilfsobjekte (Stützpunkt, Richtungsvektor)
 const FIELDS = { explizit: ['eq'], param: ['px', 'py', 'ux', 'uy'], koord: ['eq'] };
 /* Lineare Ausdrücke in x und y lesen: Zahlen, x, y, + − · / ( ), Zahl vor x oder y auch ohne Malzeichen. Ergebnis {x, y, c} = x·X + y·Y + c. */
@@ -1845,13 +1853,15 @@ function status() {
 const texTxt = x => String(decStr(x)).replace('.', ',');
 function renderTask() {
   const lv = S.lv, tt = { leicht: 'l1', mittel: 'l2', schwer: 'l3' }[lv.t];
-  let h = '<div class="qhead"><span class="lvl ' + tt + '">' + lv.t + '</span><b>Level ' + lv.n + ' von ' + NLEV + '</b><span class="qnr">Nr. ' + lv.nr + '</span></div>';
-  h += '<div class="qtitle">Sammeln Sie alle ' + lv.stars.length + ' Sterne ein.</div>';
+  const open = !!S.taskOpen;
+  let h = '<button type="button" class="qtoggle" id="qtoggle" aria-expanded="' + open + '" aria-controls="qbody" title="' + (open ? 'Aufgabe einklappen' : 'Aufgabe ausklappen') + '"><span class="qhead"><span class="lvl ' + tt + '">' + lv.t + '</span><b>Level ' + lv.n + ' von ' + NLEV + '</b><span class="qnr">Nr. ' + lv.nr + '</span></span><span class="qcar" aria-hidden="true">▾</span></button>';
+  h += '<div class="qbody" id="qbody"' + (open ? '' : ' hidden') + '><div class="qtitle">Sammeln Sie alle ' + lv.stars.length + ' Sterne ein.</div>';
   const one = curStart() === 'one', num = ['', 'einer', 'zwei', 'drei', 'vier'][lv.nLines];
   h += '<p class="qtext">Dieses Level lässt sich mit <b>' + num + '</b> ' + (lv.nLines === 1 ? 'Gerade' : 'Geraden') + ' lösen. ' + (one
     ? 'Alle <b>8 Kugeln</b> fallen nacheinander wie aus einem Rohr, immer an derselben Stelle (<b>' + kx('x=' + texTxt(lv.oneX).replace(',', '{,}')) + '</b>), und nehmen denselben Weg.'
     : 'Die Kugeln fallen von den grauen Balken oben und rollen auf Ihren Geraden abwärts.') + ' Ein Stern zählt nur, wenn er genau getroffen wird.</p>';
   if (lv.help) h += '<div class="helpnote">' + tx(lv.help.text) + '</div>';
+  h += '</div>';
   $('#task').innerHTML = h;
   const eh = $('#editor h3'); if (eh) eh.textContent = 'Ihre Geraden';
   renderLeg();
@@ -1878,13 +1888,14 @@ const efld = (lab, ph) => '<input type="text" class="num" data-math="all" data-f
 const dfld = (k, lab, ph, extra) => '<input type="text" class="num" data-math="all" data-d="' + k + '" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="' + ph + '" aria-label="' + lab + '"' + (extra || '') + '>';
 function fieldsHTML(ln, i) {
   const T = t => '<span class="tx">' + kx(t) + '</span>', first = i === 0;
+  const cap = t => first ? '<p class="cap">' + tx(t) + '</p>' : '';   // Bemerkung steht über der Eingabe
   if (ln.form === 'explizit') {
-    return '<div class="eqrow ez">' + efld('Gleichung der Geraden in expliziter Form, zum Beispiel y=2x+5', 'y = 2x + 5') + '</div>' + (first ? '<p class="cap">' + tx('Ganze Gleichung eingeben, links steht nur $y$: zum Beispiel $y=2x+5$. $m$ ist die Steigung, $q$ der Achsenabschnitt.') + '</p>' : '');
+    return cap('$m$ ist die Steigung, $q$ der Achsenabschnitt.') + '<div class="eqrow ez">' + efld('Gleichung der Geraden in expliziter Form, zum Beispiel y=2x+5', 'y = 2x + 5') + '</div>';
   }
   if (ln.form === 'param') {
-    return '<div class="eqrow">' + T('\\vv{r}=') + '<span class="vin">' + fld('px', 'Stützvektor, x-Koordinate') + fld('py', 'Stützvektor, y-Koordinate') + '</span>' + T('+\\,t\\cdot') + '<span class="vin">' + fld('ux', 'Richtungsvektor, x-Koordinate') + fld('uy', 'Richtungsvektor, y-Koordinate') + '</span></div>' + (first ? '<p class="cap">' + tx('Stützvektor $\\vv{OP}$ (ein Punkt der Geraden) und Richtungsvektor $\\vv{u}$.') + '</p>' : '');
+    return cap('Stützvektor $\\vv{OP}$ (ein Punkt der Geraden) und Richtungsvektor $\\vv{u}$.') + '<div class="eqrow">' + T('\\vv{r}=') + '<span class="vin">' + fld('px', 'Stützvektor, x-Koordinate') + fld('py', 'Stützvektor, y-Koordinate') + '</span>' + T('+\\,t\\cdot') + '<span class="vin">' + fld('ux', 'Richtungsvektor, x-Koordinate') + fld('uy', 'Richtungsvektor, y-Koordinate') + '</span></div>';
   }
-  return '<div class="eqrow ez">' + efld('Gleichung der Geraden in Koordinatenform, zum Beispiel 2x+y-5=0', '2x + y − 5 = 0') + '</div>' + (first ? '<p class="cap">' + tx('Ganze Gleichung eingeben, rechts steht nur eine Zahl: zum Beispiel $2x+y-5=0$ oder $2x+y=5$. Auch $x=5$ ist möglich (senkrechte Gerade).') + '</p>' : '');
+  return cap('Auch $x=5$ ist möglich (senkrechte Gerade).') + '<div class="eqrow ez">' + efld('Gleichung der Geraden in Koordinatenform, zum Beispiel 2x+y-5=0', '2x + y − 5 = 0') + '</div>';
 }
 function domHTML(ln, i) {
   const first = i === 0;
@@ -2124,6 +2135,7 @@ function init() {
   $('#prev').addEventListener('click', () => setLevel(S.n - 1));
   $('#next').addEventListener('click', () => setLevel(S.n + 1));
   const ss = $('#sndsw'); ss.checked = SND.on; ss.onchange = () => SND.set(ss.checked);
+  $('#task').addEventListener('click', e => { if (!e.target.closest('#qtoggle')) return; S.taskOpen = !S.taskOpen; try { localStorage.setItem('md-kr-task', S.taskOpen ? '1' : '0'); } catch (e2) { } renderTask(); });
   const ax_ = $('#auxsw'); ax_.checked = S.aux; ax_.onchange = () => { S.aux = ax_.checked; try { localStorage.setItem('md-kr-aux', S.aux ? '1' : '0'); } catch (e) { } draw(); };
   const sw = $('#animsw'); sw.checked = S.anim;
   sw.onchange = () => { S.anim = sw.checked; try { localStorage.setItem(STORE + '_anim', S.anim ? '1' : '0'); } catch (e) { } if (!S.anim) { const tb = $('#trophy'); if (tb) tb.hidden = true; } };

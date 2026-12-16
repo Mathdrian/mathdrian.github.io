@@ -117,7 +117,13 @@ button{cursor:pointer}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-.qhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.qtoggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.qtoggle .qcar{font-size:13px;color:var(--muted);transition:transform .15s}
+.qtoggle[aria-expanded="true"] .qcar{transform:rotate(180deg)}
+.qtoggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.qbody{margin-top:8px}
+.qbody[hidden]{display:none}
 .lvl{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff}
 .lvl.l1{background:var(--lv1)}.lvl.l2{background:var(--lv2)}.lvl.l3{background:var(--lv3)}
 .qnr{font-size:12px;color:var(--muted)}
@@ -1629,6 +1635,7 @@ const FX = (() => {
   return { play };
 })();
 
+S.taskOpen = false; try { S.taskOpen = localStorage.getItem('md-kr-task') === '1'; } catch (e) { }   // Aufgabentext: eingeklappt, ausser man hat ihn ausgeklappt
 S.anim = true; try { S.anim = localStorage.getItem(STORE + '_anim') !== '0'; } catch (e) { }
 
 
@@ -1902,14 +1909,16 @@ function status() {
 }
 function renderTask() {
   const lv = S.lv, tt = { leicht: 'l1', mittel: 'l2', schwer: 'l3' }[lv.t];
-  let h = '<div class="qhead"><span class="lvl ' + tt + '">' + lv.t + '</span><b>Level ' + lv.n + ' von ' + NLEV + '</b><span class="qnr">Nr. ' + lv.nr + '</span></div>';
-  h += '<div class="qtitle">Sammeln Sie alle ' + lv.stars.length + ' Sterne ein.</div>';
+  const open = !!S.taskOpen;
+  let h = '<button type="button" class="qtoggle" id="qtoggle" aria-expanded="' + open + '" aria-controls="qbody" title="' + (open ? 'Aufgabe einklappen' : 'Aufgabe ausklappen') + '"><span class="qhead"><span class="lvl ' + tt + '">' + lv.t + '</span><b>Level ' + lv.n + ' von ' + NLEV + '</b><span class="qnr">Nr. ' + lv.nr + '</span></span><span class="qcar" aria-hidden="true">▾</span></button>';
+  h += '<div class="qbody" id="qbody"' + (open ? '' : ' hidden') + '><div class="qtitle">Sammeln Sie alle ' + lv.stars.length + ' Sterne ein.</div>';
   const nf1 = 'Dieses Level lässt sich mit <b>' + ['', 'einer', 'zwei', 'drei', 'vier', 'fünf'][lv.max] + '</b> ' + (lv.max === 1 ? 'Funktion' : 'Funktionen') + ' lösen.';
   h += '<p class="qtext">' + nf1 + (lv.pipe
     ? ' Alle <b>' + lv.launch[0].n + ' Kugeln</b> fallen nacheinander wie aus einem Rohr, immer an derselben Stelle (<b>' + kx('x=' + fnum(lv.launch[0].c)) + '</b>), und nehmen denselben Weg.'
     : ' Die Kugeln fallen von den grauen Balken oben und rollen auf Ihren Kurven abwärts.') + ' Ein Stern zählt nur, wenn er genau getroffen wird.</p>';
   if (lv.obst && lv.obst.length) h += '<div class="obt"><b>Hindernisse:</b> ' + lv.obst.map(o => '<span class="ob"><i style="background:var(--' + (OBC[o.parts[0].k] || '--ob1').slice(2) + ')"></i><b>' + esc(o.label || o.name) + '</b> (' + esc(o.info || OBT[o.parts[0].k]) + ')</span>').join('') + '</div>';
   if (lv.help) h += '<div class="helpnote">Die gestrichelte Kurve ' + kx(lv.help.name) + ' ist als Hilfe eingezeichnet.</div>';
+  h += '</div>';
   $('#task').innerHTML = h;
   let lg = '<span><i class="dot" style="background:var(--marble)"></i>Kugel</span><span><i class="dot" style="background:var(--star)"></i>Stern</span>';
   lg += lv.max > 1 ? '<span><i style="background:var(--l1)"></i>Ihre Funktionen</span>' : '<span><i style="background:var(--l1)"></i>Ihre Funktion</span>';
@@ -2135,6 +2144,7 @@ function init() {
   const precSet = v => { v = PREC.includes(String(v)) ? String(v) : '1.4'; KW.starF = +v; $$('#precSw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === v))); try { localStorage.setItem('md-kr-genau', v); } catch (e) { } };
   { let v = '1.4'; try { v = localStorage.getItem('md-kr-genau') || '1.4'; } catch (e) { } precSet(v); }
   $('#precSw').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) precSet(b.dataset.p); });
+  $('#task').addEventListener('click', e => { if (!e.target.closest('#qtoggle')) return; S.taskOpen = !S.taskOpen; try { localStorage.setItem('md-kr-task', S.taskOpen ? '1' : '0'); } catch (e2) { } renderTask(); });
   $('#modeSw').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) setMode(b.dataset.m); });
   $('#obSw').addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if (b) setMode(b.dataset.o === '1' ? 'C' : (S.lastAB || 'B')); });
   renderModeSw();
