@@ -154,6 +154,15 @@ button{cursor:pointer}
 .read .ok{margin-left:auto}
 .lrow .read{margin-top:10px}
 .ldom{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.rvw{position:relative;display:inline-flex}
+.rvb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:3px 8px 3px 11px;min-height:34px;font-size:17px;cursor:pointer;color:var(--ink)}
+.rvb:hover,.rvb[aria-expanded="true"]{border-color:var(--accent)}
+.rvb .car{font-size:11px;color:var(--muted)}
+.rvm{position:absolute;left:0;top:calc(100% + 4px);z-index:40;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(20,30,60,.18);padding:4px;display:flex;flex-direction:column}
+.rvm button{display:flex;align-items:center;gap:12px;border:0;background:none;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:17px;text-align:left;color:var(--ink)}
+.rvm button:hover{background:var(--surface2)}
+.rvm button[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.rvm .rvn{font-family:var(--font-body);font-size:13px;color:var(--muted)}
 .drow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-family:var(--font-math);font-size:17px}
 .drow .dl{color:var(--muted);font-size:13px;font-family:var(--font-body)}
 .drow .mi-wrap{width:112px;flex:none}
@@ -178,6 +187,16 @@ button{cursor:pointer}
 .eqrow .vin{display:inline-flex;flex-direction:column;gap:5px;padding:5px 7px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px/14px}
 .eqrow .vin .mi-wrap{width:116px}
 .eqrow .mi-field{min-height:38px}
+/* Grundform: a·x + b·y + c = 0 in einer Zeile, die Felder schrumpfen bei Bedarf */
+.eqrow.kz{flex-wrap:nowrap;gap:4px;font-size:18px}
+.eqrow.kz .mi-wrap{width:auto;flex:1 1 0;min-width:52px;max-width:82px}
+.eqrow.kz .tx{flex:none}
+.eqrow.kz .mi-field,.drow:has(.rvw) .mi-field{padding-right:15px;padding-left:9px}
+/* Einschränkung: Auswahl, von, bis in einer Zeile */
+.drow:has(.rvw){flex-wrap:nowrap;gap:6px}
+.drow:has(.rvw) .mi-wrap,.drow:has(.rvw) .dwl .mi-wrap{width:auto;flex:1 1 0;min-width:56px;max-width:92px}
+.drow:has(.rvw) .dwl{flex:1 1 0;min-width:56px;max-width:92px;display:block}
+.drow:has(.rvw) .dl,.drow:has(.rvw) .rvw{flex:none}
 .cap{font-size:13px;color:var(--muted);margin-top:8px}
 .read{margin-top:12px;padding:9px 12px;background:var(--surface2);border-radius:9px;font-size:15px;min-height:42px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .read .rl{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
@@ -322,7 +341,7 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
   <header>
     <p class="eyebrow">Vektorgeometrie · Geraden</p>
     <h1>Kugelrutsche</h1>
-    <p class="lead">Legen Sie Geraden so ins Koordinatensystem, dass die fallenden Kugeln darauf landen und beim Abrollen alle Sterne einsammeln. Sie wählen selbst, in welcher Form Sie eine Gerade eingeben: explizit, als Parameterform oder als Koordinatengleichung. Jede Gerade können Sie auf einen x-Bereich beschränken. Oben wählen Sie, ob die Kugeln <b>von einem Ort</b> (wie aus einem Rohr) oder <b>zerstreut</b> von mehreren Stellen fallen.</p>
+    <p class="lead">Legen Sie Geraden so ins Koordinatensystem, dass die fallenden Kugeln darauf landen und beim Abrollen alle Sterne einsammeln. Sie wählen selbst, in welcher Form Sie eine Gerade eingeben: explizit, als Parameterform oder als Koordinatengleichung. Jede Gerade können Sie beschränken, und eine senkrechte Gerade wirkt als Wand. Oben wählen Sie, ob die Kugeln <b>von einem Ort</b> (wie aus einem Rohr) oder <b>zerstreut</b> von mehreren Stellen fallen.</p>
   </header>
 
   <div class="modebar" role="group" aria-label="Art des Abwurfs">
@@ -375,9 +394,9 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
       <p>Die Seite ist eine einzige HTML-Datei und läuft offline in jedem aktuellen Browser, ohne Anmeldung. Der Spielstand (geschaffte Levels und die zuletzt gewählte Form) bleibt im Browser des Geräts gespeichert.</p>
       <ul>
         <li><b>Aufgabe:</b> Aus den Sternen (Koordinaten ablesen) die Gerade bestimmen. Die Eingabe ist in drei Formen möglich: explizit <span data-tex="y=mx+q"></span>, Parameterform <span data-tex="\vv{r}=\vv{OP}+t\cdot\vv{u}"></span> und Koordinatengleichung <span data-tex="ax+by+c=0"></span>. Beim Wechseln der Form wird die eingegebene Gerade exakt umgerechnet (Normalenvektor <span data-tex="\vv{n}=(u_2\,|\,-u_1)"></span>), die Lernenden sehen also dieselbe Gerade in einer anderen Darstellung.</li>
-        <li><b>Physik:</b> Die Kugeln fallen senkrecht, prallen leicht ab und rollen reibungsfrei abwärts. Ein Stern zählt als eingesammelt, wenn eine Kugel ihn berührt. Eine senkrechte Gerade (<span data-tex="x=c"></span>) hat keine Oberseite: Die Kugeln fallen daran vorbei.</li>
+        <li><b>Physik:</b> Die Kugeln fallen senkrecht, prallen leicht ab und rollen reibungsfrei abwärts. Ein Stern zählt als eingesammelt, wenn eine Kugel ihn berührt. Eine senkrechte Gerade (<span data-tex="x=c"></span>, in der Parameterform mit <span data-tex="u_x=0"></span>, in der Grundform mit <span data-tex="b=0"></span>) wirkt als Wand: Die Kugeln prallen von beiden Seiten ab. Mit einer Einschränkung in <span data-tex="y"></span> (oder <span data-tex="t"></span>) wird daraus eine Wand von bestimmter Höhe; über ihrem oberen Ende rollt die Kugel weiter.</li>
         <li><b>Mehrere Geraden:</b> Zeilen für beliebig viele Geraden (bis 6): Mit Enter in der letzten Zeile oder «＋ Gerade hinzufügen» entsteht eine neue Zeile, mit ✕ wird sie gelöscht. Jede Zeile hat ihre eigene Form.</li>
-        <li><b>Einschränkung:</b> Jede Gerade kann auf einen x-Bereich beschränkt werden. Explizit wie bei «Kugelrutsche mit Funktionen» mit einer Bedingung in geschweiften Klammern (<span class="mono">{x&lt;5}</span>, <span class="mono">{−2≤x≤3}</span>). In Parameterform und Grundform stehen zwei Felder «x von … bis …» (leer = <span data-tex="-\infty"></span> bzw. <span data-tex="\infty"></span>); auch die Intervallschreibweise <span class="mono">[−2; 5]</span> wird gelesen. Eingeschränkte Geraden haben im Bild runde Endpunkte (ausgefüllt: gehört dazu, hohl: gehört nicht dazu), Kugeln rollen über das Ende hinaus und fallen weiter.</li>
+        <li><b>Einschränkung:</b> Jede Gerade kann beschränkt werden. Explizit wie bei «Kugelrutsche mit Funktionen» mit einer Bedingung in geschweiften Klammern (<span class="mono">{x&lt;5}</span>, <span class="mono">{−2≤x≤3}</span>). In Parameterform und Grundform stehen zwei Felder «… von … bis …» (leer = <span data-tex="-\infty"></span> bzw. <span data-tex="\infty"></span>); auch die Intervallschreibweise <span class="mono">[−2; 5]</span> wird gelesen. Ein Klick auf die Variable vor «von» wählt, was eingeschränkt wird: in der Parameterform <span data-tex="x"></span>, <span data-tex="y"></span> oder der Parameter <span data-tex="t"></span>, in der Grundform <span data-tex="x"></span> oder <span data-tex="y"></span>; senkrechte Geraden beschränkt man in <span data-tex="y"></span> (oder <span data-tex="t"></span>). Eingeschränkte Geraden haben im Bild runde Endpunkte (ausgefüllt: gehört dazu, hohl: gehört nicht dazu), Kugeln rollen über das Ende hinaus und fallen weiter.</li>
         <li><b>Treffer-Genauigkeit:</b> Neben der Wahl der Kugeln stellen Sie ein, wie genau ein Stern getroffen werden muss: «grob» (grosser Fangradius), «mittel» (Standard) oder «genau» (kleiner Fangradius, die Kugel muss den Stern fast in der Mitte treffen). Die Einstellung gilt für beide Kugelrutschen und wird im Browser gemerkt; die Sternewertung bleibt davon unberührt.</li>
         <li><b>Zwei Spielarten:</b> Der Umschalter oben wählt «von einem Ort» (8 Kugeln fallen nacheinander wie aus einem Rohr, immer an derselben Stelle, und nehmen alle denselben Weg: eine Kette aus mehreren eingeschränkten Geraden, bei der jede Kugel vom Ende einer Geraden auf die nächste fällt) oder «zerstreut» (mehrere Kugeln fallen an verschiedenen Stellen). Beide Spielarten haben je 30 Levels und einen eigenen Spielstand.</li>
         <li><b>Aufbau der Levels:</b> Jede Spielart hat 30 Levels: 1 bis 10 leicht, 11 bis 20 mittel, 21 bis 30 schwer. «Zerstreut»: von einer Geraden (Steigung ganzzahlig, als Bruch, parallel bzw. senkrecht zu einer gestrichelten Hilfsgeraden) bis zu vier Geraden, teils mit Einschränkung («Dach»). «Von einem Ort»: zuerst eine Gerade, dann Ketten aus zwei (leicht und mittel) und drei Geraden (schwer), jede auf ihren x-Bereich beschränkt. Die Musterlösung nennt Geraden und Bereiche; jede andere Lösung, die alle Sterne einsammelt, zählt ebenso.</li>
@@ -818,6 +837,12 @@ function kwLine(m, q, lo, hi) {
   lo = lo == null || isNaN(lo) ? -Infinity : lo; hi = hi == null || isNaN(hi) ? Infinity : hi;
   return { m, q, nx: -m / L, ny: 1 / L, p0y: q, lo, hi, seg: isFinite(lo) || isFinite(hi) };
 }
+/* Senkrechte Gerade x = x0 (optional nur für ylo ≤ y ≤ yhi): wirkt als Wand, Kugeln prallen von beiden Seiten ab */
+function kwWall(x0, ylo, yhi) {
+  if (!isFinite(x0)) return null;
+  ylo = ylo == null || isNaN(ylo) ? -Infinity : ylo; yhi = yhi == null || isNaN(yhi) ? Infinity : yhi;
+  return { vert: true, x0, ylo, yhi, seg: isFinite(ylo) || isFinite(yhi) };
+}
 /* Startorte der Kugeln: verteilt (4 pro Gruppe) oder 8 Kugeln dicht an einem Ort */
 function kwOneXs(x0) { return new Array(KW.oneN).fill(x0); }
 
@@ -825,7 +850,7 @@ function kwNew(level, lines, xs, gap) {
   xs = xs || level.xs; gap = gap || 0;
   return {
     t: 0, step: 0, ended: false, hitAt: null, contacts: 0,
-    marbles: xs.map((x, k) => ({ x, y: KW.startY, wait: k * gap, vx: 0, vy: 0, alive: true, still: 0, trail: [[x, KW.startY]] })),
+    marbles: xs.map((x, k) => ({ x, y: KW.startY, wait: k * gap, vx: 0, vy: 0, alive: true, still: 0, ax: x, ay: KW.startY, at: k * gap, trail: [[x, KW.startY]] })),
     stars: level.stars.map(s => ({ x: s[0], y: s[1], got: false })),
     lines: lines.filter(Boolean),
   };
@@ -838,21 +863,32 @@ function kwStep(S) {
     if (!mb.alive) continue;
     if (S.t < mb.wait) { alive++; continue; }   // noch im Rohr
     // Abstand zu jeder Geraden vor der Bewegung (positiv = oberhalb); bei Strecken: lag die Kugel über dem Streckenstück?
-    const pd = S.lines.map(L => L.nx * mb.x + L.ny * (mb.y - L.p0y));
-    const pin = S.lines.map((L, i) => { if (!L.seg) return true; const xp = mb.x - pd[i] * L.nx; return xp >= L.lo && xp <= L.hi; });
+    const sd = S.lines.map(L => L.vert ? (mb.x >= L.x0 ? 1 : -1) : 0);   // Seite einer Wand, auf der die Kugel vor der Bewegung lag
+    const pd = S.lines.map((L, i) => L.vert ? sd[i] * (mb.x - L.x0) : L.nx * mb.x + L.ny * (mb.y - L.p0y));
+    const pin = S.lines.map((L, i) => { if (L.vert) return mb.y >= L.ylo && mb.y <= L.yhi; if (!L.seg) return true; const xp = mb.x - pd[i] * L.nx; return xp >= L.lo && xp <= L.hi; });
     mb.vy -= g * dt;
     mb.x += mb.vx * dt; mb.y += mb.vy * dt;
     for (let pass = 0; pass < 2; pass++) {
       S.lines.forEach((L, i) => {
-        const d = L.nx * mb.x + L.ny * (mb.y - L.p0y);
-        let nx = L.nx, ny = L.ny, dd = d, need = r - 1e-6;
-        if (L.seg) {
-          const xp = mb.x - d * L.nx;
-          if (xp < L.lo || xp > L.hi) {         // neben dem Streckenstück: runde Kappe am Endpunkt
-            const ex = xp < L.lo ? L.lo : L.hi, ey = L.m * ex + L.q, dx = mb.x - ex, dy = mb.y - ey, dist = Math.hypot(dx, dy);
+        let nx, ny, dd, need = r - 1e-6;
+        if (L.vert) {
+          nx = sd[i]; ny = 0; dd = sd[i] * (mb.x - L.x0);
+          if (mb.y < L.ylo || mb.y > L.yhi) {   // über oder unter der Wand: runde Kappe am Endpunkt
+            const ey = mb.y < L.ylo ? L.ylo : L.yhi, dx = mb.x - L.x0, dy = mb.y - ey, dist = Math.hypot(dx, dy);
             if (dist < 1e-9) return;
             nx = dx / dist; ny = dy / dist; dd = dist; need = 0;
-          } else if (!pin[i]) need = 0;         // kommt von der Kappe herauf
+          } else if (!pin[i]) need = 0;         // kommt von der Kappe herein
+        } else {
+          const d = L.nx * mb.x + L.ny * (mb.y - L.p0y);
+          nx = L.nx; ny = L.ny; dd = d;
+          if (L.seg) {
+            const xp = mb.x - d * L.nx;
+            if (xp < L.lo || xp > L.hi) {         // neben dem Streckenstück: runde Kappe am Endpunkt
+              const ex = xp < L.lo ? L.lo : L.hi, ey = L.m * ex + L.q, dx = mb.x - ex, dy = mb.y - ey, dist = Math.hypot(dx, dy);
+              if (dist < 1e-9) return;
+              nx = dx / dist; ny = dy / dist; dd = dist; need = 0;
+            } else if (!pin[i]) need = 0;         // kommt von der Kappe herauf
+          }
         }
         if (dd < r && pd[i] >= need) {
           S.contacts++;
@@ -877,6 +913,7 @@ function kwStep(S) {
     // Ende dieser Kugel?
     const sp = Math.hypot(mb.vx, mb.vy);
     mb.still = sp < 0.04 ? mb.still + 1 : 0;
+    if (Math.hypot(mb.x - mb.ax, mb.y - mb.ay) > 0.08) { mb.ax = mb.x; mb.ay = mb.y; mb.at = S.t; } else if (S.t - mb.at > 1.5) mb.alive = false;
     if (mb.y < KW.killY || Math.abs(mb.x) > KW.killX || mb.still > 240) mb.alive = false;
     else alive++;
   }
@@ -1402,21 +1439,48 @@ function domToFields(d, tgt) {
   return { lo: isFinite(d.lo) ? decStr(d.lo) : '', hi: isFinite(d.hi) ? decStr(d.hi) : '', cond: '' };
 }
 /* Bereich als Formel (für «Gelesen» und die Lösung) */
-function texDom(d) {
+function texDom(d, v) {
+  v = v || 'x';
   const fl = isFinite(d.lo), fh = isFinite(d.hi);
-  if (fl && fh) return texNum(d.lo) + (d.loC ? '\\le ' : '<') + 'x' + (d.hiC ? '\\le ' : '<') + texNum(d.hi);
-  if (fl) return 'x' + (d.loC ? '\\ge ' : '>') + texNum(d.lo);
-  if (fh) return 'x' + (d.hiC ? '\\le ' : '<') + texNum(d.hi);
+  if (fl && fh) return texNum(d.lo) + (d.loC ? '\\le ' : '<') + v + (d.hiC ? '\\le ' : '<') + texNum(d.hi);
+  if (fl) return v + (d.loC ? '\\ge ' : '>') + texNum(d.lo);
+  if (fh) return v + (d.hiC ? '\\le ' : '<') + texNum(d.hi);
   return '';
 }
 
+/* Welche Grösse eingeschränkt wird: x, y oder (Parameterform) t */
+const RVOPT = { explizit: ['x'], param: ['x', 'y', 't'], koord: ['x', 'y'] };
+const rvOf = ln => (RVOPT[ln.form] || ['x']).includes(ln.rv) ? ln.rv : 'x';
+const inDom = (d, v) => (v > d.lo + 1e-12 || (Math.abs(v - d.lo) <= 1e-12 && d.loC)) && (v < d.hi - 1e-12 || (Math.abs(v - d.hi) <= 1e-12 && d.hiC));
+/* Bereich einer Grösse v auf a + b·v abbilden (b ≠ 0) */
+function affDom(d, a, b) {
+  const f = v => a + b * v;
+  return b > 0 ? { ok: true, lo: f(d.lo), hi: f(d.hi), loC: d.loC, hiC: d.hiC } : { ok: true, lo: f(d.hi), hi: f(d.lo), loC: d.hiC, hiC: d.loC };
+}
 function parseLine(ln, noDom) {
   const p = parseLineBase(ln);
   if (!p.ok || noDom) return p;
-  const d = parseDom(ln);
+  const rv = rvOf(ln), d = ln.form === 'explizit' ? condToDom((ln.d || {}).cond) : boundsToDom((ln.d || {}).lo, (ln.d || {}).hi);
   if (!d.ok) return { ok: false, why: 'bereich', msg: d.msg };
-  if (!p.vert) { p.lo = d.lo; p.hi = d.hi; p.loC = d.loC; p.hiC = d.hiC; }
+  p.dv = rv; p.du = d;   // Bereich so, wie er eingegeben wurde
+  let e = d;             // Bereich in x (nicht senkrecht) bzw. in y (senkrecht)
+  if (rv === 't') e = affDom(d, p.vert ? p.P[1] : p.P[0], p.vert ? p.u[1] : p.u[0]);
+  else if (rv === 'y' && !p.vert) {
+    if (Math.abs(p.m) < 1e-12) {
+      if (!inDom(d, p.q)) return { ok: false, why: 'bereich', msg: 'Diese waagrechte Gerade liegt nicht im gewählten y-Bereich.' };
+      e = domAll();
+    } else e = affDom(d, -p.q / p.m, 1 / p.m);   // x = (y − q)/m
+  } else if (rv === 'x' && p.vert) {
+    if (!inDom(d, p.x)) return { ok: false, why: 'bereich', msg: 'Diese senkrechte Gerade liegt nicht im gewählten x-Bereich. Beschränken Sie bei ihr y (oder t).' };
+    e = domAll();
+  }
+  if (p.vert) { p.ylo = e.lo; p.yhi = e.hi; p.yloC = e.loC; p.yhiC = e.hiC; }
+  else { p.lo = e.lo; p.hi = e.hi; p.loC = e.loC; p.hiC = e.hiC; }
   return p;
+}
+function texLine(p) {
+  const dt = p.du ? texDom(p.du, p.dv) : '';
+  return (p.vert ? 'x=' + texNum(p.x, true) : texExplicit(p.m, p.q)) + (dt ? ',\\quad ' + dt : '');
 }
 /* exakte Umrechnung in eine andere Form (Zahlen als Eingabetexte) */
 function convert(pl, src, tgt) {
@@ -1491,9 +1555,9 @@ function starPath(g, cx, cy, R) {
   for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * 0.46 : R; g[i ? 'lineTo' : 'moveTo'](cx + r * Math.cos(a), cy + r * Math.sin(a)); }
   g.closePath();
 }
-function usedLines() {   // gelesene, gültige und nicht senkrechte Geraden: [{m,q,i}]
+function usedLines() {   // gelesene, gültige Geraden: [{m,q,lo,hi,i}], senkrechte als Wand [{vert,x,ylo,yhi,i}]
   const out = [];
-  S.lines.forEach((ln, i) => { const p = parseLine(ln); if (p.ok && !p.vert) out.push({ m: p.m, q: p.q, lo: p.lo, hi: p.hi, i }); });
+  S.lines.forEach((ln, i) => { const p = parseLine(ln); if (!p.ok) return; out.push(p.vert ? { vert: true, x: p.x, ylo: p.ylo, yhi: p.yhi, i } : { m: p.m, q: p.q, lo: p.lo, hi: p.hi, i }); });
   return out;
 }
 function draw() {
@@ -1555,18 +1619,27 @@ function draw() {
   // Geraden
   const drawLine = (ln, i) => {
     const p = parseLine(ln); if (!p.ok) return;
-    g.save(); g.strokeStyle = C(LCOL[i % LCOL.length]); g.lineWidth = 3.4; g.lineCap = 'round';
-    if (p.vert) { g.setLineDash([3, 7]); g.beginPath(); g.moveTo(X(p.x), L.mt); g.lineTo(X(p.x), L.mt + ph); }
-    else { const xa = Math.max(M.x0, p.lo), xb = Math.min(M.x1, p.hi); g.beginPath(); if (xa < xb) { g.moveTo(X(xa), Y(p.m * xa + p.q)); g.lineTo(X(xb), Y(p.m * xb + p.q)); } }
+    const col = C(LCOL[i % LCOL.length]);
+    g.save(); g.strokeStyle = col; g.lineWidth = 3.4; g.lineCap = 'round';
+    g.beginPath();
+    if (p.vert) { const ya = Math.max(M.y0, p.ylo), yb = Math.min(M.y1, p.yhi); if (ya < yb) { g.moveTo(X(p.x), Y(ya)); g.lineTo(X(p.x), Y(yb)); } }
+    else { const xa = Math.max(M.x0, p.lo), xb = Math.min(M.x1, p.hi); if (xa < xb) { g.moveTo(X(xa), Y(p.m * xa + p.q)); g.lineTo(X(xb), Y(p.m * xb + p.q)); } }
     g.stroke(); g.restore();
-    if (!p.vert) [[p.lo, p.loC], [p.hi, p.hiC]].forEach(([ex, cl]) => {   // Endpunkte einer eingeschränkten Geraden: ausgefüllt = gehört dazu, hohl = gehört nicht dazu
-      if (!isFinite(ex) || ex < M.x0 || ex > M.x1) return;
-      g.save(); g.beginPath(); g.arc(X(ex), Y(p.m * ex + p.q), 5.5, 0, 7); g.fillStyle = cl ? C(LCOL[i % LCOL.length]) : C('--surface'); g.fill(); g.strokeStyle = C(LCOL[i % LCOL.length]); g.lineWidth = 2.4; g.stroke(); g.restore();
+    // Endpunkte einer eingeschränkten Geraden: ausgefüllt = gehört dazu, hohl = gehört nicht dazu
+    const ends = p.vert ? [[p.ylo, p.yloC], [p.yhi, p.yhiC]] : [[p.lo, p.loC], [p.hi, p.hiC]];
+    ends.forEach(([ex, cl]) => {
+      const vis = p.vert ? (isFinite(ex) && ex >= M.y0 && ex <= M.y1 && p.x >= M.x0 && p.x <= M.x1) : (isFinite(ex) && ex >= M.x0 && ex <= M.x1);
+      if (!vis) return;
+      g.save(); g.beginPath(); g.arc(p.vert ? X(p.x) : X(ex), p.vert ? Y(ex) : Y(p.m * ex + p.q), 5.5, 0, 7); g.fillStyle = cl ? col : C('--surface'); g.fill(); g.strokeStyle = col; g.lineWidth = 2.4; g.stroke(); g.restore();
     });
+    if (S.lines.length > 1 && p.vert) {   // Name einer Wand: links neben dem oberen sichtbaren Ende
+      const ya = Math.max(M.y0, p.ylo), yb = Math.min(M.y1, p.yhi);
+      if (yb > ya && p.x >= M.x0 && p.x <= M.x1) { g.fillStyle = col; mtFill(g, 'g' + (i + 1), X(p.x) - 15, Y(yb - (yb - ya) * 0.07) + 5, 15, 'center'); }
+    }
     if (S.lines.length > 1 && !p.vert) {   // Name der Geraden am sichtbaren Teil, kurz hinter dem linken Ende
       let lo = Math.max(M.x0, p.lo), hi = Math.min(M.x1, p.hi);
       if (Math.abs(p.m) > 1e-9) { const a = (M.y0 - p.q) / p.m, b = (M.y1 - p.q) / p.m; lo = Math.max(lo, Math.min(a, b)); hi = Math.min(hi, Math.max(a, b)); }
-      if (hi > lo) { const lx = lo + (hi - lo) * 0.1, Ln = Math.hypot(p.m, 1); g.fillStyle = C(LCOL[i % LCOL.length]); mtFill(g, 'g' + (i + 1), X(lx) - p.m / Ln * 14 - 2, Y(p.m * lx + p.q) - 1 / Ln * 14 + 4, 15, 'center'); }
+      if (hi > lo) { const lx = lo + (hi - lo) * 0.1, Ln = Math.hypot(p.m, 1); g.fillStyle = col; mtFill(g, 'g' + (i + 1), X(lx) - p.m / Ln * 14 - 2, Y(p.m * lx + p.q) - 1 / Ln * 14 + 4, 15, 'center'); }
     }
   };
   S.lines.forEach(drawLine);
@@ -1637,9 +1710,9 @@ const FORMS = [
   ['koord', 'ax+by+c=0', 'Koordinatengleichung'],
 ];
 const MAXROWS = 6;
-const newRow = form => ({ form, f: {}, d: { lo: '', hi: '', cond: '' }, edit: true });
+const newRow = form => ({ form, f: {}, d: { lo: '', hi: '', cond: '' }, rv: 'x', edit: true });
 /* Bestätigte Zeilen werden nur noch als Formel gezeigt (edit:false); ein Klick darauf öffnet sie wieder. */
-const okLine = ln => { const p = parseLine(ln); return p.ok && !p.vert; };
+const okLine = ln => parseLine(ln).ok;
 const isDone = ln => !ln.edit && okLine(ln);
 const isEmptyLine = ln => Object.values(ln.f).every(v => !(v || '').trim()) && Object.values(ln.d).every(v => !(v || '').trim());
 function collapseValid(except) { let ch = false; S.lines.forEach((l, j) => { if (j !== except && l.edit && okLine(l)) { l.edit = false; ch = true; } }); return ch; }
@@ -1653,21 +1726,24 @@ function fieldsHTML(ln, i) {
   if (ln.form === 'param') {
     return '<div class="eqrow">' + T('\\vv{r}=') + '<span class="vin">' + fld('px', 'Stützvektor, x-Koordinate') + fld('py', 'Stützvektor, y-Koordinate') + '</span>' + T('+\\,t\\cdot') + '<span class="vin">' + fld('ux', 'Richtungsvektor, x-Koordinate') + fld('uy', 'Richtungsvektor, y-Koordinate') + '</span></div>' + (first ? '<p class="cap">' + tx('Stützvektor $\\vv{OP}$ (ein Punkt der Geraden) und Richtungsvektor $\\vv{u}$.') + '</p>' : '');
   }
-  return '<div class="eqrow">' + fld('a', 'Zahl a') + T('\\cdot x+') + fld('b', 'Zahl b') + T('\\cdot y+') + fld('c', 'Zahl c') + T('=0') + '</div>' + (first ? '<p class="cap">' + tx('Die Zahlen $a$, $b$ und $c$ der Grundform. Der Normalenvektor ist $\\vv{n}=(a\\,|\\,b)$.') + '</p>' : '');
+  return '<div class="eqrow kz">' + fld('a', 'Zahl a') + T('\\cdot x+') + fld('b', 'Zahl b') + T('\\cdot y+') + fld('c', 'Zahl c') + T('=0') + '</div>' + (first ? '<p class="cap">' + tx('Die Zahlen $a$, $b$ und $c$ der Grundform. Der Normalenvektor ist $\\vv{n}=(a\\,|\\,b)$.') + '</p>' : '');
 }
 function domHTML(ln, i) {
   const first = i === 0;
   if (ln.form === 'explizit') {
     return '<div class="drow"><span class="dl">nur für</span><span class="dwc">' + dfld('cond', 'Einschränkung des x-Bereichs, zum Beispiel x<5', 'x<5', ' data-before="{" data-after="}"') + '</span></div>';
   }
-  return '<div class="drow"><span class="dl">x von</span>' + '<span class="dwl">' + dfld('lo', 'x von (untere Grenze)', '−∞') + '</span>' + '<span class="dl">bis</span>' + dfld('hi', 'x bis (obere Grenze)', '∞') + '</div>';
+  const rv = rvOf(ln), NM = { x: 'x-Koordinate', y: 'y-Koordinate', t: 'Parameter t' };
+  const menu = ln.rvOpen ? '<span class="rvm" role="listbox" aria-label="Eingeschränkt wird">' + RVOPT[ln.form].map(o => '<button type="button" role="option" data-rv="' + o + '" aria-selected="' + (o === rv) + '">' + kx(o) + '<span class="rvn">' + NM[o] + '</span></button>').join('') + '</span>' : '';
+  const sel = '<span class="rvw"><button type="button" class="rvb" data-rvbtn aria-haspopup="listbox" aria-expanded="' + !!ln.rvOpen + '" title="Wählen, was eingeschränkt wird: ' + RVOPT[ln.form].join(', ') + '" aria-label="Eingeschränkt wird ' + NM[rv] + ', zum Ändern klicken">' + kx(rv) + '<span class="car" aria-hidden="true">▾</span></button>' + menu + '</span>';
+  return '<div class="drow">' + sel + '<span class="dl">von</span>' + '<span class="dwl">' + dfld('lo', rv + ' von (untere Grenze)', '−∞') + '</span>' + '<span class="dl">bis</span>' + dfld('hi', rv + ' bis (obere Grenze)', '∞') + '</div>';
 }
 function rowHTML(ln, i) {
   const n = S.lines.length;
   if (isDone(ln)) {
-    const p = parseLine(ln), dt = texDom(p), nm = n > 1 ? 'Gerade ' + (i + 1) : 'Gerade';
+    const p = parseLine(ln), nm = n > 1 ? 'Gerade ' + (i + 1) : 'Gerade';
     return '<div class="lrow done" data-i="' + i + '" style="--c:var(' + LCOL[i % LCOL.length] + ')">' +
-      '<button type="button" class="lsum" data-edit title="Zum Bearbeiten anklicken" aria-label="' + nm + ' bearbeiten"><span class="lname"><i></i>' + nm + '</span><span class="lf">' + kx(texExplicit(p.m, p.q) + (dt ? ',\\quad ' + dt : '')) + '</span></button>' +
+      '<button type="button" class="lsum" data-edit title="Zum Bearbeiten anklicken" aria-label="' + nm + ' bearbeiten"><span class="lname"><i></i>' + nm + '</span><span class="lf">' + kx(texLine(p)) + '</span></button>' +
       '<button class="ldel" data-del type="button" title="' + (n > 1 ? 'Gerade löschen' : 'Eingabe leeren') + '" aria-label="' + nm + ' löschen">✕</button></div>';
   }
   return '<div class="lrow" data-i="' + i + '" style="--c:var(' + LCOL[i % LCOL.length] + ')">' +
@@ -1720,9 +1796,7 @@ function renderRead(i) {
     if (p.why !== 'leer' && p.why !== 'unvollständig') el.classList.add('bad');
     el.innerHTML = '<span>' + esc(msg) + '</span>'; return;
   }
-  if (p.vert) { el.innerHTML = '<span class="rl">Gelesen</span>' + kx('x=' + texNum(p.x, true)) + '<span>Senkrechte Gerade: Kugeln fallen daran vorbei.</span>'; el.classList.add('bad'); return; }
-  const dt = texDom(p);
-  el.innerHTML = '<span class="rl">Gelesen</span>' + kx(texExplicit(p.m, p.q) + (dt ? ',\\quad ' + dt : '')) + '<button type="button" class="btn small ok" data-ok title="Bestätigen (Enter)">OK</button>';
+  el.innerHTML = '<span class="rl">Gelesen</span>' + kx(texLine(p)) + '<button type="button" class="btn small ok" data-ok title="Bestätigen (Enter)">OK</button>';
 }
 function addRow(focus) {
   const lastL = S.lines[S.lines.length - 1];
@@ -1742,7 +1816,7 @@ function editRow(i) {   // bestätigte Zeile zum Bearbeiten öffnen
   collapseValid(i);
   const last = S.lines.length - 1;
   if (last !== i && S.lines.length > 1 && !isDone(S.lines[last]) && isEmptyLine(S.lines[last])) S.lines.pop();   // leere neue Zeile kommt nach dem Bestätigen wieder
-  S.lines[i].edit = true; renderRows(i);
+  S.lines[i].edit = true; S.lines[i].rvOpen = false; renderRows(i);
 }
 function confirmRow(i) {
   if (!okLine(S.lines[i])) return;
@@ -1788,9 +1862,9 @@ function onChange() { if (S.mode !== 'idle') resetRun(); S.lines.forEach((_, i) 
 function start() {
   if (collapseValid()) renderRows();
   const used = usedLines();
-  if (!used.length) { renderResult({ kind: 'no', title: 'Noch keine Gerade', text: 'Geben Sie zuerst eine Gerade ein. Senkrechte Geraden werden ignoriert, auf ihnen rollt keine Kugel.' }); return; }
+  if (!used.length) { renderResult({ kind: 'no', title: 'Noch keine Gerade', text: 'Geben Sie zuerst eine Gerade ein. Wenn eine Zeile rot ist, kann sie nicht gelesen werden.' }); return; }
   stopAnim(); renderResult(null);
-  S.sim = kwNew(S.lv, used.map(u => kwLine(u.m, u.q, u.lo, u.hi)), curXs(), curGap()); S.mode = 'run'; $('#go').disabled = true;
+  S.sim = kwNew(S.lv, used.map(u => u.vert ? kwWall(u.x, u.ylo, u.yhi) : kwLine(u.m, u.q, u.lo, u.hi)), curXs(), curGap()); S.mode = 'run'; $('#go').disabled = true;
   S.acc = 0; S.last = performance.now(); S.raf = requestAnimationFrame(frame);
 }
 /* ===== Spielspass: Ton und Wertung (in beiden Kugelrutschen gleich) ===== */
@@ -1844,7 +1918,7 @@ function finish() {
   } else {
     S.fails++; renderTip(); SND.fail();
     let text;
-    const oneM = curStart() === 'one', restr = usedLines().some(u => isFinite(u.lo) || isFinite(u.hi));
+    const oneM = curStart() === 'one', restr = usedLines().some(u => isFinite(u.lo) || isFinite(u.hi) || isFinite(u.ylo) || isFinite(u.yhi));
     if (!sim.contacts) text = 'Keine Kugel hat Ihre Geraden berührt. ' + (oneM ? 'Alle Kugeln fallen aus dem Rohr bei x = ' + texTxt(S.lv.oneX) + ' senkrecht nach unten.' : 'Die Kugeln starten bei den grauen Balken oben.') + ' Dort muss eine Gerade unterhalb der Kugeln verlaufen' + (restr ? ' und für diese x-Werte gelten.' : '.');
     else text = 'Sie haben ' + got + ' von ' + n + ' Sternen eingesammelt. ' + (oneM ? 'Alle Kugeln nehmen denselben Weg: Sie rollen auf einem Stück bis zu dessen Ende, fallen ab und landen auf dem nächsten. Liegt jedes Stück an der richtigen Stelle, und endet es dort, wo das nächste beginnt?' : 'Die Kugeln rollen nur abwärts. Liegen alle Sterne auf Geraden, und landen die Kugeln oberhalb der Sterne? Ein Stern muss genau getroffen werden.');
     if (S.lv.nLines > usedLines().length && S.lv.nLines > 1) text += ' Dieses Level braucht ' + S.lv.nLines + ' Geraden.';
@@ -1903,10 +1977,19 @@ function init() {
     if (e.target.closest('[data-del]')) { deleteRow(i); return; }
     if (e.target.closest('[data-edit]')) { editRow(i); return; }
     if (e.target.closest('[data-ok]')) { confirmRow(i); return; }
+    if (e.target.closest('[data-rvbtn]')) { const was = !!ln.rvOpen; S.lines.forEach(l => { l.rvOpen = false; }); ln.rvOpen = !was; renderRows(); return; }
+    const ro = e.target.closest('[data-rv]'); if (ro) { const v = ro.dataset.rv; if (v !== rvOf(ln)) { ln.rv = v; ln.d.lo = ''; ln.d.hi = ''; } ln.rvOpen = false; renderRows(); onChange(); return; }
     const b = e.target.closest('[data-form]'); if (!b) return; const tgt = b.dataset.form; if (tgt === ln.form) return;
-    const p = parseLine(ln, true), nf_ = p.ok ? convert(p, ln.form, tgt) : null, dm = parseDom(ln);
-    ln.d = domToFields(dm, tgt); ln.form = tgt; ln.f = nf_ || {}; S.form = tgt; save(); renderRows(); onChange();
+    const pb = parseLine(ln, true), pf = parseLine(ln), nf_ = pb.ok ? convert(pb, ln.form, tgt) : null;
+    let dm = { ok: false }, rv = 'x';
+    if (pf.ok) { if (pf.vert) { dm = { ok: true, lo: pf.ylo, hi: pf.yhi, loC: pf.yloC, hiC: pf.yhiC }; rv = 'y'; } else dm = { ok: true, lo: pf.lo, hi: pf.hi, loC: pf.loC, hiC: pf.hiC }; }
+    else dm = ln.form === 'explizit' ? condToDom(ln.d.cond) : (rvOf(ln) === 'x' ? boundsToDom(ln.d.lo, ln.d.hi) : { ok: false });
+    ln.d = (pf.ok && pf.vert && tgt === 'explizit') ? { lo: '', hi: '', cond: '' } : domToFields(dm, tgt);
+    ln.form = tgt; ln.rv = rv; ln.rvOpen = false; ln.f = nf_ || {}; S.form = tgt; save(); renderRows(); onChange();
   });
+  const closeRv = () => { let ch = false; S.lines.forEach(l => { if (l.rvOpen) { l.rvOpen = false; ch = true; } }); if (ch) renderRows(); };
+  document.addEventListener('click', e => { if (!e.target.closest('.rvw')) closeRv(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRv(); });
   rows.addEventListener('input', e => {
     const row = e.target.closest('.lrow'), t = e.target.dataset; if (!row || !t) return; const ln = S.lines[+row.dataset.i];
     if (t.f) ln.f[t.f] = e.target.value; else if (t.d) ln.d[t.d] = e.target.value; else return;
