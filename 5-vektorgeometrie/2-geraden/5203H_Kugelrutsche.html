@@ -398,14 +398,14 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
         <li><b>Mehrere Geraden:</b> Zeilen für beliebig viele Geraden (bis 6): Mit Enter in der letzten Zeile oder «＋ Gerade hinzufügen» entsteht eine neue Zeile, mit ✕ wird sie gelöscht. Jede Zeile hat ihre eigene Form.</li>
         <li><b>Einschränkung:</b> Jede Gerade kann beschränkt werden. Explizit wie bei «Kugelrutsche mit Funktionen» mit einer Bedingung in geschweiften Klammern (<span class="mono">{x&lt;5}</span>, <span class="mono">{−2≤x≤3}</span>). In Parameterform und Grundform stehen zwei Felder «… von … bis …» (leer = <span data-tex="-\infty"></span> bzw. <span data-tex="\infty"></span>); auch die Intervallschreibweise <span class="mono">[−2; 5]</span> wird gelesen. Ein Klick auf die Variable vor «von» wählt, was eingeschränkt wird: in der Parameterform <span data-tex="x"></span>, <span data-tex="y"></span> oder der Parameter <span data-tex="t"></span>, in der Grundform <span data-tex="x"></span> oder <span data-tex="y"></span>; senkrechte Geraden beschränkt man in <span data-tex="y"></span> (oder <span data-tex="t"></span>). Eingeschränkte Geraden haben im Bild runde Endpunkte (ausgefüllt: gehört dazu, hohl: gehört nicht dazu), Kugeln rollen über das Ende hinaus und fallen weiter.</li>
         <li><b>Treffer-Genauigkeit:</b> Neben der Wahl der Kugeln stellen Sie ein, wie genau ein Stern getroffen werden muss: «grob» (grosser Fangradius), «mittel» (Standard) oder «genau» (kleiner Fangradius, die Kugel muss den Stern fast in der Mitte treffen). Die Einstellung gilt für beide Kugelrutschen und wird im Browser gemerkt; die Sternewertung bleibt davon unberührt.</li>
-        <li><b>Zwei Spielarten:</b> Der Umschalter oben wählt «von einem Ort» (8 Kugeln fallen nacheinander wie aus einem Rohr, immer an derselben Stelle, und nehmen alle denselben Weg: eine Kette aus mehreren eingeschränkten Geraden, bei der jede Kugel vom Ende einer Geraden auf die nächste fällt) oder «zerstreut» (mehrere Kugeln fallen an verschiedenen Stellen). Beide Spielarten haben je 30 Levels und einen eigenen Spielstand.</li>
+        <li><b>Zwei Spielarten:</b> Der Umschalter oben wählt «von einem Ort» (8 Kugeln fallen nacheinander wie aus einem Rohr, immer an derselben Stelle; sie stecken im Rohr über einer Luke, die sich mit «Start» öffnet, und nehmen alle denselben Weg: eine Kette aus mehreren eingeschränkten Geraden, bei der jede Kugel vom Ende einer Geraden auf die nächste fällt) oder «zerstreut» (mehrere Kugeln fallen an verschiedenen Stellen). Beide Spielarten haben je 30 Levels und einen eigenen Spielstand.</li>
         <li><b>Aufbau der Levels:</b> Jede Spielart hat 30 Levels: 1 bis 10 leicht, 11 bis 20 mittel, 21 bis 30 schwer. «Zerstreut»: von einer Geraden (Steigung ganzzahlig, als Bruch, parallel bzw. senkrecht zu einer gestrichelten Hilfsgeraden) bis zu vier Geraden, teils mit Einschränkung («Dach»). «Von einem Ort»: zuerst eine Gerade, dann Ketten aus zwei (leicht und mittel) und drei Geraden (schwer), jede auf ihren x-Bereich beschränkt. Die Musterlösung nennt Geraden und Bereiche; jede andere Lösung, die alle Sterne einsammelt, zählt ebenso.</li>
         
         <li><b>Belohnung:</b> Beim ersten Schaffen eines Levels gibt es Effekte wie bei den Übungsräumen: leicht Konfetti, mittel Konfetti und Feuerwerk, schwer grosses Feuerwerk mit Pokal und einem Mathe-Fakt. Der Schalter «Animationen» oben rechts schaltet sie aus.</li>
         <li><b>Prüfung der Lösung:</b> Es zählt, was die Simulation ergibt, nicht die Form der Gleichung. Jede Gerade, die alle Sterne einsammelt, löst das Level. Kleine Rundungsfehler (<span data-tex="q\pm 0{,}1"></span>) sind erlaubt.</li>
         <li><b>Levelnummern:</b> <span data-tex="52\text{-}05NN"></span> (zerstreut) und <span data-tex="52\text{-}06NN"></span> (von einem Ort), <span data-tex="NN"></span> = Level. Alle Levels sind frei wählbar, es gibt keine Sperre.</li>
         <li><b>Lösung anzeigen:</b> Nach drei erfolglosen Versuchen erscheint der Knopf «Lösung anzeigen». Wer ihn nicht möchte, hängt <span class="mono">?loesung=0</span> an die Adresse der Seite.</li>
-        <li><b>Ausschnitt:</b> Über dem Koordinatensystem lässt sich der Ausschnitt zoomen und verschieben (Strg oder ⌘ plus Mausrad, Ziehen mit der Maus).</li>
+        <li><b>Ausschnitt:</b> Über dem Koordinatensystem lässt sich der Ausschnitt zoomen und verschieben (Strg oder ⌘ plus Mausrad, Ziehen mit der Maus). «Standard» zeigt immer alle Sterne. Liegen beim Hineinzoomen noch nicht eingesammelte Sterne ausserhalb des Bildes, zeigt am Rand ein Pfeil mit Stern und Zahl in Klammern an, in welcher Richtung wie viele es sind.</li>
       </ul>
     </div>
   </details>
@@ -827,7 +827,8 @@ const KW = {
   starF: 1.4,      // Genauigkeit: Faktor auf den Fangradius (grob 2, mittel 1.4, genau 1)
   starR: 0.27,     // Fangradius eines Sterns (zusätzlich zum Kugelradius)
   maxT: 30,        // längste Laufzeit einer Simulation (s)
-  oneN: 8, oneGap: 0.3,   // «von einem Ort»: 8 Kugeln nacheinander wie aus einem Rohr, alle bei derselben x-Stelle, im Abstand von 0.3 s
+  oneN: 8, oneGap: 0.4,   // «von einem Ort»: 8 Kugeln nacheinander wie aus einem Rohr, alle bei derselben x-Stelle, im Abstand von 0.4 s
+  pipeD: 0.37,     // Abstand der Kugeln im Rohr (Anzeige): etwas mehr als ein Durchmesser
 };
 
 /* Gerade y = m x + q (optional nur für lo ≤ x ≤ hi) → Hilfsgrössen (nach oben zeigende Normale) */
@@ -1188,7 +1189,18 @@ function save() {
   try { localStorage.setItem(STORE, JSON.stringify({ set: S.set, form: S.form, A: { done: [...S.doneBy.A], n: S.nBy.A, rate: S.rateBy.A }, B: { done: [...S.doneBy.B], n: S.nBy.B, rate: S.rateBy.B } })); } catch (e) { }
 }
 function useSet(k) { S.set = k; LV = SETS[k]; NLEV = LV.length; S.done = S.doneBy[k]; S.rate = S.rateBy[k]; S.n = S.nBy[k]; }
-const defView = () => ({ x0: -8, x1: 8, y0: -6, y1: 6 });
+/* Standardansicht: mindestens −8…8 × −6…6, wird aber so erweitert, dass alle Sterne, der Startort und das Rohr im Bild sind */
+function levelView(lv) {
+  const b = { x0: -8, x1: 8, y0: -6, y1: 6 };
+  const inc = (x0, y0, x1, y1) => { b.x0 = Math.min(b.x0, x0); b.x1 = Math.max(b.x1, x1); b.y0 = Math.min(b.y0, y0); b.y1 = Math.max(b.y1, y1); };
+  if (lv) {
+    lv.stars.forEach(s => inc(s[0] - 0.8, s[1] - 0.8, s[0] + 0.8, s[1] + 0.8));
+    (lv.one ? [lv.oneX] : (lv.xs || [])).forEach(x => inc(x - 0.6, KW.startY - 0.5, x + 0.6, KW.startY + 0.7));
+    if (lv.one) inc(lv.oneX - 0.6, KW.startY, lv.oneX + 0.6, KW.startY + (KW.oneN - 1) * KW.pipeD + 0.6);
+  }
+  return { x0: Math.floor(b.x0), x1: Math.ceil(b.x1), y0: Math.floor(b.y0), y1: Math.ceil(b.y1) };
+}
+const defView = () => levelView(S.lv);
 const LCOL = ['--l1', '--l2', '--l3', '--l4', '--l5', '--l6'];
 /* «Kugeln von einem Ort»: Startort x je Level (geprüft: mit der Musterlösung werden alle Sterne eingesammelt). Fehlt ein Level, startet es immer verteilt. */
 const curStart = () => (S.lv && S.lv.one) ? 'one' : 'spread';
@@ -1610,10 +1622,13 @@ function draw() {
   const groups = one ? [] : lv.launch.c.map(c => [c + (-1.5) * lv.launch.sp, c + 1.5 * lv.launch.sp]);
   g.fillStyle = C('--axis');
   groups.forEach(([a, b]) => { const x0 = X(a) - 12, w = X(b) - X(a) + 24; g.globalAlpha = .55; g.beginPath(); g.roundRect ? g.roundRect(x0, Y(SY) - 17 - 7, w, 7, 3) : g.rect(x0, Y(SY) - 24, w, 7); g.fill(); g.globalAlpha = 1; });
-  if (one) {   // Rohr: die Kugeln kommen nacheinander von derselben Stelle
-    const px = X(xs[0]), hw = (KW.r + 0.09) * sc, yb = Y(SY - 0.2);
-    g.save(); g.strokeStyle = C('--axis'); g.globalAlpha = .6; g.lineWidth = 5; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(px - hw, L.mt); g.lineTo(px - hw, yb); g.moveTo(px + hw, L.mt); g.lineTo(px + hw, yb); g.stroke(); g.restore();
+  if (one) {   // Rohr: enthält alle Kugeln, unten durch eine Luke verschlossen; mit Start öffnet sich die Luke
+    const px = X(xs[0]), hw = (KW.r + 0.09) * sc, nPipe = xs.length, dP = KW.pipeD;
+    const yHatch = SY - KW.r - 0.02, yTop = SY + (nPipe - 1) * dP + KW.r + 0.14;
+    g.save(); g.strokeStyle = C('--axis'); g.globalAlpha = .6; g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(px - hw, Y(yTop)); g.lineTo(px - hw, Y(yHatch)); g.moveTo(px + hw, Y(yTop)); g.lineTo(px + hw, Y(yHatch)); g.stroke(); g.restore();
+    const open = sim ? Math.min(1, sim.t / 0.25) : 0;   // Luke verschwindet in 0,25 s
+    if (open < 1) { g.save(); g.globalAlpha = 1 - open; g.strokeStyle = C('--ink'); g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(px - hw - 3, Y(yHatch)); g.lineTo(px + hw + 3 - open * 2 * (hw + 3), Y(yHatch)); g.stroke(); g.restore(); }
   }
   if (S.mode === 'idle') { g.save(); g.strokeStyle = C('--axis'); g.globalAlpha = .35; g.setLineDash([2, 5]); g.lineWidth = 1; (one ? [lv.oneX] : xs).forEach(x => { g.beginPath(); g.moveTo(X(x), Y(SY)); g.lineTo(X(x), L.mt + ph); g.stroke(); }); g.restore(); }
   // Geraden
@@ -1663,18 +1678,52 @@ function draw() {
   });
   // Kugeln
   const mr = Math.max(4, KW.r * sc);
-  const marbles = sim ? sim.marbles.filter(m => m.alive && sim.t >= m.wait) : (one ? [{ x: xs[0], y: SY }] : xs.map(x => ({ x, y: SY })));
-  if (one) {   // wie viele Kugeln noch im Rohr warten
-    const left = sim ? sim.marbles.filter(m => sim.t < m.wait).length : xs.length - 1;
-    g.save(); g.fillStyle = C('--axis'); g.font = '600 13px system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
-    g.fillText(left ? '+ ' + left + ' im Rohr' : 'Rohr leer', X(xs[0]) + (KW.r + 0.09) * sc + 10, Y(SY) - 6); g.restore();
-  }
+  // «von einem Ort»: die wartenden Kugeln stecken gestapelt im Rohr und rutschen im Takt der Freigabe nach
+  const marbles = sim
+    ? sim.marbles.filter(m => m.alive).map(m => (one && sim.t < m.wait) ? { x: m.x, y: SY + (m.wait - sim.t) / KW.oneGap * KW.pipeD } : (sim.t >= m.wait ? m : null)).filter(Boolean)
+    : (one ? xs.map((x, k) => ({ x, y: SY + k * KW.pipeD })) : xs.map(x => ({ x, y: SY })));
   marbles.forEach(m => {
     const cx = X(m.x), cy = Y(m.y);
     g.beginPath(); g.arc(cx, cy, mr, 0, 7); g.fillStyle = C('--marble'); g.fill(); g.strokeStyle = C('--surface'); g.lineWidth = 1.6; g.stroke();
     g.beginPath(); g.arc(cx - mr * .3, cy - mr * .3, mr * .28, 0, 7); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill();
   });
   g.restore();
+  // Hinweis auf Sterne ausserhalb des Ausschnitts: Pfeil, Stern und Anzahl in Klammern am Rand
+  {
+    const cxv = (M.x0 + M.x1) / 2, cyv = (M.y0 + M.y1) / 2, hwv = (M.x1 - M.x0) / 2, hhv = (M.y1 - M.y0) / 2, out = { l: [], r: [], u: [], d: [] };
+    stars.forEach(s => {
+      if (s.got || (s.x >= M.x0 && s.x <= M.x1 && s.y >= M.y0 && s.y <= M.y1)) return;
+      const dx = (s.x - cxv) / hwv, dy = (s.y - cyv) / hhv;
+      out[Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 'd' : 'u')].push(s);
+    });
+    Object.keys(out).forEach(k => {
+      const list = out[k]; if (!list.length) return;
+      const txt = '(' + list.length + ')', h = 28, ar = 7;
+      g.save(); g.font = '700 14px system-ui, sans-serif';
+      const tw = g.measureText(txt).width, w = 12 + 2 * ar + 6 + 18 + 4 + tw + 6;
+      const mx = list.reduce((a, s) => a + X(s.x), 0) / list.length, my = list.reduce((a, s) => a + Y(s.y), 0) / list.length;
+      const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      let bx, by;
+      if (k === 'l' || k === 'r') { by = cl(my - h / 2, L.mt + 6, L.mt + ph - h - 6); bx = k === 'l' ? L.ml + 6 : L.ml + pw - w - 6; }
+      else { bx = cl(mx - w / 2, L.ml + 6, L.ml + pw - w - 6); by = k === 'u' ? L.mt + 6 : L.mt + ph - h - 6; }
+      g.globalAlpha = .94; g.beginPath(); g.roundRect ? g.roundRect(bx, by, w, h, h / 2) : g.rect(bx, by, w, h);
+      g.fillStyle = C('--surface'); g.fill(); g.strokeStyle = C('--starline'); g.lineWidth = 1.6; g.stroke(); g.globalAlpha = 1;
+      const cy = by + h / 2; let x = bx + 10;
+      const arrow = (ax) => {   // Dreieck in Blickrichtung
+        g.beginPath();
+        if (k === 'l') { g.moveTo(ax, cy); g.lineTo(ax + ar, cy - ar); g.lineTo(ax + ar, cy + ar); }
+        else if (k === 'r') { g.moveTo(ax + ar, cy); g.lineTo(ax, cy - ar); g.lineTo(ax, cy + ar); }
+        else if (k === 'u') { g.moveTo(ax + ar / 2, cy - ar * .8); g.lineTo(ax - ar * .5, cy + ar * .6); g.lineTo(ax + ar * 1.5, cy + ar * .6); }
+        else { g.moveTo(ax + ar / 2, cy + ar * .8); g.lineTo(ax - ar * .5, cy - ar * .6); g.lineTo(ax + ar * 1.5, cy - ar * .6); }
+        g.closePath(); g.fillStyle = C('--ink'); g.fill();
+      };
+      if (k !== 'r') { arrow(x); x += 2 * ar + 4; }
+      starPath(g, x + 9, cy, 8.5); g.fillStyle = C('--star'); g.fill(); g.strokeStyle = C('--starline'); g.lineWidth = 1.2; g.stroke(); x += 22;
+      g.fillStyle = C('--ink'); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, x, cy + 0.5); x += tw + 6;
+      if (k === 'r') arrow(x);
+      g.restore();
+    });
+  }
   // Rahmen
   g.strokeStyle = C('--line'); g.lineWidth = 1; g.strokeRect(L.ml + .5, L.mt + .5, pw - 1, ph - 1);
   status();
