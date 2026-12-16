@@ -2161,7 +2161,7 @@ function genAbstand(r,lvl){
     rows:[{label:kx('d(P,E)='),fields:[{id:'d',type:'q'}]}],
     hints:['Bestimmen Sie '+kx('|\\vv{n}|=\\sqrt{a^2+b^2+c^2}')+'.','Setzen Sie P in '+kx('\\dfrac{ax+by+cz+d}{|\\vv{n}|}')+' ein. Der <b>Betrag</b> des Ergebnisses ist der Abstand.'],
     check(v){
-      const x=parseQ(v.d||'');if(!x) return {ok:false,msgs:[msg(false,'Geben Sie eine Zahl ein (Bruch mit /, oder Dezimalzahl).')]};
+      const x=parseQ(v.d||'');if(!x) return {ok:false,msgs:[msg(false,'Geben Sie eine Zahl ein.')]};
       if(x.n<0) return {ok:false,msgs:[msg(false,'Ein Abstand ist nie negativ: Nehmen Sie den Betrag.')]};
       const ok=nr.perfect?matchQ(x,qabs(s.exact)):numOK(x,dist);
       return {ok,msgs:[msg(ok,ok?'Der Abstand stimmt.':'Der Abstand stimmt nicht: Prüfen Sie den Zähler und die Länge von n.')]};

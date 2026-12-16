@@ -1668,7 +1668,7 @@ function renderS3(){
   $('#mtag').innerHTML='Methode: <b>'+MNAME[S.method]+'</b>'+(S.method==='graph'?'. Lies den Schnittpunkt aus dem Bild ab.':'. Rechne auf Papier und gib dann deine Lösungsmenge ein.');
   $('#gcard').hidden=S.method!=='graph';
   $('#kdet').hidden=S.method==='graph';
-  $('#ahint').innerHTML='Zahlen als ganze Zahl, Dezimalzahl oder Bruch, z. B. '+KT('2')+', '+KT('-1.5')+' oder '+KT('\\tfrac{7}{3}')+' (Bruch mit Schrägstrich <b>/</b> tippen).'+(S.method==='graph'?' Beim Ablesen genügt ein Näherungswert.':'');
+  $('#ahint').innerHTML=(S.method==='graph'?'Beim Ablesen genügt ein Näherungswert.':'');
   $('#fb').innerHTML='';$('#pcard').hidden=true;$('#pdet').open=false;S.checked=false;
   ['ax','ay','al'].forEach(id=>setVal(id,''));$('#mwahl').innerHTML='';
   setAM('one');
@@ -1765,7 +1765,7 @@ function check(){
     ok=true;html=box('ok','<b>Richtig!</b> L = { }: Die Gleichungen widersprechen sich.');
   }else if(S.am==='inf'){
     let e=null;try{e=parseEq($('#al').value);}catch(x){}
-    if(!e){fb.innerHTML=box('info','Gib die Gleichung der Geraden ein, z. B. <span class="mono">y = 2x - 1</span> (Brüche tippst du mit dem Schrägstrich).');return;}
+    if(!e){fb.innerHTML=box('info','Gib die Gleichung der Geraden ein, z. B. <span class="mono">y = 2x - 1</span>.');return;}
     const a=sys.e1,eq=fIs0(fSub(fMul(e.a,a.b),fMul(e.b,a.a)))&&fIs0(fSub(fMul(e.a,a.c),fMul(e.c,a.a)))&&fIs0(fSub(fMul(e.b,a.c),fMul(e.c,a.b)));
     if(eq){ok=true;html=box('ok','<b>Richtig!</b> '+LHTML(sys)+'<br>Beide Gleichungen beschreiben dieselbe Gerade.');}
     else html=box('bad','<b>Nicht ganz.</b> Es gibt zwar unendlich viele Lösungen, aber diese Gleichung beschreibt nicht die Gerade der beiden Gleichungen. Prüfe sie mit einem Punkt.');

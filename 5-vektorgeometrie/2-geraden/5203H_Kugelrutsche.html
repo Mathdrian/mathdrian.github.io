@@ -144,6 +144,14 @@ button{cursor:pointer}
 .ldel{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;width:34px;height:32px;font-size:14px;line-height:1}
 .ldel:hover{color:var(--bad);border-color:var(--bad)}
 .lrow .forms{margin-bottom:10px}
+.lrow.done{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 10px}
+.lsum{flex:1;min-width:0;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;text-align:left;border:0;background:none;cursor:pointer;padding:5px 6px;font:inherit;color:inherit;border-radius:8px}
+.lsum:hover,.lsum:focus-visible{background:var(--surface2)}
+.lsum .lname{font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.lsum .lf{font-size:15px}
+.lsum .lf .katex{font-size:1.12em}
+.lrow.done .ldel{flex:none}
+.read .ok{margin-left:auto}
 .lrow .read{margin-top:10px}
 .ldom{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .drow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-family:var(--font-math);font-size:17px}
@@ -1629,7 +1637,12 @@ const FORMS = [
   ['koord', 'ax+by+c=0', 'Koordinatengleichung'],
 ];
 const MAXROWS = 6;
-const newRow = form => ({ form, f: {}, d: { lo: '', hi: '', cond: '' } });
+const newRow = form => ({ form, f: {}, d: { lo: '', hi: '', cond: '' }, edit: true });
+/* Bestätigte Zeilen werden nur noch als Formel gezeigt (edit:false); ein Klick darauf öffnet sie wieder. */
+const okLine = ln => { const p = parseLine(ln); return p.ok && !p.vert; };
+const isDone = ln => !ln.edit && okLine(ln);
+const isEmptyLine = ln => Object.values(ln.f).every(v => !(v || '').trim()) && Object.values(ln.d).every(v => !(v || '').trim());
+function collapseValid(except) { let ch = false; S.lines.forEach((l, j) => { if (j !== except && l.edit && okLine(l)) { l.edit = false; ch = true; } }); return ch; }
 const fld = (k, lab) => '<input type="text" class="num" data-math="all" data-f="' + k + '" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="' + lab + '">';
 const dfld = (k, lab, ph, extra) => '<input type="text" class="num" data-math="all" data-d="' + k + '" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="' + ph + '" aria-label="' + lab + '"' + (extra || '') + '>';
 function fieldsHTML(ln, i) {
@@ -1651,6 +1664,12 @@ function domHTML(ln, i) {
 }
 function rowHTML(ln, i) {
   const n = S.lines.length;
+  if (isDone(ln)) {
+    const p = parseLine(ln), dt = texDom(p), nm = n > 1 ? 'Gerade ' + (i + 1) : 'Gerade';
+    return '<div class="lrow done" data-i="' + i + '" style="--c:var(' + LCOL[i % LCOL.length] + ')">' +
+      '<button type="button" class="lsum" data-edit title="Zum Bearbeiten anklicken" aria-label="' + nm + ' bearbeiten"><span class="lname"><i></i>' + nm + '</span><span class="lf">' + kx(texExplicit(p.m, p.q) + (dt ? ',\\quad ' + dt : '')) + '</span></button>' +
+      '<button class="ldel" data-del type="button" title="' + (n > 1 ? 'Gerade löschen' : 'Eingabe leeren') + '" aria-label="' + nm + ' löschen">✕</button></div>';
+  }
   return '<div class="lrow" data-i="' + i + '" style="--c:var(' + LCOL[i % LCOL.length] + ')">' +
     '<div class="lhead"><span class="lname"><i></i>' + (n > 1 ? 'Gerade ' + (i + 1) : 'Gerade') + '</span>' +
     '<button class="ldel" data-del type="button" title="' + (n > 1 ? 'Gerade löschen' : 'Eingabe leeren') + '" aria-label="' + (n > 1 ? 'Gerade ' + (i + 1) + ' löschen' : 'Eingabe leeren') + '">✕</button></div>' +
@@ -1680,10 +1699,10 @@ function renderLeg() {
 }
 function renderRows(focusI) {
   const root = $('#rows');
-  root.innerHTML = S.lines.map(rowHTML).join('');
+  root.innerHTML = S.lines.map((ln, i) => rowHTML(ln, i)).reverse().join('');   // neueste Zeile oben
   if (typeof MathInput !== 'undefined') MathInput.enhance(root);
   S.lines.forEach((ln, i) => {
-    const row = root.children[i];
+    const row = root.querySelector('.lrow[data-i="' + i + '"]');
     row.querySelectorAll('input[data-f]').forEach(inp => setField(inp, ln.f[inp.dataset.f] || ''));
     row.querySelectorAll('input[data-d]').forEach(inp => setField(inp, ln.d[inp.dataset.d] || ''));
     renderRead(i);
@@ -1694,7 +1713,7 @@ function renderRows(focusI) {
 }
 function renderRead(i) {
   const row = $('#rows .lrow[data-i="' + i + '"]'); if (!row) return;
-  const el = row.querySelector('.read'), ln = S.lines[i], p = parseLine(ln);
+  const el = row.querySelector('.read'), ln = S.lines[i], p = parseLine(ln); if (!el) return;
   el.classList.remove('bad');
   if (!p.ok) {
     const msg = p.why === 'bereich' ? p.msg : { 'leer': 'Geben Sie die Gerade ein.', 'unvollständig': 'Es fehlen noch Zahlen.', 'ungültig': 'Eine Eingabe kann nicht gelesen werden.', 'null': 'Der Nullvektor ergibt keine Gerade.' }[p.why];
@@ -1703,17 +1722,35 @@ function renderRead(i) {
   }
   if (p.vert) { el.innerHTML = '<span class="rl">Gelesen</span>' + kx('x=' + texNum(p.x, true)) + '<span>Senkrechte Gerade: Kugeln fallen daran vorbei.</span>'; el.classList.add('bad'); return; }
   const dt = texDom(p);
-  el.innerHTML = '<span class="rl">Gelesen</span>' + kx(texExplicit(p.m, p.q) + (dt ? ',\\quad ' + dt : ''));
+  el.innerHTML = '<span class="rl">Gelesen</span>' + kx(texExplicit(p.m, p.q) + (dt ? ',\\quad ' + dt : '')) + '<button type="button" class="btn small ok" data-ok title="Bestätigen (Enter)">OK</button>';
 }
 function addRow(focus) {
+  const lastL = S.lines[S.lines.length - 1];
+  if (lastL && !isDone(lastL) && isEmptyLine(lastL)) { if (focus) focusRow(S.lines.length - 1, true); return true; }   // leere Zeile ist schon da
   if (S.lines.length >= MAXROWS) return false;
+  collapseValid();
   S.lines.push(newRow(S.form)); renderRows(focus ? S.lines.length - 1 : undefined);
   if (S.mode !== 'idle') resetRun(); else draw();
   return true;
 }
 function deleteRow(i) {
   if (S.lines.length === 1) S.lines[0] = newRow(S.lines[0].form); else S.lines.splice(i, 1);
-  renderRows(Math.min(i, S.lines.length - 1)); onChange();
+  if (S.lines.every(isDone) && S.lines.length < MAXROWS) S.lines.push(newRow(S.form));   // es soll immer eine offene Zeile geben
+  renderRows(); onChange();
+}
+function editRow(i) {   // bestätigte Zeile zum Bearbeiten öffnen
+  collapseValid(i);
+  const last = S.lines.length - 1;
+  if (last !== i && S.lines.length > 1 && !isDone(S.lines[last]) && isEmptyLine(S.lines[last])) S.lines.pop();   // leere neue Zeile kommt nach dem Bestätigen wieder
+  S.lines[i].edit = true; renderRows(i);
+}
+function confirmRow(i) {
+  if (!okLine(S.lines[i])) return;
+  S.lines[i].edit = false;
+  let open = S.lines.findIndex(l => !isDone(l));
+  if (open < 0 && S.lines.length < MAXROWS) { S.lines.push(newRow(S.form)); open = S.lines.length - 1; }
+  renderRows(open >= 0 ? open : undefined); onChange();
+  if (open < 0) start();
 }
 function onEnter(i, target) {
   const ln = S.lines[i], ks = FIELDS[ln.form];
@@ -1721,9 +1758,7 @@ function onEnter(i, target) {
   const last = i === S.lines.length - 1;
   if (empty.length === ks.length && last && S.lines.length > 1) { S.lines.pop(); renderRows(); onChange(); start(); return; }   // leere letzte Zeile: weg und Start
   if (empty.length) { focusRow(i, true); return; }   // erst die Zeile fertig ausfüllen
-  if (!last) { focusRow(i + 1, true); return; }
-  if (S.lines.length < MAXROWS) { addRow(true); return; }
-  start();
+  confirmRow(i);   // ungültige Eingaben bleiben offen, die Meldung steht unter der Eingabe
 }
 
 function renderModeSw() { $$('#modeSw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === S.set))); }
@@ -1751,6 +1786,7 @@ function stopAnim() { if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; }
 function resetRun() { stopAnim(); S.mode = 'idle'; S.sim = null; $('#go').disabled = false; renderResult(null); draw(); }
 function onChange() { if (S.mode !== 'idle') resetRun(); S.lines.forEach((_, i) => renderRead(i)); draw(); }
 function start() {
+  if (collapseValid()) renderRows();
   const used = usedLines();
   if (!used.length) { renderResult({ kind: 'no', title: 'Noch keine Gerade', text: 'Geben Sie zuerst eine Gerade ein. Senkrechte Geraden werden ignoriert, auf ihnen rollt keine Kugel.' }); return; }
   stopAnim(); renderResult(null);
@@ -1865,6 +1901,8 @@ function init() {
   rows.addEventListener('click', e => {
     const row = e.target.closest('.lrow'); if (!row) return; const i = +row.dataset.i, ln = S.lines[i];
     if (e.target.closest('[data-del]')) { deleteRow(i); return; }
+    if (e.target.closest('[data-edit]')) { editRow(i); return; }
+    if (e.target.closest('[data-ok]')) { confirmRow(i); return; }
     const b = e.target.closest('[data-form]'); if (!b) return; const tgt = b.dataset.form; if (tgt === ln.form) return;
     const p = parseLine(ln, true), nf_ = p.ok ? convert(p, ln.form, tgt) : null, dm = parseDom(ln);
     ln.d = domToFields(dm, tgt); ln.form = tgt; ln.f = nf_ || {}; S.form = tgt; save(); renderRows(); onChange();
@@ -1886,7 +1924,8 @@ function init() {
   $('#solBtn').addEventListener('click', () => { S.sol = !S.sol; if (S.sol) S.solUsed = true; renderTip(); });
   $('#solbox').addEventListener('click', e => {
     if (e.target.id !== 'solUse') return;
-    S.lines = S.lv.sol.map(([m, q, slo, shi]) => { const ln = newRow(S.form); ln.f = convert({ ok: true, m, q }, 'explizit', S.form) || { m: fieldStr(m), q: fieldStr(q) }; if (slo != null) ln.d = domToFields({ ok: true, lo: slo, hi: shi, loC: true, hiC: true }, S.form); return ln; });
+    S.lines = S.lv.sol.map(([m, q, slo, shi]) => { const ln = newRow(S.form); ln.f = convert({ ok: true, m, q }, 'explizit', S.form) || { m: fieldStr(m), q: fieldStr(q) }; if (slo != null) ln.d = domToFields({ ok: true, lo: slo, hi: shi, loC: true, hiC: true }, S.form); ln.edit = false; return ln; });
+    if (S.lines.length < MAXROWS) S.lines.push(newRow(S.form));
     renderRows(); onChange();
   });
   $('#result').addEventListener('click', e => {

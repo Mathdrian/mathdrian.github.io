@@ -302,6 +302,14 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
 .fx{font-family:var(--font-math);font-size:1.12em}
 /* Funktionszeilen */
 .frow{display:grid;gap:3px;margin-bottom:10px}
+.frow.done{display:flex;align-items:center;gap:8px;padding:2px 0}
+.frow .lsum{flex:1;min-width:0;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;text-align:left;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--surface);cursor:pointer;padding:7px 10px;font:inherit;color:inherit;border-radius:10px}
+.frow .lsum:hover,.frow .lsum:focus-visible{background:var(--surface2)}
+.frow .lsum .fname i{margin-right:0}
+.frow .lsum .lf{font-size:15px}
+.frow .lsum .lf .katex{font-size:1.12em}
+.fread .ok{margin-left:auto}
+.frow.done .ib{height:38px}
 .fline{display:flex;align-items:center;gap:6px}
 .fname{display:inline-flex;align-items:center;gap:6px;font-size:18px;white-space:nowrap}
 .fname i{width:11px;height:11px;border-radius:50%;background:var(--c);display:inline-block}
@@ -396,12 +404,12 @@ table.lt th,table.lt td{padding:3px 10px;border-bottom:1px solid var(--line);tex
       <p>Die Seite ist eine einzige HTML-Datei und läuft offline in jedem aktuellen Browser, ohne Anmeldung. Der Spielstand (geschaffte Levels, je Spielart getrennt) bleibt im Browser des Geräts gespeichert. Das Spiel entspricht der Kugelrutsche für Geraden, aber mit beliebigen Funktionen.</p>
       <ul>
         <li><b>Treffer-Genauigkeit:</b> Neben der Wahl der Kugeln stellen Sie ein, wie genau ein Stern getroffen werden muss: «grob» (grosser Fangradius), «mittel» (Standard) oder «genau» (kleiner Fangradius, die Kugel muss den Stern fast in der Mitte treffen). Die Einstellung gilt für beide Kugelrutschen und wird im Browser gemerkt; die Sternewertung bleibt davon unberührt.</li>
-        <li><b>Zwei Spielarten:</b> Der Umschalter oben wählt «von einem Ort» (8 Kugeln fallen nacheinander wie aus einem Rohr, immer an derselben Stelle, und nehmen alle denselben Weg: eine Kette aus mehreren Funktionen, bei der jede Kugel vom Ende eines Stücks auf das nächste fällt) oder «zerstreut» (mehrere Kugeln fallen an verschiedenen Stellen). Beide Spielarten haben je 30 Levels und einen eigenen Spielstand.</li>
+        <li><b>Zwei Spielarten:</b> Der Umschalter oben wählt «von einem Ort» (8 Kugeln fallen nacheinander wie aus einem Rohr, immer an derselben Stelle, und nehmen alle denselben Weg: eine Kette aus mehreren Funktionen, bei der jede Kugel vom Ende eines Stücks auf das nächste fällt) oder «zerstreut» (mehrere Kugeln fallen an verschiedenen Stellen). «Zerstreut» hat 30 Levels, «von einem Ort» 35. Jede Spielart hat einen eigenen Spielstand.</li>
         <li><b>Aufgabe:</b> Aus den Sternen (Koordinaten ablesen) passende Funktionen finden und eingeben. Pro Level sind 1 bis 5 Funktionen möglich. Jede Funktion steht in einer eigenen Zeile, Enter behält sie und öffnet die nächste. Jede Zeile lässt sich nachträglich ändern oder mit ✕ löschen.</li>
         <li><b>Einschränkung:</b> Unter jeder Funktion steht ein eigenes Feld «nur für» mit der Bedingung in geschweiften Klammern, zum Beispiel <span data-tex="\{x<5\}"></span>, <span data-tex="\{-8<x<5\}"></span> oder <span data-tex="\{-2\le x\le 3\}"></span> (leer = die Funktion gilt überall). Kugeln rollen über das Ende einer eingeschränkten Funktion hinaus und fallen weiter.</li>
         <li><b>Eingabe:</b> Die Symbolleiste (Ω im Feld) bietet Brüche, Potenzen, Wurzeln, Betrag, Winkelfunktionen und mehr. Unter jeder Zeile steht die gelesene Funktion im Formelsatz, bei Fehlern eine Meldung.</li>
         <li><b>Physik:</b> Die Kugeln fallen senkrecht, prallen leicht ab und rollen mit kleiner Reibung abwärts. Ein Stern zählt nur, wenn eine Kugel ihn genau trifft (Toleranz etwa 0,2 Einheiten). Senkrechte Sprünge und Polstellen unterbrechen die Kurve, die Kugeln rollen nicht darüber. Es zählt, was die Simulation ergibt, nicht die Form der Gleichung. Mit einer einzigen Geraden oder Parabel lässt sich kein Level mit mehreren Funktionen lösen.</li>
-        <li><b>Aufbau der Levels:</b> Jede Spielart hat 30 Levels: 1 bis 10 leicht, 11 bis 20 mittel, 21 bis 30 schwer. «Zerstreut»: von einer Funktion (Gerade, Parabel, Betrag, Wurzel, Exponential-, Logarithmus-, Sinusfunktion) bis zu fünf stückweisen Funktionen mit Bedingungen. «Von einem Ort»: von einer Funktion über Ketten aus zwei und drei Stücken bis zu Ketten aus vier und fünf Stücken (Gerade, Parabel, Betrag, Wurzel, Exponential, Sinus), bei denen die Kugel von Stück zu Stück fällt.</li>
+        <li><b>Aufbau der Levels:</b> 1 bis 10 leicht, 11 bis 20 mittel, 21 bis 30 schwer; bei «von einem Ort» zusätzlich 31 bis 35 schwer (Schanzen: einzelne Sterne hängen in der Luft und sind nur erreichbar, wenn eine abgeschnittene Parabel die Kugeln als Sprungschanze in die Luft schleudert). «Zerstreut» hat 30 Levels, «von einem Ort» 35. «Zerstreut»: von einer Funktion (Gerade, Parabel, Betrag, Wurzel, Exponential-, Logarithmus-, Sinusfunktion) bis zu fünf stückweisen Funktionen mit Bedingungen. «Von einem Ort»: von einer Funktion über Ketten aus zwei und drei Stücken bis zu Ketten aus vier und fünf Stücken (Gerade, Parabel, Betrag, Wurzel, Exponential, Sinus), bei denen die Kugel von Stück zu Stück fällt.</li>
         <li><b>Hilfskurve:</b> Auf einigen Levels ist eine gestrichelte graue Kurve <span data-tex="h"></span> eingezeichnet, aus der die gesuchte Funktion durch Verschieben, Spiegeln oder Strecken entsteht.</li>
         <li><b>Wertung und Ton:</b> Jedes Level wird mit 1 bis 3 Sternen gewertet: 3 Sterne gibt es beim ersten Versuch ohne Tipp, 2 Sterne mit höchstens zwei Fehlversuchen, 1 Stern sonst oder mit der Lösung. Die beste Wertung bleibt im Browser gespeichert und steht in der Aufgabenwahl. Der Schalter «Ton» unter dem Koordinatensystem spielt kurze Töne (jeder eingesammelte Stern klingt etwas höher); er ist standardmässig aus.</li>
         <li><b>Belohnung:</b> Beim ersten Schaffen eines Levels gibt es Effekte: leicht Konfetti, mittel Konfetti und Feuerwerk, schwer grosses Feuerwerk mit Pokal und einem Mathe-Fakt. Der Schalter «Animationen» oben rechts schaltet sie aus.</li>
@@ -1205,7 +1213,13 @@ const LEVELS_DATA_B = [{"n":1,"t":"leicht","topic":"Eine Gerade","sol":["-x+2"],
 {"n":27,"t":"schwer","topic":"Gerade – Gerade – Wurzel","sol":["-x/4+4.75{0<x<4}","x/2+0.75{3<x<6}","sqrt(x-0.5)+0.25{x>0.5}"],"stars":[[1.5,4.38],[3.5,3.88],[3.5,2.5],[4,2.75],[1.5,1.25],[2,1.47]],"launch":[{"c":1,"sp":0,"n":8,"stag":0.3}],"max":3,"cutNeeded":true,"help":null,"tip":"Alle Kugeln fallen nacheinander aus dem Rohr bei x = 1 und nehmen denselben Weg. Der Weg besteht aus 3 Stücken, jedes ist eine eigene Funktion. Beschränken Sie jede Funktion mit einer Bedingung wie {x<2} auf den Bereich, in dem die Kugel auf ihr rollt. Sie fällt am Ende vom Stück ab und landet auf dem nächsten."},
 {"n":28,"t":"schwer","topic":"Wurzel – Gerade – Wurzel – Exponential – Wurzel","sol":["sqrt(x+1)+3{x>-1}","-x/4+1.75{-2.5<x<0}","sqrt(3.5-x)-0.75{x<3.5}","2^(x-3.5)-2.75{x>1}","sqrt(0.5-x)-5.25{x<0.5}"],"stars":[[-0.5,3.71],[0.5,4.22],[-1,2],[-0.5,1.88],[1.5,0.66],[3,-0.04],[1.5,-2.5],[3.5,-1.75],[-2.5,-3.52],[-2,-3.67]],"launch":[{"c":1,"sp":0,"n":8,"stag":0.3}],"max":5,"cutNeeded":true,"help":null,"tip":"Alle Kugeln fallen nacheinander aus dem Rohr bei x = 1 und nehmen denselben Weg. Der Weg besteht aus 5 Stücken, jedes ist eine eigene Funktion. Beschränken Sie jede Funktion mit einer Bedingung wie {x<2} auf den Bereich, in dem die Kugel auf ihr rollt. Sie fällt am Ende vom Stück ab und landet auf dem nächsten."},
 {"n":29,"t":"schwer","topic":"Gerade – Gerade – Wurzel – Exponential – Sinus","sol":["-x/4+3.75{-4<x<-1}","x/2+2.25{-3.5<x<1.5}","sqrt(x+6)-1.5{x>-6}","2^(-6-x)-3.25{x<-4.5}","sin(x)-3.5"],"stars":[[-3,4.5],[-1.5,4.13],[-3,0.75],[-0.5,2],[-5.5,-0.79],[-4.5,-0.28],[-6,-2.25],[-5.5,-2.54],[-5,-2.54],[0.5,-3.02]],"launch":[{"c":-3.5,"sp":0,"n":8,"stag":0.3}],"max":5,"cutNeeded":true,"help":null,"tip":"Alle Kugeln fallen nacheinander aus dem Rohr bei x = -3,5 und nehmen denselben Weg. Der Weg besteht aus 5 Stücken, jedes ist eine eigene Funktion. Beschränken Sie jede Funktion mit einer Bedingung wie {x<2} auf den Bereich, in dem die Kugel auf ihr rollt. Sie fällt am Ende vom Stück ab und landet auf dem nächsten."},
-{"n":30,"t":"schwer","topic":"Gerade – Gerade – Exponential – Wurzel – Gerade","sol":["x/2+4.5{-2<x<0.5}","-x/4+1.75{-4.5<x<-1}","2^(-4-x)-0.5{x<-2.5}","sqrt(1-x)-2.25{x<1}","x-5{0.5<x<3.5}"],"stars":[[-1.5,3.75],[-0.5,4.25],[-4,2.75],[-3.5,2.63],[-4.5,0.91],[-3,0],[-1,-0.84],[0.5,-1.54],[1,-4],[1.5,-3.5]],"launch":[{"c":0,"sp":0,"n":8,"stag":0.3}],"max":5,"cutNeeded":true,"help":null,"tip":"Alle Kugeln fallen nacheinander aus dem Rohr bei x = 0 und nehmen denselben Weg. Der Weg besteht aus 5 Stücken, jedes ist eine eigene Funktion. Beschränken Sie jede Funktion mit einer Bedingung wie {x<2} auf den Bereich, in dem die Kugel auf ihr rollt. Sie fällt am Ende vom Stück ab und landet auf dem nächsten."}];
+{"n":30,"t":"schwer","topic":"Gerade – Gerade – Exponential – Wurzel – Gerade","sol":["x/2+4.5{-2<x<0.5}","-x/4+1.75{-4.5<x<-1}","2^(-4-x)-0.5{x<-2.5}","sqrt(1-x)-2.25{x<1}","x-5{0.5<x<3.5}"],"stars":[[-1.5,3.75],[-0.5,4.25],[-4,2.75],[-3.5,2.63],[-4.5,0.91],[-3,0],[-1,-0.84],[0.5,-1.54],[1,-4],[1.5,-3.5]],"launch":[{"c":0,"sp":0,"n":8,"stag":0.3}],"max":5,"cutNeeded":true,"help":null,"tip":"Alle Kugeln fallen nacheinander aus dem Rohr bei x = 0 und nehmen denselben Weg. Der Weg besteht aus 5 Stücken, jedes ist eine eigene Funktion. Beschränken Sie jede Funktion mit einer Bedingung wie {x<2} auf den Bereich, in dem die Kugel auf ihr rollt. Sie fällt am Ende vom Stück ab und landet auf dem nächsten."},
+{"n":31,"t":"schwer","topic":"Schanze: Gerade – Parabel","sol":["-x/2+1.75{-6.5<x<-3.5}","x^2/2-0.5{-2.5<x<1.5}"],"stars":[[-4.763,4.15],[0.656,-0.25],[3.369,2.13],[5.249,1.11],[7.129,-2.31]],"launch":[{"c":-5.5,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Einige Sterne hängen in der Luft. Dorthin kommen die Kugeln nur mit einer Schanze: Eine Parabel, die an der richtigen Stelle abgeschnitten ist (zum Beispiel mit {x<1}), schleudert die Kugeln vom Ende des aufsteigenden Astes in die Luft. Je weiter rechts Sie abschneiden, desto steiler fliegen sie los."},
+{"n":32,"t":"schwer","topic":"Schanze: Parabel – Gerade","sol":["(x+3)^2/2+1.5{-6<x<-1.5}","-x/2+3{1.5<x<4.5}"],"stars":[[-3.242,1.53],[-0.384,3.75],[0.751,3.71],[2.845,1.61],[3.742,1.15]],"launch":[{"c":-5,"sp":0,"n":8,"stag":0.3}],"max":2,"cutNeeded":true,"help":null,"tip":"Einige Sterne hängen in der Luft. Dorthin kommen die Kugeln nur mit einer Schanze: Eine Parabel, die an der richtigen Stelle abgeschnitten ist (zum Beispiel mit {x<1}), schleudert die Kugeln vom Ende des aufsteigenden Astes in die Luft. Je weiter rechts Sie abschneiden, desto steiler fliegen sie los."},
+{"n":33,"t":"schwer","topic":"Schanze: Gerade – Parabel – Gerade","sol":["-x/2+1.25{-7.5<x<-3.5}","x^2/2-0.5{-2<x<1.5}","x/2-3.75{3.5<x<6.5}"],"stars":[[-5.418,3.98],[0.717,-0.2],[2.84,1.92],[5.735,-0.86],[4.611,-1.42]],"launch":[{"c":-6.5,"sp":0,"n":8,"stag":0.3}],"max":3,"cutNeeded":true,"help":null,"tip":"Einige Sterne hängen in der Luft. Dorthin kommen die Kugeln nur mit einer Schanze: Eine Parabel, die an der richtigen Stelle abgeschnitten ist (zum Beispiel mit {x<1}), schleudert die Kugeln vom Ende des aufsteigenden Astes in die Luft. Je weiter rechts Sie abschneiden, desto steiler fliegen sie los."},
+{"n":34,"t":"schwer","topic":"Schanze: Zwei Parabeln und eine Wurzel","sol":["-x/4+3{-7<x<-4}","(x+1)^2/2+0.5{-3.5<x<0.5}","sqrt(x-2.5)-0.5{x>2.5}","(x-3)^2/2-4{0<x<4.5}"],"stars":[[-5.291,4.33],[1.941,2.78],[4.05,0.76],[3.324,-3.94],[5.613,-1.97]],"launch":[{"c":-6,"sp":0,"n":8,"stag":0.3}],"max":4,"cutNeeded":true,"help":null,"tip":"Einige Sterne hängen in der Luft. Dorthin kommen die Kugeln nur mit einer Schanze: Eine Parabel, die an der richtigen Stelle abgeschnitten ist (zum Beispiel mit {x<1}), schleudert die Kugeln vom Ende des aufsteigenden Astes in die Luft. Je weiter rechts Sie abschneiden, desto steiler fliegen sie los."},
+{"n":35,"t":"schwer","topic":"Schanze: Zwei Schanzen hintereinander","sol":["(x+3)^2/2+1.5{-6.5<x<-1.5}","x/2+0.5{-0.5<x<3.5}","(x+1)^2/2-4{-3.5<x<0.5}","sqrt(x-2.5)-4.75{x>2.5}"],"stars":[[-3.242,1.53],[0.043,3.85],[1.736,1.39],[-1.079,-4],[1.632,-2.02],[3.171,-3.9]],"launch":[{"c":-5,"sp":0,"n":8,"stag":0.3}],"max":4,"cutNeeded":true,"help":null,"tip":"Einige Sterne hängen in der Luft. Dorthin kommen die Kugeln nur mit einer Schanze: Eine Parabel, die an der richtigen Stelle abgeschnitten ist (zum Beispiel mit {x<1}), schleudert die Kugeln vom Ende des aufsteigenden Astes in die Luft. Je weiter rechts Sie abschneiden, desto steiler fliegen sie los."}
+];
 
 /* Beschriftungen im Graphen wie in LaTeX: Buchstaben kursiv, Ziffern und Zeichen aufrecht, Brüche gestapelt */
 const MT_FN = /^(arcsin|arccos|arctan|sin|cos|tan|exp|ln|log)$/;
@@ -1345,7 +1359,7 @@ const defView = () => ({ x0: -8, x1: 8, y0: -6, y1: 6 });
 /* Eine Zeile = Funktion + eigenes Feld für den x-Bereich; text setzt beides zur Schreibweise f{Bedingung} zusammen */
 function mkRow(t) {
   const r = {
-    fn: '', cond: '',
+    fn: '', cond: '', edit: true,
     get text() { return this.fn + (this.cond.trim() ? '{' + this.cond.trim() + '}' : ''); },
     set text(v) { const i = String(v).indexOf('{'); this.fn = i < 0 ? String(v) : String(v).slice(0, i); this.cond = i < 0 ? '' : String(v).slice(i + 1).replace(/\}\s*$/, ''); },
   };
@@ -1688,7 +1702,17 @@ function renderProg() {
 }
 
 /* ---------- Funktionszeilen ---------- */
+/* Bestätigte Zeilen werden nur noch als Formel gezeigt (edit:false); ein Klick darauf öffnet sie wieder. */
+const okRow = r => readRow(r.text).ok;
+const isDone = r => !r.edit && okRow(r);
+const isEmptyRow = r => r.text.trim() === '';
+function collapseValid(except) { let ch = false; S.rows.forEach((r, j) => { if (j !== except && r.edit && okRow(r)) { r.edit = false; ch = true; } }); return ch; }
 function rowHTML(i) {
+  if (isDone(S.rows[i])) {
+    const rf = readRow(S.rows[i].text), col = 'var(' + LCOL[i % NCOL] + ')';
+    return '<div class="frow done" data-i="' + i + '"><button type="button" class="lsum" data-a="edit" style="--c:' + col + '" title="Zum Bearbeiten anklicken" aria-label="Funktion ' + (i + 1) + ' bearbeiten"><span class="fname" style="--c:' + col + '"><i></i></span><span class="lf">' + kx(lineTex(rf, 'f_{' + (i + 1) + '}')) + '</span></button>' +
+      '<button class="btn small ib del" data-a="del" title="Funktion löschen" aria-label="Funktion ' + (i + 1) + ' löschen">✕</button></div>';
+  }
   return '<div class="frow" data-i="' + i + '"><div class="fline"><span class="fname" style="--c:var(' + LCOL[i % NCOL] + ')"><i></i>' + kx('f_{' + (i + 1) + '}(x)=') + '</span>' +
     '<input type="text" class="num" data-math="all" data-r="' + i + '" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Funktion ' + (i + 1) + '" placeholder="z. B. x^2-3">' +
     '<button class="btn small ib del" data-a="del" title="Funktion löschen" aria-label="Funktion ' + (i + 1) + ' löschen">✕</button></div>' +
@@ -1697,7 +1721,7 @@ function rowHTML(i) {
 }
 function renderRows(focusIdx) {
   const root = $('#rows');
-  root.innerHTML = S.rows.map((r, i) => rowHTML(i)).join('');
+  root.innerHTML = S.rows.map((r, i) => rowHTML(i)).reverse().join('');   // neueste Zeile oben
   if (typeof MathInput !== 'undefined') MathInput.enhance(root);
   root.querySelectorAll('input[data-r]').forEach(inp => setField(inp, S.rows[+inp.dataset.r].fn));
   root.querySelectorAll('input[data-c]').forEach(inp => setField(inp, S.rows[+inp.dataset.c].cond));
@@ -1716,12 +1740,12 @@ function setField(inp, text) {
 }
 function renderRead(i) {
   const row = $('#rows .frow[data-i="' + i + '"]'); if (!row) return;
-  const el = row.querySelector('.fread'), rf = rowRead(i); el.classList.remove('bad');
+  const el = row.querySelector('.fread'), rf = rowRead(i); if (!el) return; el.classList.remove('bad');
   if (!rf.ok) {
     if (rf.why === 'leer') { el.innerHTML = ''; return; }
     el.classList.add('bad'); el.innerHTML = '<span>' + esc(rf.msg || 'Die Eingabe kann nicht gelesen werden.') + '</span>'; return;
   }
-  el.innerHTML = '<span class="rl">Gelesen</span>' + kx(lineTex(rf, 'f_{' + (i + 1) + '}'));
+  el.innerHTML = '<span class="rl">Gelesen</span>' + kx(lineTex(rf, 'f_{' + (i + 1) + '}')) + '<button type="button" class="btn small ok" data-a="ok" title="Bestätigen (Enter)">OK</button>';
 }
 function renderTip() {
   $('#tipBtn').textContent = S.tip ? 'Tipp ausblenden' : 'Tipp anzeigen';
@@ -1741,6 +1765,7 @@ function stopAnim() { if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; }
 function resetRun() { stopAnim(); S.mode = 'idle'; S.sim = null; $('#go').disabled = false; renderResult(null); draw(); }
 function onChange(i) { if (S.mode !== 'idle') resetRun(); if (i !== undefined) renderRead(i); draw(); }
 function start() {
+  if (collapseValid()) renderRows();
   const used = usedRows();
   if (!used.length) { renderResult({ kind: 'no', title: 'Noch keine Funktion', text: 'Geben Sie zuerst eine Funktion ein, zum Beispiel x^2-3. Wenn eine Zeile rot ist, kann sie nicht gelesen werden.' }); return; }
   stopAnim(); renderResult(null);
@@ -1836,20 +1861,36 @@ function leaveBlocks(ed) {   // Cursor aus Exponent, Bruch oder Wurzel herausfü
 }
 function insertAtCursor(ed, str) { ed.ta.value = '​' + str; ed.ta.dispatchEvent(new Event('input', { bubbles: true })); }
 function addRow(focus) {
+  const lastR = S.rows[S.rows.length - 1];
+  if (lastR && !isDone(lastR) && isEmptyRow(lastR)) { if (focus) focusRow(S.rows.length - 1); return true; }   // leere Zeile ist schon da
   if (S.rows.length >= S.lv.max) return false;
+  collapseValid();
   S.rows.push(mkRow()); renderRows(focus ? S.rows.length - 1 : undefined); if (S.mode !== 'idle') resetRun(); draw(); return true;
 }
 function deleteRow(i) {
-  if (S.rows.length === 1) S.rows[0].text = ''; else S.rows.splice(i, 1);
-  renderRows(Math.min(i, S.rows.length - 1)); onChange(); renderRows(Math.min(i, S.rows.length - 1));
+  if (S.rows.length === 1) { S.rows[0].text = ''; S.rows[0].edit = true; } else S.rows.splice(i, 1);
+  if (S.rows.every(isDone) && S.rows.length < S.lv.max) S.rows.push(mkRow());   // es soll immer eine offene Zeile geben
+  renderRows(); onChange();
+}
+function editRow(i) {   // bestätigte Zeile zum Bearbeiten öffnen
+  collapseValid(i);
+  const last = S.rows.length - 1;
+  if (last !== i && S.rows.length > 1 && !isDone(S.rows[last]) && isEmptyRow(S.rows[last])) S.rows.pop();   // leere neue Zeile kommt nach dem Bestätigen wieder
+  S.rows[i].edit = true; renderRows(i);
+}
+function confirmRow(i) {
+  if (!okRow(S.rows[i])) return;
+  S.rows[i].edit = false;
+  let open = S.rows.findIndex(r => !isDone(r));
+  if (open < 0 && S.rows.length < S.lv.max) { S.rows.push(mkRow()); open = S.rows.length - 1; }
+  renderRows(open >= 0 ? open : undefined); onChange();
+  if (open < 0) start();
 }
 function onEnter(i) {
   const filled = S.rows[i].text.trim() !== '';
-  if (filled && i < S.rows.length - 1) { focusRow(i + 1); return; }
-  if (filled && i === S.rows.length - 1 && S.rows.length < S.lv.max) { addRow(true); return; }
-  // leere letzte Zeile oder letzte erlaubte Zeile: Start
-  if (!filled && S.rows.length > 1 && i === S.rows.length - 1) { S.rows.pop(); renderRows(); }
-  start();
+  if (!filled && S.rows.length > 1 && i === S.rows.length - 1) { S.rows.pop(); renderRows(); onChange(); start(); return; }   // leere letzte Zeile: weg und Start
+  if (!filled) { start(); return; }
+  confirmRow(i);   // nicht lesbare Eingaben bleiben offen, die Meldung steht unter der Eingabe
 }
 
 /* ---------- Ereignisse ---------- */
@@ -1903,14 +1944,14 @@ function init() {
   }, true);
   rows.addEventListener('click', e => {
     const b = e.target.closest('button[data-a]'); if (!b) return; const row = b.closest('.frow'), i = +row.dataset.i, inp = row.querySelector('input[data-r]');
-    if (b.dataset.a === 'del') deleteRow(i);
+    if (b.dataset.a === 'del') deleteRow(i); else if (b.dataset.a === 'edit') editRow(i); else if (b.dataset.a === 'ok') confirmRow(i);
   });
   $('#add').addEventListener('click', () => addRow(true));
   $('#tipBtn').addEventListener('click', () => { S.tip = !S.tip; if (S.tip) S.tipUsed = true; renderTip(); });
   $('#solBtn').addEventListener('click', () => { S.sol = !S.sol; if (S.sol) S.solUsed = true; renderTip(); });
   $('#solbox').addEventListener('click', e => {
     if (e.target.id !== 'solUse') return;
-    S.rows = S.lv.sol.map(s => mkRow(solToMI(s))); renderRows(); onChange();
+    S.rows = S.lv.sol.map(s => { const r = mkRow(solToMI(s)); r.edit = false; return r; }); if (S.rows.length < S.lv.max) S.rows.push(mkRow()); renderRows(); onChange();
   });
   $('#result').addEventListener('click', e => {
     if (e.target.id === 'nextLv') setLevel(S.n + 1);
