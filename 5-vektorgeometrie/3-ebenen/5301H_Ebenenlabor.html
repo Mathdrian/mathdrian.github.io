@@ -259,7 +259,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
 .mi-face{display:inline-block;white-space:nowrap;line-height:1.2}
 .mi-k.fn{font-size:15.5px;padding:2px 1px}
 .mi-k.fn .mi-p{opacity:1}
-.mi-k.nav{color:var(--muted);font-size:15px}
+.mi-k.mi-nv{color:var(--muted);font-size:15px}
 .mi-k .mi-f{vertical-align:middle;font-size:.9em}
 .mi-k .mi-s{vertical-align:.7em}
 .mi-k .mi-b.mi-e{min-width:.6em;height:.8em}
@@ -514,7 +514,7 @@ const TaskCombo = (() => {
 const MathInput = (() => {
   'use strict';
   const NAMES = ['sqrt', 'sin', 'cos', 'tan', 'exp', 'abs', 'lg', 'ln', 'log'];
-  const FNWORDS = ['arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'sqrt', 'wurzel', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'exp', 'log', 'abs', 'ln', 'lg'];
+  const FNWORDS = ['arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'sqrt', 'wurzel', 'root', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'exp', 'log', 'abs', 'ln', 'lg'];
   const SHOW = { '-': '−', '*': '·' };
   const SUPD = { '²': '2', '³': '3', '¹': '1', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁰': '0' };
   const blk = par => ({ t: 'b', k: [], par });
@@ -593,7 +593,17 @@ const MathInput = (() => {
   function mkEPow(ed) { typeChar(ed, 'e'); mkSup(ed); }
   function wrapNamed(ed, name) { const n = mk('w', 1, { name }); put(ed, n); into(ed, n); }
   function openParen(ed) {
-    const c = ed.cur, k = c.b.k; let s = '', j = c.i;
+    const c = ed.cur, k = c.b.k, pn = c.b.par; let s = '', j = c.i;
+    if (pn && pn.t === 'n' && pn.typed && c.b === pn.b[1] && !k.length) { pn.typed = false; return; } // root(n)(a): zweite Klammer gehört zur Wurzel
+    let q = c.i, z = ''; while (q > 0 && k[q - 1].t === 'c' && /[0-9A-Za-z]/.test(k[q - 1].ch)) { q--; z = k[q].ch + z; }
+    const mr = /(root|wurzel)(\d+|[a-z]{1,2})?$/.exec(z); // root12(2) = 12. Wurzel, rootn(a) = n-te Wurzel, root( = zuerst der Wurzelexponent
+    if (mr) {
+      const len = mr[0].length; k.splice(c.i - len, len); c.i -= len;
+      if (!mr[2] && mr[1] === 'wurzel') { mkSqrt(ed, true); return; }
+      mkNRoot(ed); const n = ed.cur.b.par;
+      if (mr[2]) { [...mr[2]].forEach(ch => add(n.b[0], chr(ch))); into(ed, n, 1); } else n.typed = true;
+      n.paren = true; return;
+    }
     while (j > 0 && isLet(k[j - 1])) { j--; s = k[j].ch + s; }
     const nm = NAMES.filter(x => s.endsWith(x)).sort((a, b) => b.length - a.length)[0];
     if (nm) { k.splice(c.i - nm.length, nm.length); c.i -= nm.length; }
@@ -601,6 +611,7 @@ const MathInput = (() => {
   }
   function exitTo(ed, n) { ed.cur = { b: n.par, i: idx(n) + 1 }; }
   function closeParen(ed) {
+    const p0 = ed.cur.b.par; if (p0 && p0.t === 'n' && ed.cur.b === p0.b[0] && ed.cur.b.k.length) { into(ed, p0, 1); return; } // Klammer zu im Wurzelexponenten: weiter unter die Wurzel
     for (let b = ed.cur.b; b && b.par; b = b.par.par) if (b.par.t === 'w' || b.par.t === 'r' || ((b.par.t === 'l' || b.par.t === 'n') && b === b.par.b[1])) { exitTo(ed, b.par); return; }
     put(ed, chr(')'));
   }
@@ -621,7 +632,7 @@ const MathInput = (() => {
     if ('+-*=;<>'.includes(c)) { // Exponent, Nenner und (mit √ erzeugte) Wurzel einer Zahl enden vor + − · = ; (Klammern halten sie offen)
       for (;;) {
         const b = ed.cur.b, p = b.par, num = b.k.every(n => n.t === 'c' && /[0-9.,]/.test(n.ch));
-        if (p && b.k.length && (p.t === 's' || (p.t === 'f' && p.b[1] === b) || (((p.t === 'r' && !p.paren) || (p.t === 'n' && p.b[1] === b)) && (c === ';' || num)))) exitTo(ed, p); else break;
+        if (p && b.k.length && (p.t === 's' || (p.t === 'f' && p.b[1] === b) || (((p.t === 'r' && !p.paren) || (p.t === 'n' && !p.paren && p.b[1] === b)) && (c === ';' || num)))) exitTo(ed, p); else break;
       }
     }
     put(ed, chr(c));
@@ -709,7 +720,7 @@ const MathInput = (() => {
     pow: { f: () => [box(), faceNode(mk('s', 1))], tip: 'Exponent', how: '^', dsh: 'Exponent', a: mkSup },
     sq: { f: () => { const s = mk('s', 1); add(s.b[0], chr('2')); return [box(), faceNode(s)]; }, tip: 'Quadrat', how: '^2', a: ed => { mkSup(ed); typeChar(ed, '2'); exitTo(ed, ed.cur.b.par); } },
     sqrt: { f: () => [faceNode(mk('r', 1))], tip: 'Wurzel', how: 'sqrt( oder √', dsh: 'Wurzel', a: mkSqrt },
-    nroot: { f: () => [faceNode(mk('n', 2))], tip: 'n-te Wurzel (Grad eintippen, dann →)', a: mkNRoot },
+    nroot: { f: () => [faceNode(mk('n', 2))], tip: 'n-te Wurzel. Von Hand: root, dann der Wurzelexponent, dann die Klammer, zum Beispiel root12(2) oder rootn(a). Bei längeren Wurzelexponenten root(m*n)(a)', voll: true, how: 'root12(', dsh: '12. Wurzel', a: mkNRoot },
     abs: { f: () => [faceNode(mk('w', 1, { name: 'abs' }))], tip: 'Betrag', how: 'abs(', a: ed => wrapNamed(ed, 'abs') },
     paren: { f: () => txt('( )'), tip: 'Klammer', how: '(', a: openParen },
     x: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'x'; return [e]; }, tip: 'x', c: 'x' },
@@ -742,7 +753,7 @@ const MathInput = (() => {
   };
   const KB = 'Ω';   // kleines Omega oben rechts im Feld öffnet die (immer grosse) Symbolleiste
 
-  const tipOf = K => K.tip + (K.how ? ' (Eingabe: ' + K.how + ')' : '');
+  const tipOf = K => K.tip + (K.how && !K.voll ? ' (Eingabe: ' + K.how + ')' : '');
   let openEd = null;
   document.addEventListener('mousedown', e => { if (openEd && !openEd.wrap.contains(e.target)) openEd.setPal(false); }, true);
 
@@ -759,8 +770,8 @@ const MathInput = (() => {
     const btn = ed.btn = el('button', 'mi-btn'); btn.type = 'button'; btn.textContent = KB; btn.title = 'Symbolleiste öffnen'; btn.setAttribute('aria-label', 'Symbole einblenden'); btn.setAttribute('aria-expanded', 'false'); btn.disabled = ed.dis;
     const pal = ed.palEl = el('div', 'mi-pal'); pal.hidden = true; pal.setAttribute('role', 'toolbar'); pal.setAttribute('aria-label', 'Symbole');
     const spec = input.dataset.math === 'allk' ? 'allk' : 'all', ids = (SETS[spec] || spec.split(',')).filter(k => KEYS[k]).concat(['left', 'right', 'back']);
-    ids.forEach(id => { const K = KEYS[id], b = el('button', 'mi-k' + (K.nav ? ' nav' : '') + (['lg', 'ln', 'log', 'logb', 'sin', 'cos', 'tan'].includes(id) ? ' fn' : '')); b.type = 'button'; b.setAttribute('aria-label', tipOf(K)); const fc = el('span', 'mi-face'); K.f().forEach(x => fc.append(x)); b.append(fc); b.dataset.k = id; pal.append(b); });
-    const tl = el('div', 'mi-tipline'); const defTip = 'Direkt tippen: ' + ids.map(id => KEYS[id]).filter(K => K.how && K.dsh).map(K => K.how + ' = ' + K.dsh).join(' · ') + '. Mit Leertaste oder ▶ verlässt du Exponent, Bruch und Wurzel. Fahre über eine Taste für den Tipp.'; tl.textContent = defTip; pal.append(tl);
+    ids.forEach(id => { const K = KEYS[id], b = el('button', 'mi-k' + (K.nav ? ' mi-nv' : '') + (['lg', 'ln', 'log', 'logb', 'sin', 'cos', 'tan'].includes(id) ? ' fn' : '')); b.type = 'button'; b.setAttribute('aria-label', tipOf(K)); const fc = el('span', 'mi-face'); K.f().forEach(x => fc.append(x)); b.append(fc); b.dataset.k = id; pal.append(b); });
+    const tl = el('div', 'mi-tipline'); const defTip = 'Direkt tippen: ' + ids.map(id => KEYS[id]).filter(K => K.how && K.dsh).map(K => K.how + ' = ' + K.dsh).join(' · ') + '. ▶ verlässt Exponent, Bruch und Wurzel, die Leertaste nur den Exponenten. Fahre über eine Taste für den Tipp.'; tl.textContent = defTip; pal.append(tl);
     const showTip = b => { const K = b && KEYS[b.dataset.k]; tl.textContent = K ? tipOf(K) : defTip; };
     pal.addEventListener('mouseover', e => showTip(e.target.closest('.mi-k'))); pal.addEventListener('mouseleave', () => showTip(null));
     pal.addEventListener('focusin', e => showTip(e.target.closest('.mi-k'))); pal.addEventListener('focusout', () => showTip(null));
