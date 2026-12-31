@@ -131,6 +131,8 @@ body[data-view="3"] details.sub{margin:0 12px 8px}
 /* Lösungen: erst nach Umschalter sichtbar */
 .solsw{display:inline-flex;align-items:center;gap:8px;margin-left:auto;cursor:pointer;color:var(--ink);font-weight:500}
 .solsw input{accent-color:var(--teal);width:16px;height:16px}
+.schalter{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 20px;margin-left:auto}.schalter .solsw{margin-left:0}
+@media (max-width:560px){.viewbar{flex-wrap:wrap}}
 .solbtn{display:inline-block;width:fit-content;font-size:13px;font-weight:600;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:2px 12px;cursor:pointer;background:transparent}
 .solbtn:hover{background:var(--teal);color:var(--bg)}
 body[data-view="3"] .card{grid-template-columns:7ch minmax(0,1fr) auto auto}
@@ -184,7 +186,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Werkzeug oder Thema suchen, zum Beispiel «Ableitung»" autocomplete="off" aria-label="Suchen"></label>
     <div class="chips" id="chips" role="group" aria-label="Kapitel filtern"></div>
-    <div class="viewbar"><label for="view">Ansicht</label><input type="range" id="view" min="1" max="3" step="1" value="1" aria-valuetext="Kacheln"><output id="viewOut" for="view">Kacheln</output><label class="solsw"><input type="checkbox" id="solChk"> Lösungen anzeigen</label></div>
+    <div class="viewbar"><label for="view">Ansicht</label><input type="range" id="view" min="1" max="3" step="1" value="1" aria-valuetext="Kacheln"><output id="viewOut" for="view">Kacheln</output><span class="schalter"><label class="solsw"><input type="checkbox" id="specChk" autocomplete="off"> Specials</label><label class="solsw"><input type="checkbox" id="solChk" autocomplete="off"> Lösungen anzeigen</label></span></div>
   </section>
 
   <main class="chapters" id="list"></main>
@@ -206,6 +208,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
    nr = Nummer wie im Ordner Material, z. B. '1401H' (H = HTML-Werkzeug, T = Theorie). Sortiert und durchsuchbar.
    loesung = (optional) Pfad zur Lösungsdatei. Sie erscheint erst, wenn «Lösungen anzeigen» angehakt ist.
    typ = 'tool' (interaktives Werkzeug) oder 'pdf' (Blatt).
+   special:true = (optional) Special, z. B. Weihnachten: erscheint erst, wenn «Specials» angehakt ist (standardmässig aus).
    b = (optional) Bereich: 'bms', 'pass' (Passerelle) oder eine Liste wie ['bms','pass']. Ohne b gehört der Eintrag zu «Allgemein» und erscheint in allen Bereichen.
        Bereichs-Einträge erscheinen nur, wenn oben der passende Bereich gewählt ist (zusätzlich zum Allgemeinen). Neuer Bereich (z. B. Gymnasium): Zeile in BEREICHE einkommentieren.
        nur:true in BEREICHE (Mathegames, b:'games') = eigenes Abteil: zeigt nur die eigenen Einträge, nicht das Allgemeine; die Einträge erscheinen auch nicht in Allgemein.
@@ -269,22 +272,22 @@ const TOOLS=[
   {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1503H',titel:'Wurzelgesetze am Klavier (Arbeitsheft)',
    text:'Arbeitsheft mit spielbarem Klavier: die Wurzelgesetze mit Quinte, Quarte und Terzen entdecken, prüfen und anwenden. Mit Zusatzaufgaben zu Zins, A4-Blatt und Radiokarbonmethode.',
    tags:['Wurzeln','Wurzelgesetze','Klavier'],href:'1-algebra/5-potenzen_wurzeln/1503H_Wurzelgesetze_Klavier.html'},
-  {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1504H',titel:'Weihnachtsspecial: Zahlenschloss',
+  {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1504H',titel:'Weihnachtsspecial: Zahlenschloss',special:true,
    text:'Escape-Room zu Potenzen und Wurzeln: Resultate eingeben, Buchstaben sammeln, Lösungswort selbst bilden.',
    tags:['Potenzen','Wurzeln','Escape-Room'],href:'1-algebra/5-potenzen_wurzeln/1504H_Weihnachtsschloss.html'},
-  {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1507H',titel:'Weihnachtsspecial: Zahlenschloss (Wissenschaftliche Schreibweise)',
+  {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1507H',titel:'Weihnachtsspecial: Zahlenschloss (Wissenschaftliche Schreibweise)',special:true,
    text:'Escape-Room zu wissenschaftlicher Schreibweise, Potenzen und Wurzeln: Resultate eingeben, Buchstaben sammeln, Lösungswort selbst bilden.',
    tags:['Wissenschaftliche Schreibweise','Potenzen','Wurzeln','Escape-Room'],href:'1-algebra/5-potenzen_wurzeln/1507H_Weihnachtsschloss_Wiss_Schreibweise.html'},
-  {k:1,u:'6 Logarithmen und Exponentialgleichungen',b:'bms',typ:'tool',nr:'1603H',titel:'Weihnachtsspecial: Zahlenschloss',
+  {k:1,u:'6 Logarithmen und Exponentialgleichungen',b:'bms',typ:'tool',nr:'1603H',titel:'Weihnachtsspecial: Zahlenschloss',special:true,
    text:'Escape-Room zu Logarithmen, Potenzen und Wurzeln: Resultate eingeben, Buchstaben sammeln, Lösungswort selbst bilden.',
    tags:['Logarithmen','Exponentialgleichungen','Escape-Room'],href:'1-algebra/6-logarithmen_exponentialgleichungen/1603H_Weihnachtsschloss.html'},
-  {k:1,u:'6 Logarithmen und Exponentialgleichungen',b:'bms',typ:'tool',nr:'1604H1',titel:'Adventskalender: Schülerseite',
+  {k:1,u:'6 Logarithmen und Exponentialgleichungen',b:'bms',typ:'tool',nr:'1604H1',titel:'Adventskalender: Schülerseite',special:true,
    text:'24 Törchen mit den Resultaten, die Klasse klickt das richtige an (Logarithmen, Potenzen und Wurzeln). Zählt richtige Antworten. Die Lehreransicht (Aufgaben gross, Timer, Lösungen) erscheint unter «Lösungen anzeigen».',
    tags:['Logarithmen','Potenzen','Wurzeln','Adventskalender'],href:'1-algebra/6-logarithmen_exponentialgleichungen/1604H1_Adventskalender_Schueler.html',loesung:'1-algebra/6-logarithmen_exponentialgleichungen/1604H2_Adventskalender_Lehrer.html'},
-  {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1505H1',titel:'Adventskalender: Schülerseite',
+  {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1505H1',titel:'Adventskalender: Schülerseite',special:true,
    text:'24 Törchen mit den Resultaten, die Klasse klickt das richtige an (Potenzen und Wurzeln). Zählt richtige Antworten. Die Lehreransicht (Aufgaben gross, Timer, Lösungen) erscheint unter «Lösungen anzeigen».',
    tags:['Potenzen','Wurzeln','Adventskalender'],href:'1-algebra/5-potenzen_wurzeln/1505H1_Adventskalender_Schueler.html',loesung:'1-algebra/5-potenzen_wurzeln/1505H2_Adventskalender_Lehrer.html'},
-  {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1506H1',titel:'Adventskalender (Wissenschaftliche Schreibweise): Schülerseite',
+  {k:1,u:'5 Potenzen und Wurzeln',b:'bms',typ:'tool',nr:'1506H1',titel:'Adventskalender (Wissenschaftliche Schreibweise): Schülerseite',special:true,
    text:'24 Törchen zu Potenzen, Wurzeln (auch höhere) und wissenschaftlicher Schreibweise. Zählt richtige Antworten. Die Lehreransicht (Aufgaben gross, Timer, Lösungen) erscheint unter «Lösungen anzeigen».',
    tags:['Potenzen','Wurzeln','Wissenschaftliche Schreibweise','Adventskalender'],href:'1-algebra/5-potenzen_wurzeln/1506H1_Adventskalender_Schueler.html',loesung:'1-algebra/5-potenzen_wurzeln/1506H2_Adventskalender_Lehrer.html'},
   {k:4,u:'3 Polynomfunktionen',b:'pass',typ:'tool',nr:'4306H',titel:'Interpolation Speerwurf',
@@ -302,11 +305,11 @@ const TOOLS=[
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let kapitel=0,query='',showSol=false,bereich='allg';
+let kapitel=0,query='',showSol=false,showSpec=false,bereich='allg';
 const inB=(t,id)=>[].concat(t.b||'allg').includes(id);
 const kapOk=n=>{const b=BEREICHE.find(x=>x.id===bereich);if(b&&b.nur) return TOOLS.some(t=>t.k===n&&inB(t,bereich));return !(b&&b.kap)||b.kap.includes(n);};
 const nurB=()=>{const b=BEREICHE.find(x=>x.id===bereich);return !!(b&&b.nur);};
-const sichtbar=t=>kapOk(t.k)&&(nurB()?inB(t,bereich):(inB(t,'allg')||(bereich!=='allg'&&inB(t,bereich))));
+const sichtbar=t=>(showSpec||!t.special)&&kapOk(t.k)&&(nurB()?inB(t,bereich):(inB(t,'allg')||(bereich!=='allg'&&inB(t,bereich))));
 /* Im Material (es gibt unveröffentlichte Einträge) sind alle Bereiche wählbar, auf der Website nur die mit Inhalt. */
 const bereicheDa=()=>BEREICHE.filter(x=>x.id==='allg'||TOOLS.some(t=>t.unpub||inB(t,x.id)));
 const bBadge=t=>{if(bereich==='allg'||inB(t,'allg')||nurB())return '';const b=BEREICHE.find(x=>x.id===bereich);return b?'<span class="kind bk">'+esc(b.t)+'</span>':'';};
@@ -399,6 +402,7 @@ function init(){
   const setV=n=>{v=n;document.body.dataset.view=n;$('#view').value=n;$('#view').setAttribute('aria-valuetext',V[n-1]);$('#viewOut').textContent=V[n-1];try{localStorage.setItem('md-view',n);}catch(e){}};
   $('#view').addEventListener('input',e=>setV(+e.target.value));
   $('#solChk').addEventListener('change',e=>{showSol=e.target.checked;render();});
+  $('#specChk').addEventListener('change',e=>{showSpec=e.target.checked;render();});
   const getFile=el=>{const p=el.dataset.get,a=document.createElement('a');a.href=p;a.download=p.split('/').pop();document.body.appendChild(a);a.click();a.remove();};
   const openSol=el=>window.open(el.dataset.sol,'_blank','noopener');
   $('#list').addEventListener('click',e=>{const g=e.target.closest('[data-get]');if(g){e.preventDefault();e.stopPropagation();getFile(g);return;}const b=e.target.closest('[data-sol]');if(!b)return;e.preventDefault();e.stopPropagation();openSol(b);});
