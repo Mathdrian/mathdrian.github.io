@@ -223,19 +223,19 @@ const pers=k=>k===1?'1 Person':k+' Personen';
 
 /* ================= Merkmale ================= */
 const M={
- gr:{name:'Körpergrösse',art:'s',u:'cm',ax:'Körpergrösse in cm',lo:120,hi:220,bs:[2,5,10,20],b:5,off:0,snap:1,q:'Wie gross bist du?',
+ gr:{name:'Körpergrösse',art:'s',u:'cm',ax:'Körpergrösse in cm',lo:120,hi:220,bs:[2,5,10,20],b:5,off:0,snap:1,q:'Wie gross sind Sie?',
   hoe:x=>`höchstens ${x} cm gross`,verb:['ist','sind'],why:'Die Körpergrösse wird gemessen: Jeder Wert in einem Intervall ist möglich, auch 171.38 cm.',far:210,
   gen:()=>Math.round(Math.min(196,Math.max(154,172+8.5*gauss())))},
- sg:{name:'Schuhgrösse',art:'d',u:'',ax:'Schuhgrösse',lo:30,hi:52,st:.5,bs:[1,2,3],b:2,off:0,snap:.5,q:'Welche Schuhgrösse trägst du?',
+ sg:{name:'Schuhgrösse',art:'d',u:'',ax:'Schuhgrösse',lo:30,hi:52,st:.5,bs:[1,2,3],b:2,off:0,snap:.5,q:'Welche Schuhgrösse tragen Sie?',
   hoe:x=>`höchstens Schuhgrösse ${x}`,verb:['hat','haben'],why:'Es gibt nur einzelne Stufen (38, 38.5, 39, …), keine Werte dazwischen.',far:50,
   gen:()=>Math.round(Math.min(47,Math.max(36,41+2.4*gauss())))},
- ge:{name:'Anzahl Geschwister',art:'d',u:'',ax:'Anzahl Geschwister',lo:0,hi:15,st:1,bs:[1,2],b:1,off:-.5,snap:.1,q:'Wie viele Geschwister hast du?',
+ ge:{name:'Anzahl Geschwister',art:'d',u:'',ax:'Anzahl Geschwister',lo:0,hi:15,st:1,bs:[1,2],b:1,off:-.5,snap:.1,q:'Wie viele Geschwister haben Sie?',
   hoe:x=>`höchstens ${x} Geschwister`,verb:['hat','haben'],why:'Es wird gezählt: Nur 0, 1, 2, … sind möglich.',far:9,
   gen:()=>{const r=Math.random();return r<.15?0:r<.6?1:r<.85?2:r<.95?3:4;}},
- sw:{name:'Schulweg',art:'s',u:'min',ax:'Schulweg in min',lo:1,hi:240,bs:[5,10,15,30],b:10,off:0,snap:1,q:'Wie viele Minuten dauert dein Schulweg?',
+ sw:{name:'Schulweg',art:'s',u:'min',ax:'Schulweg in min',lo:1,hi:240,bs:[5,10,15,30],b:10,off:0,snap:1,q:'Wie viele Minuten dauert Ihr Schulweg?',
   hoe:x=>`einen Schulweg von höchstens ${x} min`,verb:['hat','haben'],why:'Eine Zeit wird gemessen: Jeder Wert in einem Intervall ist möglich, auch wenn alle auf ganze Minuten runden.',far:180,
   gen:()=>{const v=Math.exp(3.25+.55*gauss());return Math.max(3,Math.min(95,v>12?Math.round(v/5)*5:Math.round(v)));}},
- vm:{name:'Verkehrsmittel',art:'q',u:'',ax:'Verkehrsmittel',q:'Womit kommst du hauptsächlich zur Schule?',cats:[['Zug','z'],['Bus/Tram','b'],['Velo','v'],['zu Fuss','f'],['Auto','a']],
+ vm:{name:'Verkehrsmittel',art:'q',u:'',ax:'Verkehrsmittel',q:'Womit kommen Sie hauptsächlich zur Schule?',cats:[['Zug','z'],['Bus/Tram','b'],['Velo','v'],['zu Fuss','f'],['Auto','a']],
   why:'Die Ausprägungen sind Kategorien. Man kann damit nicht rechnen, und ihre Reihenfolge ist frei wählbar.',
   gen:()=>{const r=Math.random();return r<.38?'Zug':r<.62?'Bus/Tram':r<.82?'Velo':r<.93?'zu Fuss':'Auto';}}};
 const ART={q:'qualitativ',d:'quantitativ, diskret',s:'quantitativ, stetig'};
@@ -276,7 +276,7 @@ function mergeEdges(){ // sinnvoller Vorschlag: dünn besetzte Ränder zu breite
 }
 function setBorders(t){
   const v=t.split(/[;\s]+/).map(x=>x.replace(/,/g,'.').replace(/\.$/,'')).filter(Boolean).map(Number),d=D(),mn=Math.min(...d),mx=Math.max(...d);
-  if(v.length<2||v.some(x=>!isFinite(x)))return 'Gib mindestens zwei Grenzen ein.';
+  if(v.length<2||v.some(x=>!isFinite(x)))return 'Geben Sie mindestens zwei Grenzen ein.';
   const g=[...new Set(v)].sort((a,b)=>a-b);
   if(g[0]>=mn||g[g.length-1]<mx)return `Nicht alle Werte liegen in einer Klasse: Der kleinste ist ${fmt(mn)}, der grösste ${fmt(mx)}.`;
   S.rem[S.m]=[];S.cu[S.m]=g;return '';
@@ -388,7 +388,7 @@ function readout(){
       :`<b>Klasse ${k.lab}:</b> gezeichnete Höhe ${pc(k.h)}. Der Balken nimmt ${pc(k.h*k.w/sum(g.map(q=>q.h*q.w))*100,0)} der ganzen Fläche ein, enthält aber nur ${pc(k.h,0)} der Personen.`;
     const un=new Set(g.map(q=>q.w)).size>1;
     if(S.ok)return `${g.length} ${g.length===1?'Klasse':'Klassen'} (Faustregel ${SQN} ≈ ${fmt(Math.sqrt(n),1)}). Die Zahl im Balken ist seine <b>Fläche</b>, also der Anteil h. Zusammen immer 100${NB}%.`;
-    if(!un)return `Bei <b>gleich breiten</b> Klassen fällt der Fehler nicht auf: Die Form stimmt. Wähle oben «verschieden breit».`;
+    if(!un)return `Bei <b>gleich breiten</b> Klassen fällt der Fehler nicht auf: Die Form stimmt. Wählen Sie oben «verschieden breit».`;
     const tot=sum(g.map(q=>q.h*q.w)),w=g.reduce((a,q)=>q.h*q.w/tot*100-q.h>a.h*a.w/tot*100-a.h?q:a,g[0]);
     return `<b>Täuschend:</b> Der Balken ${w.lab} nimmt ${pc(w.h*w.w/tot*100,0)} der Fläche ein, enthält aber nur ${pc(w.h,0)} der Personen. Das Auge vergleicht Flächen, nicht Höhen.`;}
   if(k){const L=m.art==='q'?k.lab:`w = ${k.lab}`;return `<b>${L}:</b> H = ${k.H}, h = ${frac('H','n')} = ${frac(k.H,n)} = ${pc(k.h)}.`;}
@@ -470,7 +470,7 @@ function enter(t){
   const m=cur();t=String(t).trim();if(!t)return;
   if(m.art==='q'){const c=m.cats.find(c=>c[1]===t.toLowerCase()||c[0].toLowerCase()===t.toLowerCase());return c?put(c[0]):fail('Diese Kategorie gibt es nicht.');}
   let v=/^\d+([.,]\d+)?$/.test(t)?parseFloat(t.replace(',','.')):NaN;
-  if(isNaN(v))return fail('Gib eine Zahl ein.');
+  if(isNaN(v))return fail('Geben Sie eine Zahl ein.');
   let note='';if(S.m==='gr'&&v>=1.2&&v<=2.2){v=Math.round(v*1000)/10;note=`Als ${fmt(v)} cm übernommen.`;}
   if(v<m.lo||v>m.hi)return fail(`${fmt(v)} ist nicht plausibel (erwartet: ${m.lo} bis ${m.hi}${m.u?' '+m.u:''}).`);
   if(m.st&&Math.abs(v/m.st-Math.round(v/m.st))>1e-9)return fail(m.st===1?'Hier sind nur ganze Zahlen möglich: Es wird gezählt.':'Hier sind nur ganze und halbe Grössen möglich.');

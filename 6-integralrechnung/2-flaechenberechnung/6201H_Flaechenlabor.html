@@ -234,7 +234,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--accent)}
   <header>
     <p class="eyebrow">Integralrechnung · Integral und Flächeninhalt</p>
     <h1>Flächen-Labor</h1>
-    <p class="lead">Ein Integral ist nicht dasselbe wie ein Flächeninhalt. Probiere es aus: Wähle eine oder zwei Funktionen, setze Grenzen oder lass die eingeschlossene Fläche bestimmen, und sieh dir die ganze Rechnung dazu an.</p>
+    <p class="lead">Ein Integral ist nicht dasselbe wie ein Flächeninhalt. Probieren Sie es aus: Wählen Sie eine oder zwei Funktionen, setzen Sie Grenzen oder lassen Sie die eingeschlossene Fläche bestimmen, und sehen Sie sich die ganze Rechnung dazu an.</p>
   </header>
 
   <div class="topbar">
@@ -275,7 +275,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--accent)}
           <div class="vb" style="margin-top:0"><div><label class="l" for="aIn">von <i>a</i> =</label><input type="text" id="aIn" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off"></div><div><label class="l" for="bIn">bis <i>b</i> =</label><input type="text" id="bIn" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off"></div></div>
           <div class="slr"><b>a</b><input type="range" id="aSl" min="0" max="1000" step="1" aria-label="Regler untere Grenze"></div>
           <div class="slr"><b>b</b><input type="range" id="bSl" min="0" max="1000" step="1" aria-label="Regler obere Grenze"></div>
-          <p class="read">Du kannst auch die gestrichelten Linien im Graphen ziehen. Die Regler rasten bei Nullstellen ein.</p>
+          <p class="read">Sie können auch die gestrichelten Linien im Graphen ziehen. Die Regler rasten bei Nullstellen ein.</p>
         </div>
         <div id="bndBox" hidden>
           <div class="two"><div><label class="l" for="zi" style="margin-top:0">von Stelle</label><select id="zi"></select></div><div><label class="l" for="zj" style="margin-top:0">bis Stelle</label><select id="zj"></select></div></div>
@@ -303,7 +303,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--accent)}
         <li><b>Kernaussage:</b> A = |I₁| + |I₂| + …, aber ∫ = I₁ + I₂ + …. Beispiele mit Bilanz 0 (x³ − 4x, sin(x), x³ und x) zeigen den Unterschied sofort.</li>
         <li><b>Betrag bilden:</b> Der Regler «Betrag bilden» klappt die blauen Flächen nach oben. So sieht man, dass A das Integral von |f| ist.</li>
         <li><b>Zwei Funktionen:</b> Unten erscheint die Differenzfunktion d(x) = f(x) − g(x). Die Fläche zwischen den Graphen ist die Fläche zwischen d und der x-Achse.</li>
-        <li><b>Aufdecken:</b> Mit «Schritt für Schritt aufdecken» zeigst du die Rechnung in der Lektion nacheinander.</li>
+        <li><b>Aufdecken:</b> Mit «Schritt für Schritt aufdecken» zeigen Sie die Rechnung in der Lektion nacheinander.</li>
         <li><b>Eigene Aufgaben:</b> Die Lernenden können Aufgaben aus dem Buch eingeben und ihr Ergebnis überprüfen.</li>
       </ul>
     </div>
@@ -1004,7 +1004,7 @@ function domainMsg(ts,a,b){
   for(const t of ts){
     if(t.t==='pow'){
       if(t.p<0&&a<=1e-12&&b>=-1e-12) return 'Im Intervall liegt bei x = 0 eine Polstelle: Das Integral ist dort nicht definiert (nur uneigentlich).';
-      if(!Number.isInteger(t.p)&&a<-1e-12) return 'Eine Wurzel ist für x < 0 nicht definiert. Wähle die Grenzen mit x ≥ 0.';
+      if(!Number.isInteger(t.p)&&a<-1e-12) return 'Eine Wurzel ist für x < 0 nicht definiert. Wählen Sie die Grenzen mit x ≥ 0.';
     }
   }
   return null;
@@ -1562,12 +1562,12 @@ function recompute(){
   let a,b;
   if(S.bounded){
     if(roots.length<2){
-      showMsg('Hier gibt es keine eingeschlossene Fläche: Es braucht mindestens zwei '+(S.two?'Schnittstellen':'Nullstellen')+', gefunden '+(roots.length===1?'wurde nur eine':'wurde keine')+'. Wechsle zu «Eigene Grenzen a und b».');
+      showMsg('Hier gibt es keine eingeschlossene Fläche: Es braucht mindestens zwei '+(S.two?'Schnittstellen':'Nullstellen')+', gefunden '+(roots.length===1?'wurde nur eine':'wurde keine')+'. Wechseln Sie zu «Eigene Grenzen a und b».');
       clearResults();S.ok=false;S.an=null;S.a=NaN;S.b=NaN;redraw();return;
     }
     let i=Math.min(S.zi,roots.length-1),j=Math.min(S.zj,roots.length-1);
     if(i>j){const t=i;i=j;j=t;}
-    if(i===j){showMsg('Wähle zwei verschiedene Stellen.');clearResults();return;}
+    if(i===j){showMsg('Wählen Sie zwei verschiedene Stellen.');clearResults();return;}
     S.zi=i;S.zj=j;el.zi.value=i;el.zj.value=j;
     a=roots[i].x;b=roots[j].x;
   }else{

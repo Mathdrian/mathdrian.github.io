@@ -311,7 +311,7 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
   <header>
     <p class="eyebrow">Algebra · Potenzen und Wurzeln</p>
     <h1>Übungsraum</h1>
-    <p class="lead">Wähle ein Thema, löse die Aufgabe und tippe deine Lösung ein. Du siehst sofort, wie dein Term gelesen wird, und bekommst bei jeder Aufgabe eine Musterlösung mit Hinweisen auf typische Fehler.</p>
+    <p class="lead">Wählen Sie ein Thema, lösen Sie die Aufgabe und tippen Sie Ihre Lösung ein. Sie sehen sofort, wie Ihr Term gelesen wird, und bekommen bei jeder Aufgabe eine Musterlösung mit Hinweisen auf typische Fehler.</p>
   </header>
   <div class="topbar">
   <nav class="modes" id="tabs" role="tablist" aria-label="Themenbereich"></nav>
@@ -960,7 +960,7 @@ function tokenize(src) {
 }
 function parse(src) {
   const tk = tokenize(src); let p = 0;
-  if (!tk.length) throw new ParseError('Du hast noch nichts eingegeben.');
+  if (!tk.length) throw new ParseError('Sie haben noch nichts eingegeben.');
   const peek = () => tk[p], next = () => tk[p++];
   const isOp = v => peek() && peek().k === 'op' && peek().v === v;
   const startsAtom = t => t && (t.k === 'var' || t.k === 'e' || t.k === 'fn' || t.k === 'rt' || (t.k === 'op' && t.v === '('));
@@ -1038,7 +1038,7 @@ function parse(src) {
       let arg;
       if (!isOp('(') && peek() && (peek().k === 'num' || peek().k === 'var' || peek().k === 'e')) {
         arg = atom();
-        if (isOp('^')) throw new ParseError('Setze eine Klammer um das Argument, z. B. ' + t.n + '(a^2).');
+        if (isOp('^')) throw new ParseError('Setzen Sie eine Klammer um das Argument, z. B. ' + t.n + '(a^2).');
         if (t.n === 'ln') return { t: 'log', b: { t: 'euler' }, a: arg, kind: 'ln' };
         if (t.n === 'lg' || !base) return { t: 'log', b: N.num(10), a: arg, kind: 'lg' };
         return { t: 'log', b: base, a: arg, kind: 'log' };
@@ -1062,7 +1062,7 @@ function parse(src) {
     }
     if (t.k === 'fn' && t.n === 'root' && isOp('_')) {  /* root_(n)(a) aus der Mathe-Eingabe */
       next(); const o = next();
-      if (!(o && o.k === 'op' && o.v === '(')) throw new ParseError('Schreibe die n-te Wurzel mit dem Symbolfeld oder als wurzel(n; Radikand).');
+      if (!(o && o.k === 'op' && o.v === '(')) throw new ParseError('Schreiben Sie die n-te Wurzel mit dem Symbolfeld oder als wurzel(n; Radikand).');
       const idx = paren();
       if (!isOp('(')) throw new ParseError('Nach dem Wurzelexponenten fehlt der Radikand.');
       next(); const e = expr();
@@ -1074,7 +1074,7 @@ function parse(src) {
       next();
       if (t.n === 'sqrt') { const e = expr(); if (!isOp(')')) throw new ParseError('Eine Klammer wird nicht geschlossen.'); next(); return N.root(N.num(2), e); }
       const idx = expr();
-      if (!(isOp(';') || isOp(','))) throw new ParseError('Schreibe wurzel(n; Radikand), z. B. wurzel(3; x).');
+      if (!(isOp(';') || isOp(','))) throw new ParseError('Schreiben Sie wurzel(n; Radikand), z. B. wurzel(3; x).');
       next();
       const e = expr();
       if (!isOp(')')) throw new ParseError('Eine Klammer wird nicht geschlossen.');
@@ -1226,17 +1226,17 @@ function constProblem(n, mode) {
     case 'div': {
       if (n.a.t === 'num' && n.b.t === 'num') {
         if (n.b.v === 1) return 'Der Bruch lässt sich noch ausrechnen.';
-        if (Number.isInteger(n.a.v) && Number.isInteger(n.b.v) && gcd(n.a.v, n.b.v) > 1) return 'Kürze den Bruch noch.';
+        if (Number.isInteger(n.a.v) && Number.isInteger(n.b.v) && gcd(n.a.v, n.b.v) > 1) return 'Kürzen Sie den Bruch noch.';
         return null;
       }
       const p = constProblem(n.a, mode); return p || constProblem(n.b, mode);
     }
     case 'mul': {
       const simple = x => x.t === 'num' || (x.t === 'div' && x.a.t === 'num' && x.b.t === 'num') || (x.t === 'neg' && simple(x.a));
-      if (simple(n.a) && simple(n.b)) return 'Zahlen wie ' + '$' + tex(n) + '$' + ' kannst du noch ausrechnen.';
+      if (simple(n.a) && simple(n.b)) return 'Zahlen wie ' + '$' + tex(n) + '$' + ' können Sie noch ausrechnen.';
       return constProblem(n.a, mode) || constProblem(n.b, mode);
     }
-    case 'log': return 'Den Logarithmus kannst du noch ausrechnen (Frage: Basis hoch **was** ergibt das Argument?).';
+    case 'log': return 'Den Logarithmus können Sie noch ausrechnen (Frage: Basis hoch **was** ergibt das Argument?).';
     case 'euler': return null;
     case 'root': {
       if (n.a.t === 'num' && n.n.t === 'num') { return numRadicandProblem(n.a.v, n.n.v) || Math.pow(Math.round(Math.pow(n.a.v, 1 / n.n.v)), n.n.v) === n.a.v ? 'Diese Wurzel lässt sich noch vereinfachen oder ausrechnen.' : null; }
@@ -1244,9 +1244,9 @@ function constProblem(n, mode) {
     }
     case 'pow': {
       if (mode === 'power' && n.a.t === 'num' && (n.b.t === 'num' || (n.b.t === 'neg' && n.b.a.t === 'num'))) return null;
-      return 'Die Potenz $' + tex(n) + '$ kannst du noch ausrechnen.';
+      return 'Die Potenz $' + tex(n) + '$ können Sie noch ausrechnen.';
     }
-    default: return 'Rechne den Zahlenausdruck noch aus.';
+    default: return 'Rechnen Sie den Zahlenausdruck noch aus.';
   }
 }
 function countVars(n) { const c = {}; walk(n, x => { if (x.t === 'var') c[x.n] = (c[x.n] || 0) + 1; }); return c; }
@@ -1262,10 +1262,10 @@ function baseIs(x, base) { try { const bv = ev(x.b, {}); return Math.abs(bv - (b
 const baseName = b => b === 10 ? '\\lg' : b === 'e' ? '\\ln' : '\\log_{' + b + '}';
 function logProblems(ast, form) {
   const P = [], L = logNodes(ast);
-  if (form.needLog && !L.length) P.push('Schreibe in der **Logarithmus-Schreibweise** (mit lg, ln oder log).');
+  if (form.needLog && !L.length) P.push('Schreiben Sie in der **Logarithmus-Schreibweise** (mit lg, ln oder log).');
   if (form.noLog && L.length) P.push('Der Logarithmus lässt sich noch auswerten – gesucht ist ein Wert ohne «lg», «ln» oder «log».');
-  if (form.oneLog) { if (L.length === 0) P.push('Es fehlt der Logarithmus: schreibe das Ergebnis als **einen einzigen** Logarithmus.'); else if (L.length > 1) P.push('Fasse alles zu **einem einzigen** Logarithmus zusammen.'); }
-  if (form.base !== undefined && L.some(x => !baseIs(x, form.base))) P.push(form.base === 10 ? 'Schreibe nur mit **Zehnerlogarithmen** $\\lg$ (Taste LOG) – nicht mit ln oder einer anderen Basis.' : form.base === 'e' ? 'Schreibe nur mit dem **natürlichen Logarithmus** $\\ln$ (Taste LN).' : 'Schreibe mit der Basis $' + form.base + '$.');
+  if (form.oneLog) { if (L.length === 0) P.push('Es fehlt der Logarithmus: schreiben Sie das Ergebnis als **einen einzigen** Logarithmus.'); else if (L.length > 1) P.push('Fassen Sie alles zu **einem einzigen** Logarithmus zusammen.'); }
+  if (form.base !== undefined && L.some(x => !baseIs(x, form.base))) P.push(form.base === 10 ? 'Schreiben Sie nur mit **Zehnerlogarithmen** $\\lg$ (Taste LOG) – nicht mit ln oder einer anderen Basis.' : form.base === 'e' ? 'Schreiben Sie nur mit dem **natürlichen Logarithmus** $\\ln$ (Taste LN).' : 'Schreiben Sie mit der Basis $' + form.base + '$.');
   if (form.logSplit) {
     const S = form.logSplit, used = [];
     let bad = false, wrongBase = false, one = false;
@@ -1274,10 +1274,10 @@ function logProblems(ast, form) {
       const k = S.atoms.findIndex(a => equivAst(x.a, a, S.vars));
       if (k < 0) { if (isConst(x.a) && ev(x.a, {}) === 1) one = true; else bad = true; } else used.push(k);
     });
-    if (wrongBase) P.push('Bleibe bei der Basis der Aufgabe: $' + baseName(S.base) + '$.');
+    if (wrongBase) P.push('Bleiben Sie bei der Basis der Aufgabe: $' + baseName(S.base) + '$.');
     if (one) P.push('$\\log(1)=0$ – dieser Teil fällt weg.');
-    if (bad) P.push('Zerlege weiter: Im Argument des Logarithmus steckt noch ein **Produkt, ein Quotient oder eine Potenz**.');
-    if (used.length !== new Set(used).size) P.push('Fasse gleiche Logarithmen zusammen (z. B. $\\lg a+\\lg a=2\\lg a$).');
+    if (bad) P.push('Zerlegen Sie weiter: Im Argument des Logarithmus steckt noch ein **Produkt, ein Quotient oder eine Potenz**.');
+    if (used.length !== new Set(used).size) P.push('Fassen Sie gleiche Logarithmen zusammen (z. B. $\\lg a+\\lg a=2\\lg a$).');
   }
   return P;
 }
@@ -1289,19 +1289,19 @@ function formProblems(ast, form, target) {
     let a = ast; if (a.t === 'neg') a = a.a;
     const okTop = a.t === 'mul' && a.a.t === 'num' && a.b.t === 'pow' && a.b.a.t === 'num' && a.b.a.v === 10;
     const pure10 = a.t === 'pow' && a.a.t === 'num' && a.a.v === 10;
-    if (!okTop && !pure10) { P.push(a.t === 'num' ? 'Es fehlt die Zehnerpotenz: schreibe die Zahl in der Form $a\\cdot10^{k}$.' : 'Schreibe in der Form $a\\cdot10^{k}$ (Zahl mal Zehnerpotenz).'); }
+    if (!okTop && !pure10) { P.push(a.t === 'num' ? 'Es fehlt die Zehnerpotenz: schreiben Sie die Zahl in der Form $a\\cdot10^{k}$.' : 'Schreiben Sie in der Form $a\\cdot10^{k}$ (Zahl mal Zehnerpotenz).'); }
     else if (okTop) {
       const m = Math.abs(a.a.v);
       if (!(m >= 1 && m < 10)) P.push('Die Zahl vor der Zehnerpotenz muss zwischen 1 und 10 liegen (mindestens 1, kleiner als 10).');
       const e = a.b.b; const eInt = e.t === 'num' || (e.t === 'neg' && e.a.t === 'num');
       if (!eInt || !Number.isInteger(e.t === 'num' ? e.v : e.a.v)) P.push('Der Exponent der Zehnerpotenz muss eine ganze Zahl sein.');
     } else if (pure10) { /* 10^k = 1*10^k ok */ }
-    if (form.eNot && !(a.sci && a.eNot)) P.push('Schreibe wie auf dem Taschenrechner mit «E», z. B. $3{,}4\\mathrm{E}{-7}$.');
+    if (form.eNot && !(a.sci && a.eNot)) P.push('Schreiben Sie wie auf dem Taschenrechner mit «E», z. B. $3{,}4\\mathrm{E}{-7}$.');
     return P;
   }
   if (form.plain) {
     let a = ast; if (a.t === 'neg') a = a.a;
-    if (a.t !== 'num' || a.sci) P.push('Schreibe die Zahl ausgeschrieben, ohne Zehnerpotenz und ohne Rechenzeichen.');
+    if (a.t !== 'num' || a.sci) P.push('Schreiben Sie die Zahl ausgeschrieben, ohne Zehnerpotenz und ohne Rechenzeichen.');
     return P;
   }
   if (form.smallBase) {
@@ -1313,24 +1313,24 @@ function formProblems(ast, form, target) {
       if (eInt && !isPerfectPowerBase(a.a.v)) ok = true;
       else if (eInt) { P.push('Die Basis geht noch kleiner: ' + a.a.v + ' ist selbst eine Potenz einer kleineren Zahl.'); return P; }
     }
-    if (!ok) P.push('Schreibe das Ergebnis als **eine** Potenz mit ganzzahligem Exponenten (Basis möglichst klein).');
+    if (!ok) P.push('Schreiben Sie das Ergebnis als **eine** Potenz mit ganzzahligem Exponenten (Basis möglichst klein).');
     return P;
   }
   if (form.noNegExp && hasNegExp(ast)) P.push('Der Ergebnisterm soll **keine negativen Exponenten** enthalten.');
-  if (form.noFrac) { let f = false; walk(ast, (x, inE) => { if (x.t === 'div' && !inE) f = true; }); if (f) P.push('Schreibe **ohne Bruch** (verwende stattdessen negative Exponenten).'); }
-  if (form.noRoot) { let f = false; walk(ast, x => { if (x.t === 'root') f = true; }); if (f) P.push('Schreibe **ohne Wurzelzeichen**, nur mit Potenzen.'); }
-  if (form.noFracExp && expHasFrac(ast)) P.push('Schreibe mit **Wurzeln** statt mit Bruch-Exponenten.');
+  if (form.noFrac) { let f = false; walk(ast, (x, inE) => { if (x.t === 'div' && !inE) f = true; }); if (f) P.push('Schreiben Sie **ohne Bruch** (verwenden Sie stattdessen negative Exponenten).'); }
+  if (form.noRoot) { let f = false; walk(ast, x => { if (x.t === 'root') f = true; }); if (f) P.push('Schreiben Sie **ohne Wurzelzeichen**, nur mit Potenzen.'); }
+  if (form.noFracExp && expHasFrac(ast)) P.push('Schreiben Sie mit **Wurzeln** statt mit Bruch-Exponenten.');
   if (form.oneRoot) {
     let c = 0; walk(ast, x => { if (x.t === 'root') c++; });
     if (c === 0) P.push('Es fehlt noch die Wurzel: gesucht ist ein Ausdruck mit **einer einzigen** Wurzel.');
-    else if (c > 1) P.push('Fasse alles unter **einem einzigen** Wurzelzeichen zusammen.');
+    else if (c > 1) P.push('Fassen Sie alles unter **einem einzigen** Wurzelzeichen zusammen.');
   }
   if (form.reduced !== false && (form.reduced || form.oneRoot)) {
     walk(ast, (x, inE) => {
       if (x.t !== 'root' || x.n.t !== 'num') return;
       const k = x.n.v, M = monoOf(x.a); if (!M) return;
       if (form.reduced === true || form.reduced === 'full') {
-        for (const v in M.v) if (Number.isInteger(M.v[v]) && M.v[v] >= k) { P.push('Ziehe Potenzen, die mindestens ' + k + '-mal vorkommen, **aus der Wurzel heraus**.'); return; }
+        for (const v in M.v) if (Number.isInteger(M.v[v]) && M.v[v] >= k) { P.push('Ziehen Sie Potenzen, die mindestens ' + k + '-mal vorkommen, **aus der Wurzel heraus**.'); return; }
         if (numRadicandProblem(M.c, k)) { P.push('Aus der Zahl unter der Wurzel lässt sich noch ein Faktor herausziehen.'); return; }
       }
       const exps = Object.values(M.v).filter(e => Number.isInteger(e) && e > 0);
@@ -1348,7 +1348,7 @@ function formProblems(ast, form, target) {
     });
     if (msg && !form.allowParen) P.push(msg);
   }
-  walk(ast, (x, inE) => { if (x.t === 'div' && x.a.t === 'num' && x.b.t === 'num' && Number.isInteger(x.a.v) && Number.isInteger(x.b.v) && gcd(x.a.v, x.b.v) > 1 && inE) { if (!P.includes('Kürze den Bruch im Exponenten.')) P.push('Kürze den Bruch im Exponenten.'); } });
+  walk(ast, (x, inE) => { if (x.t === 'div' && x.a.t === 'num' && x.b.t === 'num' && Number.isInteger(x.a.v) && Number.isInteger(x.b.v) && gcd(x.a.v, x.b.v) > 1 && inE) { if (!P.includes('Kürzen Sie den Bruch im Exponenten.')) P.push('Kürzen Sie den Bruch im Exponenten.'); } });
   if (form.once !== false && target) {
     const cs = countVars(ast), ct = countVars(target);
     for (const v in cs) if (cs[v] > (ct[v] || 0)) { P.push('Gleiche Basen (hier **' + v + '**) sind noch nicht vollständig zusammengefasst.'); break; }
@@ -1366,7 +1366,7 @@ function formProblems(ast, form, target) {
       }
     })(ast);
     if (seen.length) P.push(seen[0]);
-    else if (target && countNums(ast) > countNums(target)) P.push('Fasse die Zahlen noch zusammen (Zahlen ausrechnen, Brüche kürzen).');
+    else if (target && countNums(ast) > countNums(target)) P.push('Fassen Sie die Zahlen noch zusammen (Zahlen ausrechnen, Brüche kürzen).');
   }
   return P;
 }
@@ -1374,7 +1374,7 @@ function formProblems(ast, form, target) {
 /* ---------- Antwort prüfen ---------- */
 function checkEq(task, input, out) {
   const parts = String(input).split('=');
-  if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) { out.status = 'invalid'; out.err = 'Schreibe eine Gleichung mit genau einem Gleichheitszeichen, z. B. 2^x=8.'; return out; }
+  if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) { out.status = 'invalid'; out.err = 'Schreiben Sie eine Gleichung mit genau einem Gleichheitszeichen, z. B. 2^x=8.'; return out; }
   let Lh, Rh;
   try { Lh = parse(parts[0]); Rh = parse(parts[1]); } catch (e) { if (e instanceof ParseError) { out.status = 'invalid'; out.err = e.message; return out; } throw e; }
   const tvars = new Set(task.vars || []);
@@ -1386,18 +1386,18 @@ function checkEq(task, input, out) {
     const both = N.add(Lh, Rh); both.t = 'add';
     out.problems = logProblems(Lh, {}).concat(logProblems(Rh, {}));
     const nl = logNodes(Lh).length + logNodes(Rh).length;
-    if (task.form.needLog && nl === 0) out.problems.push('Schreibe in der **Logarithmus-Schreibweise** (mit lg, ln oder log).');
-    if (task.form.noLog && nl > 0) out.problems.push('Schreibe als **Potenz** (Exponentialgleichung), ohne Logarithmus.');
-    if (task.form.noLog && nl === 0) { let hp = false; walk(Lh, x => { if (x.t === 'pow') hp = true; }); walk(Rh, x => { if (x.t === 'pow') hp = true; }); if (!hp) out.problems.push('Schreibe die Gleichung in **Potenzschreibweise** (mit Exponent).'); }
+    if (task.form.needLog && nl === 0) out.problems.push('Schreiben Sie in der **Logarithmus-Schreibweise** (mit lg, ln oder log).');
+    if (task.form.noLog && nl > 0) out.problems.push('Schreiben Sie als **Potenz** (Exponentialgleichung), ohne Logarithmus.');
+    if (task.form.noLog && nl === 0) { let hp = false; walk(Lh, x => { if (x.t === 'pow') hp = true; }); walk(Rh, x => { if (x.t === 'pow') hp = true; }); if (!hp) out.problems.push('Schreiben Sie die Gleichung in **Potenzschreibweise** (mit Exponent).'); }
     out.status = out.problems.length ? 'form' : 'correct'; return out;
   }
   out.status = 'wrong';
-  if (stranger.length) out.problems.push('In deiner Antwort kommt die Variable **' + stranger[0] + '** vor – die gibt es in der Aufgabe nicht.');
+  if (stranger.length) out.problems.push('In Ihrer Antwort kommt die Variable **' + stranger[0] + '** vor – die gibt es in der Aufgabe nicht.');
   for (const tr of (task.eqTraps || [])) { if ((same(Lh, tr.l) && same(Rh, tr.r)) || (same(Lh, tr.r) && same(Rh, tr.l))) { out.trap = tr.msg; break; } }
   if (!out.trap) {
     const hasL = logNodes(Lh).length + logNodes(Rh).length > 0;
-    if (task.form.noLog && hasL) out.trap = 'Gesucht ist die **Potenzschreibweise** – dein Ergebnis enthält noch einen Logarithmus.';
-    if (task.form.needLog && !hasL) out.trap = 'Gesucht ist die **Logarithmus-Schreibweise** – dein Ergebnis ist noch eine Potenz oder ein Zahlenwert.';
+    if (task.form.noLog && hasL) out.trap = 'Gesucht ist die **Potenzschreibweise** – Ihr Ergebnis enthält noch einen Logarithmus.';
+    if (task.form.needLog && !hasL) out.trap = 'Gesucht ist die **Logarithmus-Schreibweise** – Ihr Ergebnis ist noch eine Potenz oder ein Zahlenwert.';
   }
   return out;
 }
@@ -1428,13 +1428,13 @@ function checkAnswer(task, input) {
     return out;
   }
   out.status = 'wrong';
-  if (stranger.length) out.problems.push('In deiner Antwort kommt die Variable **' + stranger[0] + '** vor – die gibt es in der Aufgabe nicht.');
-  if (task.tol !== undefined && !stranger.length) { try { const x = ev(ast, {}), y = ev(task.aAst, {}); if (isFinite(x) && Math.abs(x - y) < 12 * task.tol) out.trap = 'Dein Wert ist nah dran – rechne genau und **runde erst am Schluss** auf ' + task.dec + ' Nachkommastellen.'; } catch (e) { } }
+  if (stranger.length) out.problems.push('In Ihrer Antwort kommt die Variable **' + stranger[0] + '** vor – die gibt es in der Aufgabe nicht.');
+  if (task.tol !== undefined && !stranger.length) { try { const x = ev(ast, {}), y = ev(task.aAst, {}); if (isFinite(x) && Math.abs(x - y) < 12 * task.tol) out.trap = 'Ihr Wert ist nah dran – rechnen Sie genau und **runden Sie erst am Schluss** auf ' + task.dec + ' Nachkommastellen.'; } catch (e) { } }
   for (const tr of (task.traps || [])) { if (equivAst(ast, tr.ast, tvars)) { out.trap = tr.msg; break; } }
   if (!out.trap && task.tol === undefined) {
     const negT = N.neg(task.aAst), recT = N.div(N.num(1), task.aAst);
-    if (equivAst(ast, negT, tvars)) out.trap = 'Dein Ergebnis hat das **falsche Vorzeichen** – prüfe, wo ein Minus dazugehört (Klammern!).';
-    else if (equivAst(ast, recT, tvars)) out.trap = 'Dein Ergebnis ist der **Kehrwert** der Lösung – prüfe die Vorzeichen der Exponenten bzw. was im Zähler und was im Nenner steht.';
+    if (equivAst(ast, negT, tvars)) out.trap = 'Ihr Ergebnis hat das **falsche Vorzeichen** – prüfen Sie, wo ein Minus dazugehört (Klammern!).';
+    else if (equivAst(ast, recT, tvars)) out.trap = 'Ihr Ergebnis ist der **Kehrwert** der Lösung – prüfen Sie die Vorzeichen der Exponenten bzw. was im Zähler und was im Nenner steht.';
   }
   return out;
 }
@@ -1755,9 +1755,9 @@ function buildAst(S, stage, form, mut) {
 }
 
 const WHY = {
-  A: 'Wurzeln als Potenzen schreiben: $\\sqrt[n]{a^m}=a^{m/n}$ – dann kannst du mit den Potenzgesetzen rechnen.',
+  A: 'Wurzeln als Potenzen schreiben: $\\sqrt[n]{a^m}=a^{m/n}$ – dann können Sie mit den Potenzgesetzen rechnen.',
   B: 'Klammern auflösen: $(a\\cdot b)^n=a^n\\cdot b^n$ und $\\left(\\frac{a}{b}\\right)^n=\\frac{a^n}{b^n}$. Der Exponent gilt für **jeden** Faktor – auch für Zahlen.',
-  U: 'Gleiche Basis herstellen: Schreibe alle Zahlen als Potenzen der kleinsten Basis.',
+  U: 'Gleiche Basis herstellen: Schreiben Sie alle Zahlen als Potenzen der kleinsten Basis.',
   C: 'Potenz einer Potenz: $(a^m)^n=a^{m\\cdot n}$ – die Exponenten werden multipliziert.',
   D: 'Exponenten ausrechnen.',
   E: 'Gleiche Basen zusammenfassen: beim Multiplizieren addiert man die Exponenten ($a^m\\cdot a^n=a^{m+n}$), beim Dividieren subtrahiert man sie ($\\frac{a^m}{a^n}=a^{m-n}$).',
@@ -1937,9 +1937,9 @@ function g_powValue() {
   if (Math.pow(b, e) > 1500) return g_powValue();
   const f = Array(e).fill(b).join('*');
   return T({
-    prompt: 'Berechne.', q: `${b}^${e}`, a: String(b ** e), form: { num: 'evaluated' },
+    prompt: 'Berechnen Sie.', q: `${b}^${e}`, a: String(b ** e), form: { num: 'evaluated' },
     steps: [ST(f, `Eine Potenz ist ein Produkt aus gleichen Faktoren: Die Basis $${b}$ kommt **${e}-mal** als Faktor vor (der Exponent zählt die Faktoren).`), ST(String(b ** e), 'Ausrechnen.')],
-    traps: [{ ex: String(b * e), msg: `Du hast Basis mal Exponent gerechnet ($${b}\\cdot${e}$). Der Exponent sagt aber, wie oft die Basis als **Faktor** auftritt: $${b}^{${e}}=${f.replace(/\*/g, '\\cdot ')}$.` }],
+    traps: [{ ex: String(b * e), msg: `Sie haben Basis mal Exponent gerechnet ($${b}\\cdot${e}$). Der Exponent sagt aber, wie oft die Basis als **Faktor** auftritt: $${b}^{${e}}=${f.replace(/\*/g, '\\cdot ')}$.` }],
     common: ['Basis mal Exponent rechnen: $3^4 \\neq 3\\cdot 4$, sondern $3\\cdot3\\cdot3\\cdot3=81$.'],
     hint: 'Wie oft kommt die Basis als Faktor vor? Der Exponent verrät es.'
   });
@@ -1949,15 +1949,15 @@ function g_sign() {
   if (R.chance(0.5)) {
     const f = Array(e).fill(`(-${b})`).join('*');
     return T({
-      prompt: 'Berechne.', q: `(-${b})^${e}`, a: String(b ** e), form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie.', q: `(-${b})^${e}`, a: String(b ** e), form: { num: 'evaluated' },
       steps: [ST(f, `Die Klammer gehört zur Basis: Die Basis ist $-${b}$, sie wird **${e}-mal** mit sich selbst multipliziert.`), ST(String(b ** e), `Eine gerade Anzahl negativer Faktoren ergibt ein **positives** Ergebnis.`)],
       traps: [{ ex: `-${b ** e}`, msg: `Mit Klammer ist $-${b}$ die Basis – das Minus wird mitpotenziert: $(-${b})^{${e}}=${b ** e}$. Ohne Klammer würde nur $${b}$ potenziert.` }],
       common: ['$(-3)^2=9$, aber $-3^2=-9$: Ohne Klammer ist nur die 3 die Basis.'],
-      hint: 'Achte auf die Klammer: Was ist hier die Basis?'
+      hint: 'Achten Sie auf die Klammer: Was ist hier die Basis?'
     });
   }
   return T({
-    prompt: 'Berechne.', q: `-${b}^${e}`, a: `-${b ** e}`, form: { num: 'evaluated' },
+    prompt: 'Berechnen Sie.', q: `-${b}^${e}`, a: `-${b ** e}`, form: { num: 'evaluated' },
     steps: [ST(`-(${b}*${Array(e - 1).fill(b).join('*')})`, `Ohne Klammer ist nur $${b}$ die Basis. Das Minus ist ein Vorzeichen vor der **ganzen** Potenz: $-${b}^{${e}}=-(${b}^{${e}})$.`), ST(`-${b ** e}`, 'Zuerst potenzieren, dann das Vorzeichen setzen.')],
     traps: [{ ex: String(b ** e), msg: `Ohne Klammer gehört das Minus **nicht** zur Basis: $-${b}^{${e}}=-(${b}^{${e}})=-${b ** e}$.` }],
     common: ['$-3^2=-9$, aber $(-3)^2=9$: Die Klammer entscheidet, was potenziert wird.'],
@@ -1968,11 +1968,11 @@ function g_special() {
   const A = R.int(2, 9), B = R.int(2, 9), C = R.int(2, 5);
   const v = A + 1 + C * C;
   return T({
-    prompt: 'Berechne.', q: `${A}^1+${B}^0+${C}^2`, a: String(v), form: { num: 'evaluated' },
+    prompt: 'Berechnen Sie.', q: `${A}^1+${B}^0+${C}^2`, a: String(v), form: { num: 'evaluated' },
     steps: [ST(`${A}+1+${C}*${C}`, `Zwei wichtige Regeln: $a^1=a$ und $a^0=1$ (für $a\\neq0$). Und $${C}^2=${C}\\cdot${C}$.`), ST(String(v), 'Zusammenzählen.')],
     traps: [{ ex: String(A + 0 + C * C), msg: `$${B}^0$ ist **1** und nicht 0: Jede Zahl (ausser 0) hoch 0 ergibt 1.` }],
     common: ['$a^0=1$ – nicht 0!', '$a^1=a$ – der Exponent 1 wird nicht geschrieben.'],
-    hint: 'Denke an $a^1$ und $a^0$.'
+    hint: 'Denken Sie an $a^1$ und $a^0$.'
   });
 }
 function g_addlike() {
@@ -1983,8 +1983,8 @@ function g_addlike() {
   const q = polyStr(cc.map(c => ({ c, m: `${x}^${m}` })));
   const inner = cc.map((c, i) => (i === 0 ? String(c) : (c < 0 ? `-${-c}` : `+${c}`))).join('');
   return T({
-    prompt: 'Fasse so weit wie möglich zusammen.', q, a: polyStr([{ c: sum, m: `${x}^${m}` }]), form: {},
-    steps: [ST(`(${inner})${x}^${m}`, `Gleiche Potenzen (gleiche Basis **und** gleicher Exponent) fasst du wie gleichartige Terme zusammen: Du klammerst $${x}^{${m}}$ aus.`), ST(polyStr([{ c: sum, m: `${x}^${m}` }]), 'Zahlen vor der Potenz zusammenzählen. Der Exponent bleibt unverändert.')],
+    prompt: 'Fassen Sie so weit wie möglich zusammen.', q, a: polyStr([{ c: sum, m: `${x}^${m}` }]), form: {},
+    steps: [ST(`(${inner})${x}^${m}`, `Gleiche Potenzen (gleiche Basis **und** gleicher Exponent) fassen Sie wie gleichartige Terme zusammen: Sie klammern $${x}^{${m}}$ aus.`), ST(polyStr([{ c: sum, m: `${x}^${m}` }]), 'Zahlen vor der Potenz zusammenzählen. Der Exponent bleibt unverändert.')],
     traps: [{ ex: `${sum}${x}^${m * cs.length}`, msg: `Beim **Addieren** bleibt der Exponent gleich! Nur beim Multiplizieren werden Exponenten addiert.` }],
     common: ['Addieren: $3x^2+5x^2=8x^2$ (Exponent bleibt). Multiplizieren: $3x^2\\cdot5x^2=15x^4$.'],
     hint: 'Nur die Zahlen vor der Potenz werden addiert.'
@@ -1996,9 +1996,9 @@ function g_hier() {
   if (form === 1) {
     const p = c ** n, v = A + B * p;
     return T({
-      prompt: 'Berechne. Beachte die Reihenfolge der Rechenoperationen.', q: `${A}+${B}*${c}^${n}`, a: String(v), form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie. Beachten Sie die Reihenfolge der Rechenoperationen.', q: `${A}+${B}*${c}^${n}`, a: String(v), form: { num: 'evaluated' },
       steps: [ST(`${A}+${B}*${p}`, `**Hoch vor Punkt vor Strich**: Zuerst die Potenz $${c}^{${n}}=${p}$.`), ST(`${A}+${B * p}`, 'Dann die Multiplikation (Punkt vor Strich).'), ST(String(v), 'Zuletzt die Addition.')],
-      traps: [{ ex: `(${A}+${B})*${c}^${n}`, msg: 'Punkt kommt vor Strich: Du hast zuerst addiert. Richtig ist: erst Potenz, dann Mal, dann Plus.' }, { ex: `${A}+(${B}*${c})^${n}`, msg: `Der Exponent gehört nur zu $${c}$, nicht zum ganzen Produkt $${B}\\cdot${c}$.` }],
+      traps: [{ ex: `(${A}+${B})*${c}^${n}`, msg: 'Punkt kommt vor Strich: Sie haben zuerst addiert. Richtig ist: erst Potenz, dann Mal, dann Plus.' }, { ex: `${A}+(${B}*${c})^${n}`, msg: `Der Exponent gehört nur zu $${c}$, nicht zum ganzen Produkt $${B}\\cdot${c}$.` }],
       common: ['Reihenfolge: Klammer vor Hoch vor Punkt vor Strich.'],
       hint: 'Klammer vor Hoch vor Punkt vor Strich.'
     });
@@ -2006,16 +2006,16 @@ function g_hier() {
   if (form === 2) {
     const p = c ** n, v = (A + B) * p;
     return T({
-      prompt: 'Berechne. Beachte die Reihenfolge der Rechenoperationen.', q: `(${A}+${B})*${c}^${n}`, a: String(v), form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie. Beachten Sie die Reihenfolge der Rechenoperationen.', q: `(${A}+${B})*${c}^${n}`, a: String(v), form: { num: 'evaluated' },
       steps: [ST(`${A + B}*${c}^${n}`, 'Die **Klammer** zuerst.'), ST(`${A + B}*${p}`, `Dann die Potenz $${c}^{${n}}=${p}$ (Hoch vor Punkt).`), ST(String(v), 'Zuletzt multiplizieren.')],
-      traps: [{ ex: `${A}+${B}*${c}^${n}`, msg: 'Die Klammer verlangt, dass du **zuerst** $' + A + '+' + B + '$ rechnest.' }, { ex: `(${A + B}*${c})^${n}`, msg: `Der Exponent gehört nur zu $${c}$, nicht zum ganzen Produkt.` }],
+      traps: [{ ex: `${A}+${B}*${c}^${n}`, msg: 'Die Klammer verlangt, dass Sie **zuerst** $' + A + '+' + B + '$ rechnen.' }, { ex: `(${A + B}*${c})^${n}`, msg: `Der Exponent gehört nur zu $${c}$, nicht zum ganzen Produkt.` }],
       common: ['Klammern haben immer Vorrang.'],
       hint: 'Was steht in der Klammer? Das kommt zuerst.'
     });
   }
   const p = A ** 1 * c ** n, v = A * c ** n - d ** m;
   return T({
-    prompt: 'Berechne. Beachte die Reihenfolge der Rechenoperationen.', q: `${A}*${c}^${n}-${d}^${m}`, a: String(v), form: { num: 'evaluated' },
+    prompt: 'Berechnen Sie. Beachten Sie die Reihenfolge der Rechenoperationen.', q: `${A}*${c}^${n}-${d}^${m}`, a: String(v), form: { num: 'evaluated' },
     steps: [ST(`${A}*${c ** n}-${d * d}`, `Zuerst beide Potenzen berechnen: $${c}^{${n}}=${c ** n}$ und $${d}^{${m}}=${d * d}$.`), ST(`${A * c ** n}-${d * d}`, 'Dann multiplizieren.'), ST(String(v), 'Zuletzt subtrahieren.')],
     traps: [{ ex: `(${A}*${c})^${n}-${d}^${m}`, msg: `Der Exponent $${n}$ gehört nur zu $${c}$, nicht zu $${A}\\cdot${c}$.` }],
     common: ['Der Exponent bezieht sich nur auf das, was direkt links davon steht.'],
@@ -2042,11 +2042,11 @@ function g_collect(lv) {
   const st1 = groups.map(g => (g.cs.length > 1 ? `(${g.cs.map((c, i) => (i ? par(c) : c)).join('+')})${mono(g.m)}` : polyStr([{ c: g.cs[0], m: mono(g.m) }]))).reduce((p, q) => p + (q[0] === '-' ? '' : '+') + q);
   const pair = groups.filter(g => g.cs.length > 1), g0 = pair[0] || groups[0], g1 = groups.find(g => g !== g0) || g0;
   return T({
-    prompt: 'Fasse so weit wie möglich zusammen.', q, a, form: {},
-    steps: [ST(st1, `Sortiere nach gleichen Potenzen: ${groups.map(g => `$${tx(g.m)}$`).join(', ')} sind **verschiedene** Potenzen und dürfen nicht zusammengefasst werden. Fasse nur zusammen, was **gleiche Basis und gleichen Exponenten** hat.`), ST(a, 'Die Zahlen vor den gleichen Potenzen zusammenzählen.')],
-    traps: [{ ex: `${g0.t + g1.t}${x}^${g0.m + g1.m}`, msg: `Nur Potenzen mit gleicher Basis **und** gleichem Exponenten kannst du zusammenfassen. $${tx(g0.m)}$ und $${tx(g1.m)}$ bleiben getrennt.` }, { ex: `${g0.t + g1.t}${mono(g0.m)}`, msg: `$${tx(g0.m)}$ und $${tx(g1.m)}$ haben verschiedene Exponenten – sie dürfen nicht zu einer Potenz verschmolzen werden.` }],
+    prompt: 'Fassen Sie so weit wie möglich zusammen.', q, a, form: {},
+    steps: [ST(st1, `Sortieren Sie nach gleichen Potenzen: ${groups.map(g => `$${tx(g.m)}$`).join(', ')} sind **verschiedene** Potenzen und dürfen nicht zusammengefasst werden. Fassen Sie nur zusammen, was **gleiche Basis und gleichen Exponenten** hat.`), ST(a, 'Die Zahlen vor den gleichen Potenzen zusammenzählen.')],
+    traps: [{ ex: `${g0.t + g1.t}${x}^${g0.m + g1.m}`, msg: `Nur Potenzen mit gleicher Basis **und** gleichem Exponenten können Sie zusammenfassen. $${tx(g0.m)}$ und $${tx(g1.m)}$ bleiben getrennt.` }, { ex: `${g0.t + g1.t}${mono(g0.m)}`, msg: `$${tx(g0.m)}$ und $${tx(g1.m)}$ haben verschiedene Exponenten – sie dürfen nicht zu einer Potenz verschmolzen werden.` }],
     common: ['$x^3+x^2$ lässt sich nicht weiter zusammenfassen.'],
-    hint: 'Sortiere zuerst nach gleichen Potenzen.'
+    hint: 'Sortieren Sie zuerst nach gleichen Potenzen.'
   });
 }
 function termsTask(n, big) {
@@ -2063,39 +2063,39 @@ function termsTask(n, big) {
   const total = items.reduce((s, it, i) => s + (it.op === '-' ? -1 : 1) * it.val, 0);
   const wrongBases = items.map((it, i) => (i ? it.op : (it.op === '-' ? '-' : '')) + (it.body[0] === '(' ? '-' + it.body.slice(2, -3 - String(it.body.slice(it.body.lastIndexOf('^') + 1)).length + 1) : it.body)).join('');
   return T({
-    prompt: 'Berechne. Achte genau auf die Klammern.', q, a: String(total), form: { num: 'evaluated' },
+    prompt: 'Berechnen Sie. Achten Sie genau auf die Klammern.', q, a: String(total), form: { num: 'evaluated' },
     steps: [ST(s1, 'Jede Potenz einzeln berechnen. Bei $(-a)^n$ ist $-a$ die Basis: gerader Exponent → positiv, ungerader Exponent → negativ.'), ST(String(total), 'Zusammenrechnen.')],
     traps: [],
     common: ['Bei $(-a)^n$: gerader Exponent → positiv, ungerader Exponent → negativ.', 'Vorzeichen vor einer Potenz ($-a^n$) und Minus in der Klammer ($(-a)^n$) sind verschieden.'],
-    hint: 'Berechne jede Potenz einzeln und achte auf die Vorzeichen.'
+    hint: 'Berechnen Sie jede Potenz einzeln und achten Sie auf die Vorzeichen.'
   });
 }
 function g_dist() {
   if (R.chance(0.5)) {
     const x = R.pick(['a', 'b', 'x', 'y']), k = R.int(2, 4), n = R.int(2, 3), v = k ** n - k;
     return T({
-      prompt: 'Vereinfache so weit wie möglich.', q: `(${k}${x})^${n}-${k}${x}^${n}`, a: `${v}${x}^${n}`, form: {},
+      prompt: 'Vereinfachen Sie so weit wie möglich.', q: `(${k}${x})^${n}-${k}${x}^${n}`, a: `${v}${x}^${n}`, form: {},
       steps: [ST(`${k}^${n}${x}^${n}-${k}${x}^${n}`, `In $(${k}${x})^{${n}}$ gilt der Exponent für **beide** Faktoren: $(${k}\\cdot ${x})^{${n}}=${k}^{${n}}\\cdot ${x}^{${n}}$.`), ST(`${k ** n}${x}^${n}-${k}${x}^${n}`, `$${k}^{${n}}=${k ** n}$ ausrechnen.`), ST(`${v}${x}^${n}`, 'Gleiche Potenzen zusammenfassen.')],
       traps: [{ ex: '0', msg: `Der Exponent $${n}$ gilt auch für die Zahl $${k}$: $(${k}${x})^{${n}}=${k ** n}${x}^{${n}}$ und nicht $${k}${x}^{${n}}$.` }],
-      common: ['$(2x)^3=8x^3$, nicht $2x^3$.'], hint: 'Löse zuerst die Klammer mit dem Potenzgesetz auf.'
+      common: ['$(2x)^3=8x^3$, nicht $2x^3$.'], hint: 'Lösen Sie zuerst die Klammer mit dem Potenzgesetz auf.'
     });
   }
   const x = R.pick(['a', 'b', 'x', 'y']), k = R.int(2, 3), m = R.int(2, 3), v = k - k * k;
   return T({
-    prompt: 'Vereinfache so weit wie möglich.', q: `${k}(${x}^${m})^2-(${k}${x}^${m})^2`, a: `${v}${x}^${2 * m}`, form: {},
+    prompt: 'Vereinfachen Sie so weit wie möglich.', q: `${k}(${x}^${m})^2-(${k}${x}^${m})^2`, a: `${v}${x}^${2 * m}`, form: {},
     steps: [ST(`${k}${x}^${2 * m}-${k}^2${x}^${2 * m}`, `Links: Potenz einer Potenz, $(${x}^{${m}})^2=${x}^{${2 * m}}$. Rechts: Der Exponent 2 gilt für **jeden** Faktor, also auch für $${k}$.`), ST(`${k}${x}^${2 * m}-${k * k}${x}^${2 * m}`, `$${k}^2=${k * k}$.`), ST(`${v}${x}^${2 * m}`, 'Zusammenfassen.')],
-    traps: [{ ex: '0', msg: `Bei $(${k}${x}^{${m}})^2$ musst du auch die Zahl $${k}$ quadrieren: $${k}^2=${k * k}$.` }],
-    common: ['Bei $(2x^3)^2$ wird auch die 2 quadriert: $4x^6$.'], hint: 'Wende den Exponenten in der Klammer auf jeden Faktor an.'
+    traps: [{ ex: '0', msg: `Bei $(${k}${x}^{${m}})^2$ müssen Sie auch die Zahl $${k}$ quadrieren: $${k}^2=${k * k}$.` }],
+    common: ['Bei $(2x^3)^2$ wird auch die 2 quadriert: $4x^6$.'], hint: 'Wenden Sie den Exponenten in der Klammer auf jeden Faktor an.'
   });
 }
 reg('pot', 'grund', 'Grundlagen', 'Basis, Klammern, Hierarchie, Potenzen addieren', {
   1: [g_powValue, g_sign, g_special, g_addlike],
   2: [g_hier, () => g_collect(2), () => termsTask(3, false), g_sign],
   3: [g_dist, () => termsTask(4, true), () => g_collect(3)]
-}, 'Prüfe, was die Basis ist und in welcher Reihenfolge gerechnet wird.');
+}, 'Prüfen Sie, was die Basis ist und in welcher Reihenfolge gerechnet wird.');
 
 /* ---------- Potenzgesetze (Engine) ---------- */
-const OPT_GES = { form: { neg: 'frac' }, prompt: 'Vereinfache so weit wie möglich.', noNeg: true };
+const OPT_GES = { form: { neg: 'frac' }, prompt: 'Vereinfachen Sie so weit wie möglich.', noNeg: true };
 function eg(fn, opts) { return () => engineGen(fn, Object.assign({}, OPT_GES, opts || {})); }
 const ges1 = [
   eg(() => { const [x] = pv(1); return `${x}^${R.int(2, 6)}*${x}^${R.int(2, 6)}`; }),
@@ -2132,7 +2132,7 @@ function n_noNeg() {
   if (R.chance(0.5)) {
     const x = R.pick(['a', 'b', 'x', 'y', 'z']), n = R.int(2, 6);
     return T({
-      prompt: 'Schreibe ohne negativen Exponenten.', q: `${x}^(-${n})`, a: `1/${x}^${n}`, form: { noNegExp: true },
+      prompt: 'Schreiben Sie ohne negativen Exponenten.', q: `${x}^(-${n})`, a: `1/${x}^${n}`, form: { noNegExp: true },
       steps: [ST(`1/${x}^${n}`, `Negativer Exponent bedeutet Kehrwert: $a^{-n}=\\dfrac{1}{a^n}$. Die Potenz wandert in den Nenner und der Exponent wird positiv.`)],
       traps: [{ ex: `-${x}^${n}`, msg: 'Ein negativer Exponent macht die Potenz **nicht** negativ, sondern bildet den **Kehrwert**.' }, { ex: `${x}^${n}`, msg: 'Das Minus im Exponenten darf nicht einfach wegfallen: Die Potenz kommt in den **Nenner**.' }],
       common: ['$a^{-n}=\\dfrac{1}{a^n}$ – nicht $-a^n$.'], hint: 'Negativer Exponent → Kehrwert.'
@@ -2140,9 +2140,9 @@ function n_noNeg() {
   }
   const b = R.int(2, 5), n = R.int(2, 3), p = b ** n;
   return T({
-    prompt: 'Schreibe als Bruch und berechne.', q: `${b}^(-${n})`, a: `1/${p}`, form: { num: 'evaluated' },
+    prompt: 'Schreiben Sie als Bruch und berechnen Sie.', q: `${b}^(-${n})`, a: `1/${p}`, form: { num: 'evaluated' },
     steps: [ST(`1/${b}^${n}`, `Negativer Exponent bedeutet Kehrwert: $a^{-n}=\\dfrac{1}{a^n}$.`), ST(`1/${p}`, `$${b}^{${n}}=${p}$ ausrechnen.`)],
-    traps: [{ ex: `-${p}`, msg: 'Ein negativer Exponent macht die Zahl **nicht** negativ, sondern bildet den **Kehrwert**.' }, { ex: `-${b * n}`, msg: 'Du hast Basis mal Exponent gerechnet – und das Vorzeichen übernommen. Richtig: Kehrwert von $' + b + '^{' + n + '}$.' }],
+    traps: [{ ex: `-${p}`, msg: 'Ein negativer Exponent macht die Zahl **nicht** negativ, sondern bildet den **Kehrwert**.' }, { ex: `-${b * n}`, msg: 'Sie haben Basis mal Exponent gerechnet – und das Vorzeichen übernommen. Richtig: Kehrwert von $' + b + '^{' + n + '}$.' }],
     common: [`$${b}^{-${n}}$ ist eine **kleine** Zahl, kein negative Zahl.`], hint: 'Negativer Exponent → Kehrwert.'
   });
 }
@@ -2151,7 +2151,7 @@ function n_noFrac() {
     const x = R.pick(['a', 'b', 'x', 'y', 'z']), n = R.int(2, 6);
     const k = R.chance(0.5) ? 1 : R.int(2, 7);
     return T({
-      prompt: 'Schreibe ohne Bruch.', q: `${k}/${x}^${n}`, a: `${k === 1 ? '' : k}${x}^(-${n})`, form: { noFrac: true },
+      prompt: 'Schreiben Sie ohne Bruch.', q: `${k}/${x}^${n}`, a: `${k === 1 ? '' : k}${x}^(-${n})`, form: { noFrac: true },
       steps: [ST(`${k === 1 ? '' : k + '*'}${x}^(-${n})`.replace('*', ''), `$\\dfrac{1}{a^n}=a^{-n}$: Die Potenz wandert aus dem Nenner nach oben, der Exponent wechselt das Vorzeichen.`)],
       traps: [{ ex: `${k}${x}^${n}`, msg: 'Beim Wandern über den Bruchstrich muss das **Vorzeichen des Exponenten** wechseln.' }],
       common: ['$\\dfrac{1}{x^3}=x^{-3}$.'], hint: 'Über den Bruchstrich wandern → Vorzeichen des Exponenten wechseln.'
@@ -2159,7 +2159,7 @@ function n_noFrac() {
   }
   const b = R.pick([2, 3, 5, 7, 10]), n = R.int(2, 6);
   return T({
-    prompt: 'Schreibe als Potenz ohne Bruch.', q: `1/${b}^${n}`, a: `${b}^(-${n})`, form: { noFrac: true, num: 'power' },
+    prompt: 'Schreiben Sie als Potenz ohne Bruch.', q: `1/${b}^${n}`, a: `${b}^(-${n})`, form: { noFrac: true, num: 'power' },
     steps: [ST(`${b}^(-${n})`, `$\\dfrac{1}{a^n}=a^{-n}$.`)],
     traps: [{ ex: `${b}^${n}`, msg: 'Der Exponent muss **negativ** werden, wenn die Potenz aus dem Nenner kommt.' }],
     common: ['Die Basis bleibt gleich, nur der Exponent wird negativ.'], hint: '$\\frac{1}{a^n}=a^{-n}$'
@@ -2168,7 +2168,7 @@ function n_noFrac() {
 function n_coef() {
   const x = R.pick(['a', 'b', 'x', 'y', 'z']), n = R.int(2, 5), k = R.int(2, 9);
   return T({
-    prompt: 'Schreibe ohne negativen Exponenten.', q: `${k}${x}^(-${n})`, a: `${k}/${x}^${n}`, form: { noNegExp: true },
+    prompt: 'Schreiben Sie ohne negativen Exponenten.', q: `${k}${x}^(-${n})`, a: `${k}/${x}^${n}`, form: { noNegExp: true },
     steps: [ST(`${k}*(1/${x}^${n})`, `Der Exponent $-${n}$ gehört **nur zu $${x}$**, nicht zur Zahl $${k}$.`), ST(`${k}/${x}^${n}`, `Zusammenschreiben: $${k}\\cdot\\dfrac{1}{${x}^{${n}}}=\\dfrac{${k}}{${x}^{${n}}}$.`)],
     traps: [{ ex: `1/(${k}${x}^${n})`, msg: `Der negative Exponent bezieht sich **nur auf $${x}$**. Die Zahl $${k}$ bleibt im Zähler.` }],
     common: ['Bei $3x^{-2}$ ist nur $x$ die Basis, nicht $3x$.'], hint: 'Was ist die Basis des negativen Exponenten?'
@@ -2180,29 +2180,29 @@ function n_small() {
   const inv = R.chance(0.5);
   const fac = Array(k).fill(c).join('*');
   return T({
-    prompt: 'Schreibe als Potenz mit möglichst kleiner Basis.', q: inv ? `1/${v}` : String(v), a: inv ? `${c}^(-${k})` : `${c}^${k}`,
+    prompt: 'Schreiben Sie als Potenz mit möglichst kleiner Basis.', q: inv ? `1/${v}` : String(v), a: inv ? `${c}^(-${k})` : `${c}^${k}`,
     form: { smallBase: true, noFrac: true, num: 'power' },
-    steps: inv ? [ST(`1/(${fac})`, `Zerlege $${v}$ in Primfaktoren: $${v}=${Array(k).fill(c).join('\\cdot')}$.`), ST(`1/${c}^${k}`, `Gleiche Faktoren als Potenz schreiben: $${c}^{${k}}$.`), ST(`${c}^(-${k})`, `Kehrwert: $\\dfrac{1}{a^n}=a^{-n}$.`)]
-      : [ST(fac, `Zerlege $${v}$ in Primfaktoren (kleinstmögliche Basis!): $${v}=${Array(k).fill(c).join('\\cdot')}$.`), ST(`${c}^${k}`, `Gleiche Faktoren als Potenz schreiben.`)],
+    steps: inv ? [ST(`1/(${fac})`, `Zerlegen Sie $${v}$ in Primfaktoren: $${v}=${Array(k).fill(c).join('\\cdot')}$.`), ST(`1/${c}^${k}`, `Gleiche Faktoren als Potenz schreiben: $${c}^{${k}}$.`), ST(`${c}^(-${k})`, `Kehrwert: $\\dfrac{1}{a^n}=a^{-n}$.`)]
+      : [ST(fac, `Zerlegen Sie $${v}$ in Primfaktoren (kleinstmögliche Basis!): $${v}=${Array(k).fill(c).join('\\cdot')}$.`), ST(`${c}^${k}`, `Gleiche Faktoren als Potenz schreiben.`)],
     traps: inv ? [{ ex: `${c}^${k}`, msg: `$\\frac{1}{${v}}$ ist **kleiner als 1** – der Exponent muss negativ sein.` }] : [],
-    common: ['Zerlege die Zahl in Primfaktoren – dann siehst du die kleinste Basis.', '$16=4^2$ ist richtig, aber die Basis geht noch kleiner: $16=2^4$.'],
-    hint: 'Zerlege die Zahl in Primfaktoren.'
+    common: ['Zerlegen Sie die Zahl in Primfaktoren – dann sehen Sie die kleinste Basis.', '$16=4^2$ ist richtig, aber die Basis geht noch kleiner: $16=2^4$.'],
+    hint: 'Zerlegen Sie die Zahl in Primfaktoren.'
   });
 }
 function n_recip() {
   if (R.chance(0.5)) {
     const [x, y] = pv(2), n = R.int(2, 4);
     return T({
-      prompt: 'Schreibe ohne negativen Exponenten.', q: `(${x}/${y})^(-${n})`, a: `${y}^${n}/${x}^${n}`, form: { noNegExp: true },
+      prompt: 'Schreiben Sie ohne negativen Exponenten.', q: `(${x}/${y})^(-${n})`, a: `${y}^${n}/${x}^${n}`, form: { noNegExp: true },
       steps: [ST(`(${y}/${x})^${n}`, `Negativer Exponent bei einem Bruch: **Kehrwert** bilden und den Exponenten positiv machen.`), ST(`${y}^${n}/${x}^${n}`, `Exponent auf Zähler und Nenner verteilen.`)],
-      traps: [{ ex: `${x}^${n}/${y}^${n}`, msg: 'Du hast den Bruch nicht gestürzt. Ein negativer Exponent bedeutet: **Kehrwert**.' }],
+      traps: [{ ex: `${x}^${n}/${y}^${n}`, msg: 'Sie haben den Bruch nicht gestürzt. Ein negativer Exponent bedeutet: **Kehrwert**.' }],
       common: ['$\\left(\\frac{a}{b}\\right)^{-n}=\\left(\\frac{b}{a}\\right)^{n}$'], hint: 'Bruch stürzen (Kehrwert), Exponent positiv.'
     });
   }
   const p = R.pick([1, 2, 3, 4]), q = R.pick([2, 3, 5]), n = R.int(2, 3);
   const pp = p === q ? 1 : p; if (gcd(pp, q) !== 1 || pp === 1) return n_recip();
   return T({
-    prompt: 'Berechne. Schreibe das Ergebnis als Bruch.', q: `(${pp}/${q})^(-${n})`, a: `${q ** n}/${pp ** n}`, form: { num: 'evaluated' },
+    prompt: 'Berechnen Sie. Schreiben Sie das Ergebnis als Bruch.', q: `(${pp}/${q})^(-${n})`, a: `${q ** n}/${pp ** n}`, form: { num: 'evaluated' },
     steps: [ST(`(${q}/${pp})^${n}`, 'Negativer Exponent: Bruch stürzen, Exponent positiv.'), ST(`${q}^${n}/${pp}^${n}`, 'Exponent auf Zähler und Nenner anwenden.'), ST(`${q ** n}/${pp ** n}`, 'Ausrechnen.')],
     traps: [{ ex: `${pp ** n}/${q ** n}`, msg: 'Ein negativer Exponent bedeutet **Kehrwert**: Der Bruch muss gestürzt werden.' }],
     common: ['Bei Brüchen: Kehrwert bilden, dann potenzieren.'], hint: 'Kehrwert bilden.'
@@ -2211,19 +2211,19 @@ function n_recip() {
 function n_doubleNeg() {
   const b = R.int(2, 4), n = R.int(2, 3), x = R.pick(['a', 'b', 'x', 'y']);
   if (R.chance(0.5)) return T({
-    prompt: 'Vereinfache.', q: `1/${b}^(-${n})`, a: String(b ** n), form: { num: 'evaluated' },
+    prompt: 'Vereinfachen Sie.', q: `1/${b}^(-${n})`, a: String(b ** n), form: { num: 'evaluated' },
     steps: [ST(`${b}^${n}`, `Eine Potenz im Nenner mit negativem Exponenten wandert nach oben: $\\dfrac{1}{a^{-n}}=a^{n}$.`), ST(String(b ** n), 'Ausrechnen.')],
     traps: [{ ex: `1/${b ** n}`, msg: 'Im Nenner **wird das Vorzeichen des Exponenten noch einmal gewechselt** – zwei Mal Kehrwert ergibt wieder die Potenz.' }],
     common: ['$\\dfrac{1}{a^{-n}}=a^n$'], hint: 'Zweimal Kehrwert.'
   });
   return T({
-    prompt: 'Schreibe ohne negativen Exponenten und ohne Bruch im Nenner.', q: `1/${x}^(-${n})`, a: `${x}^${n}`, form: { noNegExp: true, noFrac: true },
+    prompt: 'Schreiben Sie ohne negativen Exponenten und ohne Bruch im Nenner.', q: `1/${x}^(-${n})`, a: `${x}^${n}`, form: { noNegExp: true, noFrac: true },
     steps: [ST(`${x}^${n}`, `Im Nenner mit negativem Exponenten: $\\dfrac{1}{a^{-n}}=a^{n}$.`)],
     traps: [{ ex: `1/${x}^${n}`, msg: 'Der Nenner hat einen **negativen** Exponenten – der Kehrwert hebt sich auf.' }],
     common: ['$\\dfrac{1}{a^{-n}}=a^n$'], hint: 'Zweimal Kehrwert.'
   });
 }
-const negOpt = { form: { neg: 'frac' }, prompt: 'Schreibe ohne negative Exponenten und vereinfache so weit wie möglich.' };
+const negOpt = { form: { neg: 'frac' }, prompt: 'Schreiben Sie ohne negative Exponenten und vereinfachen Sie so weit wie möglich.' };
 const neg3 = [
   () => engineGen(() => { const [x, y] = pv(2); return `(${x}^(-${R.int(1, 3)})${y}^${R.int(1, 3)})^(-${R.int(2, 3)})`; }, negOpt),
   () => engineGen(() => { const [x, y] = pv(2); return `${x}^(-${R.int(1, 4)})${y}^${R.int(1, 4)}/(${x}^${R.int(1, 3)}${y}^(-${R.int(1, 3)}))`; }, negOpt),
@@ -2237,7 +2237,7 @@ reg('pot', 'neg', 'Negative Exponenten', 'Umschreiben, Kehrwert, Zahlen als Pote
 }, 'Negativer Exponent = Kehrwert: $a^{-n}=\\frac{1}{a^n}$.');
 
 /* ---------- Terme vereinfachen ---------- */
-const verF = [{ form: { neg: 'frac' }, prompt: 'Vereinfache so weit wie möglich. Die Exponenten im Ergebnis müssen positiv sein.' }, { form: { neg: 'exp' }, prompt: 'Vereinfache so weit wie möglich. Schreibe das Ergebnis ohne Bruch.', intCoef: true }];
+const verF = [{ form: { neg: 'frac' }, prompt: 'Vereinfachen Sie so weit wie möglich. Die Exponenten im Ergebnis müssen positiv sein.' }, { form: { neg: 'exp' }, prompt: 'Vereinfachen Sie so weit wie möglich. Schreiben Sie das Ergebnis ohne Bruch.', intCoef: true }];
 const ver = (fn, k) => () => engineGen(fn, k === undefined ? R.pick(verF) : verF[k]);
 const ver1 = [
   () => engineGen(() => { const [x] = pv(1); return `${x}^${R.int(2, 6)}*${x}^(-${R.int(2, 8)})`; }, R.pick(verF)),
@@ -2258,7 +2258,7 @@ const ver3 = [
   () => engineGen(() => { const [x, y] = pv(2); return `${x}^(-${R.int(2, 5)})${y}^${R.int(1, 4)}*(${x}^${R.int(1, 3)}${y}^(-${R.int(1, 3)}))^(-${R.int(2, 3)})/(${x}${y})^(-${R.int(1, 3)})`; }, R.pick(verF))
 ];
 reg('pot', 'vereinfachen', 'Terme vereinfachen', 'Mehrschrittige Terme mit Brüchen und negativen Exponenten', { 1: ver1, 2: ver2, 3: ver3 },
-  'Gehe in Etappen vor: 1. Klammern auflösen, 2. Potenzen von Potenzen, 3. gleiche Basen zusammenfassen, 4. Zahlen ausrechnen.');
+  'Gehen Sie in Etappen vor: 1. Klammern auflösen, 2. Potenzen von Potenzen, 3. gleiche Basen zusammenfassen, 4. Zahlen ausrechnen.');
 
 /* ---------- Variablen im Exponenten ---------- */
 function e_sum() {
@@ -2267,10 +2267,10 @@ function e_sum() {
   if (t === 1) return e_sum();
   const q = `${b}^(${n}+${k})${op}${b}^${n}`;
   return T({
-    prompt: 'Klammere aus und vereinfache.', q, a: `${t}*${b}^${n}`, form: {},
+    prompt: 'Klammern Sie aus und vereinfachen Sie.', q, a: `${t}*${b}^${n}`, form: {},
     steps: [ST(`${b}^${n}*${b}^${k}${op}${b}^${n}`, `Potenzgesetz rückwärts: $a^{m+k}=a^m\\cdot a^k$.`), ST(`${b}^${n}*(${b ** k}${op}1)`, `Gleiche Potenz $${b}^{${n}}$ ausklammern: $${b}^{${n}}\\cdot ${b ** k}${op === '+' ? '+' : '-'}${b}^{${n}}\\cdot 1$.`), ST(`${t}*${b}^${n}`, 'Klammer ausrechnen.')],
-    traps: [{ ex: `${b}^${k}`, msg: `$${b}^{${n}+${k}}${op}${b}^{${n}}$ ist **keine** Potenz-Division: Du darfst nicht einfach die Exponenten kürzen. Klammere $${b}^{${n}}$ aus.` }],
-    common: ['Summen von Potenzen mit verschiedenen Exponenten: gemeinsame Potenz **ausklammern**.'], hint: 'Spalte $a^{n+k}$ in $a^n\\cdot a^k$ auf und klammere aus.'
+    traps: [{ ex: `${b}^${k}`, msg: `$${b}^{${n}+${k}}${op}${b}^{${n}}$ ist **keine** Potenz-Division: Sie dürfen nicht einfach die Exponenten kürzen. Klammern Sie $${b}^{${n}}$ aus.` }],
+    common: ['Summen von Potenzen mit verschiedenen Exponenten: gemeinsame Potenz **ausklammern**.'], hint: 'Spalten Sie $a^{n+k}$ in $a^n\\cdot a^k$ auf und klammern Sie aus.'
   });
 }
 const nm = () => R.pick(['n', 'k', 'm']);
@@ -2293,7 +2293,7 @@ const expo3 = [
   e_sum, e_sum
 ];
 reg('pot', 'expo', 'Variable im Exponenten', 'Exponenten wie $n+2$ oder $2x$', { 1: expo1, 2: expo2, 3: expo3 },
-  'Rechne mit den Exponenten wie mit gewöhnlichen Termen: $a^{n+2}\\cdot a^{n-1}=a^{(n+2)+(n-1)}$.');
+  'Rechnen Sie mit den Exponenten wie mit gewöhnlichen Termen: $a^{n+2}\\cdot a^{n-1}=a^{(n+2)+(n-1)}$.');
 
 /* ============ tasks_wur.js : Wurzeln und gemischte Aufgaben ============ */
 'use strict';
@@ -2311,14 +2311,14 @@ function w_perfect() {
   if (R.chance(0.2) && n === 2) {
     const d = R.pick([2, 3, 4, 5, 6, 8, 10]), nn = R.int(1, d - 1); if (gcd(nn, d) !== 1) return w_perfect();
     return T({
-      prompt: 'Berechne.', q: `sqrt(${nn * nn}/${d * d})`, a: `${nn}/${d}`, form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie.', q: `sqrt(${nn * nn}/${d * d})`, a: `${nn}/${d}`, form: { num: 'evaluated' },
       steps: [ST(`sqrt(${nn * nn})/sqrt(${d * d})`, 'Aus Zähler und Nenner einzeln die Wurzel ziehen (Wurzelgesetz für Brüche).'), ST(`${nn}/${d}`, `$${nn}^2=${nn * nn}$ und $${d}^2=${d * d}$.`)],
       traps: [{ ex: `${nn * nn}/${d * d}/2`, msg: 'Wurzelziehen ist **nicht** Halbieren.' }],
-      common: ['Wurzel aus einem Bruch: Zähler und Nenner einzeln.'], hint: 'Ziehe die Wurzel aus Zähler und Nenner.'
+      common: ['Wurzel aus einem Bruch: Zähler und Nenner einzeln.'], hint: 'Ziehen Sie die Wurzel aus Zähler und Nenner.'
     });
   }
   return T({
-    prompt: 'Berechne.', q: rootS(n, v), a: String(base), form: { num: 'evaluated' },
+    prompt: 'Berechnen Sie.', q: rootS(n, v), a: String(base), form: { num: 'evaluated' },
     steps: [STX(`${base}^{${n}}=${v}`, `Gesucht ist die nichtnegative Zahl, die **${n}-mal** mit sich selbst multipliziert $${v}$ ergibt. Probe: $${base}^{${n}}=${v}$.`), ST(String(base), `Also ist $\\sqrt${n === 2 ? '' : '[' + n + ']'}{${v}}=${base}$.`)],
     traps: [{ ex: `${v}/${n}`, msg: `Wurzelziehen ist **nicht** durch ${n} teilen. Gesucht ist die Zahl, die $${n}$-mal als Faktor den Radikanden ergibt.` }, { ex: `${v}/2`, msg: 'Wurzelziehen ist **nicht** Halbieren.' }],
     common: ['Die Wurzel ist die Umkehrung des Potenzierens: $\\sqrt[n]{a^n}=a$.'], hint: 'Welche Zahl hoch ' + n + ' ergibt den Radikanden?'
@@ -2329,34 +2329,34 @@ function w_sumRoot() {
   if (kind === 1) {
     const [p, q, r] = R.pick([[9, 16, 5], [25, 144, 13], [36, 64, 10], [64, 36, 10], [16, 9, 5], [1, 8, 3], [49, 15, 8], [144, 25, 13], [100, 21, 11]]);
     return T({
-      prompt: 'Berechne.', q: `sqrt(${p}+${q})`, a: String(r), form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie.', q: `sqrt(${p}+${q})`, a: String(r), form: { num: 'evaluated' },
       steps: [ST(`sqrt(${p + q})`, '**Zuerst** die Summe unter der Wurzel ausrechnen – die Wurzel wirkt auf das ganze Ergebnis.'), ST(String(r), `$${r}^2=${p + q}$.`)],
       traps: [{ ex: `sqrt(${p})+sqrt(${q})`, msg: '**Nie Summen einzeln radizieren!** $\\sqrt{a+b}\\neq\\sqrt{a}+\\sqrt{b}$. Zuerst unter der Wurzel zusammenrechnen.' }],
-      common: ['$\\sqrt{9+16}=\\sqrt{25}=5$, aber $\\sqrt{9}+\\sqrt{16}=7$.'], hint: 'Rechne zuerst unter der Wurzel.'
+      common: ['$\\sqrt{9+16}=\\sqrt{25}=5$, aber $\\sqrt{9}+\\sqrt{16}=7$.'], hint: 'Rechnen Sie zuerst unter der Wurzel.'
     });
   }
   if (kind === 2) {
     const [c, d, r] = R.pick([[5, 3, 4], [13, 5, 12], [10, 6, 8], [17, 8, 15], [25, 7, 24], [15, 12, 9], [10, 8, 6]]);
     return T({
-      prompt: 'Berechne.', q: `sqrt(${c}^2-${d}^2)`, a: String(r), form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie.', q: `sqrt(${c}^2-${d}^2)`, a: String(r), form: { num: 'evaluated' },
       steps: [ST(`sqrt(${c * c}-${d * d})`, 'Potenzen unter der Wurzel berechnen (Hoch vor Strich).'), ST(`sqrt(${c * c - d * d})`, 'Differenz bilden.'), ST(String(r), `$${r}^2=${r * r}$.`)],
       traps: [{ ex: `${c}-${d}`, msg: '**Nie Differenzen einzeln radizieren!** $\\sqrt{a^2-b^2}\\neq a-b$.' }],
-      common: ['$\\sqrt{a^2-b^2}\\neq a-b$'], hint: 'Rechne zuerst unter der Wurzel.'
+      common: ['$\\sqrt{a^2-b^2}\\neq a-b$'], hint: 'Rechnen Sie zuerst unter der Wurzel.'
     });
   }
   if (kind === 3) {
     const r1 = R.pick([4, 9, 16, 25, 36, 49]), r2 = R.pick([4, 9, 16, 25, 36]), a = Math.sqrt(r1) * Math.sqrt(r2);
     return T({
-      prompt: 'Berechne.', q: `sqrt(${r1})*sqrt(${r2})`, a: String(a), form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie.', q: `sqrt(${r1})*sqrt(${r2})`, a: String(a), form: { num: 'evaluated' },
       steps: [ST(`${Math.sqrt(r1)}*${Math.sqrt(r2)}`, 'Beide Wurzeln einzeln ziehen.'), ST(String(a), 'Multiplizieren.')],
       traps: [{ ex: `sqrt(${r1 + r2})`, msg: 'Bei einem **Produkt** von Wurzeln wird multipliziert, nicht addiert: $\\sqrt{a}\\cdot\\sqrt{b}=\\sqrt{a\\cdot b}$.' }],
-      common: ['$\\sqrt{a}\\cdot\\sqrt{b}=\\sqrt{a\\cdot b}$ – aber nicht $\\sqrt{a+b}$.'], hint: 'Ziehe beide Wurzeln einzeln.'
+      common: ['$\\sqrt{a}\\cdot\\sqrt{b}=\\sqrt{a\\cdot b}$ – aber nicht $\\sqrt{a+b}$.'], hint: 'Ziehen Sie beide Wurzeln einzeln.'
     });
   }
   if (kind === 4) {
     const n = R.pick([2, 3]), a = R.pick([5, 7, 11, 2, 3]);
     return T({
-      prompt: 'Vereinfache.', q: `(${rootS(n, a)})^${n}`, a: String(a), form: { num: 'evaluated' },
+      prompt: 'Vereinfachen Sie.', q: `(${rootS(n, a)})^${n}`, a: String(a), form: { num: 'evaluated' },
       steps: [ST(`${a}^(1/${n}*${n})`, `Wurzel als Potenz: $(a^{1/${n}})^{${n}}=a^{1}$ – Wurzel und Potenz heben sich auf.`), ST(String(a), '')],
       traps: [{ ex: `${a}/${n}`, msg: 'Wurzel und gleiche Potenz heben sich gegenseitig auf.' }],
       common: ['$(\\sqrt[n]{a})^n=a$'], hint: 'Wurzel und Potenz mit gleichem Index heben sich auf.'
@@ -2364,10 +2364,10 @@ function w_sumRoot() {
   }
   const r = R.int(2, 9);
   return T({
-    prompt: 'Berechne.', q: `sqrt((-${r})^2)`, a: String(r), form: { num: 'evaluated' },
+    prompt: 'Berechnen Sie.', q: `sqrt((-${r})^2)`, a: String(r), form: { num: 'evaluated' },
     steps: [ST(`sqrt(${r * r})`, `Zuerst unter der Wurzel: $(-${r})^2=${r * r}$.`), ST(String(r), 'Eine Wurzel ist **nie negativ**.')],
     traps: [{ ex: `-${r}`, msg: 'Eine Quadratwurzel ist **nie negativ**: $\\sqrt{a^2}=|a|$.' }],
-    common: ['$\\sqrt{(-5)^2}=5$ und nicht $-5$.'], hint: 'Rechne zuerst unter der Wurzel. Wurzeln sind nie negativ.'
+    common: ['$\\sqrt{(-5)^2}=5$ und nicht $-5$.'], hint: 'Rechnen Sie zuerst unter der Wurzel. Wurzeln sind nie negativ.'
   });
 }
 function w_nested() {
@@ -2376,9 +2376,9 @@ function w_nested() {
     const [m, n, r] = R.pick([[2, 2, 3], [3, 2, 2], [2, 3, 2], [2, 2, 2], [2, 4, 2]]);
     const inner = r ** n, mid = inner; const v = r ** (m * n);
     return T({
-      prompt: 'Berechne.', q: rootS(m, rootS(n, v)), a: String(r), form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie.', q: rootS(m, rootS(n, v)), a: String(r), form: { num: 'evaluated' },
       steps: [ST(rootS(m, String(r ** m)), `Innere Wurzel zuerst: $\\sqrt${n === 2 ? '' : '[' + n + ']'}{${v}}=${r ** m}$.`), ST(String(r), `$${r}^{${m}}=${r ** m}$.`)],
-      traps: [{ ex: `${r ** m}`, msg: 'Du musst **beide** Wurzeln ziehen – von innen nach aussen.' }],
+      traps: [{ ex: `${r ** m}`, msg: 'Sie müssen **beide** Wurzeln ziehen – von innen nach aussen.' }],
       common: ['Verschachtelte Wurzeln: von innen nach aussen.'], hint: 'Von innen nach aussen.'
     });
   }
@@ -2389,15 +2389,15 @@ function w_nested() {
     const res = a[2] * b[2] - c[2];
     if (res <= 0) return w_nested();
     return T({
-      prompt: 'Berechne.', q: `${rootS(a[1], a[0])}*${rootS(b[1], b[0])}-${rootS(c[1], c[0])}`, a: String(res), form: { num: 'evaluated' },
+      prompt: 'Berechnen Sie.', q: `${rootS(a[1], a[0])}*${rootS(b[1], b[0])}-${rootS(c[1], c[0])}`, a: String(res), form: { num: 'evaluated' },
       steps: [ST(`${a[2]}*${b[2]}-${c[2]}`, 'Alle Wurzeln einzeln ziehen.'), ST(String(res), 'Punkt vor Strich.')],
-      traps: [], common: ['Wurzeln einzeln ziehen, dann normal weiterrechnen.'], hint: 'Ziehe jede Wurzel einzeln.'
+      traps: [], common: ['Wurzeln einzeln ziehen, dann normal weiterrechnen.'], hint: 'Ziehen Sie jede Wurzel einzeln.'
     });
   }
   if (kind === 3) {
     const [x, y] = pv(2), m = R.int(2, 4);
     return T({
-      prompt: 'Vereinfache (alle Variablen sind positiv).', q: `sqrt(${x}^2*${y}^${2 * m})`, a: `${x}${y}^${m}`, form: {},
+      prompt: 'Vereinfachen Sie (alle Variablen sind positiv).', q: `sqrt(${x}^2*${y}^${2 * m})`, a: `${x}${y}^${m}`, form: {},
       steps: [ST(`sqrt(${x}^2)*sqrt(${y}^${2 * m})`, 'Produkt unter der Wurzel in einzelne Wurzeln aufteilen.'), ST(`${x}${y}^${m}`, `$\\sqrt{${x}^2}=${x}$ und $\\sqrt{${y}^{${2 * m}}}=${y}^{${m}}$ (Exponent halbieren).`)],
       traps: [{ ex: `${x}${y}^${2 * m}`, msg: 'Beim Wurzelziehen wird der Exponent **halbiert**: $\\sqrt{y^{2m}}=y^{m}$.' }],
       common: ['$\\sqrt{x^{2k}}=x^k$ – Exponent durch den Wurzelindex teilen.'], hint: 'Wurzel aus einer Potenz: Exponent durch den Wurzelindex teilen.'
@@ -2405,7 +2405,7 @@ function w_nested() {
   }
   const [x] = pv(1), n = R.pick([3, 4]), m = R.int(2, 3);
   return T({
-    prompt: 'Vereinfache (alle Variablen sind positiv).', q: rootS(n, `${x}^${n * m}`), a: `${x}^${m}`, form: {},
+    prompt: 'Vereinfachen Sie (alle Variablen sind positiv).', q: rootS(n, `${x}^${n * m}`), a: `${x}^${m}`, form: {},
     steps: [ST(`${x}^(${n * m}/${n})`, `Wurzel als Potenz: $\\sqrt[${n}]{${x}^{${n * m}}}=${x}^{${n * m}/${n}}$.`), ST(`${x}^${m}`, 'Exponent kürzen.')],
     traps: [{ ex: `${x}^${n * m - n}`, msg: 'Der Exponent unter der Wurzel wird **durch den Index geteilt**, nicht subtrahiert.' }],
     common: ['$\\sqrt[n]{x^{nk}}=x^k$'], hint: 'Exponent durch den Index teilen.'
@@ -2428,7 +2428,7 @@ function u_toPow(simple) {
   let aa = a;
   if (g > 1) { steps.push(ST(`${x}^(${mm / g}/${n / g})`, 'Bruch im Exponenten kürzen.')); aa = `${x}^(${mm / g}/${n / g})`; }
   return T({
-    prompt: 'Schreibe als Potenz.', q, a: aa, form: { noRoot: true }, steps,
+    prompt: 'Schreiben Sie als Potenz.', q, a: aa, form: { noRoot: true }, steps,
     traps: [{ ex: `${x}^${n}`, msg: `Der Wurzelindex gehört in den **Nenner** des Exponenten: $\\sqrt[${n}]{a}=a^{1/${n}}$, nicht $a^{${n}}$.` }, { ex: `${x}^(${n}/${mm})`, msg: 'Zähler und Nenner vertauscht: Der Index der Wurzel steht im **Nenner**.' }],
     common: ['$\\sqrt[n]{a}=a^{1/n}$ – der Index kommt in den Nenner.'], hint: 'Der Wurzelindex kommt in den Nenner des Exponenten.'
   });
@@ -2438,7 +2438,7 @@ function u_toRoot(simple) {
   const m = simple ? 1 : R.pick([2, 3, 4, 5, 7].filter(k => gcd(k, n) === 1 && k !== n));
   const q = `${x}^(${m}/${n})`;
   return T({
-    prompt: 'Schreibe als Wurzel.', q, a: rootS(n, m === 1 ? x : `${x}^${m}`), form: { noFracExp: true, reduced: 'gcd' },
+    prompt: 'Schreiben Sie als Wurzel.', q, a: rootS(n, m === 1 ? x : `${x}^${m}`), form: { noFracExp: true, reduced: 'gcd' },
     steps: [ST(rootS(n, m === 1 ? x : `${x}^${m}`), `Potenz als Wurzel: $a^{m/n}=\\sqrt[n]{a^m}$. Der **Nenner** wird zum Wurzelindex, der **Zähler** bleibt als Exponent unter der Wurzel.`)],
     traps: m > 1 ? [{ ex: rootS(m, `${x}^${n}`), msg: 'Zähler und Nenner vertauscht: Der **Nenner** des Exponenten ist der Wurzelindex.' }] : [],
     common: ['$a^{1/n}=\\sqrt[n]{a}$'], hint: 'Der Nenner des Exponenten wird zum Wurzelindex.'
@@ -2449,22 +2449,22 @@ function u_reduce() {
   const idx = k * n, ex = k * m;
   if (ex === idx) return u_reduce();
   return T({
-    prompt: 'Schreibe als Potenz und kürze den Exponenten.', q: rootS(idx, `${x}^${ex}`), a: `${x}^(${m}/${n})`, form: { noRoot: true },
+    prompt: 'Schreiben Sie als Potenz und kürzen Sie den Exponenten.', q: rootS(idx, `${x}^${ex}`), a: `${x}^(${m}/${n})`, form: { noRoot: true },
     steps: [ST(`${x}^(${ex}/${idx})`, 'Wurzel als Potenz: Index in den Nenner, Exponent in den Zähler.'), ST(`${x}^(${m}/${n})`, `Bruch kürzen: $\\frac{${ex}}{${idx}}=\\frac{${m}}{${n}}$.`)],
     traps: [],
-    common: ['Bruch im Exponenten immer kürzen: $\\sqrt[6]{x^4}=x^{2/3}=\\sqrt[3]{x^2}$.'], hint: 'Kürze den Bruch im Exponenten.'
+    common: ['Bruch im Exponenten immer kürzen: $\\sqrt[6]{x^4}=x^{2/3}=\\sqrt[3]{x^2}$.'], hint: 'Kürzen Sie den Bruch im Exponenten.'
   });
 }
 function u_coef() {
   const x = XV(), k = R.int(2, 7), n = R.pick([2, 3, 4, 5]);
   if (R.chance(0.5)) return T({
-    prompt: 'Schreibe als Potenz.', q: `${k}*${rootS(n, x)}`, a: `${k}${x}^(1/${n})`, form: { noRoot: true },
+    prompt: 'Schreiben Sie als Potenz.', q: `${k}*${rootS(n, x)}`, a: `${k}${x}^(1/${n})`, form: { noRoot: true },
     steps: [ST(`${k}${x}^(1/${n})`, `Nur die Wurzel wird zur Potenz, der Faktor $${k}$ bleibt davor stehen.`)],
     traps: [{ ex: `${k}^(1/${n})${x}`, msg: `Die Zahl $${k}$ steht **vor** der Wurzel und gehört nicht unter die Wurzel.` }],
     common: ['Faktoren vor der Wurzel bleiben stehen.'], hint: 'Der Faktor vor der Wurzel bleibt unverändert.'
   });
   return T({
-    prompt: 'Schreibe als Wurzel.', q: `${k}${x}^(1/${n})`, a: `${k}*${rootS(n, x)}`, form: { noFracExp: true },
+    prompt: 'Schreiben Sie als Wurzel.', q: `${k}${x}^(1/${n})`, a: `${k}*${rootS(n, x)}`, form: { noFracExp: true },
     steps: [ST(`${k}*${rootS(n, x)}`, `Nur $${x}^{1/${n}}$ wird zur Wurzel, der Faktor $${k}$ bleibt davor stehen.`)],
     traps: [{ ex: rootS(n, `${k}${x}`), msg: `Die Zahl $${k}$ gehört nicht unter die Wurzel – der Exponent $\\frac{1}{${n}}$ gilt nur für $${x}$.` }],
     common: ['Bei $3x^{1/2}$ gilt der Exponent nur für $x$.'], hint: 'Auf welchen Teil bezieht sich der Exponent?'
@@ -2474,13 +2474,13 @@ function u_neg() {
   const x = XV(), n = R.pick([2, 3, 4, 5]), m = R.pick([1, 2, 3, 4].filter(v => gcd(v, n) === 1));
   const rad = rootS(n, m === 1 ? x : `${x}^${m}`);
   if (R.chance(0.5)) return T({
-    prompt: 'Schreibe als Potenz.', q: `1/${rad}`, a: `${x}^(-${m}/${n})`, form: { noRoot: true },
+    prompt: 'Schreiben Sie als Potenz.', q: `1/${rad}`, a: `${x}^(-${m}/${n})`, form: { noRoot: true },
     steps: [ST(`1/${x}^(${m}/${n})`, 'Wurzel als Potenz schreiben.'), ST(`${x}^(-${m}/${n})`, 'Kehrwert: $\\dfrac{1}{a^p}=a^{-p}$.')],
     traps: [{ ex: `${x}^(${m}/${n})`, msg: 'Die Wurzel steht im **Nenner** – dafür braucht es ein negatives Vorzeichen im Exponenten.' }],
     common: ['Wurzel im Nenner → negativer Exponent.'], hint: 'Wurzel zuerst als Potenz, dann Kehrwert.'
   });
   return T({
-    prompt: 'Schreibe als Wurzel (ohne negative Exponenten).', q: `${x}^(-${m}/${n})`, a: `1/${rad}`, form: { noNegExp: true, noFracExp: true, reduced: 'gcd' },
+    prompt: 'Schreiben Sie als Wurzel (ohne negative Exponenten).', q: `${x}^(-${m}/${n})`, a: `1/${rad}`, form: { noNegExp: true, noFracExp: true, reduced: 'gcd' },
     steps: [ST(`1/${x}^(${m}/${n})`, 'Negativer Exponent: Kehrwert.'), ST(`1/${rad}`, `Potenz als Wurzel: $a^{m/n}=\\sqrt[n]{a^m}$.`)],
     traps: [{ ex: rad, msg: 'Der Exponent ist **negativ**: Die Wurzel gehört in den Nenner.' }],
     common: ['Negativer Exponent → Kehrwert, dann Bruch-Exponent → Wurzel.'], hint: 'Zuerst das Minus loswerden (Kehrwert).'
@@ -2489,15 +2489,15 @@ function u_neg() {
 function u_hard() {
   const x = XV(), n = R.pick([3, 5]), m = R.pick([2, 3, 4].filter(v => gcd(v, n) === 1 && gcd(v - 1, n) === 1)), a = R.int(2, 5), b = R.pick([2, 3, 4].filter(v => gcd(v, a) === 1));
   if (R.chance(0.5)) return T({
-    prompt: 'Schreibe als Potenz.', q: `${a}/(${b}*${rootS(n, `${x}^${m}`)})`, a: `${a}/${b}*${x}^(-${m}/${n})`, form: { noRoot: true },
+    prompt: 'Schreiben Sie als Potenz.', q: `${a}/(${b}*${rootS(n, `${x}^${m}`)})`, a: `${a}/${b}*${x}^(-${m}/${n})`, form: { noRoot: true },
     steps: [ST(`${a}/(${b}*${x}^(${m}/${n}))`, 'Wurzel als Potenz schreiben.'), ST(`${a}/${b}*1/${x}^(${m}/${n})`, `$\\dfrac{${a}}{${b}}$ bleibt als Faktor, die Potenz wird zum Kehrwert.`), ST(`${a}/${b}*${x}^(-${m}/${n})`, '$\\dfrac{1}{a^p}=a^{-p}$.')],
     traps: [{ ex: `${a}/${b}*${x}^(${m}/${n})`, msg: 'Die Wurzel steht im Nenner → **negativer** Exponent.' }],
     common: ['Zahlen im Nenner bleiben als Bruch stehen.'], hint: 'Wurzel → Potenz, dann Potenz aus dem Nenner nehmen.'
   });
   return T({
-    prompt: 'Schreibe als Wurzel (ohne Bruchexponenten).', q: `${x}^(${m}/${n})*${x}^(-1/${n})`, a: rootS(n, `${x}^${m - 1}`), form: { noFracExp: true, reduced: 'gcd' },
+    prompt: 'Schreiben Sie als Wurzel (ohne Bruchexponenten).', q: `${x}^(${m}/${n})*${x}^(-1/${n})`, a: rootS(n, `${x}^${m - 1}`), form: { noFracExp: true, reduced: 'gcd' },
     steps: [ST(`${x}^((${m}-1)/${n})`, `Gleiche Basis: Exponenten addieren: $\\frac{${m}}{${n}}+\\left(-\\frac{1}{${n}}\\right)=\\frac{${m - 1}}{${n}}$.`), ST(rootS(n, `${x}^${m - 1}`), '$a^{p/q}=\\sqrt[q]{a^p}$.')],
-    traps: [], common: ['Erst zusammenfassen, dann umschreiben.'], hint: 'Fasse zuerst die Exponenten zusammen.'
+    traps: [], common: ['Erst zusammenfassen, dann umschreiben.'], hint: 'Fassen Sie zuerst die Exponenten zusammen.'
   });
 }
 reg('wur', 'umw', 'Umwandeln', 'Wurzel $\\Leftrightarrow$ Potenz (Bruchexponent)', {
@@ -2514,30 +2514,30 @@ function wg_num() {
   if (kind === 1) {
     const d = R.pick(divs), e = tot / d;
     return T({
-      prompt: 'Vereinfache mit einem Wurzelgesetz und berechne.', q: `${rootS(n, d)}*${rootS(n, e)}`, a: String(r), form: { num: 'evaluated' },
+      prompt: 'Vereinfachen Sie mit einem Wurzelgesetz und berechnen Sie.', q: `${rootS(n, d)}*${rootS(n, e)}`, a: String(r), form: { num: 'evaluated' },
       steps: [ST(rootS(n, `${d}*${e}`), 'Gleiche Wurzelexponenten: $\\sqrt[n]{a}\\cdot\\sqrt[n]{b}=\\sqrt[n]{a\\cdot b}$.'), ST(rootS(n, String(tot)), 'Unter der Wurzel multiplizieren.'), ST(String(r), `$${r}^{${n}}=${tot}$.`)],
-      traps: [{ ex: `${d}*${e}`, msg: 'Die Wurzel darf nicht verschwinden – nach dem Zusammenfassen musst du noch die Wurzel ziehen.' }],
+      traps: [{ ex: `${d}*${e}`, msg: 'Die Wurzel darf nicht verschwinden – nach dem Zusammenfassen müssen Sie noch die Wurzel ziehen.' }],
       common: ['$\\sqrt[n]{a}\\cdot\\sqrt[n]{b}=\\sqrt[n]{ab}$'], hint: 'Gleiche Wurzelexponenten: unter einer Wurzel multiplizieren.'
     });
   }
   if (kind === 2) {
     const d = R.pick([2, 3, 4, 5, 6]);
     return T({
-      prompt: 'Vereinfache mit einem Wurzelgesetz und berechne.', q: `${rootS(n, d * tot)}/${rootS(n, d)}`, a: String(r), form: { num: 'evaluated' },
+      prompt: 'Vereinfachen Sie mit einem Wurzelgesetz und berechnen Sie.', q: `${rootS(n, d * tot)}/${rootS(n, d)}`, a: String(r), form: { num: 'evaluated' },
       steps: [ST(rootS(n, `${d * tot}/${d}`), 'Gleiche Wurzelexponenten: $\\dfrac{\\sqrt[n]{a}}{\\sqrt[n]{b}}=\\sqrt[n]{\\dfrac{a}{b}}$.'), ST(rootS(n, String(tot)), 'Kürzen.'), ST(String(r), `$${r}^{${n}}=${tot}$.`)],
-      traps: [{ ex: String(tot / 1), msg: 'Du musst nach dem Kürzen noch die Wurzel ziehen.' }],
+      traps: [{ ex: String(tot / 1), msg: 'Sie müssen nach dem Kürzen noch die Wurzel ziehen.' }],
       common: ['$\\dfrac{\\sqrt[n]{a}}{\\sqrt[n]{b}}=\\sqrt[n]{\\dfrac{a}{b}}$'], hint: 'Gleiche Wurzelexponenten: unter einer Wurzel kürzen.'
     });
   }
   const m = R.pick([2, 3]), nn = R.pick([2, 3]), rr = R.pick([2, 3]);
   return T({
-    prompt: 'Vereinfache mit einem Wurzelgesetz und berechne.', q: rootS(m, rootS(nn, rr ** (m * nn))), a: String(rr), form: { num: 'evaluated' },
+    prompt: 'Vereinfachen Sie mit einem Wurzelgesetz und berechnen Sie.', q: rootS(m, rootS(nn, rr ** (m * nn))), a: String(rr), form: { num: 'evaluated' },
     steps: [ST(rootS(m * nn, String(rr ** (m * nn))), `Wurzel aus einer Wurzel: $\\sqrt[m]{\\sqrt[n]{a}}=\\sqrt[m\\cdot n]{a}$ – die Indizes werden **multipliziert**.`), ST(String(rr), `$${rr}^{${m * nn}}=${rr ** (m * nn)}$.`)],
     traps: m + nn === m * nn ? [] : [{ ex: rootS(m + nn, String(rr ** (m * nn))), msg: 'Bei einer Wurzel aus einer Wurzel werden die Indizes **multipliziert**, nicht addiert.' }],
     common: ['$\\sqrt[m]{\\sqrt[n]{a}}=\\sqrt[mn]{a}$'], hint: 'Indizes multiplizieren.'
   });
 }
-const wgOpt = { form: { rad: 'roots', neg: 'frac', reduced: true }, prompt: 'Vereinfache so weit wie möglich. Schreibe das Ergebnis, wenn nötig, mit einer Wurzel.' };
+const wgOpt = { form: { rad: 'roots', neg: 'frac', reduced: true }, prompt: 'Vereinfachen Sie so weit wie möglich. Schreiben Sie das Ergebnis, wenn nötig, mit einer Wurzel.' };
 const wg = fn => () => engineGen(fn, wgOpt);
 const wg2 = [
   wg(() => { const [x] = pv(1); return `sqrt(${x}^${R.pick([3, 5, 7])})*sqrt(${x}^${R.pick([1, 3])})`; }),
@@ -2556,7 +2556,7 @@ const wg3 = [
   wg(() => { const [x] = pv(1); return `wurzel(4;${x}^${R.int(2, 7)})*sqrt(${x}^${R.int(1, 3)})`; })
 ];
 reg('wur', 'gesetze', 'Wurzelgesetze', 'Multiplizieren, Dividieren, Wurzel aus Wurzel', { 1: [wg_num], 2: wg2, 3: wg3 },
-  'Tipp: Schreibe alle Wurzeln als Potenzen mit Bruchexponenten und rechne mit den Potenzgesetzen.');
+  'Tipp: Schreiben Sie alle Wurzeln als Potenzen mit Bruchexponenten und rechnen Sie mit den Potenzgesetzen.');
 
 /* ---------- Teilweise radizieren ---------- */
 function wt_partial(level) {
@@ -2589,24 +2589,24 @@ function wt_partial(level) {
   const outImp = outParts.join(' ');
   const aStr = (outImp + (hasRem ? ' ' + rootS(n, remPart.join('*')) : '')).trim();
   const aStrImp = (outImp + (hasRem ? ' ' + rootS(n, remImp.replace(/\*/g, '')) : '')).trim();
-  const s1 = ST(rootS(n, radParts.join('*')), `Zerlege den Radikanden in einen Teil, der sich als **${n}-te Potenz** schreiben lässt, und einen Rest.${d > 1 ? ` ($${d ** n}=${d}^{${n}}$)` : ''} Bei Variablen: $x^{${n + 1}}=x^{${n}}\\cdot x$.`);
+  const s1 = ST(rootS(n, radParts.join('*')), `Zerlegen Sie den Radikanden in einen Teil, der sich als **${n}-te Potenz** schreiben lässt, und einen Rest.${d > 1 ? ` ($${d ** n}=${d}^{${n}}$)` : ''} Bei Variablen: $x^{${n + 1}}=x^{${n}}\\cdot x$.`);
   const s2parts = perfect.map(p => rootS(n, p));
   if (hasRem) s2parts.push(rootS(n, remPart.join('*')));
   const s2 = ST(s2parts.join('*'), `Wurzelgesetz: $\\sqrt[n]{a\\cdot b}=\\sqrt[n]{a}\\cdot\\sqrt[n]{b}$ – jeden Teil einzeln.`);
   const steps = [s1, s2, ST(aStr.replace(/ /g, '*') === '' ? '1' : aStrImp, `Wurzeln ziehen: $\\sqrt[n]{a^n}=a$. Aus $x^{${n}k}$ wird $x^{k}$ (Exponent durch ${n} teilen).`)];
   if (formProblems(parse(aStrImp), { rad: 'roots', reduced: true }, null).length) return wt_partial(level);
   return T({
-    prompt: 'Ziehe so viel wie möglich aus der Wurzel heraus (alle Variablen sind positiv).', q, a: aStrImp, form: { rad: 'roots', reduced: true, num: 'evaluated' },
+    prompt: 'Ziehen Sie so viel wie möglich aus der Wurzel heraus (alle Variablen sind positiv).', q, a: aStrImp, form: { rad: 'roots', reduced: true, num: 'evaluated' },
     steps,
-    traps: [], common: [`Aus der ${rootTexName(n)} kommt ein Faktor heraus, wenn er **mindestens ${n}-mal** vorkommt.`, 'Zahlen zerlegst du in Primfaktoren, um Potenzen zu erkennen.'],
+    traps: [], common: [`Aus der ${rootTexName(n)} kommt ein Faktor heraus, wenn er **mindestens ${n}-mal** vorkommt.`, 'Zahlen zerlegen Sie in Primfaktoren, um Potenzen zu erkennen.'],
     hint: `Welche Faktoren kommen mindestens ${n}-mal vor?`
   });
 }
 reg('wur', 'teilw', 'Teilweise radizieren', 'Potenzen aus der Wurzel herausziehen', { 1: [() => wt_partial(1)], 2: [() => wt_partial(2)], 3: [() => wt_partial(3)] },
-  'Zerlege den Radikanden: Was lässt sich als n-te Potenz schreiben?');
+  'Zerlegen Sie den Radikanden: Was lässt sich als n-te Potenz schreiben?');
 
 /* ---------- Zu einer Wurzel zusammenfassen ---------- */
-const srOpt = { form: { rad: 'singleRoot', oneRoot: true }, prompt: 'Schreibe mit einer einzigen Wurzel (alle Variablen sind positiv).', ok: t => { let r = false; walk(t.aAst, x => { if (x.t === 'root') r = true; }); return r; } };
+const srOpt = { form: { rad: 'singleRoot', oneRoot: true }, prompt: 'Schreiben Sie mit einer einzigen Wurzel (alle Variablen sind positiv).', ok: t => { let r = false; walk(t.aAst, x => { if (x.t === 'root') r = true; }); return r; } };
 const sr = fn => () => engineGen(fn, srOpt);
 const sr1 = [
   sr(() => { const [x] = pv(1), m = R.pick([2, 3, 4]), n = R.pick([2, 3, 5].filter(k => k !== m)); return `${rootS(m, x)}*${rootS(n, x)}`; }),
@@ -2628,12 +2628,12 @@ const sr3 = [
   sr(() => { const [x, y] = pv(2); return `wurzel(3;${x}^${R.int(1, 2)})*sqrt(${y}^${R.int(1, 3)})*wurzel(4;${x})`; })
 ];
 reg('wur', 'einzig', 'Zu einer Wurzel zusammenfassen', 'Verschiedene Wurzelexponenten vereinen', { 1: sr1, 2: sr2, 3: sr3 },
-  'Schreibe die Wurzeln als Potenzen, fasse zusammen und bringe die Exponenten auf einen gemeinsamen Nenner.');
+  'Schreiben Sie die Wurzeln als Potenzen, fassen Sie zusammen und bringen Sie die Exponenten auf einen gemeinsamen Nenner.');
 
 /* ---------- Wurzelterme vereinfachen ---------- */
 const wvForms = [
-  { form: { rad: 'roots', neg: 'frac', reduced: true }, prompt: 'Vereinfache so weit wie möglich. Schreibe das Ergebnis mit Wurzeln (alle Variablen sind positiv).' },
-  { form: { rad: 'powers', neg: 'frac' }, prompt: 'Vereinfache so weit wie möglich. Schreibe das Ergebnis als Potenz (alle Variablen sind positiv).' }
+  { form: { rad: 'roots', neg: 'frac', reduced: true }, prompt: 'Vereinfachen Sie so weit wie möglich. Schreiben Sie das Ergebnis mit Wurzeln (alle Variablen sind positiv).' },
+  { form: { rad: 'powers', neg: 'frac' }, prompt: 'Vereinfachen Sie so weit wie möglich. Schreiben Sie das Ergebnis als Potenz (alle Variablen sind positiv).' }
 ];
 const wv = fn => () => engineGen(fn, R.pick(wvForms));
 const wv1 = [
@@ -2655,7 +2655,7 @@ const wv3 = [
   wv(() => { const [x, y] = pv(2); return `(wurzel(3;${x}^${R.int(2, 5)})/sqrt(${y}))^${R.int(2, 3)}*${y}^${R.int(1, 2)}`; })
 ];
 reg('wur', 'vereinfachen', 'Terme vereinfachen', 'Wurzelterme mit Brüchen und Potenzen', { 1: wv1, 2: wv2, 3: wv3 },
-  'Schreibe alles als Potenzen und rechne mit den Potenzgesetzen.');
+  'Schreiben Sie alles als Potenzen und rechnen Sie mit den Potenzgesetzen.');
 
 /* =============== Gemischt =============== */
 function mx_pool(level) {
@@ -2664,22 +2664,22 @@ function mx_pool(level) {
   const rad = rootS(n, m === 1 ? x : `${x}^${m}`);
   const kinds = [
     () => T({
-      prompt: 'Schreibe als Potenz mit **einem** Exponenten (ohne Wurzel, ohne Bruch).', q: `1/${rad}`, a: `${x}^(-${m}/${n})`, form: { noRoot: true, noFrac: true },
+      prompt: 'Schreiben Sie als Potenz mit **einem** Exponenten (ohne Wurzel, ohne Bruch).', q: `1/${rad}`, a: `${x}^(-${m}/${n})`, form: { noRoot: true, noFrac: true },
       steps: [ST(`1/${x}^(${m}/${n})`, 'Wurzel als Potenz: $\\sqrt[n]{a^m}=a^{m/n}$.'), ST(`${x}^(-${m}/${n})`, 'Potenz im Nenner → negativer Exponent: $\\dfrac{1}{a^p}=a^{-p}$.')],
       traps: [{ ex: `${x}^(${m}/${n})`, msg: 'Wurzel im Nenner bedeutet **negativer** Exponent.' }], common: ['Wurzel im Nenner: Kehrwert → negativer Exponent.'], hint: 'Zuerst Wurzel → Potenz, dann Bruchstrich → Vorzeichen.'
     }),
     () => T({
-      prompt: 'Schreibe mit Wurzel und ohne negativen Exponenten.', q: `${x}^(-${m}/${n})`, a: `1/${rad}`, form: { noNegExp: true, noFracExp: true, reduced: 'gcd' },
+      prompt: 'Schreiben Sie mit Wurzel und ohne negativen Exponenten.', q: `${x}^(-${m}/${n})`, a: `1/${rad}`, form: { noNegExp: true, noFracExp: true, reduced: 'gcd' },
       steps: [ST(`1/${x}^(${m}/${n})`, 'Negativer Exponent: Kehrwert.'), ST(`1/${rad}`, 'Bruch-Exponent: $a^{m/n}=\\sqrt[n]{a^m}$.')],
       traps: [{ ex: rad, msg: 'Der negative Exponent verlangt den **Kehrwert**: Die Wurzel kommt in den Nenner.' }], common: ['Erst Kehrwert, dann Wurzel.'], hint: 'Negativ → Kehrwert; Bruch im Exponenten → Wurzel.'
     }),
     () => { const k = R.int(2, 7); return T({
-      prompt: 'Schreibe als Potenz ohne Wurzel und ohne Bruch.', q: `${k}/${rootS(n, x)}`, a: `${k}${x}^(-1/${n})`, form: { noRoot: true, noFrac: true },
+      prompt: 'Schreiben Sie als Potenz ohne Wurzel und ohne Bruch.', q: `${k}/${rootS(n, x)}`, a: `${k}${x}^(-1/${n})`, form: { noRoot: true, noFrac: true },
       steps: [ST(`${k}/${x}^(1/${n})`, 'Wurzel als Potenz.'), ST(`${k}${x}^(-1/${n})`, 'Potenz aus dem Nenner nach oben: Vorzeichen des Exponenten wechseln. Die Zahl $' + k + '$ bleibt als Faktor.')],
       traps: [{ ex: `${k}${x}^(1/${n})`, msg: 'Die Wurzel steht im Nenner → **negativer** Exponent.' }], common: ['Zahlen bleiben als Faktor stehen.'], hint: 'Nur die Wurzel wandert aus dem Nenner.'
     }); },
     () => T({
-      prompt: 'Schreibe als Potenz.', q: rootS(n, `1/${x}^${m}`), a: `${x}^(-${m}/${n})`, form: { noRoot: true },
+      prompt: 'Schreiben Sie als Potenz.', q: rootS(n, `1/${x}^${m}`), a: `${x}^(-${m}/${n})`, form: { noRoot: true },
       steps: [ST(`(1/${x}^${m})^(1/${n})`, 'Wurzel als Potenz.'), ST(`(${x}^(-${m}))^(1/${n})`, 'Bruch als negative Potenz.'), ST(`${x}^(-${m}/${n})`, 'Potenz einer Potenz: Exponenten multiplizieren.')],
       traps: [{ ex: `${x}^(${m}/${n})`, msg: 'Aus dem Bruch $\\frac{1}{x^m}$ wird ein **negativer** Exponent.' }], common: ['Wurzel aus einem Bruch → negativer Exponent.'], hint: 'Bruch → negative Potenz, dann Wurzel → Potenz.'
     })
@@ -2692,8 +2692,8 @@ const mxUmw3 = [() => R.pick(mx_pool(3).slice(2))(), u_hard, () => R.pick(mx_poo
 reg('mix', 'umw', 'Umwandeln', 'Wurzeln, Potenzen und Brüche ineinander umschreiben', { 1: mxUmw1, 2: mxUmw2, 3: mxUmw3 }, 'Wurzel → Bruchexponent, Bruch → negativer Exponent.');
 
 const mvForms = [
-  { form: { rad: 'powers', neg: 'frac' }, prompt: 'Vereinfache und schreibe als Potenz mit positivem Exponenten (alle Variablen sind positiv).' },
-  { form: { rad: 'roots', neg: 'frac', reduced: true }, prompt: 'Vereinfache so weit wie möglich. Schreibe mit Wurzeln und ohne negative Exponenten (alle Variablen sind positiv).' }
+  { form: { rad: 'powers', neg: 'frac' }, prompt: 'Vereinfachen Sie und schreiben Sie als Potenz mit positivem Exponenten (alle Variablen sind positiv).' },
+  { form: { rad: 'roots', neg: 'frac', reduced: true }, prompt: 'Vereinfachen Sie so weit wie möglich. Schreiben Sie mit Wurzeln und ohne negative Exponenten (alle Variablen sind positiv).' }
 ];
 const mv = fn => () => engineGen(fn, R.pick(mvForms));
 const mv1 = [
@@ -2711,7 +2711,7 @@ const mv3 = [
   mv(() => { const [x, y] = pv(2); return `wurzel(3;${x}^${R.int(1, 3)}*${y}^(-${R.int(1, 2)}))*sqrt(${x}*${y}^${R.int(2, 3)})/${x}`; }),
   mv(() => { const [x, y] = pv(2); return `(${x}^(-${R.int(1, 2)})/wurzel(3;${y}^${R.int(1, 3)}))^(-${R.int(1, 2)})*sqrt(${y}^${R.int(1, 3)})`; })
 ];
-reg('mix', 'vereinfachen', 'Terme vereinfachen', 'Wurzeln, Potenzen und negative Exponenten kombiniert', { 1: mv1, 2: mv2, 3: mv3 }, 'Wandle zuerst alles in Potenzen um – dann gelten nur die Potenzgesetze.');
+reg('mix', 'vereinfachen', 'Terme vereinfachen', 'Wurzeln, Potenzen und negative Exponenten kombiniert', { 1: mv1, 2: mv2, 3: mv3 }, 'Wandeln Sie zuerst alles in Potenzen um – dann gelten nur die Potenzgesetze.');
 
 CATALOG.mix.cats.push({ id: 'bunt', name: 'Bunt gemischt', blurb: 'Zufällig aus Potenzen und Wurzeln', gens: { 1: [], 2: [], 3: [] }, mixOf: ['pot', 'wur'], hint: '' });
 
@@ -2751,7 +2751,7 @@ const place = k => (k > 0 ? 'rechts' : 'links');
 
 /* ---------- Gewöhnlich → wissenschaftlich ---------- */
 function s_toSci(level) {
-  let m, k, qStr, steps = [], prompt = 'Schreibe in wissenschaftlicher Schreibweise ($a\\cdot10^{k}$ mit $1\\le a<10$).';
+  let m, k, qStr, steps = [], prompt = 'Schreiben Sie in wissenschaftlicher Schreibweise ($a\\cdot10^{k}$ mit $1\\le a<10$).';
   if (level === 3 && R.chance(0.65)) {
     // nicht normierte Darstellung normieren
     const m0 = R.pick(['4350', '0.0072', '52.3', '0.45', '640', '830.5', '0.0615', '17.2', '9400', '0.00038']);
@@ -2759,8 +2759,8 @@ function s_toSci(level) {
     const nz = normalizeSci(m0, k0); m = nz.m; k = nz.k;
     const raw = normalizeSci(m0, 0);
     qStr = `${m0}*10^${k0 < 0 ? '(' + k0 + ')' : k0}`;
-    prompt = 'Schreibe in **normierter** wissenschaftlicher Schreibweise (die Zahl vor der Zehnerpotenz liegt zwischen 1 und 10).';
-    steps = [ST(`${raw.m}*10^${raw.k < 0 ? '(' + raw.k + ')' : raw.k}*10^${k0 < 0 ? '(' + k0 + ')' : k0}`, `Schreibe die Zahl $${m0.replace('.', '{,}')}$ selbst in wissenschaftlicher Schreibweise: Das Komma wandert um $${Math.abs(raw.k)}$ Stellen nach ${raw.k > 0 ? 'links' : 'rechts'}.`),
+    prompt = 'Schreiben Sie in **normierter** wissenschaftlicher Schreibweise (die Zahl vor der Zehnerpotenz liegt zwischen 1 und 10).';
+    steps = [ST(`${raw.m}*10^${raw.k < 0 ? '(' + raw.k + ')' : raw.k}*10^${k0 < 0 ? '(' + k0 + ')' : k0}`, `Schreiben Sie die Zahl $${m0.replace('.', '{,}')}$ selbst in wissenschaftlicher Schreibweise: Das Komma wandert um $${Math.abs(raw.k)}$ Stellen nach ${raw.k > 0 ? 'links' : 'rechts'}.`),
       ST(`${raw.m}*10^(${raw.k}+${k0 < 0 ? '(' + k0 + ')' : k0})`, 'Gleiche Basis 10: Die Exponenten werden **addiert**.'), ST(sciS(m, k), 'Exponenten zusammenzählen.')];
   } else {
     const mants = level === 1 ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '2.5', '4.5', '7.5', '1.2', '3.6'] : level === 2 ? ['1.56', '8.95', '1.2345', '2.71', '4.07', '6.022', '3.8', '9.81', '1.602'] : ['1.23', '4.0051', '6.674', '9.109', '1.0072', '2.998', '5.97', '1.66'];
@@ -2780,11 +2780,11 @@ function s_toSci(level) {
     steps, vars: [],
     traps: [
       { ex: sciS(m, -k), msg: 'Das **Vorzeichen des Exponenten** stimmt nicht: Grosse Zahlen haben einen positiven, kleine Zahlen (kleiner als 1) einen negativen Exponenten.' },
-      { ex: sciS(m, k + 1), msg: 'Zähle die Stellen, um die das Komma wandert, noch einmal genau nach – der Exponent ist um 1 zu gross.' },
-      { ex: sciS(m, k - 1), msg: 'Zähle die Stellen, um die das Komma wandert, noch einmal genau nach – der Exponent ist um 1 zu klein.' }
+      { ex: sciS(m, k + 1), msg: 'Zählen Sie die Stellen, um die das Komma wandert, noch einmal genau nach – der Exponent ist um 1 zu gross.' },
+      { ex: sciS(m, k - 1), msg: 'Zählen Sie die Stellen, um die das Komma wandert, noch einmal genau nach – der Exponent ist um 1 zu klein.' }
     ],
     common: ['Grosse Zahl → positiver Exponent, kleine Zahl → negativer Exponent.', 'Die Zahl vor der Zehnerpotenz muss zwischen 1 und 10 liegen: $12{,}5\\cdot10^{3}$ ist nicht normiert.'],
-    hint: 'Wie viele Stellen musst du das Komma verschieben, bis genau eine Ziffer vor dem Komma steht?'
+    hint: 'Wie viele Stellen müssen Sie das Komma verschieben, bis genau eine Ziffer vor dem Komma steht?'
   });
 }
 
@@ -2797,13 +2797,13 @@ function s_toPlain(level) {
   const kk = Math.abs(k);
   const q = sciS(m, k);
   return T({
-    prompt: 'Schreibe in gewöhnlicher Schreibweise (ausgeschrieben, ohne Zehnerpotenz).', q, a: plain, form: { plain: true }, vars: [],
-    steps: [ST(k > 0 ? `${m}*${'1' + '0'.repeat(k)}` : `${m}/${'1' + '0'.repeat(-k)}`, `$10^{${k}}$ ist ${k > 0 ? 'eine 1 mit ' + k + ' Nullen' : 'ein Bruchteil: 1 geteilt durch eine 1 mit ' + (-k) + ' Nullen'} – du ${k > 0 ? 'multiplizierst' : 'dividierst'} also mit ${'1' + '0'.repeat(kk)}.`),
+    prompt: 'Schreiben Sie in gewöhnlicher Schreibweise (ausgeschrieben, ohne Zehnerpotenz).', q, a: plain, form: { plain: true }, vars: [],
+    steps: [ST(k > 0 ? `${m}*${'1' + '0'.repeat(k)}` : `${m}/${'1' + '0'.repeat(-k)}`, `$10^{${k}}$ ist ${k > 0 ? 'eine 1 mit ' + k + ' Nullen' : 'ein Bruchteil: 1 geteilt durch eine 1 mit ' + (-k) + ' Nullen'} – Sie ${k > 0 ? 'multiplizieren' : 'dividieren'} also mit ${'1' + '0'.repeat(kk)}.`),
       ST(plain, `Das Komma wandert um $${kk}$ Stellen nach ${k > 0 ? 'rechts' : 'links'} (fehlende Stellen werden mit Nullen aufgefüllt).`)],
     traps: [
       { ex: plainFrom(m, -k), msg: 'Die Richtung stimmt nicht: **Positiver** Exponent → Komma nach **rechts** (grosse Zahl). **Negativer** Exponent → Komma nach **links** (kleine Zahl).' },
-      { ex: plainFrom(m, k + 1), msg: 'Es fehlt eine Null, bzw. es hat eine Null zu viel: Zähle genau $' + kk + '$ Stellen.' },
-      { ex: plainFrom(m, k - 1), msg: 'Es hat eine Null zu viel bzw. eine zu wenig: Zähle genau $' + kk + '$ Stellen.' }
+      { ex: plainFrom(m, k + 1), msg: 'Es fehlt eine Null, bzw. es hat eine Null zu viel: Zählen Sie genau $' + kk + '$ Stellen.' },
+      { ex: plainFrom(m, k - 1), msg: 'Es hat eine Null zu viel bzw. eine zu wenig: Zählen Sie genau $' + kk + '$ Stellen.' }
     ],
     common: ['Positiver Exponent → Komma nach rechts; negativer Exponent → Komma nach links.', 'Bei $10^{-3}$ sind es **3 Stellen** nach der Null: $0{,}001$.'],
     hint: 'Das Komma wandert so viele Stellen, wie der Exponent angibt.'
@@ -2816,7 +2816,7 @@ function s_calc(level) {
   if (kind === 1) {
     const m = R.pick(['2.5', '4', '7.2', '1.6', '3.14']), k = R.pick([4, 6, 8, -3, -5, -7]);
     return T({
-      prompt: 'Der Taschenrechner zeigt die folgende Zahl an. Schreibe sie in wissenschaftlicher Schreibweise ($a\\cdot10^{k}$).', q: `${m}E${k}`, a: sciS(m, k), form: { sci: true }, vars: [],
+      prompt: 'Der Taschenrechner zeigt die folgende Zahl an. Schreiben Sie sie in wissenschaftlicher Schreibweise ($a\\cdot10^{k}$).', q: `${m}E${k}`, a: sciS(m, k), form: { sci: true }, vars: [],
       qTex: tex(parse(`${m}E${k}`)).replace(/ \\cdot /g, ''),
       steps: [ST(sciS(m, k), '«E» steht auf dem Taschenrechner für «mal 10 hoch»: $a\\mathrm{E}k=a\\cdot10^{k}$.')],
       traps: [{ ex: `${m}^${k < 0 ? '(' + k + ')' : k}`, msg: '«E» bedeutet **nicht** «hoch» mit der Zahl als Basis, sondern **«mal 10 hoch»**: $' + m.replace('.', '{,}') + '\\mathrm{E}' + k + '=' + m.replace('.', '{,}') + '\\cdot10^{' + k + '}$.' }],
@@ -2826,9 +2826,9 @@ function s_calc(level) {
   if (kind === 2) {
     const m = R.pick(['2.5', '4', '7.2', '1.6', '3.14', '8.1']), k = R.pick([4, 6, 8, -3, -5, -7, 9, -9]);
     return T({
-      prompt: 'Schreibe die Zahl so, wie sie auf dem Taschenrechner angezeigt wird (mit «E»).', q: sciS(m, k), a: `${m}E${k}`, form: { sci: true, eNot: true }, vars: [],
+      prompt: 'Schreiben Sie die Zahl so, wie sie auf dem Taschenrechner angezeigt wird (mit «E»).', q: sciS(m, k), a: `${m}E${k}`, form: { sci: true, eNot: true }, vars: [],
       steps: [ST(`${m}E${k}`, '«mal 10 hoch» wird auf dem Taschenrechner zu «E»: $a\\cdot10^{k}=a\\mathrm{E}k$.')],
-      traps: [], common: ['Der Exponent steht direkt hinter dem E, ohne Leerzeichen.'], hint: 'Ersetze «·10^» durch «E».'
+      traps: [], common: ['Der Exponent steht direkt hinter dem E, ohne Leerzeichen.'], hint: 'Ersetzen Sie «·10^» durch «E».'
     });
   }
   if (kind === 3) {
@@ -2844,7 +2844,7 @@ function s_calc(level) {
   const a = R.pick([2, 3, 4, 5]), b = R.pick([2, 3, 5]), p = R.int(2, 6), q = R.int(2, 6);
   const prod = a * b; const nz = normalizeSci(String(prod), p + q);
   return T({
-    prompt: 'Berechne wie mit dem Taschenrechner und schreibe das Ergebnis in wissenschaftlicher Schreibweise.', q: `${a}E${p}*${b}E${q}`, a: sciS(nz.m, nz.k), form: { sci: true }, vars: [],
+    prompt: 'Berechnen Sie wie mit dem Taschenrechner und schreiben Sie das Ergebnis in wissenschaftlicher Schreibweise.', q: `${a}E${p}*${b}E${q}`, a: sciS(nz.m, nz.k), form: { sci: true }, vars: [],
     qTex: `${a}\\mathrm{E}${p}\\cdot ${b}\\mathrm{E}${q}`,
     steps: [ST(`${a}*10^${p}*${b}*10^${q}`, '«E» ist «mal 10 hoch».'), ST(`${a}*${b}*10^(${p}+${q})`, 'Zahlen und Zehnerpotenzen getrennt: Zahlen multiplizieren, Exponenten addieren.'), ST(sciS(String(prod), p + q), '').tex === ST(sciS(nz.m, nz.k)).tex ? ST(sciS(nz.m, nz.k), 'Ergebnis.') : ST(sciS(String(prod), p + q), `Zahlen multiplizieren: $${a}\\cdot${b}=${prod}$.`), ...(String(prod) !== nz.m ? [ST(sciS(nz.m, nz.k), `Normieren: $${prod}\\cdot10^{${p + q}}=${nz.m.replace('.', '{,}')}\\cdot10^{${nz.k}}$.`)] : [])],
     traps: [], common: ['Beim Multiplizieren: Zahlen multiplizieren, Exponenten addieren.'], hint: 'Zahlen und Zehnerpotenzen getrennt behandeln.'
@@ -2870,8 +2870,8 @@ function s_prefix(level) {
   const mTex = m.replace('.', '{,}');
   const unitFrom = unitTex(P1.s + unit), unitTo = unitTex((P2 ? P2.s : '') + unit);
   const steps = [];
-  if (!P2) steps.push(STX(`${mTex}\\ ${unitFrom} = ${mTex}\\cdot10^{${P1.e}}\\ ${unitTex(unit)}`, `${P1.n} (${P1.s}) bedeutet $10^{${P1.e}}$. Setze die Vorsilbe durch die Zehnerpotenz ersetzen.`));
-  else steps.push(STX(`${mTex}\\ ${unitFrom} = ${mTex}\\cdot10^{${P1.e}}\\ ${unitTex(unit)} = ${mTex}\\cdot10^{${P1.e}}\\cdot10^{${-P2.e}}\\ ${unitTo}`, `Gehe über die Grundeinheit: ${P1.n} ist $10^{${P1.e}}$, und $1\\ ${unitTex(unit)}=10^{${-P2.e}}\\ ${unitTo}$ (${P2.n}: $10^{${P2.e}}$).`));
+  if (!P2) steps.push(STX(`${mTex}\\ ${unitFrom} = ${mTex}\\cdot10^{${P1.e}}\\ ${unitTex(unit)}`, `${P1.n} (${P1.s}) bedeutet $10^{${P1.e}}$. Ersetzen Sie die Vorsilbe durch die Zehnerpotenz.`));
+  else steps.push(STX(`${mTex}\\ ${unitFrom} = ${mTex}\\cdot10^{${P1.e}}\\ ${unitTex(unit)} = ${mTex}\\cdot10^{${P1.e}}\\cdot10^{${-P2.e}}\\ ${unitTo}`, `Gehen Sie über die Grundeinheit: ${P1.n} ist $10^{${P1.e}}$, und $1\\ ${unitTex(unit)}=10^{${-P2.e}}\\ ${unitTo}$ (${P2.n}: $10^{${P2.e}}$).`));
   if (P2) steps.push(ST(`${m}*10^(${P1.e}+(${-P2.e}))`.replace('+(-', '-(').replace(/\(-?(\d+)\)\)/, '$&'), `Exponenten addieren: $${P1.e}+${-P2.e < 0 ? '(' + (-P2.e) + ')' : -P2.e}=${shift}$.`));
   const rawStr = `${m}*10^${shift < 0 ? '(' + shift + ')' : shift}`;
   const normNeeded = nz.m !== m || (nz.k !== shift);
@@ -2880,11 +2880,11 @@ function s_prefix(level) {
   else if (!steps.length || tex(steps[steps.length - 1].ast || parse('1')) !== tex(parse(sciS(nz.m, nz.k)))) steps.push(ST(sciS(nz.m, nz.k), 'Ergebnis in wissenschaftlicher Schreibweise.'));
   const qTex = `${mTex}\\ ${unitFrom} = \\ ?\\ ${unitTo}`;
   return T({
-    prompt: P2 ? `Rechne um. Gib nur die **Zahl** in wissenschaftlicher Schreibweise an (Einheit: ${P2.s}${unit}).` : `Rechne in die Grundeinheit (${unit}) um und gib nur die **Zahl** in wissenschaftlicher Schreibweise an.`,
+    prompt: P2 ? `Rechnen Sie um. Geben Sie nur die **Zahl** in wissenschaftlicher Schreibweise an (Einheit: ${P2.s}${unit}).` : `Rechnen Sie in die Grundeinheit (${unit}) um und geben Sie nur die **Zahl** in wissenschaftlicher Schreibweise an.`,
     q: sciS(nz.m, nz.k), a: sciS(nz.m, nz.k), qTex, form: { sci: true }, vars: [], steps,
-    traps: [{ ex: sciS(nz.m, -nz.k), msg: 'Das **Vorzeichen des Exponenten** stimmt nicht: Prüfe, ob die gesuchte Einheit grösser oder kleiner ist. Kleinere Einheit → grössere Zahl.' }],
+    traps: [{ ex: sciS(nz.m, -nz.k), msg: 'Das **Vorzeichen des Exponenten** stimmt nicht: Prüfen Sie, ob die gesuchte Einheit grösser oder kleiner ist. Kleinere Einheit → grössere Zahl.' }],
     common: ['Vorsilbe = Zehnerpotenz: k = $10^3$, M = $10^6$, m = $10^{-3}$, µ = $10^{-6}$, n = $10^{-9}$ …', 'Wird die Einheit kleiner, wird die Masszahl grösser (und umgekehrt).'],
-    hint: 'Übersetze die Vorsilbe in eine Zehnerpotenz (siehe Formelsammlung).'
+    hint: 'Übersetzen Sie die Vorsilbe in eine Zehnerpotenz (siehe Formelsammlung).'
   });
 }
 
@@ -2897,7 +2897,7 @@ function s_calcL1() {
     const pr = Fr.mul(frOf(m1), frOf(m2)); if (Fr.val(pr) >= 10) return s_calcL1();
     const res = normFr(pr, e1 + e2);
     return T({
-      prompt: 'Berechne und schreibe das Ergebnis in wissenschaftlicher Schreibweise.', q: `(${m1}*10^${kS(e1)})*(${m2}*10^${kS(e2)})`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
+      prompt: 'Berechnen Sie und schreiben Sie das Ergebnis in wissenschaftlicher Schreibweise.', q: `(${m1}*10^${kS(e1)})*(${m2}*10^${kS(e2)})`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
       steps: [ST(`(${m1}*${m2})*(10^${kS(e1)}*10^${kS(e2)})`, 'Zahlen und Zehnerpotenzen getrennt zusammenfassen (Kommutativgesetz).'), ST(`${decStr(pr)}*10^(${e1}+${kS(e2)})`, 'Zahlen multiplizieren, bei den Zehnerpotenzen die Exponenten **addieren**.'), ST(sciS(res.m, res.k), 'Exponenten zusammenzählen.')],
       traps: [{ ex: `${decStr(pr)}*10^${kS(e1 * e2)}`, msg: 'Beim Multiplizieren von Potenzen mit gleicher Basis werden die Exponenten **addiert**, nicht multipliziert.' }],
       common: ['$10^a\\cdot10^b=10^{a+b}$'], hint: 'Zahlen für sich multiplizieren, Exponenten addieren.'
@@ -2908,7 +2908,7 @@ function s_calcL1() {
   if (Fr.val(pr) >= 10) return s_calcL1();
   const res = normFr(pr, e1 - e2);
   return T({
-    prompt: 'Berechne und schreibe das Ergebnis in wissenschaftlicher Schreibweise.', q: `(${m1}*10^${kS(e1)})/(${m2}*10^${kS(e2)})`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
+    prompt: 'Berechnen Sie und schreiben Sie das Ergebnis in wissenschaftlicher Schreibweise.', q: `(${m1}*10^${kS(e1)})/(${m2}*10^${kS(e2)})`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
     steps: [ST(`(${m1}/${m2})*(10^${kS(e1)}/10^${kS(e2)})`, 'Zahlen und Zehnerpotenzen getrennt dividieren.'), ST(`${decStr(pr)}*10^(${e1}-${kS(e2)})`, 'Zahlen dividieren, bei den Zehnerpotenzen die Exponenten **subtrahieren**.'), ST(sciS(res.m, res.k), 'Exponenten zusammenzählen.')],
     traps: [{ ex: `${decStr(pr)}*10^(${e1}+${e2})`, msg: 'Beim **Dividieren** gleicher Basen werden die Exponenten **subtrahiert**.' }],
     common: ['$\\dfrac{10^a}{10^b}=10^{a-b}$'], hint: 'Zahlen dividieren, Exponenten subtrahieren.'
@@ -2922,20 +2922,20 @@ function s_calcL2() {
     const pr = Fr.mul(frOf(m1), frOf(m2)); if (Fr.val(pr) < 10) return s_calcL2();
     const res = normFr(pr, e1 + e2);
     return T({
-      prompt: 'Berechne und schreibe das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `(${m1}*10^${kS(e1)})*(${m2}*10^${kS(e2)})`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
+      prompt: 'Berechnen Sie und schreiben Sie das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `(${m1}*10^${kS(e1)})*(${m2}*10^${kS(e2)})`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
       steps: [ST(`(${m1}*${m2})*10^(${e1}+${kS(e2)})`, 'Zahlen multiplizieren, Exponenten addieren.'), ST(`${decStr(pr)}*10^${kS(e1 + e2)}`, `$${m1.replace('.', '{,}')}\\cdot${m2.replace('.', '{,}')}=${decStr(pr).replace('.', '{,}')}$ und $${e1}+${e2 < 0 ? '(' + e2 + ')' : e2}=${e1 + e2}$.`), ST(sciS(res.m, res.k), `Das Ergebnis ist **nicht normiert** (die Zahl ist ≥ 10). Komma um eine Stelle nach links: $${decStr(pr).replace('.', '{,}')}=${res.m.replace('.', '{,}')}\\cdot10^{1}$ – der Exponent steigt um $1$.`)],
-      traps: [{ ex: `${res.m}*10^${kS(e1 + e2)}`, msg: 'Du hast die Zahl normiert, aber den Exponenten **nicht angepasst**: Verschiebst du das Komma nach links, muss der Exponent grösser werden.' }, { ex: `${decStr(pr)}*10^${kS(e1 + e2)}`, msg: 'Der Wert stimmt, aber das Ergebnis ist nicht **normiert** (Zahl zwischen 1 und 10).' }],
-      common: ['Nach dem Rechnen normieren: Wenn die Zahl ≥ 10 ist, Komma nach links und Exponent **erhöhen**.'], hint: 'Rechne zuerst, dann normiere. Passe dabei den Exponenten an.'
+      traps: [{ ex: `${res.m}*10^${kS(e1 + e2)}`, msg: 'Sie haben die Zahl normiert, aber den Exponenten **nicht angepasst**: Verschieben Sie das Komma nach links, muss der Exponent grösser werden.' }, { ex: `${decStr(pr)}*10^${kS(e1 + e2)}`, msg: 'Der Wert stimmt, aber das Ergebnis ist nicht **normiert** (Zahl zwischen 1 und 10).' }],
+      common: ['Nach dem Rechnen normieren: Wenn die Zahl ≥ 10 ist, Komma nach links und Exponent **erhöhen**.'], hint: 'Rechnen Sie zuerst, dann normieren Sie. Passen Sie dabei den Exponenten an.'
     });
   }
   const m2 = R.pick(['2', '4', '5', '8']), q = R.pick(['0.5', '0.25', '0.4', '0.2', '0.75', '0.6']);
   const m1 = decStr(Fr.mul(frOf(m2), frOf(q))); const pr = Fr.div(frOf(m1), frOf(m2)); const e1 = R.int(-8, 8), e2 = R.int(-8, 8);
   const res = normFr(pr, e1 - e2);
   return T({
-    prompt: 'Berechne und schreibe das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `(${m1}*10^${kS(e1)})/(${m2}*10^${kS(e2)})`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
+    prompt: 'Berechnen Sie und schreiben Sie das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `(${m1}*10^${kS(e1)})/(${m2}*10^${kS(e2)})`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
     steps: [ST(`(${m1}/${m2})*10^(${e1}-${kS(e2)})`, 'Zahlen dividieren, Exponenten subtrahieren.'), ST(`${decStr(pr)}*10^${kS(e1 - e2)}`, `$${m1.replace('.', '{,}')}:${m2.replace('.', '{,}')}=${decStr(pr).replace('.', '{,}')}$ und $${e1}-${e2 < 0 ? '(' + e2 + ')' : e2}=${e1 - e2}$.`), ST(sciS(res.m, res.k), `Das Ergebnis ist **nicht normiert** (die Zahl ist kleiner als 1). Komma um eine Stelle nach rechts: Der Exponent sinkt um $1$.`)],
-    traps: [{ ex: `${res.m}*10^${kS(e1 - e2)}`, msg: 'Du hast die Zahl normiert, aber den Exponenten **nicht angepasst**.' }],
-    common: ['Wenn die Zahl kleiner als 1 ist: Komma nach rechts, Exponent **verkleinern**.'], hint: 'Rechne zuerst, dann normiere.'
+    traps: [{ ex: `${res.m}*10^${kS(e1 - e2)}`, msg: 'Sie haben die Zahl normiert, aber den Exponenten **nicht angepasst**.' }],
+    common: ['Wenn die Zahl kleiner als 1 ist: Komma nach rechts, Exponent **verkleinern**.'], hint: 'Rechnen Sie zuerst, dann normieren Sie.'
   });
 }
 function s_calcL3() {
@@ -2948,17 +2948,17 @@ function s_calcL3() {
     if (Fr.val(val) <= 0) return s_calcL3();
     const res = normFr(val, e1); const bbS = decStr(bb);
     return T({
-      prompt: 'Berechne und schreibe das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `${a}*10^${kS(e1)}${add ? '+' : '-'}${b}*10^${kS(e2)}`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
-      steps: [ST(`${a}*10^${kS(e1)}${add ? '+' : '-'}${bbS}*10^${kS(e1)}`, `Beim **Addieren/Subtrahieren** müssen beide Zehnerpotenzen gleich sein. Schreibe $${b.replace('.', '{,}')}\\cdot10^{${e2}}$ als $${bbS.replace('.', '{,}')}\\cdot10^{${e1}}$ (Komma um ${d} Stelle${d > 1 ? 'n' : ''} nach links, Exponent um ${d} erhöhen).`), ST(`(${a}${add ? '+' : '-'}${bbS})*10^${kS(e1)}`, `Gemeinsame Zehnerpotenz $10^{${e1}}$ ausklammern.`), ST(sciS(res.m, res.k), `Zahlen ${add ? 'addieren' : 'subtrahieren'}${res.k !== e1 ? ' und normieren' : ''}.`)],
-      traps: [{ ex: `${decStr(Fr.add(frOf(a), frOf(b)))}*10^${kS(e1)}`, msg: 'Zehnerpotenzen mit **verschiedenen Exponenten** darfst du nicht einfach so addieren: Zuerst auf den gleichen Exponenten bringen.' }, { ex: `${decStr(Fr.add(frOf(a), frOf(b)))}*10^${kS(e1 + e2)}`, msg: 'Beim **Addieren** werden die Exponenten nicht addiert! Das gilt nur beim Multiplizieren.' }],
-      common: ['Addieren und Subtrahieren geht nur bei gleichem Exponenten.'], hint: 'Bringe beide Zehnerpotenzen auf denselben Exponenten.'
+      prompt: 'Berechnen Sie und schreiben Sie das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `${a}*10^${kS(e1)}${add ? '+' : '-'}${b}*10^${kS(e2)}`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
+      steps: [ST(`${a}*10^${kS(e1)}${add ? '+' : '-'}${bbS}*10^${kS(e1)}`, `Beim **Addieren/Subtrahieren** müssen beide Zehnerpotenzen gleich sein. Schreiben Sie $${b.replace('.', '{,}')}\\cdot10^{${e2}}$ als $${bbS.replace('.', '{,}')}\\cdot10^{${e1}}$ (Komma um ${d} Stelle${d > 1 ? 'n' : ''} nach links, Exponent um ${d} erhöhen).`), ST(`(${a}${add ? '+' : '-'}${bbS})*10^${kS(e1)}`, `Gemeinsame Zehnerpotenz $10^{${e1}}$ ausklammern.`), ST(sciS(res.m, res.k), `Zahlen ${add ? 'addieren' : 'subtrahieren'}${res.k !== e1 ? ' und normieren' : ''}.`)],
+      traps: [{ ex: `${decStr(Fr.add(frOf(a), frOf(b)))}*10^${kS(e1)}`, msg: 'Zehnerpotenzen mit **verschiedenen Exponenten** dürfen Sie nicht einfach so addieren: Zuerst auf den gleichen Exponenten bringen.' }, { ex: `${decStr(Fr.add(frOf(a), frOf(b)))}*10^${kS(e1 + e2)}`, msg: 'Beim **Addieren** werden die Exponenten nicht addiert! Das gilt nur beim Multiplizieren.' }],
+      common: ['Addieren und Subtrahieren geht nur bei gleichem Exponenten.'], hint: 'Bringen Sie beide Zehnerpotenzen auf denselben Exponenten.'
     });
   }
   if (kind === 2) { // Potenz
     const m = R.pick(['2', '3', '4', '5', '1.5', '2']), n = R.pick([2, 3]); const e = R.int(-6, 6);
     const pr = Fr.pow(frOf(m), n); const res = normFr(pr, e * n);
     return T({
-      prompt: 'Berechne und schreibe das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `(${m}*10^${kS(e)})^${n}`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
+      prompt: 'Berechnen Sie und schreiben Sie das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `(${m}*10^${kS(e)})^${n}`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
       steps: [ST(`${m}^${n}*(10^${kS(e)})^${n}`, 'Der Exponent gilt für **beide** Faktoren: $(a\\cdot b)^n=a^n\\cdot b^n$.'), ST(`${decStr(pr)}*10^${kS(e * n)}`, `$${m.replace('.', '{,}')}^{${n}}=${decStr(pr).replace('.', '{,}')}$ und $(10^{${e}})^{${n}}=10^{${e * n}}$ (Exponenten **multiplizieren**).`), ST(sciS(res.m, res.k), Fr.val(pr) >= 10 ? 'Noch normieren.' : 'Ergebnis.')],
       traps: [{ ex: `${m}*10^${kS(e * n)}`, msg: `Der Exponent ${n} gilt auch für die Zahl $${m.replace('.', '{,}')}$ – nicht nur für die Zehnerpotenz.` }],
       common: ['Potenz einer Potenz: Exponenten multiplizieren; die Zahl vor der Zehnerpotenz wird auch potenziert.'], hint: 'Beide Faktoren hoch ' + n + '.'
@@ -2967,7 +2967,7 @@ function s_calcL3() {
   if (kind === 3) { // Wurzel
     const r = R.pick(['2', '3', '4', '5', '1.5']), sq = decStr(Fr.pow(frOf(r), 2)); const e = R.int(-4, 5) * 2;
     return T({
-      prompt: 'Berechne und schreibe das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `sqrt(${sq}*10^${kS(e)})`, a: (() => { const rr = normFr(frOf(r), e / 2); return sciS(rr.m, rr.k); })(), form: { sci: true }, vars: [],
+      prompt: 'Berechnen Sie und schreiben Sie das Ergebnis **normiert** in wissenschaftlicher Schreibweise.', q: `sqrt(${sq}*10^${kS(e)})`, a: (() => { const rr = normFr(frOf(r), e / 2); return sciS(rr.m, rr.k); })(), form: { sci: true }, vars: [],
       steps: [ST(`sqrt(${sq})*sqrt(10^${kS(e)})`, 'Wurzel aus einem Produkt: jeden Faktor einzeln.'), ST(`${r}*10^${kS(e / 2)}`, `$\\sqrt{${sq.replace('.', '{,}')}}=${r.replace('.', '{,}')}$ und $\\sqrt{10^{${e}}}=10^{${e / 2}}$ (Exponent **halbieren**).`), ST((() => { const rr = normFr(frOf(r), e / 2); return sciS(rr.m, rr.k); })(), 'Ergebnis.')],
       traps: [{ ex: `${r}*10^${kS(e)}`, msg: 'Beim Wurzelziehen wird der Exponent der Zehnerpotenz **halbiert**.' }],
       common: ['$\\sqrt{10^{2k}}=10^{k}$'], hint: 'Wurzel aus Zahl und aus Zehnerpotenz einzeln ziehen.'
@@ -2977,18 +2977,18 @@ function s_calcL3() {
   const dm = R.pick(['1.5', '3.6', '9', '6', '2.4', '1.2']), de = R.pick([9, 10, 11]); const v = Fr.div(frOf(dm), Fr.mk(3));
   const res = normFr(v, de - 8);
   return T({
-    prompt: 'Licht legt in einer Sekunde ca. $3\\cdot10^{8}$ m zurück. Wie viele Sekunden braucht es für eine Strecke von $' + dm.replace('.', '{,}') + '\\cdot10^{' + de + '}$ m? Gib die Zeit in wissenschaftlicher Schreibweise an.',
+    prompt: 'Licht legt in einer Sekunde ca. $3\\cdot10^{8}$ m zurück. Wie viele Sekunden braucht es für eine Strecke von $' + dm.replace('.', '{,}') + '\\cdot10^{' + de + '}$ m? Geben Sie die Zeit in wissenschaftlicher Schreibweise an.',
     q: `(${dm}*10^${de})/(3*10^8)`, a: sciS(res.m, res.k), form: { sci: true }, vars: [],
     qTex: `\\frac{${dm.replace('.', '{,}')}\\cdot10^{${de}}}{3\\cdot10^{8}}`,
     steps: [ST(`(${dm}/3)*10^(${de}-8)`, 'Zeit = Strecke : Geschwindigkeit. Zahlen dividieren, Exponenten subtrahieren.'), ST(`${decStr(v)}*10^${de - 8}`, `$${dm.replace('.', '{,}')}:3=${decStr(v).replace('.', '{,}')}$.`), ST(sciS(res.m, res.k), Fr.val(v) < 1 ? 'Normieren: Zahl kleiner als 1 → Komma nach rechts, Exponent sinkt.' : 'Ergebnis.')],
     traps: [{ ex: `${decStr(v)}*10^${de + 8}`, msg: 'Beim Dividieren werden die Exponenten **subtrahiert**, nicht addiert.' }],
-    common: ['Zeit = Strecke : Geschwindigkeit.'], hint: 'Teile die Strecke durch die Geschwindigkeit.'
+    common: ['Zeit = Strecke : Geschwindigkeit.'], hint: 'Teilen Sie die Strecke durch die Geschwindigkeit.'
   });
 }
-reg('sci', 'toSci', 'In wiss. Schreibweise', 'Grosse und kleine Zahlen als $a\\cdot10^{k}$', { 1: [() => s_toSci(1)], 2: [() => s_toSci(2)], 3: [() => s_toSci(3)] }, 'Verschiebe das Komma, bis genau eine Ziffer vor dem Komma steht.');
+reg('sci', 'toSci', 'In wiss. Schreibweise', 'Grosse und kleine Zahlen als $a\\cdot10^{k}$', { 1: [() => s_toSci(1)], 2: [() => s_toSci(2)], 3: [() => s_toSci(3)] }, 'Verschieben Sie das Komma, bis genau eine Ziffer vor dem Komma steht.');
 reg('sci', 'toPlain', 'In gewöhnliche Schreibweise', 'Zehnerpotenzen ausschreiben', { 1: [() => s_toPlain(1)], 2: [() => s_toPlain(2)], 3: [() => s_toPlain(3)] }, 'Positiver Exponent: Komma nach rechts. Negativer Exponent: Komma nach links.');
 reg('sci', 'calc', 'Taschenrechner ($\\mathrm{E}$)', 'Die E-Schreibweise lesen und schreiben', { 1: [() => s_calc(1)], 2: [() => s_calc(2)], 3: [() => s_calc(3)] }, '«E» steht für «mal 10 hoch».');
-reg('sci', 'prefix', 'Vorsilben', 'Kilo, Mega, Milli, Mikro … in Zehnerpotenzen', { 1: [() => s_prefix(1)], 2: [() => s_prefix(2)], 3: [() => s_prefix(3)] }, 'Übersetze die Vorsilbe in eine Zehnerpotenz.');
+reg('sci', 'prefix', 'Vorsilben', 'Kilo, Mega, Milli, Mikro … in Zehnerpotenzen', { 1: [() => s_prefix(1)], 2: [() => s_prefix(2)], 3: [() => s_prefix(3)] }, 'Übersetzen Sie die Vorsilbe in eine Zehnerpotenz.');
 reg('sci', 'rechnen', 'Rechnen mit Zehnerpotenzen', 'Multiplizieren, Dividieren, Addieren, Potenzieren', { 1: [s_calcL1], 2: [s_calcL2], 3: [s_calcL3] }, 'Zahlen und Zehnerpotenzen getrennt behandeln.');
 
 /* ============ fehler.js : Fehlerjagd – Rechnungen mit eingebautem Fehler ============ */
@@ -3005,7 +3005,7 @@ function FI(o) {
     startTex: o.startTex || tex(startAst), startAst, lines,
     wrongIdx: lines.findIndex(l => l.wrong), explain: o.explain,
     fixTex: o.fixTex || (o.fix ? tex(parse(o.fix)) : ''), fixWhy: o.fixWhy || '', resultTex: o.resultTex || (o.result ? tex(parse(o.result)) : ''),
-    hint: o.hint || 'Gehe Zeile für Zeile durch und prüfe, ob jede Umformung erlaubt war.'
+    hint: o.hint || 'Gehen Sie Zeile für Zeile durch und prüfen Sie, ob jede Umformung erlaubt war.'
   };
 }
 const FV = () => R.pick(['a', 'b', 'x', 'y', 'z', 't']);
@@ -3151,7 +3151,7 @@ function f_sciNorm() {
   const nz = normalizeSci(String(a * b), p + q);
   return FI({
     start: `(${a}*10^${p})*(${b}*10^(${q}))`, lines: [FL(`(${a}*${b})*10^(${p}+(${q}))`), FL(`${a * b}*10^(${p + q})`), FL(`${nz.m}*10^(${p + q})`, true)],
-    explain: `Wenn du die Zahl normierst ($${a * b}=${nz.m.replace('.', '{,}')}\\cdot10^1$), musst du den **Exponenten mit anpassen**: $${a * b}\\cdot10^{${p + q}}=${nz.m.replace('.', '{,}')}\\cdot10^{${nz.k}}$.`, fix: `${nz.m}*10^(${nz.k})`, fixWhy: 'Komma nach links → Exponent grösser.', result: sciS(nz.m, nz.k)
+    explain: `Wenn Sie die Zahl normieren ($${a * b}=${nz.m.replace('.', '{,}')}\\cdot10^1$), müssen Sie den **Exponenten mit anpassen**: $${a * b}\\cdot10^{${p + q}}=${nz.m.replace('.', '{,}')}\\cdot10^{${nz.k}}$.`, fix: `${nz.m}*10^(${nz.k})`, fixWhy: 'Komma nach links → Exponent grösser.', result: sciS(nz.m, nz.k)
   });
 }
 function f_sciAdd() {
@@ -3223,7 +3223,7 @@ function f_engine(mode, level) {
           lines: run.bad.steps.map((s, k) => ({ tex: s.tex, ast: s.ast, wrong: k === wi })), wrongIdx: wi,
           explain: MUT[type].msg, fixTex: run.goodStep.tex, fixWhy: run.goodStep.why, resultTex: tex(run.good.final),
           solution: run.good.steps.map(s => ({ tex: s.tex, why: s.why })), engine: true,
-          hint: 'Prüfe jeden Schritt: Welches Potenz- oder Wurzelgesetz wurde angewendet – und stimmt es?'
+          hint: 'Prüfen Sie jeden Schritt: Welches Potenz- oder Wurzelgesetz wurde angewendet – und stimmt es?'
         };
       } catch (e) { /* weiter */ }
     }
@@ -3350,7 +3350,7 @@ const FX = (() => {
     'Die Babylonier kannten schon vor rund 3700 Jahren einen sehr guten Näherungswert für $\\sqrt{2}\\approx1.41421$. Er steht auf der Tontafel YBC 7289.',
     'Papier im Format A0 hat genau $1\\,\\text{m}^2$. Jedes Halbieren gibt das nächste Format, und das Seitenverhältnis bleibt $1:\\sqrt{2}$.',
     'Faltet man ein Blatt Papier ($0.1\\,\\text{mm}$ dick) 42-mal, wäre der Stapel $0.1\\,\\text{mm}\\cdot2^{42}\\approx440\\,000\\,\\text{km}$ hoch – weiter als bis zum Mond. (Falten lässt sich ein Blatt so oft in Wirklichkeit nicht.)',
-    'Verdoppelst du einen Rappen 30 Tage lang jeden Tag, liegen am letzten Tag über 5 Millionen Franken da: $0.01\\,\\text{Fr.}\\cdot2^{29}\\approx5\\,368\\,709\\,\\text{Fr.}$',
+    'Verdoppeln Sie einen Rappen 30 Tage lang jeden Tag, liegen am letzten Tag über 5 Millionen Franken da: $0.01\\,\\text{Fr.}\\cdot2^{29}\\approx5\\,368\\,709\\,\\text{Fr.}$',
     '$2^{10}=1024$ ist fast $10^3$. Darum bedeuteten «Kilobyte» und Co. in der Informatik lange 1024 statt 1000.',
     'Der Zauberwürfel hat etwa $4.3\\cdot10^{19}$ mögliche Stellungen. Und trotzdem lässt er sich von jeder Stellung aus in höchstens 20 Zügen lösen.',
     'Die Zahl der möglichen Schachpartien schätzt man auf etwa $10^{120}$ – viel mehr als es Atome im sichtbaren Universum gibt (etwa $10^{80}$).',
@@ -3365,7 +3365,7 @@ const FX = (() => {
     '+10 Dezibel bedeuten die 10-fache Schallintensität. Ein Presslufthammer (etwa 100 dB) ist also zehn Milliarden Mal lauter als das leiseste hörbare Geräusch (0 dB).',
     'Eine Lösung mit pH 3 ist zehnmal saurer als pH 4 und tausendmal saurer als pH 6. Die pH-Skala ist logarithmisch.',
     'Das menschliche Erbgut besteht aus rund $3.1\\cdot10^{9}$ Buchstaben (Basenpaaren) – gedruckt wären das tausende dicke Bücher.',
-    'Auf und in deinem Körper leben ungefähr so viele Bakterien wie du Körperzellen hast, rund $3.8\\cdot10^{13}$.'
+    'Auf und in Ihrem Körper leben ungefähr so viele Bakterien wie Sie Körperzellen haben, rund $3.8\\cdot10^{13}$.'
   ];
   /* Fakten-Beutel: jeder Fakt kommt einmal dran, bevor sich einer wiederholt (pro Gerät gemerkt) */
   function nextFact() {
@@ -3497,25 +3497,25 @@ const PAGE = {
   store: 'pw',
   modes: [['pot', 'Potenzen'], ['wur', 'Wurzeln'], ['mix', 'Gemischt'], ['sci', 'Wissenschaftliche Schreibweise']],
   sparten: ['pot/grund', 'pot/gesetze', 'pot/neg', 'pot/vereinfachen', 'pot/expo', 'wur/grund', 'wur/umw', 'wur/gesetze', 'wur/teilw', 'wur/einzig', 'wur/vereinfachen', 'mix/umw', 'mix/vereinfachen', 'mix/bunt', 'sci/toSci', 'sci/toPlain', 'sci/calc', 'sci/prefix', 'sci/rechnen'],
-  placeholder: (mode, t) => (mode === 'sci' ? 'z. B. 3.2·10^5  oder  3.2E5' : 'Deine Lösung eintippen …'),
+  placeholder: (mode, t) => (mode === 'sci' ? 'z. B. 3.2·10^5  oder  3.2E5' : 'Ihre Lösung eintippen …'),
   /* Die Hinweise passen zu den Beispielaufgaben 9SSL00. Ändern sich die Generatoren, die Beispiele neu prüfen (Hinweis vergleichen). */
   notes: {
     'pot/grund': ['Gleiche Potenzen lassen sich zusammenfassen: Nur die Zahlen vor $z^{4}$ werden addiert, die Potenz bleibt unverändert.', 'Klammern entscheiden über das Vorzeichen: $(-3)^{2}=9$, aber $-3^{2}=-9$. Jede Potenz einzeln ausrechnen.', 'Negative Basis: Ein gerader Exponent gibt ein positives, ein ungerader ein negatives Ergebnis. Zuerst alle Potenzen, dann Plus und Minus.'],
     'pot/gesetze': ['Der Exponent einer Klammer gilt für jeden Faktor: $(a\\cdot b)^{n}=a^{n}\\cdot b^{n}$.', 'Zuerst die Klammer auflösen (Exponenten multiplizieren), dann gleiche Basen zusammenfassen.', 'Verschachtelt: von innen nach aussen. Erst die Klammern in Zähler und Nenner, dann kürzen (Exponenten subtrahieren), zuletzt die äussere Potenz.'],
     'pot/neg': ['Nur $x$ trägt den negativen Exponenten, die Zahl $4$ bleibt oben: $4x^{-3}=\\dfrac{4}{x^{3}}$.', 'Ein negativer Exponent betrifft nur die Basis direkt davor, hier $b$. Die Zahl bleibt im Zähler.', 'Doppelt negativ: Die Potenz von aussen gilt für jeden Faktor in der Klammer, danach den Kehrwert bilden. Zum Beispiel $(a^{-1})^{-2}=a^{2}$.'],
     'pot/vereinfachen': ['Gleiche Basen zusammenfassen, auch mit negativem Exponenten: $t^{-3}\\cdot t^{4}=t^{1}$.', 'Der Exponent der Klammer gilt für die Zahl und die Variable: $(3a^{-2})^{2}=3^{2}\\cdot a^{-4}$. Danach ohne negativen Exponenten schreiben.', 'Grosser Bruch mit negativen Exponenten: Klammern zuerst auflösen, dann Zähler und Nenner je Variable zusammenfassen.'],
-    'pot/expo': ['Gleiche Basis, aber der Exponent enthält eine Variable: Die Exponenten werden addiert, $n+3$.', 'Exponenten mit Variablen subtrahieren: Klammern setzen, also $(n+1)-n$ und $3n-(n-1)$.', 'Eine Summe von Potenzen kennt keine Potenzgesetze. Klammere zuerst die gemeinsame Potenz aus: $5^{k}\\cdot(5+1)$.'],
+    'pot/expo': ['Gleiche Basis, aber der Exponent enthält eine Variable: Die Exponenten werden addiert, $n+3$.', 'Exponenten mit Variablen subtrahieren: Klammern setzen, also $(n+1)-n$ und $3n-(n-1)$.', 'Eine Summe von Potenzen kennt keine Potenzgesetze. Klammern Sie zuerst die gemeinsame Potenz aus: $5^{k}\\cdot(5+1)$.'],
     'wur/grund': ['Welche Zahl, mit sich selbst multipliziert, gibt $81$?', 'Zuerst unter der Wurzel rechnen: $\\sqrt{16+9}=\\sqrt{25}$ und nicht $4+3$.', 'Jede Wurzel einzeln berechnen. Der Wurzelexponent zählt: $\\sqrt[5]{32}$ fragt nach der Zahl, deren fünfte Potenz $32$ ist.'],
     'wur/umw': ['Der Nenner des Exponenten ist der Wurzelexponent: $x^{1/4}=\\sqrt[4]{x}$.', 'Der Exponent im Radikanden steht im Zähler, der Wurzelexponent im Nenner: $\\sqrt[n]{a^{m}}=a^{m/n}$.', 'Wurzel im Nenner: erst als Potenz schreiben, dann gibt der Nenner einen negativen Exponenten.'],
     'wur/gesetze': ['Wurzel aus Wurzel: Die Wurzelexponenten werden multipliziert, $\\sqrt{\\sqrt{81}}=\\sqrt[4]{81}$.', 'Wurzelexponenten multiplizieren ($3\\cdot2=6$), der Exponent unter der Wurzel bleibt. Danach den Bruch kürzen.', 'Gleicher Wurzelexponent: Alles unter eine Wurzel schreiben und danach die Quadrate herausziehen.'],
-    'wur/teilw': ['Suche die grösste Quadratzahl, die in $72$ steckt: $72=36\\cdot2$.', 'Hier steht eine vierte Wurzel: Suche vierte Potenzen als Faktor, $48=16\\cdot3$. Eine Variable mit zu kleinem Exponenten bleibt unter der Wurzel.', 'Bei der Zahl und bei jeder Variablen so viele vierte Potenzen wie möglich herausziehen, zum Beispiel $162=81\\cdot2$ und $a^{9}=a^{8}\\cdot a$.'],
+    'wur/teilw': ['Suchen Sie die grösste Quadratzahl, die in $72$ steckt: $72=36\\cdot2$.', 'Hier steht eine vierte Wurzel: Suchen Sie vierte Potenzen als Faktor, $48=16\\cdot3$. Eine Variable mit zu kleinem Exponenten bleibt unter der Wurzel.', 'Bei der Zahl und bei jeder Variablen so viele vierte Potenzen wie möglich herausziehen, zum Beispiel $162=81\\cdot2$ und $a^{9}=a^{8}\\cdot a$.'],
     'wur/einzig': ['Beide als Potenz schreiben: $c^{1/3}\\cdot c^{1/2}$. Exponenten addieren, dann wieder als eine Wurzel schreiben.', 'Verschiedene Wurzelexponenten: Die Bruchexponenten brauchen einen gemeinsamen Nenner.', 'Verschachtelte Wurzel: von innen nach aussen als Potenz schreiben und dann zu einer Wurzel zusammenfassen.'],
     'wur/vereinfachen': ['Alles als Potenz schreiben, Exponenten addieren und am Schluss wieder als Wurzel schreiben.', 'Gleicher Wurzelexponent: Unter eine Wurzel schreiben, die Potenzen zusammenfassen und die vierte Wurzel ziehen.', 'Wurzeln als Potenzen schreiben, dann gelten nur noch die Potenzgesetze: Zähler und Nenner je Variable zusammenfassen.'],
     'mix/umw': ['Wurzel im Nenner: $\\dfrac{1}{\\sqrt{b}}=b^{-1/2}$. Gesucht ist ein einziger Exponent.', 'Der Bruch unter der Wurzel wird zum negativen Exponenten: $\\left(a^{-4}\\right)^{1/5}=a^{-4/5}$.', 'Exponenten addieren, $\\tfrac{4}{5}-\\tfrac{1}{5}$, und das Ergebnis als Wurzel schreiben.'],
     'mix/vereinfachen': ['Wurzel und Potenz im selben Term: alles als Potenz schreiben und die Exponenten zusammenfassen.', 'Negativer Exponent unter der Wurzel: erst als Potenz schreiben. So fällt $c$ beim Zusammenfassen fast ganz weg.', 'Klammern, Wurzeln und negative Exponenten gleichzeitig: Zuerst alles als Potenzen schreiben, dann Zähler und Nenner zusammenfassen.'],
     'mix/bunt': ['', '', ''],
     'sci/toSci': ['Das Komma hinter die erste Ziffer verschieben. Die Anzahl der Stellen ist der Exponent: $80\\,000=8\\cdot10^{4}$.', 'Sehr kleine Zahl: Das Komma wandert nach rechts, der Exponent wird negativ.', 'Die Zahl vor der Zehnerpotenz ist nicht normiert ($17{,}2>10$): Komma verschieben und den Exponenten entsprechend anpassen.'],
-    'sci/toPlain': ['Negativer Exponent: Das Komma wandert nach links, es entstehen Nullen vorne.', 'Positiver Exponent: Das Komma wandert nach rechts, fehlende Stellen werden mit Nullen aufgefüllt.', 'Viele Nullen nach dem Komma: Zähle die Stellen genau ab, der Exponent gibt die Anzahl Verschiebungen.'],
+    'sci/toPlain': ['Negativer Exponent: Das Komma wandert nach links, es entstehen Nullen vorne.', 'Positiver Exponent: Das Komma wandert nach rechts, fehlende Stellen werden mit Nullen aufgefüllt.', 'Viele Nullen nach dem Komma: Zählen Sie die Stellen genau ab, der Exponent gibt die Anzahl Verschiebungen.'],
     'sci/calc': ['Der Taschenrechner zeigt $\\cdot10^{k}$ als $\\mathrm{E}k$ an.', '$7\\mathrm{E}2$ bedeutet $7\\cdot10^{2}$.', 'Zahlen multiplizieren und Exponenten addieren, danach wieder normieren.'],
     'sci/prefix': ['Mikro bedeutet $10^{-6}$.', 'Mega bedeutet $10^{6}$. Das Ergebnis muss noch normiert werden.', 'Von Milli ($10^{-3}$) nach Mikro ($10^{-6}$): Der Unterschied der Exponenten entscheidet.'],
     'sci/rechnen': ['Zahlen dividieren und Exponenten subtrahieren, danach normieren.', 'Zahlen multiplizieren, Exponenten addieren. Das Zwischenergebnis ist oft noch nicht normiert.', 'Subtrahieren geht nur mit gleichem Exponenten: Erst die kleinere Zehnerpotenz umschreiben.']
@@ -3638,9 +3638,9 @@ function renderTask() {
     ${noteHtml(t)}
     <div class="prompt">${rich(t.prompt)}</div>
     <div class="q">${kx(t.qTex, true)}</div>
-    <div class="ans"><input id="inp" data-math="all" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Lösung" placeholder="${esc(PAGE.placeholder(S.mode, t))}">
+    <div class="ans"><input id="inp" data-math="all" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ihre Lösung" placeholder="${esc(PAGE.placeholder(S.mode, t))}">
       <button class="btn" id="check">Prüfen</button></div>
-    <div class="prev" id="prev"><small>So lese ich deine Eingabe:</small><span id="prevt"></span></div>
+    <div class="prev" id="prev"><small>So lese ich Ihre Eingabe:</small><span id="prevt"></span></div>
     <div id="help"></div>
     <div id="out"></div>
     <div class="actions"><button class="btn small jump" id="gosettings" type="button">Einstellungen</button><span class="sp"></span><button class="btn sec" id="hintb">Tipp</button><button class="btn sec" id="skip">Lösung anzeigen</button><button class="btn hl" id="next">Neue Aufgabe</button></div>
@@ -3663,7 +3663,7 @@ function focusInp(selectAll) {
 function livePrev() {
   const v = $('#inp').value, p = previewTex(v), el = $('#prevt'), box = $('#prev');
   box.classList.toggle('err', !p.ok);
-  if (!v.trim()) { el.innerHTML = '<span class="ph">… tippe oben deine Lösung ein</span>'; return; }
+  if (!v.trim()) { el.innerHTML = '<span class="ph">… tippen Sie oben Ihre Lösung ein</span>'; return; }
   el.innerHTML = p.ok ? kx(p.tex) : esc(p.err);
 }
 
@@ -3677,7 +3677,7 @@ function updateHelpBtn() {
 }
 function helpNext() {
   const t = S.task, box = $('#help'); if (S.done) return;
-  if (S.helpStep === 0) box.insertAdjacentHTML('beforeend', `<div class="hintbox"><b>Tipp:</b> ${rich(t.hint || 'Gehe Schritt für Schritt vor.')}</div>`);
+  if (S.helpStep === 0) box.insertAdjacentHTML('beforeend', `<div class="hintbox"><b>Tipp:</b> ${rich(t.hint || 'Gehen Sie Schritt für Schritt vor.')}</div>`);
   else { const s = t.steps[S.helpStep - 1]; if (!s) return; box.insertAdjacentHTML('beforeend', `<div class="hintbox stp"><b>Schritt ${S.helpStep}</b><div class="m">${kx(s.tex)}</div>${s.why ? `<div class="w">${rich(s.why)}</div>` : ''}</div>`); }
   S.helpStep++; S.helpUsed = true; updateHelpBtn();
 }
@@ -3703,7 +3703,7 @@ function reveal(open, res) {
   $('#next').classList.add('go');
 }
 function showSolution(afterCheck, res) {
-  if (!afterCheck && !S.done) { countWrong(); $('#out').innerHTML = `<div class="fb form"><h3>Hier ist die Musterlösung</h3>Lies die Schritte durch. Nummer ${esc(S.task.code)}: Mit ihr kannst du die Aufgabe später nochmals aufrufen.</div>`; }
+  if (!afterCheck && !S.done) { countWrong(); $('#out').innerHTML = `<div class="fb form"><h3>Hier ist die Musterlösung</h3>Lesen Sie die Schritte durch. Nummer ${esc(S.task.code)}: Mit ihr können Sie die Aufgabe später nochmals aufrufen.</div>`; }
   reveal(!afterCheck, res);
 }
 
@@ -3716,7 +3716,7 @@ function nudgeHtml() {
   if (S.fails >= 3 && S.kind === 'solve' && S.cat !== 'alle') {
     const sp = spIndex(S.mode, S.cat), lv = S.task.level, low = lv > 1 ? `<button class="btn small" data-act="lv" data-v="${lv - 1}">Niveau tiefer</button>` : '';
     S.fails = 0;
-    return `<div class="nudge down"><b>Das war mehrmals knapp.</b> Schau dir zuerst ein Beispiel mit Erklärung an. ${low}<button class="btn small" data-act="ex" data-v="${exCode(sp, lv, 0)}">Beispiel ansehen</button></div>`;
+    return `<div class="nudge down"><b>Das war mehrmals knapp.</b> Schauen Sie sich zuerst ein Beispiel mit Erklärung an. ${low}<button class="btn small" data-act="ex" data-v="${exCode(sp, lv, 0)}">Beispiel ansehen</button></div>`;
   }
   return '';
 }
@@ -3748,15 +3748,15 @@ function doCheck() {
   }
   const extra = res.problems.length ? '<ul>' + res.problems.map(p => `<li>${rich(p)}</li>`).join('') + '</ul>' : '';
   const cause = res.trap ? `<p style="margin:2px 0">Mögliche Ursache: ${rich(res.trap)}</p>` : '';
-  if (!live) { out.innerHTML = `<div class="fb bad"><h3>Das stimmt noch nicht</h3>${cause || 'Vergleiche mit der Musterlösung unten.'}${extra}</div>`; reveal(false, res); return; }
+  if (!live) { out.innerHTML = `<div class="fb bad"><h3>Das stimmt noch nicht</h3>${cause || 'Vergleichen Sie mit der Musterlösung unten.'}${extra}</div>`; reveal(false, res); return; }
   S.tries++;
   if (S.tries < 2) {
-    out.innerHTML = `<div class="fb bad"><h3>Das stimmt noch nicht</h3>${cause}${extra}<p style="margin:6px 0 0"><b>Du hast noch einen Versuch.</b> Lies die Aufgabe nochmals und rechne nach. Der Knopf «Tipp» hilft dir weiter.</p></div>`;
+    out.innerHTML = `<div class="fb bad"><h3>Das stimmt noch nicht</h3>${cause}${extra}<p style="margin:6px 0 0"><b>Sie haben noch einen Versuch.</b> Lesen Sie die Aufgabe nochmals und rechnen Sie nach. Der Knopf «Tipp» hilft Ihnen weiter.</p></div>`;
     focusInp(true);
     return;
   }
   countWrong();
-  out.innerHTML = `<div class="fb bad"><h3>Auch der zweite Versuch stimmt nicht</h3>${cause || 'Vergleiche mit der Musterlösung und suche die Stelle, wo es abweicht.'}${extra}</div>`;
+  out.innerHTML = `<div class="fb bad"><h3>Auch der zweite Versuch stimmt nicht</h3>${cause || 'Vergleichen Sie mit der Musterlösung und suchen Sie die Stelle, wo es abweicht.'}${extra}</div>`;
   reveal(true, res);
 }
 
@@ -3772,7 +3772,7 @@ const saveExams = () => { try { localStorage.setItem(STORE + '_exams', JSON.stri
 /* Wechsel aus einer laufenden Prüfung: erst nachfragen */
 function leaveExam() {
   const E = S.exam; if (!E) return true;
-  if (!E.done && E.res.length > 0 && !confirm('Die Prüfung läuft noch. Wenn du jetzt wechselst, geht sie verloren. Wirklich abbrechen?')) return false;
+  if (!E.done && E.res.length > 0 && !confirm('Die Prüfung läuft noch. Wenn Sie jetzt wechseln, geht sie verloren. Wirklich abbrechen?')) return false;
   S.exam = null; return true;
 }
 function examCode(lv) {
@@ -3812,8 +3812,8 @@ function renderExamStart() {
     <ul class="examrules">
       <li><b>${n} Aufgaben:</b> zuerst ${n === 30 ? 'drei leichte' : 'eine leichte'} zum Einstieg, danach mittel und schwer.</li>
       <li><b>Bestanden</b> ab 80 %, das heisst ${need} von ${n} Aufgaben richtig.</li>
-      <li>Jede Aufgabe hat <b>einen Versuch</b>, ohne Tipps und ohne Musterlösung. Das Ergebnis siehst du am Schluss, dann mit allen Lösungswegen.</li>
-      <li>Dein bestes Ergebnis wird unter «Fortschritt» gespeichert (nur in diesem Browser).</li>
+      <li>Jede Aufgabe hat <b>einen Versuch</b>, ohne Tipps und ohne Musterlösung. Das Ergebnis sehen Sie am Schluss, dann mit allen Lösungswegen.</li>
+      <li>Ihr bestes Ergebnis wird unter «Fortschritt» gespeichert (nur in diesem Browser).</li>
     </ul>
     ${prev ? `<p class="blurb">Bisher: ${prev.pass ? 'bestanden' : 'noch nicht bestanden'}, bestes Ergebnis ${prev.best} %, ${prev.n} Versuch${prev.n === 1 ? '' : 'e'}.</p>` : ''}
     <div class="actions"><button class="btn go" id="examgo" type="button">Prüfung starten</button></div>
@@ -3837,9 +3837,9 @@ function renderExamTask() {
     <div class="meta"><span>${rich(t.catName || '')}</span></div>
     <div class="prompt">${rich(t.prompt)}</div>
     <div class="q">${kx(t.qTex, true)}</div>
-    <div class="ans"><input id="inp" data-math="all" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Lösung" placeholder="${esc(PAGE.placeholder(S.mode, t))}">
+    <div class="ans"><input id="inp" data-math="all" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ihre Lösung" placeholder="${esc(PAGE.placeholder(S.mode, t))}">
       <button class="btn" id="exnext" type="button">${E.idx + 1 === E.n ? 'Abgeben' : 'Weiter'}</button></div>
-    <div class="prev" id="prev"><small>So lese ich deine Eingabe:</small><span id="prevt"></span></div>
+    <div class="prev" id="prev"><small>So lese ich Ihre Eingabe:</small><span id="prevt"></span></div>
     <div id="out"></div>
     <div class="actions"><span class="sp"></span><button class="btn sec" id="exskip" type="button">Überspringen</button></div>
   </div>`;
@@ -3857,7 +3857,7 @@ function examSubmit(skip) {
   let status = 'skipped', problems = [];
   if (!skip) {
     const res = checkAnswer(t, v);
-    if (res.status === 'empty') { out.innerHTML = '<div class="fb form">Gib eine Antwort ein oder tippe auf «Überspringen».</div>'; focusInp(); return; }
+    if (res.status === 'empty') { out.innerHTML = '<div class="fb form">Geben Sie eine Antwort ein oder tippen Sie auf «Überspringen».</div>'; focusInp(); return; }
     if (res.status === 'invalid') {
       out.innerHTML = `<div class="fb form"><h3>Das verstehe ich noch nicht</h3>${esc(res.err)}</div>`;
       const w = $('#inp')._mi.wrap; w.classList.add('shake'); setTimeout(() => w.classList.remove('shake'), 400); return;
@@ -3888,7 +3888,7 @@ function renderExamResult(fresh) {
     const ans = r.status === 'skipped' ? '<i>keine Antwort</i>' : (() => { const p = previewTex(r.input); return p.ok ? kx(p.tex) : esc(r.input); })();
     const pr = r.status !== 'correct' && r.problems.length ? '<ul>' + r.problems.map(x => `<li>${rich(x)}</li>`).join('') + '</ul>' : '';
     return `<details class="rev ${r.status}"><summary><span class="rn">${i + 1}</span><span class="ric">${ICON[r.status]}</span><span class="rq">${kx(t.qTex)}</span><span class="badge b${t.level}">${LV[t.level]}</span></summary>
-      <div class="revans"><span>Deine Antwort:</span><span class="m">${ans}</span><span class="nr">Nr. ${t.code}</span></div>
+      <div class="revans"><span>Ihre Antwort:</span><span class="m">${ans}</span><span class="nr">Nr. ${t.code}</span></div>
       <div class="revst">${LAB[r.status]}${pr}</div>
       ${solutionHtml(t, 'Musterlösung', r.status !== 'correct')}</details>`;
   }).join('');
@@ -3898,7 +3898,7 @@ function renderExamResult(fresh) {
       <div class="big">${E.pass ? '🧠' : '💪'}</div>
       <h2>${E.pass ? 'Bestanden!' : 'Noch nicht bestanden'}</h2>
       <p><b>${E.correct} von ${E.n}</b> richtig · ${E.pct} %</p>
-      ${E.pass ? '<span class="sbtag">SUPERBRAIN !!</span>' : `<p class="blurb">Für «bestanden» brauchst du ${need} von ${E.n} (80 %). Schau dir unten die Lösungswege an und versuche es nochmals.</p>`}
+      ${E.pass ? '<span class="sbtag">SUPERBRAIN !!</span>' : `<p class="blurb">Für «bestanden» brauchen Sie ${need} von ${E.n} (80 %). Schauen Sie sich unten die Lösungswege an und versuchen Sie es nochmals.</p>`}
     </div>
     <div class="actions" style="justify-content:center"><button class="btn go" id="exagain" type="button">Neue Prüfung (neue Aufgaben)</button><button class="btn sec" id="exback" type="button">Zurück zum Üben</button>${E.pass && S.anim ? '<button class="btn sec" id="exsb" type="button">Animation nochmals</button>' : ''}</div>
     <h3 style="margin-top:14px">Auswertung</h3>
@@ -3916,8 +3916,8 @@ function renderHunt() {
   const t = S.task, box = $('#task');
   box.innerHTML = `<div class="task-in">
     ${metaHtml(t, 'Fehlerjagd')}
-    ${t.ex ? `<div class="note"><b>Worum es hier geht:</b> Die Rechnung enthält genau einen Fehler. Prüfe Zeile für Zeile, ob sich der Wert des Terms verändert hat.</div>` : ''}
-    <div class="prompt"><b>${rich(t.title)}</b> Tippe auf die Zeile, in der der <b>erste</b> Fehler steckt.</div>
+    ${t.ex ? `<div class="note"><b>Worum es hier geht:</b> Die Rechnung enthält genau einen Fehler. Prüfen Sie Zeile für Zeile, ob sich der Wert des Terms verändert hat.</div>` : ''}
+    <div class="prompt"><b>${rich(t.title)}</b> Tippen Sie auf die Zeile, in der der <b>erste</b> Fehler steckt.</div>
     <div class="hunt" id="hunt">
       <div class="hl-row start"><span class="eq">A</span><span class="m">${kx(t.startTex)}</span></div>
       ${t.lines.map((l, i) => `<button class="hl-row" data-i="${i}"><span class="eq">=</span><span class="m">${kx(l.tex.replace(/^=/, ''))}</span></button>`).join('')}
@@ -3936,7 +3936,7 @@ function pickLine(i) {
   const ok = i === t.wrongIdx; S.tries++;
   if (!ok) {
     const b = rows[i]; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400);
-    out.innerHTML = `<div class="fb form"><h3>${i < t.wrongIdx ? 'Diese Zeile ist noch korrekt.' : 'Hier steckt schon ein früherer Fehler drin.'}</h3>${i < t.wrongIdx ? 'Rechne die Umformung nach: Hat sich der Wert des Terms verändert?' : 'Suche weiter oben – ein Fehler wird in den späteren Zeilen einfach weitergetragen.'}</div>`;
+    out.innerHTML = `<div class="fb form"><h3>${i < t.wrongIdx ? 'Diese Zeile ist noch korrekt.' : 'Hier steckt schon ein früherer Fehler drin.'}</h3>${i < t.wrongIdx ? 'Rechnen Sie die Umformung nach: Hat sich der Wert des Terms verändert?' : 'Suchen Sie weiter oben – ein Fehler wird in den späteren Zeilen einfach weitergetragen.'}</div>`;
     if (S.tries === 3 && !$('#out .hintbox')) out.insertAdjacentHTML('beforeend', `<div class="hintbox"><b>Tipp:</b> ${rich(t.hint)}</div>`);
     return;
   }
@@ -3944,7 +3944,7 @@ function pickLine(i) {
   if (S.tries === 1 && !S.helpUsed) { S.stats[t.level][0]++; bumpStreak(); S.fails = 0; } else { S.streak = 0; if (S.tries > 1) S.fails++; if (S.tries > 1 || S.helpUsed) { /* nicht als richtig gezählt */ } }
   S.stats[t.level][1]++; saveStats(); renderScore();
   rows.forEach((r, k) => { r.disabled = true; if (k === i) r.classList.add('wrong'); });
-  let html = `<div class="fb ok"><h3>${S.tries === 1 ? 'Fehler gefunden!' : 'Gefunden!'}</h3>${S.tries === 1 ? 'Gleich beim ersten Tipp – gutes Auge.' : 'Jetzt weisst du, worauf du achten musst.'}</div>`;
+  let html = `<div class="fb ok"><h3>${S.tries === 1 ? 'Fehler gefunden!' : 'Gefunden!'}</h3>${S.tries === 1 ? 'Gleich beim ersten Tipp – gutes Auge.' : 'Jetzt wissen Sie, worauf Sie achten müssen.'}</div>`;
   html += `<div class="fb bad" style="margin-top:10px"><h3>Was ist hier schiefgelaufen?</h3>${rich(t.explain)}</div>`;
   html += `<details class="sol musterl"><summary><span class="w-c">Lösung anzeigen</span><span class="w-o">Lösung ausblenden</span></summary><ol class="steps">`;
   if (t.solution) { html += stepHtml({ tex: t.startTex, why: 'Aufgabe' }, 'start') + t.solution.map((s, k) => stepHtml(s, k === t.solution.length - 1 ? 'last' : '')).join(''); }
@@ -3965,7 +3965,7 @@ function standSichern() {
   a.href = URL.createObjectURL(new Blob([JSON.stringify({ heft: HEFT, v: 1, stand })], { type: 'application/json' }));
   a.download = `Potenzen_Wurzeln_Stand_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.json`;
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); standNeu = null;
-  meld(`Gesichert als <b>${a.download}</b>. Die Datei liegt bei deinen Downloads.${S.exam && !S.exam.done ? ' Die laufende Prüfung ist nicht dabei.' : ''}`);
+  meld(`Gesichert als <b>${a.download}</b>. Die Datei liegt bei Ihren Downloads.${S.exam && !S.exam.done ? ' Die laufende Prüfung ist nicht dabei.' : ''}`);
 }
 function standPruefen(txt) { // nur bekannte Felder mit gültigen Werten übernehmen
   let o; try { o = JSON.parse(txt); } catch (e) { return null; }
@@ -3988,12 +3988,12 @@ function standUebernehmen() {
   Object.assign(S, z, { fails: 0, exam: null }); saveStats(); saveExams(); renderControls();
   let r = null; if (offen && S.kind !== 'exam') try { r = buildFromCode(nrRead(offen)); } catch (e) { }
   if (r) { resetTaskState(); S.task = r.t; showCode(r.t); renderTask(); } else newTask();
-  meld('Stand geladen. Du kannst weiterüben.');
+  meld('Stand geladen. Sie können weiterüben.');
 }
 async function standLaden(d) {
   let t = ''; try { if (d.size < 2e6) t = await d.text(); } catch (e) { }
   standNeu = standPruefen(t);
-  if (!standNeu) return meld('Diese Datei passt nicht zu dieser Übungsumgebung. Wähle eine Datei, die du hier mit «Stand sichern» erstellt hast.', true);
+  if (!standNeu) return meld('Diese Datei passt nicht zu dieser Übungsumgebung. Wählen Sie eine Datei, die Sie hier mit «Stand sichern» erstellt haben.', true);
   if (!schonEtwas()) return standUebernehmen();
   meld('Auf diesem Gerät ist schon ein Fortschritt gespeichert. Der geladene Stand ersetzt ihn.<span class="standbtn"><button type="button" class="btn small" data-stand="ja">Ersetzen</button><button type="button" class="btn small" data-stand="nein">Abbrechen</button></span>', true);
 }

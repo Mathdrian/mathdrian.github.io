@@ -262,7 +262,7 @@ input.mi-src[type=text]{width:1px!important;height:1px!important;min-width:0!imp
   <header>
     <p class="eyebrow">Algebra · Lineare Gleichungssysteme</p>
     <h1>LGS-Werkstatt</h1>
-    <p class="lead">Wähle oder tippe ein Gleichungssystem, suche dir die passende Methode aus, gib deine Lösungsmenge ein und vergleiche mit der Musterlösung.</p>
+    <p class="lead">Wählen Sie oder tippen Sie ein Gleichungssystem, suchen Sie sich die passende Methode aus, geben Sie Ihre Lösungsmenge ein und vergleichen Sie mit der Musterlösung.</p>
   </header>
   <div class="topbar"><ol class="steps" id="steps"></ol><div class="seg numseg" id="numseg" role="group" aria-label="Zahlendarstellung"><button data-n="fr" aria-pressed="true">Brüche</button><button data-n="dec" aria-pressed="false" title="Zeigt endliche Dezimalzahlen mit höchstens 2 Nachkommastellen als Dezimalzahl, alles andere bleibt ein Bruch.">Dezimalzahlen</button></div></div>
 
@@ -301,8 +301,8 @@ input.mi-src[type=text]{width:1px!important;height:1px!important;min-width:0!imp
   <section id="s2" class="stack tipp-off" hidden>
     <div class="card"><div class="sysbox" id="rec2"></div></div>
     <div>
-      <h2>Welche Methode wählst du?</h2>
-      <p class="muted" style="margin-bottom:10px">Überlege zuerst selbst, welche Methode hier geschickt ist. Du darfst jede wählen. Bist du unsicher, kannst du dir mit dem Knopf einen Tipp einblenden.</p>
+      <h2>Welche Methode wählen Sie?</h2>
+      <p class="muted" style="margin-bottom:10px">Überlegen Sie zuerst selbst, welche Methode hier geschickt ist. Sie dürfen jede wählen. Sind Sie unsicher, können Sie sich mit dem Knopf einen Tipp einblenden.</p>
       <div class="tipbar"><button class="btn small" id="tippBtn" type="button" aria-pressed="false" aria-controls="methods">Tipp zur Methodenwahl</button><span class="muted" id="tippNote" aria-live="polite"></span></div>
       <div class="methods" id="methods"></div>
       <details class="k" id="moreM"><summary>Weitere Methoden</summary><div class="methods" id="methods2"></div></details>
@@ -315,10 +315,10 @@ input.mi-src[type=text]{width:1px!important;height:1px!important;min-width:0!imp
     <div class="card" id="gcard" hidden>
       <canvas class="g" id="cvG" aria-label="Koordinatensystem mit den beiden Geraden"></canvas>
       <p class="hover" id="hovG"></p>
-      <p class="warnbox">Achtung: Die graphische Methode ist ungenau. Du liest den Schnittpunkt nur näherungsweise ab. Ganze Zahlen erkennst du sicher, Brüche und Dezimalzahlen nur ungefähr.</p>
+      <p class="warnbox">Achtung: Die graphische Methode ist ungenau. Sie lesen den Schnittpunkt nur näherungsweise ab. Ganze Zahlen erkennen Sie sicher, Brüche und Dezimalzahlen nur ungefähr.</p>
     </div>
     <div class="card">
-      <h2>Deine Lösungsmenge</h2>
+      <h2>Ihre Lösungsmenge</h2>
       <div class="seg" id="amode"><button data-m="one" aria-pressed="true">Eine Lösung</button><button data-m="none" aria-pressed="false">Keine Lösung</button><button data-m="inf" aria-pressed="false">Unendlich viele Lösungen</button></div>
       <div class="lrow" id="aOne"><span data-tex="\mathbb{L}_{(x;y)}=\Bigl\{\Bigl(">L = {(</span> <input data-math="all" autocapitalize="off" type="text" id="ax" autocomplete="off" aria-label="x-Koordinate" placeholder="x"> <span data-tex=";">;</span> <input data-math="all" autocapitalize="off" type="text" id="ay" autocomplete="off" aria-label="y-Koordinate" placeholder="y"> <span data-tex="\Bigr)\Bigr\}">)}</span></div>
       <div class="lrow" id="aNone" hidden><span data-tex="\mathbb{L}_{(x;y)}=\left\{\right\}">L = { }</span></div>
@@ -1223,7 +1223,7 @@ function pathAdd(sys){
 
 function pathGraph(sys){
   const E=[sys.e1,sys.e2],steps=[],L=E.map(lineForm);
-  steps.push({t:'Beide Gleichungen nach y auflösen',p:'So erkennst du Steigung und y-Achsenabschnitt und kannst die Geraden zeichnen.',
+  steps.push({t:'Beide Gleichungen nach y auflösen',p:'So erkennen Sie Steigung und y-Achsenabschnitt und können die Geraden zeichnen.',
     blocks:E.map((e,i)=>L[i].vert?solveRows(e,'x',nm(i)).rows.concat([{h:'Das ist eine senkrechte Gerade.'}]):solveRows(e,'y',nm(i)).rows)});
   const tr=E.map((e,i)=>{
     const l=L[i];let p1,p2;
@@ -1385,14 +1385,14 @@ function rate(sys){
   const E=[sys.e1,sys.e2],I=[sys.i1,sys.i2],nmS=i=>nm(i);
   let sub={score:2,why:'Keine Variable hat den Faktor 1: Beim Auflösen entstehen Brüche.'};
   const ii=E.findIndex(e=>e.iso);
-  if(ii>=0) sub={score:5,why:'Gleichung '+nmS(ii)+' ist schon nach '+E[ii].iso+' aufgelöst: Du kannst direkt einsetzen.'};
+  if(ii>=0) sub={score:5,why:'Gleichung '+nmS(ii)+' ist schon nach '+E[ii].iso+' aufgelöst: Sie können direkt einsetzen.'};
   else{
     for(let i=0;i<2&&sub.score<4;i++)['x','y'].forEach(v=>{
       const p=v==='x'?E[i].a:E[i].b;
       if(sub.score<4&&(fEq(p,ONE)||fEq(p,fNeg(ONE)))) sub={score:4,why:'In '+nmS(i)+' hat '+v+' den Faktor '+(p.n<0?'−1':'1')+': Das lässt sich leicht auflösen.'};
     });
   }
-  let add={score:2,why:'Die Koeffizienten passen nicht zusammen: Du musst beide Gleichungen multiplizieren.'};
+  let add={score:2,why:'Die Koeffizienten passen nicht zusammen: Sie müssen beide Gleichungen multiplizieren.'};
   ['x','y'].forEach(v=>{
     const p1=v==='x'?I[0].A:I[0].B,p2=v==='x'?I[1].A:I[1].B;
     if(p1===0&&p2===0) return;
@@ -1405,13 +1405,13 @@ function rate(sys){
     if(s>add.score) add={score:s,why};
   });
   const s=sys.sol,integer=s.type==='one'&&s.x.d===1&&s.y.d===1;
-  const gr={score:0,why:'Du liest den Schnittpunkt aus der Zeichnung ab. Das ist anschaulich, aber ungenau.'+(s.type==='one'&&!integer?' Hier ist die Lösung keine ganze Zahl, ablesen wird besonders ungenau.':'')};
+  const gr={score:0,why:'Sie lesen den Schnittpunkt aus der Zeichnung ab. Das ist anschaulich, aber ungenau.'+(s.type==='one'&&!integer?' Hier ist die Lösung keine ganze Zahl, ablesen wird besonders ungenau.':'')};
   const mx=Math.max(sub.score,add.score);
   const ch=eqChoice(sys);let eq;
   if(!ch) eq={score:-1,na:true,why:'Hier nicht sinnvoll: Keine Variable kommt in beiden Gleichungen vor.'};
-  else if(ch.both) eq={score:5,why:'Beide Gleichungen sind schon nach '+ch.v+' aufgelöst: Du kannst sofort gleichsetzen.'};
-  else if(Math.max(...ch.c)<=1) eq={score:3,why:'Beide Gleichungen lassen sich ohne Brüche nach '+ch.v+' auflösen. Dann kannst du gleichsetzen.'};
-  else eq={score:2,why:'Du musst zuerst beide Gleichungen nach '+ch.v+' auflösen. Das ist umständlich, es können Brüche entstehen.'};
+  else if(ch.both) eq={score:5,why:'Beide Gleichungen sind schon nach '+ch.v+' aufgelöst: Sie können sofort gleichsetzen.'};
+  else if(Math.max(...ch.c)<=1) eq={score:3,why:'Beide Gleichungen lassen sich ohne Brüche nach '+ch.v+' auflösen. Dann können Sie gleichsetzen.'};
+  else eq={score:2,why:'Sie müssen zuerst beide Gleichungen nach '+ch.v+' auflösen. Das ist umständlich, es können Brüche entstehen.'};
   return {sub:{...sub,rec:sub.score===mx},add:{...add,rec:add.score===mx},graph:gr,eq:{...eq,rec:!eq.na&&eq.score>=mx},gauss:{...gaussR(sys),rec:false}};
 }
 const badge=sc=>sc>=4?['good','sehr geschickt']:sc===3?['ok2','geschickt']:['meh','umständlich'];
@@ -1685,7 +1685,7 @@ function renderS2(){
 }
 function renderS3(){
   $('#rec3').innerHTML=sysHTML(S.sys);
-  $('#mtag').innerHTML='Methode: <b>'+MNAME[S.method]+'</b>'+(S.method==='graph'?'. Lies den Schnittpunkt aus dem Bild ab.':'. Rechne auf Papier und gib dann deine Lösungsmenge ein.');
+  $('#mtag').innerHTML='Methode: <b>'+MNAME[S.method]+'</b>'+(S.method==='graph'?'. Lesen Sie den Schnittpunkt aus dem Bild ab.':'. Rechnen Sie auf Papier und geben Sie dann Ihre Lösungsmenge ein.');
   $('#gcard').hidden=S.method!=='graph';
   $('#kdet').hidden=S.method==='graph';
   $('#ahint').innerHTML=(S.method==='graph'?'Beim Ablesen genügt ein Näherungswert.':'');
@@ -1758,16 +1758,16 @@ function wahlMsg(sys){
   const box=(c,t,smile)=>'<div class="fb '+c+' mwahl"><p>'+mathify(t)+(smile?' <span class="smile">:)</span>':'')+'</p></div>';
   const sol=sys.sol;
   if(m==='graph'){
-    if(sol.type!=='one') return box('tip','<b>Anschaulich gewählt.</b> An der Zeichnung siehst du sofort, ob sich die Geraden schneiden. Zum exakten Nachrechnen eignet sich das '+bestTxt+': '+bestWhy);
+    if(sol.type!=='one') return box('tip','<b>Anschaulich gewählt.</b> An der Zeichnung sehen Sie sofort, ob sich die Geraden schneiden. Zum exakten Nachrechnen eignet sich das '+bestTxt+': '+bestWhy);
     const integer=sol.x.d===1&&sol.y.d===1;
-    return box('tip','<b>Anschaulich, aber ungenau.</b> '+(integer?'Weil die Lösung hier ganzzahlig ist, kannst du sie ablesen. ':'Du erhältst nur einen Näherungswert. ')+'Exakt und schnell rechnest du hier mit dem '+bestTxt+': '+bestWhy);
+    return box('tip','<b>Anschaulich, aber ungenau.</b> '+(integer?'Weil die Lösung hier ganzzahlig ist, können Sie sie ablesen. ':'Sie erhalten nur einen Näherungswert. ')+'Exakt und schnell rechnen Sie hier mit dem '+bestTxt+': '+bestWhy);
   }
   if(m==='gauss'){
     if(mx<=2) return box('ok','<b>Clevere Wahl!</b> Die anderen Verfahren sind hier umständlich, das Gauss-Eliminationsverfahren geht dagegen immer systematisch.',true);
     return box('tip','<b>Das Gauss-Eliminationsverfahren funktioniert immer,</b> ist hier aber mehr Aufwand als nötig. Kürzer geht es mit dem '+bestTxt+': '+bestWhy);
   }
   const sc=r[m].score,good=r[m].rec||sc>=mx;
-  if(good&&sc>=3) return box('ok','<b>Super, du hast eine geschickte Methode gewählt!</b> '+r[m].why,true);
+  if(good&&sc>=3) return box('ok','<b>Super, Sie haben eine geschickte Methode gewählt!</b> '+r[m].why,true);
   if(good) return box('ok','<b>Gute Wahl!</b> Hier ist keine Methode besonders einfach, das '+name+' passt.',true);
   if(r[m].na) return box('tip','<b>Das '+name+' passt hier nicht.</b> Keine Variable kommt in beiden Gleichungen vor. Geschickter ist das '+bestTxt+': '+bestWhy);
   if(sc>=3) return box('tip','<b>Gute Wahl.</b> Das '+name+' funktioniert hier gut. Noch kürzer geht es mit dem '+bestTxt+': '+bestWhy);
@@ -1780,18 +1780,18 @@ function check(){
   const box=(c,t)=>'<div class="fb '+c+'">'+t+'</div>';
   const kind={one:'genau eine Lösung',none:'keine Lösung',inf:'unendlich viele Lösungen'};
   if(S.am!==sol.type){
-    html=box('bad','<b>Nicht ganz.</b> Dieses System hat <b>'+kind[sol.type]+'</b>. Im Lösungsweg siehst du, woran man das erkennt.');
+    html=box('bad','<b>Nicht ganz.</b> Dieses System hat <b>'+kind[sol.type]+'</b>. Im Lösungsweg sehen Sie, woran man das erkennt.');
   }else if(S.am==='none'){
     ok=true;html=box('ok','<b>Richtig!</b> L = { }: Die Gleichungen widersprechen sich.');
   }else if(S.am==='inf'){
     let e=null;try{e=parseEq($('#al').value);}catch(x){}
-    if(!e){fb.innerHTML=box('info','Gib die Gleichung der Geraden ein, z. B. <span class="mono">y = 2x - 1</span>.');return;}
+    if(!e){fb.innerHTML=box('info','Geben Sie die Gleichung der Geraden ein, z. B. <span class="mono">y = 2x - 1</span>.');return;}
     const a=sys.e1,eq=fIs0(fSub(fMul(e.a,a.b),fMul(e.b,a.a)))&&fIs0(fSub(fMul(e.a,a.c),fMul(e.c,a.a)))&&fIs0(fSub(fMul(e.b,a.c),fMul(e.c,a.b)));
     if(eq){ok=true;html=box('ok','<b>Richtig!</b> '+LHTML(sys)+'<br>Beide Gleichungen beschreiben dieselbe Gerade.');}
-    else html=box('bad','<b>Nicht ganz.</b> Es gibt zwar unendlich viele Lösungen, aber diese Gleichung beschreibt nicht die Gerade der beiden Gleichungen. Prüfe sie mit einem Punkt.');
+    else html=box('bad','<b>Nicht ganz.</b> Es gibt zwar unendlich viele Lösungen, aber diese Gleichung beschreibt nicht die Gerade der beiden Gleichungen. Prüfen Sie sie mit einem Punkt.');
   }else{
     const x=parseConst($('#ax').value),y=parseConst($('#ay').value);
-    if(!x||!y){fb.innerHTML=box('info','Bitte gib <b>beide</b> Koordinaten als Zahl ein, z. B. 2, −1.5 oder 7/3.');return;}
+    if(!x||!y){fb.innerHTML=box('info','Bitte geben Sie <b>beide</b> Koordinaten als Zahl ein, z. B. 2, −1.5 oder 7/3.');return;}
     const exact=fEq(x,sol.x)&&fEq(y,sol.y);
     const tol=S.method==='graph'?Math.max(.15,winR()*.02):(isTerm(sol.x)&&isTerm(sol.y)?0:.0051);
     const near=tol>0&&Math.abs(fNum(x)-fNum(sol.x))<=tol&&Math.abs(fNum(y)-fNum(sol.y))<=tol;
@@ -1799,9 +1799,9 @@ function check(){
     else if(near){ok=true;html=box('ok','<b>'+(S.method==='graph'?'Gut abgelesen!':'Richtig gerundet!')+'</b> '+(S.method==='graph'?'Das ist ein Näherungswert. ':'')+'Exakt: '+LHTML(sys));}
     else{
       const pr=probeRows(sys,x,y);let hint='';
-      if(fEq(x,sol.y)&&fEq(y,sol.x)&&!fEq(sol.x,sol.y)) hint='<p>Du hast <b>x und y vertauscht</b>: Die Lösung wird als (x; y) geschrieben.</p>';
+      if(fEq(x,sol.y)&&fEq(y,sol.x)&&!fEq(sol.x,sol.y)) hint='<p>Sie haben <b>x und y vertauscht</b>: Die Lösung wird als (x; y) geschrieben.</p>';
       else if(fEq(x,sol.x)||fEq(y,sol.y)) hint='<p>Eine der beiden Zahlen stimmt schon.</p>';
-      html=box('bad','<b>Leider nicht richtig.</b>'+hint+'<p>Probe mit deinen Zahlen:</p>'+rowsHTML(pr.map(r=>({h:r.h})))+'<p class="muted">Eine Lösung muss <b>beide</b> Gleichungen erfüllen.</p>');
+      html=box('bad','<b>Leider nicht richtig.</b>'+hint+'<p>Probe mit Ihren Zahlen:</p>'+rowsHTML(pr.map(r=>({h:r.h})))+'<p class="muted">Eine Lösung muss <b>beide</b> Gleichungen erfüllen.</p>');
     }
   }
   fb.innerHTML=mathify(html);

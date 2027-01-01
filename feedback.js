@@ -46,7 +46,7 @@
   a.className='md-feedback';
   a.href=mailto();
   a.textContent='✉ Fehler melden';
-  a.title='Fehler gefunden oder eine Idee? Öffnet dein Mailprogramm.';
+  a.title='Fehler gefunden oder eine Idee? Öffnet Ihr Mailprogramm.';
   a.setAttribute('aria-label','Fehler melden oder Rückmeldung geben (öffnet das Mailprogramm)');
   /* Adresse beim Klick neu bilden, damit die aktuelle Aufgabennummer (#...) dabei ist */
   a.addEventListener('click',function(){ a.href=mailto(); });

@@ -314,7 +314,7 @@ kbd{font-family:var(--font-mono);font-size:12.5px;border:1px solid var(--line);b
           <div data-only="two">
             <div class="eqrow">
               <div class="fl" id="fEq"></div>
-              <div class="check eqin"><input type="text" id="ansIn2" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Dein Ergebnis für V"></div>
+              <div class="check eqin"><input type="text" id="ansIn2" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Ihr Ergebnis für V"></div>
             </div>
             <div class="btnrow" style="margin-top:8px"><button type="button" class="btn small" id="ansBtn2">prüfen</button><button type="button" class="btn primary small" id="btnCalc2">Lösung und Lösungsweg anzeigen</button></div>
             <p class="fb" id="ansFb2"></p>
@@ -397,7 +397,7 @@ kbd{font-family:var(--font-mono);font-size:12.5px;border:1px solid var(--line);b
         <div class="task" id="taskBox"></div>
         <div class="note" id="advNote" hidden><b>Integrieren für Fortgeschrittene.</b> Hier braucht man partielle Integration oder die allgemeine Substitution. Das gehört nicht zum Schulstoff.</div>
         <div data-only="one">
-          <label class="l" for="ansIn">Dein Ergebnis (z. B. <span class="tex" data-t="18\pi"></span> oder <span class="tex" data-t="56.55"></span>)</label>
+          <label class="l" for="ansIn">Ihr Ergebnis (z. B. <span class="tex" data-t="18\pi"></span> oder <span class="tex" data-t="56.55"></span>)</label>
           <div class="check"><input type="text" id="ansIn" class="mono" data-math="all" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="btn small" id="ansBtn">prüfen</button></div>
           <p class="fb" id="ansFb"></p>
         </div>
@@ -410,14 +410,14 @@ kbd{font-family:var(--font-mono);font-size:12.5px;border:1px solid var(--line);b
     <div class="inner">
       <p>Die Seite läuft im Browser, ohne Anmeldung und ohne Internetverbindung. Oben wählen Sie zwischen zwei Betriebsarten.</p>
       <ul>
-        <li><b>Eine Funktion (Scheiben):</b> Mit wenigen Scheiben (<span class="tex" data-t="n=3"></span> bis <span class="tex" data-t="8"></span>) ist die Näherung grob. Erhöhe <span class="tex" data-t="n"></span> und beobachte, wie die Summe gegen den exakten Wert läuft. Mit «<span class="tex" data-t="n\to\infty"></span>» steht im Feld <span class="tex" data-t="n"></span> das Zeichen <span class="tex" data-t="\infty"></span>, und aus der Summe wird das Integral <span class="tex" data-t="\pi\int f(x)^2\,\mathrm{d}x"></span>.</li>
+        <li><b>Eine Funktion (Scheiben):</b> Mit wenigen Scheiben (<span class="tex" data-t="n=3"></span> bis <span class="tex" data-t="8"></span>) ist die Näherung grob. Erhöhen Sie <span class="tex" data-t="n"></span> und beobachten Sie, wie die Summe gegen den exakten Wert läuft. Mit «<span class="tex" data-t="n\to\infty"></span>» steht im Feld <span class="tex" data-t="n"></span> das Zeichen <span class="tex" data-t="\infty"></span>, und aus der Summe wird das Integral <span class="tex" data-t="\pi\int f(x)^2\,\mathrm{d}x"></span>.</li>
         <li><b>Unter-, Obersumme, beliebige Stelle:</b> Untersumme und Obersumme schliessen den Wert ein. Bei «beliebig» wählt man mit <span class="tex" data-t="t"></span>, wo im Teilintervall der Radius abgelesen wird.</li>
         <li><b>Zwei Funktionen (Kreisringe):</b> Der Körper hat einen Hohlraum. Jeder Schnitt ist ein Kreisring mit der Fläche <span class="tex" data-t="\pi\left(R^2-r^2\right)"></span>. Mit dem Schieber <span class="tex" data-t="x_0"></span> schneidet man den Körper auf und sieht den Ring. Die Grenzen gibt man ein oder lässt sie aus den Schnittpunkten von <span class="tex" data-t="f"></span> und <span class="tex" data-t="g"></span> bestimmen.</li>
-        <li><b>Lösung geschützt:</b> Im Zwei-Funktionen-Modus ist die Formel sichtbar, der Wert und der Lösungsweg erscheinen erst nach Klick auf «Lösung und Lösungsweg anzeigen». Das Feld «Dein Ergebnis» gibt Rückmeldung zu typischen Fehlern, zum Beispiel <span class="tex" data-t="(f-g)^2"></span> statt <span class="tex" data-t="f^2-g^2"></span>.</li>
+        <li><b>Lösung geschützt:</b> Im Zwei-Funktionen-Modus ist die Formel sichtbar, der Wert und der Lösungsweg erscheinen erst nach Klick auf «Lösung und Lösungsweg anzeigen». Das Feld «Ihr Ergebnis» gibt Rückmeldung zu typischen Fehlern, zum Beispiel <span class="tex" data-t="(f-g)^2"></span> statt <span class="tex" data-t="f^2-g^2"></span>.</li>
         <li><b>Aufgaben mit Nummer:</b> Jede Aufgabe hat eine Nummer der Form 64-XXXX. Beispielaufgaben beginnen mit 64-0 (0001 bis 0025 eine Funktion, 0101 bis 0108 zwei Funktionen), Zufallsaufgaben mit 64-1 (eine Funktion) oder 64-2 (zwei Funktionen). Gleiche Nummer ergibt für alle dieselbe Aufgabe. Die Nummer steht auch in der Adresse (<code>#640101</code>). Alte Nummern wie 900-101 gelten weiter.</li>
         <li><b>Rechnung:</b> «Rechnung anzeigen» zeigt das Integral Schritt für Schritt. Bei der Summe wird bewusst nur der Wert gezeigt.</li>
         <li><b>Fortgeschrittene:</b> Funktionen wie <span class="tex" data-t="\sin(x)"></span>, <span class="tex" data-t="e^{x}"></span> oder <span class="tex" data-t="\ln(x)"></span> brauchen Integrationstricks. Sie sind ausgeblendet, bis man den Haken setzt.</li>
-        <li><b>Eigene Funktionen:</b> Die Lernenden können Aufgaben aus dem Buch eingeben und ihr Ergebnis überprüfen. Im Feld «Dein Ergebnis» sind Brüche, Wurzeln und <span class="tex" data-t="\pi"></span> über die Symbolleiste möglich.</li>
+        <li><b>Eigene Funktionen:</b> Die Lernenden können Aufgaben aus dem Buch eingeben und ihr Ergebnis überprüfen. Im Feld «Ihr Ergebnis» sind Brüche, Wurzeln und <span class="tex" data-t="\pi"></span> über die Symbolleiste möglich.</li>
       </ul>
     </div>
   </details>
@@ -1172,20 +1172,20 @@ const frTex=f=>f.n<0?'-'+texFrAbs(f.neg(),false):texFrAbs(f,false);
    Gleiche Nummer = gleiche Aufgabe.
    ============================================================ */
 const T1=[
- {code:'900001',t:'Zylinder (Konservendose)',f:'2',a:'0',b:'5',d:'Eine Dose mit Radius $2$ und Höhe $5$. Berechne ihr Volumen und kontrolliere mit $\\pi r^{2}h$.',note:'Sonderfall: $f$ ist konstant. Alle Scheiben sind gleich gross, die Näherung stimmt schon bei $n=1$.'},
- {code:'900002',t:'Kegel (Eistüte)',f:'(x)/(2)',a:'0',b:'6',d:'Ein Kegel mit Radius $3$ und Höhe $6$. Kontrolliere mit $\\tfrac13\\pi r^{2}h$.',note:'$f$ ist eine Gerade durch den Ursprung. Die Obersumme liegt über, die Untersumme unter dem Wert.'},
+ {code:'900001',t:'Zylinder (Konservendose)',f:'2',a:'0',b:'5',d:'Eine Dose mit Radius $2$ und Höhe $5$. Berechnen Sie ihr Volumen und kontrollieren Sie mit $\\pi r^{2}h$.',note:'Sonderfall: $f$ ist konstant. Alle Scheiben sind gleich gross, die Näherung stimmt schon bei $n=1$.'},
+ {code:'900002',t:'Kegel (Eistüte)',f:'(x)/(2)',a:'0',b:'6',d:'Ein Kegel mit Radius $3$ und Höhe $6$. Kontrollieren Sie mit $\\tfrac13\\pi r^{2}h$.',note:'$f$ ist eine Gerade durch den Ursprung. Die Obersumme liegt über, die Untersumme unter dem Wert.'},
  {code:'900003',t:'Bierglas (Kegelstumpf)',f:'2+0.1x',a:'0',b:'20',d:'Radius unten $2\\,\\mathrm{cm}$, oben $4\\,\\mathrm{cm}$, Höhe $20\\,\\mathrm{cm}$. Wie viel Bier passt hinein? ($1\\,\\mathrm{cm^{3}}=1\\,\\mathrm{mL}$)',note:'Gerade, die nicht durch den Ursprung geht: Beim Quadrieren entsteht ein Mittelterm (binomische Formel).'},
- {code:'900004',t:'Kugel',f:'sqrt(9-x^(2))',a:'-3',b:'3',d:'Ein Halbkreis mit Radius $3$ dreht sich um die $x$-Achse. Kontrolliere mit $\\tfrac43\\pi r^{3}$.',note:'Das Quadrat hebt die Wurzel auf. Die Grenzen sind symmetrisch zur $y$-Achse.'},
+ {code:'900004',t:'Kugel',f:'sqrt(9-x^(2))',a:'-3',b:'3',d:'Ein Halbkreis mit Radius $3$ dreht sich um die $x$-Achse. Kontrollieren Sie mit $\\tfrac43\\pi r^{3}$.',note:'Das Quadrat hebt die Wurzel auf. Die Grenzen sind symmetrisch zur $y$-Achse.'},
  {code:'900005',t:'Halbkugel (Schüssel)',f:'sqrt(16-x^(2))',a:'0',b:'4',d:'Eine halbe Kugel mit Radius $4$. Wie gross ist das Volumen der Schüssel?',note:'Wie die Kugel, aber nur die rechte Hälfte ($a=0$): das Volumen ist halb so gross.'},
  {code:'900006',t:'Sektflöte (Paraboloid)',f:'0.5sqrt(x)',a:'0',b:'16',d:'Ein Sektglas, $16\\,\\mathrm{cm}$ hoch. Wie viel Sekt (in mL) passt randvoll hinein?',note:'Wurzelfunktion mit Faktor: $\\left(\\tfrac12\\sqrt{x}\\right)^{2}=\\tfrac14x$.'},
- {code:'900007',t:'Trichter',f:'sqrt(x)',a:'0',b:'4',d:'Beim Quadrieren verschwindet die Wurzel. Berechne das Volumen.',note:'$\\left(\\sqrt{x}\\right)^{2}=x$: Die Stammfunktion ist besonders einfach.'},
+ {code:'900007',t:'Trichter',f:'sqrt(x)',a:'0',b:'4',d:'Beim Quadrieren verschwindet die Wurzel. Berechnen Sie das Volumen.',note:'$\\left(\\sqrt{x}\\right)^{2}=x$: Die Stammfunktion ist besonders einfach.'},
  {code:'900008',t:'Weinfass',f:'4-(x^(2))/(25)',a:'-5',b:'5',d:'Ein Fass, $10\\,\\mathrm{dm}$ lang, in der Mitte Radius $4\\,\\mathrm{dm}$. Wie viele Liter fasst es? ($1\\,\\mathrm{dm^{3}}=1\\,\\mathrm{L}$)',note:'Beim Quadrieren der Differenz entsteht ein Term mit $x^{4}$.'},
  {code:'900009',t:'Kühlturm',f:'sqrt(900+(x^(2))/(4))',a:'-80',b:'40',d:'Ein Kühlturm mit Hyperbelform (alles in $\\mathrm{m}$). Wie viele $\\mathrm{m^{3}}$ Luft passen hinein?',note:'Die Wurzel verschwindet beim Quadrieren. Die untere Grenze ist negativ und nicht symmetrisch zur Mitte.'},
- {code:'900010',t:'American Football',f:'0.5sqrt(196-x^(2))',a:'-14',b:'14',d:'Ein Ball, $28\\,\\mathrm{cm}$ lang und $14\\,\\mathrm{cm}$ dick. Gib das Volumen in Litern an.',note:'Halbkreis, nur halb so hoch gestaucht: das Quadrat ergibt $\\tfrac14\\left(196-x^{2}\\right)$.'},
- {code:'900011',t:'Schalltrichter',f:'(x^(2))/(4)',a:'0',b:'4',d:'Eine Trompete öffnet sich wie eine Parabel. Berechne das Volumen.',note:'Potenzfunktion: Das Quadrat ergibt $x^{4}$.'},
- {code:'900012',t:'Sanduhr',f:'0.5+(x^(2))/(6)',a:'-3',b:'3',d:'Die Sanduhr ist in der Mitte am schmalsten. Berechne ihr Volumen.',note:'Summe aus Konstante und $x^{2}$: Das Quadrat braucht die binomische Formel. $f$ ist achsensymmetrisch.'},
+ {code:'900010',t:'American Football',f:'0.5sqrt(196-x^(2))',a:'-14',b:'14',d:'Ein Ball, $28\\,\\mathrm{cm}$ lang und $14\\,\\mathrm{cm}$ dick. Geben Sie das Volumen in Litern an.',note:'Halbkreis, nur halb so hoch gestaucht: das Quadrat ergibt $\\tfrac14\\left(196-x^{2}\\right)$.'},
+ {code:'900011',t:'Schalltrichter',f:'(x^(2))/(4)',a:'0',b:'4',d:'Eine Trompete öffnet sich wie eine Parabel. Berechnen Sie das Volumen.',note:'Potenzfunktion: Das Quadrat ergibt $x^{4}$.'},
+ {code:'900012',t:'Sanduhr',f:'0.5+(x^(2))/(6)',a:'-3',b:'3',d:'Die Sanduhr ist in der Mitte am schmalsten. Berechnen Sie ihr Volumen.',note:'Summe aus Konstante und $x^{2}$: Das Quadrat braucht die binomische Formel. $f$ ist achsensymmetrisch.'},
  {code:'900013',t:'Zitrone',f:'(x(4-x))/(2)',a:'0',b:'4',d:'Die Zitrone entsteht durch eine nach unten geöffnete Parabel. Klammer zuerst ausmultiplizieren, dann quadrieren!',note:'Faktorisierte Parabel mit den Nullstellen $0$ und $4$. Erst ausmultiplizieren, dann quadrieren.'},
- {code:'900014',t:'Gabriels Horn',f:'(1)/(x)',a:'1',b:'5',d:'Dreht man $f(x)=\\tfrac1x$ ab $x=1$ um die $x$-Achse, entsteht ein langes Horn. Berechne das Volumen für $b=5$. Was passiert für noch grössere $b$?',note:'Das Quadrat ist $x^{-2}$, die Stammfunktion $-x^{-1}$. Für $b\\to\\infty$ strebt das Volumen gegen $\\pi$ (endlich!).'},
+ {code:'900014',t:'Gabriels Horn',f:'(1)/(x)',a:'1',b:'5',d:'Dreht man $f(x)=\\tfrac1x$ ab $x=1$ um die $x$-Achse, entsteht ein langes Horn. Berechnen Sie das Volumen für $b=5$. Was passiert für noch grössere $b$?',note:'Das Quadrat ist $x^{-2}$, die Stammfunktion $-x^{-1}$. Für $b\\to\\infty$ strebt das Volumen gegen $\\pi$ (endlich!).'},
  {code:'900021',adv:true,t:'Kürbis (Sinus)',f:'sin(x)',a:'0',b:'pi',d:'Eine Sinus-Welle dreht sich um die $x$-Achse.',note:'Doppelwinkel-Formel nötig.',exact:PI*PI/2,
   steps:[
    ['Ansatz',String.raw`V=\pi\int_{0}^{\pi}\sin^{2}(x)\,\mathrm{d}x`],
@@ -1224,9 +1224,9 @@ T1.forEach(t=>{t.kind='one';});
 const T2=[
  {code:'900101',t:'Rohr (Hohlzylinder)',f:'3',g:'2',a:'0',b:'5',d:'Ein Rohr der Länge $5$ mit Aussenradius $3$ und Innenradius $2$ (alles in $\\mathrm{dm}$). Wie viel Material (in $\\mathrm{dm^{3}}$) steckt in der Wand?',note:'Beide Funktionen sind konstant: Der Kreisring hat überall dieselbe Fläche. Kontrolle: $\\pi\\left(R^{2}-r^{2}\\right)h$.'},
  {code:'900102',t:'Zylinder mit Kegelloch',f:'3',g:'(x)/(2)',a:'0',b:'6',d:'Aus einem Zylinder (Radius $3$, Länge $6$) wird ein Kegel ausgebohrt, die Spitze liegt links. Wie viel Material bleibt übrig?',note:'$g$ geht durch den Ursprung: Ganz links ist der Innenradius null, dort ist der Ring noch eine volle Scheibe. Das Restvolumen ist $\\tfrac23$ des Zylinders.'},
- {code:'900103',t:'Napf (Parabel unter einer Geraden)',f:'4',g:'x^(2)',a:'-2',b:'2',cross:true,d:'Die Fläche zwischen der Geraden $y=4$ und der Parabel $y=x^{2}$ dreht sich um die $x$-Achse. Bestimme die Grenzen aus den Schnittpunkten.',note:'Die Grenzen folgen aus $x^{2}=4$, also $x=\\pm2$. Oben ($f$) ist die Gerade, unten ($g$) die Parabel.'},
+ {code:'900103',t:'Napf (Parabel unter einer Geraden)',f:'4',g:'x^(2)',a:'-2',b:'2',cross:true,d:'Die Fläche zwischen der Geraden $y=4$ und der Parabel $y=x^{2}$ dreht sich um die $x$-Achse. Bestimmen Sie die Grenzen aus den Schnittpunkten.',note:'Die Grenzen folgen aus $x^{2}=4$, also $x=\\pm2$. Oben ($f$) ist die Gerade, unten ($g$) die Parabel.'},
  {code:'900104',t:'Kugel im Zylinder (Archimedes)',f:'3',g:'sqrt(9-x^(2))',a:'-3',b:'3',d:'Eine Kugel mit Radius $3$ liegt in einem Zylinder mit Radius $3$. Wie gross ist das Volumen zwischen Kugel und Zylinder?',note:'Das Quadrat von $g$ ist $9-x^{2}$, die Wurzel verschwindet. Der Rest ist genau halb so gross wie die Kugel.'},
- {code:'900105',t:'Serviettenring',f:'sqrt(25-x^(2))',g:'3',a:'-4',b:'4',cross:true,d:'Eine Kugel mit Radius $5$ wird mit einer Zylinderbohrung (Radius $3$) durchbohrt. Der Rest ist ein Serviettenring. Berechne sein Volumen.',note:'Die Grenzen folgen aus $\\sqrt{25-x^{2}}=3$, also $x=\\pm4$. Überraschung: Das Volumen hängt nur von der Ringhöhe $h=8$ ab: $V=\\tfrac{\\pi}{6}h^{3}$.'},
+ {code:'900105',t:'Serviettenring',f:'sqrt(25-x^(2))',g:'3',a:'-4',b:'4',cross:true,d:'Eine Kugel mit Radius $5$ wird mit einer Zylinderbohrung (Radius $3$) durchbohrt. Der Rest ist ein Serviettenring. Berechnen Sie sein Volumen.',note:'Die Grenzen folgen aus $\\sqrt{25-x^{2}}=3$, also $x=\\pm4$. Überraschung: Das Volumen hängt nur von der Ringhöhe $h=8$ ab: $V=\\tfrac{\\pi}{6}h^{3}$.'},
  {code:'900106',t:'Donut (Torus)',f:'3+sqrt(1-x^(2))',g:'3-sqrt(1-x^(2))',a:'-1',b:'1',exact:6*PI*PI,d:'Ein Kreis mit Radius $1$ und Mittelpunkt $(0\\,|\\,3)$ dreht sich um die $x$-Achse. Wie gross ist das Volumen des Donuts?',note:'Die Differenz der Quadrate vereinfacht sich stark: $f^{2}-g^{2}=12\\sqrt{1-x^{2}}$. Das Integral ist dann eine Halbkreisfläche.',
   steps:[
    ['Ansatz',String.raw`V=\pi\int_{-1}^{1}\left(\left(3+\sqrt{1-x^{2}}\right)^{2}-\left(3-\sqrt{1-x^{2}}\right)^{2}\right)\mathrm{d}x`],
@@ -1386,7 +1386,7 @@ function build0(two){
   if(two){try{ga=parse(el.gsrc.value);}catch(e){m.err='g(x): '+e.message;return m;}}
   if(two&&S.bmode==='cross'){
     const roots=findCross(fa,ga);m.roots=roots;
-    if(roots.length<2){m.err='Die Graphen haben weniger als zwei Schnittpunkte. Wähle «Intervall eingeben».';return m;}
+    if(roots.length<2){m.err='Die Graphen haben weniger als zwei Schnittpunkte. Wählen Sie «Intervall eingeben».';return m;}
     m.ipair=Math.max(0,Math.min(S.ipair,roots.length-2));
     aa=numNode(roots[m.ipair]);ba=numNode(roots[m.ipair+1]);
   }else{
@@ -1820,7 +1820,7 @@ function updateInfo(){
   texEl(el.fEq,String.raw`\displaystyle V=\pi\int_{${A}}^{${B}}\left(${nOut}(x)^{2}-${nIn}(x)^{2}\right)\mathrm{d}x\;=`,false);
   let why='Jeder Schnitt senkrecht zur $x$-Achse ist ein Kreisring mit der Fläche $A(x)=\\pi R^{2}-\\pi r^{2}=\\pi\\left(R^{2}-r^{2}\\right)$. $R$ ist der Abstand des äusseren, $r$ der des inneren Graphen von der $x$-Achse. Das Integral addiert alle diese dünnen Ringe.';
   if(M.swap)why+=' Hier liegt $g$ weiter von der Achse entfernt als $f$: Der äussere Radius ist $g(x)$, der innere $f(x)$.';
-  if(M.mixed)why='Achtung: Hier schneiden sich die Graphen im Intervall oder liegen auf verschiedenen Seiten der $x$-Achse. Dann ist $R$ nicht immer dieselbe Funktion. Zerlege das Intervall an den Schnittstellen in Teilintervalle. Das Volumen unten ist über den Betrag berechnet.';
+  if(M.mixed)why='Achtung: Hier schneiden sich die Graphen im Intervall oder liegen auf verschiedenen Seiten der $x$-Achse. Dann ist $R$ nicht immer dieselbe Funktion. Zerlegen Sie das Intervall an den Schnittstellen in Teilintervalle. Das Volumen unten ist über den Betrag berechnet.';
   if(M.same)why='$f$ und $g$ sind gleich: Es bleibt nur eine Fläche ohne Dicke, das Volumen ist $0$.';
   rich(el.fWhy2,why);
 }
@@ -1869,7 +1869,7 @@ function buildCalc(){
     }
     if(two&&M.swap)el.calcHint.textContent='';
   }else{
-    el.calcHint.textContent='Für diese Funktion zeigt die App keine Stammfunktion. Der Wert ist numerisch berechnet. Schau, ob du zuerst quadrieren und dann integrieren kannst.';
+    el.calcHint.textContent='Für diese Funktion zeigt die App keine Stammfunktion. Der Wert ist numerisch berechnet. Schauen Sie, ob Sie zuerst quadrieren und dann integrieren können.';
     head();
     steps.push(['Numerischer Wert',String.raw`V\approx ${ftx(M.exactNum/PI,4)}\,\pi\approx ${ftx(M.exactNum,4)}`]);
   }
@@ -1947,7 +1947,7 @@ function refresh(){
   draw();
 }
 const KIND_TXT={
-  one:{lead:'Dreht man die Fläche unter dem Graphen von $f$ um die $x$-Achse, entsteht ein Körper. Schneide ihn in Kreisscheiben, addiere ihre Volumen und lass die Scheiben immer dünner werden: Aus der Summe wird ein Integral.',
+  one:{lead:'Dreht man die Fläche unter dem Graphen von $f$ um die $x$-Achse, entsteht ein Körper. Schneiden Sie ihn in Kreisscheiben, addieren Sie ihre Volumen und lassen Sie die Scheiben immer dünner werden: Aus der Summe wird ein Integral.',
        ph3:'Körper in Scheiben (3D, ziehen zum Drehen)',ph2:'Schnitt durch die Achse (2D)'},
   two:{lead:'Dreht man die Fläche zwischen den Graphen von $f$ und $g$ um die $x$-Achse, entsteht ein Körper mit einem Hohlraum. Jeder Schnitt ist ein Kreisring: Seine Fläche ist die Differenz zweier Kreisflächen. Das Integral addiert alle Ringe.',
        ph3:'Körper mit Hohlraum (3D, ziehen zum Drehen)',ph2:'Fläche zwischen den Graphen (2D)'}
@@ -1960,7 +1960,7 @@ function applyKind(){
   el.tiles.classList.toggle('two',S.kind==='two');
   const steps=[
     '<b>Skizze:</b> Welcher Graph liegt oben (weiter von der $x$-Achse entfernt), welcher unten? Das ist der äussere Radius $R$ bzw. der innere Radius $r$.',
-    '<b>Grenzen:</b> Aus dem Aufgabentext oder aus den Schnittstellen. Löse dazu $f(x)=g(x)$.',
+    '<b>Grenzen:</b> Aus dem Aufgabentext oder aus den Schnittstellen. Lösen Sie dazu $f(x)=g(x)$.',
     '<b>Quadrieren:</b> Beide Funktionen einzeln quadrieren und dann subtrahieren: $f(x)^{2}-g(x)^{2}$. Nicht $\\left(f(x)-g(x)\\right)^{2}$!',
     '<b>Integrieren:</b> Stammfunktion bilden, Grenzen einsetzen und mit $\\pi$ multiplizieren.'
   ];
@@ -1998,7 +1998,7 @@ function renderList(){
 function taskBoxFill(){
   const t=S.task;el.taskBox.textContent='';
   if(!t){const b=document.createElement('b');b.textContent='Eigene Eingabe';el.taskBox.appendChild(b);
-    el.taskBox.appendChild(document.createTextNode(S.kind==='two'?'Gib unten zwei Funktionen und das Intervall (oder die Schnittpunkte) ein.':'Gib unten eine Funktion und Grenzen ein. Mit dem Rotationskörper kannst du dann alles ausprobieren.'));return;}
+    el.taskBox.appendChild(document.createTextNode(S.kind==='two'?'Geben Sie unten zwei Funktionen und das Intervall (oder die Schnittpunkte) ein.':'Geben Sie unten eine Funktion und Grenzen ein. Mit dem Rotationskörper können Sie dann alles ausprobieren.'));return;}
   const b=document.createElement('b');b.appendChild(document.createTextNode('Aufgabe Nr. '+fmtCode(t.code)+' – '));const tt=document.createElement('span');rich(tt,t.t.replace(/^Zufallsaufgabe: /,''));b.appendChild(tt);
   if(t.adv){const p=document.createElement('span');p.className='pill';p.textContent='Fortgeschrittene';b.appendChild(p);}
   el.taskBox.appendChild(b);
@@ -2042,13 +2042,13 @@ function checkAnswer(){
   if(S.kind==='two'&&!M.mixed&&!M.same){
     const alt1=PI*simpson(x=>{const d=M.f(x)-M.g(x);return d*d;},M.a,M.b,4000);
     const alt2=PI*simpson(x=>{const R=M.R(x);return R*R;},M.a,M.b,4000);
-    if(close(alt1)){fbSet('Fast: Du hast $\\left(f-g\\right)^{2}$ gerechnet. Es gilt aber $f^{2}-g^{2}$: Quadriere jede Funktion einzeln und subtrahiere dann.','no');return;}
-    if(close(alt2)){fbSet('Das ist das Volumen ohne Hohlraum. Subtrahiere noch das Volumen, das durch die innere Funktion wegfällt.','no');return;}
+    if(close(alt1)){fbSet('Fast: Sie haben $\\left(f-g\\right)^{2}$ gerechnet. Es gilt aber $f^{2}-g^{2}$: Quadrieren Sie jede Funktion einzeln und subtrahieren Sie dann.','no');return;}
+    if(close(alt2)){fbSet('Das ist das Volumen ohne Hohlraum. Subtrahieren Sie noch das Volumen, das durch die innere Funktion wegfällt.','no');return;}
     if(Math.abs(v+ex)/ex<0.004){fbSet('Das Vorzeichen stimmt nicht: Äusseres Quadrat minus inneres Quadrat, nicht umgekehrt.','no');return;}
   }
-  if(close(ex/PI)){fbSet('Fast: Du hast das $\\pi$ vergessen.','no');return;}
-  if(v>ex)fbSet(S.kind==='two'?'Zu gross. Hast du $f$ und $g$ einzeln quadriert? Stimmen die Grenzen?':'Zu gross. Hast du $f(x)$ quadriert? Stimmen die Grenzen?','no');
-  else fbSet(S.kind==='two'?'Zu klein. Hast du das $\\pi$ und die Quadrate berücksichtigt? Stimmen die Grenzen?':'Zu klein. Hast du das $\\pi$ und das Quadrat berücksichtigt?','no');
+  if(close(ex/PI)){fbSet('Fast: Sie haben das $\\pi$ vergessen.','no');return;}
+  if(v>ex)fbSet(S.kind==='two'?'Zu gross. Haben Sie $f$ und $g$ einzeln quadriert? Stimmen die Grenzen?':'Zu gross. Haben Sie $f(x)$ quadriert? Stimmen die Grenzen?','no');
+  else fbSet(S.kind==='two'?'Zu klein. Haben Sie das $\\pi$ und die Quadrate berücksichtigt? Stimmen die Grenzen?':'Zu klein. Haben Sie das $\\pi$ und das Quadrat berücksichtigt?','no');
 }
 
 /* ============================================================
@@ -2109,7 +2109,7 @@ function init(){
   el.prevT.addEventListener('click',()=>neighbor(-1));
   el.nextT.addEventListener('click',()=>neighbor(1));
   el.rndT.addEventListener('click',()=>loadTask(taskByCode(newCode(S.kind))));
-  const go=()=>{const t=taskByCode(el.noIn.value);if(t)loadTask(t);else{el.taskBox.textContent='Diese Nummer gibt es nicht. Verwende 64-0001 bis 64-0025 (eine Funktion), 64-0101 bis 64-0108 (zwei Funktionen) oder Zufallsaufgaben mit 64-1xxx bzw. 64-2xxx.';}};
+  const go=()=>{const t=taskByCode(el.noIn.value);if(t)loadTask(t);else{el.taskBox.textContent='Diese Nummer gibt es nicht. Verwenden Sie 64-0001 bis 64-0025 (eine Funktion), 64-0101 bis 64-0108 (zwei Funktionen) oder Zufallsaufgaben mit 64-1xxx bzw. 64-2xxx.';}};
   el.noGo.addEventListener('click',go);
   el.noIn.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
   el.chkAdv.addEventListener('change',()=>{S.adv=el.chkAdv.checked;renderList();refresh();});

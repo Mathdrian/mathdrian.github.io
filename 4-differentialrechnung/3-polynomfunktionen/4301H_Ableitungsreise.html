@@ -241,7 +241,7 @@ th .mx{text-transform:none}
   <header>
     <p class="eyebrow">Analysis · Funktion, Ableitung und zweite Ableitung</p>
     <h1>Ableitungs-Reise</h1>
-    <p class="lead">Wandere über einen Graphen und sieh, wie die Ableitung entsteht. Fahre danach als Autofahrer darüber und sieh, was die zweite Ableitung mit dem Lenkrad zu tun hat.</p>
+    <p class="lead">Wandern Sie über einen Graphen und sehen Sie, wie die Ableitung entsteht. Fahren Sie danach als Autofahrer darüber und sehen Sie, was die zweite Ableitung mit dem Lenkrad zu tun hat.</p>
   </header>
 
   <ol class="steps" id="steps"></ol>
@@ -302,7 +302,7 @@ th .mx{text-transform:none}
       </div>
       <div class="calc" id="calc" hidden></div>
       <div class="card" id="summary" hidden>
-        <h3>Merke: Was man in den Graphen sieht</h3>
+        <h3>Zum Merken: Was man in den Graphen sieht</h3>
         <div class="tablewrap"><table>
           <thead><tr><th>Im Graphen von f′ oder f″</th><th>Bedeutung für f</th></tr></thead>
           <tbody>
@@ -339,11 +339,11 @@ th .mx{text-transform:none}
     <div class="inner">
       <p>Die Seite läuft im Browser, ohne Anmeldung. Sie passt als Einstieg vor der Rechnung: Die Lernenden sehen zuerst, was f′ und f″ bedeuten, und berechnen sie danach selbst.</p>
       <ul>
-        <li><b>Spaziergang:</b> Lasst den Wanderer ▶ laufen und nur den Graphen von f′ beobachten. Frage: Wann sitzt er? Was ist dort mit f′?</li>
-        <li><b>Autofahrt:</b> Lasst die Lernenden vorhersagen, wo das Lenkrad durch die Mitte geht, bevor sie fahren (Wendepunkt).</li>
+        <li><b>Spaziergang:</b> Lassen Sie den Wanderer ▶ laufen und nur den Graphen von f′ beobachten. Frage: Wann sitzt er? Was ist dort mit f′?</li>
+        <li><b>Autofahrt:</b> Lassen Sie die Lernenden vorhersagen, wo das Lenkrad durch die Mitte geht, bevor sie fahren (Wendepunkt).</li>
         <li><b>Sonderfälle:</b> Der Sattelpunkt (x³ − 3x² + 3x + 1) lässt den Wanderer kurz anhalten, obwohl es danach weiter bergauf geht. Bei x⁴ − 4x³ + 6x² berührt das Lenkrad die Mitte, ohne dass es ein Wendepunkt ist.</li>
-        <li><b>Steigung sichtbar machen:</b> Beim Spaziergang zeigt die Tangente ein Steigungsdreieck mit Δx und Δy. Lasst die Lernenden m = Δy/Δx selbst nachrechnen und mit f′(x) vergleichen. Bei der Autofahrt lässt sich f′ blass einblenden: Wo f′ ihren Hoch- oder Tiefpunkt hat, ist f″ = 0.</li>
-        <li><b>Höhere Ableitungen:</b> Bei (x − 1)⁵ sind f′ bis f⁽⁴⁾ an der Stelle 1 alle 0, erst f⁽⁵⁾ ist ungleich 0. Lasst die Lernenden vermuten, was an dieser Stelle passiert, und danach in der Zusammenschau die weiteren Ableitungen einblenden. Merkregel: Ist an einer Stelle mit f′ = 0 die erste Ableitung, die nicht 0 ist, von gerader Ordnung, liegt ein Extrempunkt vor, bei ungerader Ordnung ein Sattelpunkt.</li>
+        <li><b>Steigung sichtbar machen:</b> Beim Spaziergang zeigt die Tangente ein Steigungsdreieck mit Δx und Δy. Lassen Sie die Lernenden m = Δy/Δx selbst nachrechnen und mit f′(x) vergleichen. Bei der Autofahrt lässt sich f′ blass einblenden: Wo f′ ihren Hoch- oder Tiefpunkt hat, ist f″ = 0.</li>
+        <li><b>Höhere Ableitungen:</b> Bei (x − 1)⁵ sind f′ bis f⁽⁴⁾ an der Stelle 1 alle 0, erst f⁽⁵⁾ ist ungleich 0. Lassen Sie die Lernenden vermuten, was an dieser Stelle passiert, und danach in der Zusammenschau die weiteren Ableitungen einblenden. Merkregel: Ist an einer Stelle mit f′ = 0 die erste Ableitung, die nicht 0 ist, von gerader Ordnung, liegt ein Extrempunkt vor, bei ungerader Ordnung ein Sattelpunkt.</li>
         <li><b>Berechnung:</b> Mit dem Knopf «Berechnung anzeigen» sehen die Lernenden, wie f′(x) und f″(x) an der aktuellen Stelle berechnet werden.</li>
       </ul>
     </div>
@@ -1086,12 +1086,12 @@ const PRESETS=[
   {n:'x⁵ − 5x³',s:'x^5-5x^3',x:[-2.3,2.3]},
   {n:'sin(x)',s:'sin(x)',x:[0,6.5]},
   {n:'x + 2·sin(x)  (Trend plus Schwingung)',s:'x+2sin(x)',x:[-6,6]},
-  {n:'★ eˣ  (alle Ableitungen gleich)',s:'exp(x)',x:[-3,2],note:'Jede Ableitung von eˣ ist wieder eˣ. Blende in der Zusammenschau weitere Ableitungen ein: Alle Kurven liegen übereinander.'},
+  {n:'★ eˣ  (alle Ableitungen gleich)',s:'exp(x)',x:[-3,2],note:'Jede Ableitung von eˣ ist wieder eˣ. Blenden Sie in der Zusammenschau weitere Ableitungen ein: Alle Kurven liegen übereinander.'},
   {n:'★ Sattelpunkt: x³ − 3x² + 3x + 1',s:'x^3-3x^2+3x+1',x:[-0.5,2.5],note:'Der Graph hat eine waagrechte Tangente, steigt danach aber weiter. Wie reagiert der Wanderer?'},
   {n:'★ x⁴ − 4x³  (Sattelpunkt und Tiefpunkt)',s:'x^4-4x^3',x:[-1,4],note:'Zwei Stellen mit waagrechter Tangente, aber nur eine ist ein Tiefpunkt.'},
-  {n:'★ Sonderfall: x⁴ − 4x³ + 6x²',s:'x^4-4x^3+6x^2',x:[-1,2.5],note:'Bei x = 1 ist f″ = 0, trotzdem ist es kein Wendepunkt. Achte beim Fahren auf das Lenkrad.'},
+  {n:'★ Sonderfall: x⁴ − 4x³ + 6x²',s:'x^4-4x^3+6x^2',x:[-1,2.5],note:'Bei x = 1 ist f″ = 0, trotzdem ist es kein Wendepunkt. Achten Sie beim Fahren auf das Lenkrad.'},
   {n:'★ x⁴  (Tiefpunkt trotz f″(0) = 0)',s:'x^4',x:[-2,2],note:'Bei x = 0 ist f″ = 0, und trotzdem ist es ein Tiefpunkt. Erst f⁽⁴⁾(0) = 24 ist ungleich 0, und die Ordnung ist gerade.'},
-  {n:'★ (x − 1)⁵  (Sattelpunkt erst bei f⁽⁵⁾)',s:'(x-1)^5',x:[-1,3],note:'Bei x = 1 sind f′, f″, f‴ und f⁽⁴⁾ alle 0. Erst f⁽⁵⁾(1) = 120 ist ungleich 0. Die Ordnung ist ungerade, also ein Sattelpunkt. Blende in der Zusammenschau weitere Ableitungen ein.'}
+  {n:'★ (x − 1)⁵  (Sattelpunkt erst bei f⁽⁵⁾)',s:'(x-1)^5',x:[-1,3],note:'Bei x = 1 sind f′, f″, f‴ und f⁽⁴⁾ alle 0. Erst f⁽⁵⁾(1) = 120 ist ungleich 0. Die Ordnung ist ungerade, also ein Sattelpunkt. Blenden Sie in der Zusammenschau weitere Ableitungen ein.'}
 ];
 const META=[
  ['43-0100','leicht','x³ − 6x² + 9x + 1','Hochpunkt, Tiefpunkt und ein Wendepunkt'],
@@ -1466,7 +1466,7 @@ function statusHTML(){
   const x=S.x,tol=(S.xmax-S.xmin)*0.0015,v1=T.f1(x),v2=T.f2(x);
   const chip=(c,t)=>'<span class="chip '+c+'">'+t+'</span>';
   const pos=(S.step===1)?'':'';
-  if(S.step===1) return '<span class="txt">Fahre mit der Maus über den Graphen und überlege: Wo steigt er, wo fällt er, wo biegt er ab? In den nächsten Schritten erlebst du es.</span>';
+  if(S.step===1) return '<span class="txt">Fahren Sie mit der Maus über den Graphen und überlegen Sie: Wo steigt er, wo fällt er, wo biegt er ab? In den nächsten Schritten erleben Sie es.</span>';
   const parts=[];
   if(S.step===2||S.step===4){
     const sp=T.cp.find(s=>Math.abs(s.x-x)<=tol);
@@ -1516,10 +1516,10 @@ function calcHTML(){
 
 /* ---------- Texte ---------- */
 const P=[null,
- {t:'Funktion wählen',x:'Wähle ein Beispiel (die Sonderfälle sind mit ★ markiert) oder gib rechts eine eigene Funktion ein. Danach geht die Reise los: Zuerst wanderst du über den Graphen, dann fährst du auf ihm Auto.',a:'<b>Überlege:</b> Wo steigt der Graph, wo fällt er? Wo hat er eine waagrechte Tangente? Wo wechselt er die Kurvenrichtung?'},
- {t:'Spaziergang: Steigung und Ableitung',x:'Bewege den Regler oder drücke ▶. Der Wanderer läuft auf dem Graphen von links nach rechts. Bergab fährt er Ski. Unten entsteht Punkt für Punkt der Graph der Ableitung f′: Seine Höhe ist die Steigung des Weges.',a:'<b>Beobachte:</b> Was ist mit f′, wenn es bergauf geht? Und bergab? Was gilt, wenn sich der Wanderer hinsetzt?'},
- {t:'Autofahrt: Krümmung und zweite Ableitung',x:'Du siehst von oben auf die Strasse, die dem Graphen folgt, und fährst von links nach rechts. Das Lenkrad zeigt, wie du lenken musst. Unten entsteht der Graph der zweiten Ableitung f″: Positiv heisst nach links lenken, negativ nach rechts. Mit dem Häkchen unter dem Regler blendest du die Ableitung f′ blass dazu ein.',a:'<b>Beobachte:</b> Was gilt für f″, wenn du nach links lenkst? Nach rechts? Was passiert mit dem Lenkrad am Wendepunkt? Und was ist dort mit der blassen Kurve f′ (Hoch- oder Tiefpunkt)?'},
- {t:'Zusammenschau',x:'Hier siehst du alle drei Graphen untereinander und kannst den Regler über alle gleichzeitig schieben. Die Tabelle fasst zusammen, was du gesehen hast. Unter f″ kannst du weitere Ableitungen einblenden und vergleichen.',a:'<b>Aufgabe:</b> Wo hat f einen Hochpunkt? Woran erkennst du ihn in f′, woran in f″? Und woran einen Wendepunkt?'}
+ {t:'Funktion wählen',x:'Wählen Sie ein Beispiel (die Sonderfälle sind mit ★ markiert) oder geben Sie rechts eine eigene Funktion ein. Danach geht die Reise los: Zuerst wandern Sie über den Graphen, dann fahren Sie auf ihm Auto.',a:'<b>Überlegen Sie:</b> Wo steigt der Graph, wo fällt er? Wo hat er eine waagrechte Tangente? Wo wechselt er die Kurvenrichtung?'},
+ {t:'Spaziergang: Steigung und Ableitung',x:'Bewegen Sie den Regler oder drücken Sie ▶. Der Wanderer läuft auf dem Graphen von links nach rechts. Bergab fährt er Ski. Unten entsteht Punkt für Punkt der Graph der Ableitung f′: Seine Höhe ist die Steigung des Weges.',a:'<b>Beobachten Sie:</b> Was ist mit f′, wenn es bergauf geht? Und bergab? Was gilt, wenn sich der Wanderer hinsetzt?'},
+ {t:'Autofahrt: Krümmung und zweite Ableitung',x:'Sie sehen von oben auf die Strasse, die dem Graphen folgt, und fahren von links nach rechts. Das Lenkrad zeigt, wie Sie lenken müssen. Unten entsteht der Graph der zweiten Ableitung f″: Positiv heisst nach links lenken, negativ nach rechts. Mit dem Häkchen unter dem Regler blenden Sie die Ableitung f′ blass dazu ein.',a:'<b>Beobachten Sie:</b> Was gilt für f″, wenn Sie nach links lenken? Nach rechts? Was passiert mit dem Lenkrad am Wendepunkt? Und was ist dort mit der blassen Kurve f′ (Hoch- oder Tiefpunkt)?'},
+ {t:'Zusammenschau',x:'Hier sehen Sie alle drei Graphen untereinander und können den Regler über alle gleichzeitig schieben. Die Tabelle fasst zusammen, was Sie gesehen haben. Unter f″ können Sie weitere Ableitungen einblenden und vergleichen.',a:'<b>Aufgabe:</b> Wo hat f einen Hochpunkt? Woran erkennen Sie ihn in f′, woran in f″? Und woran einen Wendepunkt?'}
 ];
 
 /* ---------- Oberfläche ---------- */
@@ -1543,7 +1543,7 @@ function render(){
   $('#play').textContent=S.playing?'❚❚ Pause':'▶ Abspielen';
   const F=S.fb,fr=$('#fread');
   if(F.err){fr.className='read bad';fr.textContent='Eingabe nicht lesbar: '+F.err+'.';}
-  else if(F.empty){fr.className='read';fr.textContent='Gib eine Funktion ein.';}
+  else if(F.empty){fr.className='read';fr.textContent='Geben Sie eine Funktion ein.';}
   else{fr.className='read';fr.textContent='Gelesen als: f(x) = '+F.str;}
   const pr=S.preset>=0?PRESETS[S.preset]:null;
   $('#fnote').hidden=!(pr&&pr.note);$('#fnote').innerHTML=(pr&&pr.note)?'<b>Sonderfall</b>'+pr.note:'';
