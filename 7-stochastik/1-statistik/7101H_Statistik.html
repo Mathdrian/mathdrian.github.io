@@ -429,7 +429,7 @@ table.t .mi-pal{white-space:normal;text-align:left;font-weight:400}
 </div>
 <div class="wrap">
 <header><div class="eyebrow">Stochastik · Beschreibende Statistik</div><h1>Grundbegriffe der Statistik</h1>
-<p class="lead mt">Merkmale, Häufigkeiten, Histogramm und Summenkurve zum Ausprobieren. Erst lernst du die Begriffe an Beispielen kennen, danach übst du mit Aufgaben in drei Niveaus und testest dich in einer Prüfung.</p></header>
+<p class="lead mt">Merkmale, Häufigkeiten, Histogramm und Summenkurve zum Ausprobieren. Erst lernen Sie die Begriffe an Beispielen kennen, danach üben Sie mit Aufgaben in drei Niveaus und testen sich in einer Prüfung.</p></header>
 <nav class="modes" role="tablist"><button role="tab" id="m-l" aria-selected="true">Lernen</button><button role="tab" id="m-u" aria-selected="false">Üben</button></nav>
 <section id="lernen"><ol class="steps" id="steps"></ol><div id="chap"></div><div class="nav2"><button class="btn" id="prev">← Zurück</button><button class="btn primary" id="nxt">Weiter →</button></div></section>
 <section id="ueben" hidden></section>
@@ -1007,12 +1007,12 @@ function chap1(root){
     <li>Ein <b>Merkmal</b> ist die untersuchte Eigenschaft (<span class="cm">z. B.</span> Körpergrösse), seine möglichen Werte heissen <b>Ausprägungen</b>.</li>
     <li>Die <b>Population</b> umfasst alle Einheiten. Meist wird nur eine zufällig gewählte <b>Stichprobe</b> untersucht; ihr Umfang n ist die Anzahl ihrer Einheiten.</li></ul></div>
   <div class="card"><h2>Merkmale einordnen</h2>
-    <p class="mt">Es gibt drei Arten von Merkmalen: <b>qualitativ</b> (Kategorien), <b>quantitativ diskret</b> (gezählt, einzelne Werte) und <b>quantitativ stetig</b> (gemessen, jeder Wert eines Intervalls möglich). Tippe ein Merkmal an und dann das passende Fach.</p>
+    <p class="mt">Es gibt drei Arten von Merkmalen: <b>qualitativ</b> (Kategorien), <b>quantitativ diskret</b> (gezählt, einzelne Werte) und <b>quantitativ stetig</b> (gemessen, jeder Wert eines Intervalls möglich). Tippen Sie ein Merkmal an und dann das passende Fach.</p>
     <div class="pool" id="pool"></div>
     <div class="bins" id="bins"></div>
-    <div class="msg mt" id="smsg">Wähle ein Merkmal.</div></div>
+    <div class="msg mt" id="smsg">Wählen Sie ein Merkmal.</div></div>
   <div class="card"><h2>Population und Stichprobe</h2>
-    <p class="mt">Population: 200 Personen, Merkmal «Anzahl Geschwister». Jeder Punkt ist eine Person (die Farbe zeigt die Ausprägung). Ziehe eine zufällige Stichprobe und vergleiche ihre Anteile mit denen der Population.</p>
+    <p class="mt">Population: 200 Personen, Merkmal «Anzahl Geschwister». Jeder Punkt ist eine Person (die Farbe zeigt die Ausprägung). Ziehen Sie eine zufällige Stichprobe und vergleichen Sie ihre Anteile mit denen der Population.</p>
     <div class="ctl mt"><label><span>Stichprobenumfang n</span><input type="range" id="nrng" min="5" max="100" step="5" value="25"><span class="val mt" id="nval">25</span></label><button class="btn primary small" id="draw">Neue Stichprobe ziehen</button></div>
     <div class="chartbox" id="popsvg"></div>
     <div class="grid2"><div class="chartbox" id="popbars"></div><div id="popnote"></div></div></div>
@@ -1022,10 +1022,10 @@ function chap1(root){
     $$('.mchip',pool).forEach(b=>b.onclick=()=>{st.sel=st.left.find(i=>i.m===b.dataset.m);drawPool();smsg.className='msg mt';smsg.textContent='Welches Fach passt zu «'+st.sel.m+'»?';});after(pool);};
   bins.innerHTML=[['q','qualitativ','Kategorien'],['d','quantitativ diskret','gezählt, einzelne Werte'],['s','quantitativ stetig','gemessen, jeder Wert im Intervall']].map(([k,n,s])=>`<button class="bin" data-t="${k}"><b>${n}</b><small>${s}</small><span class="gots"></span></button>`).join('');
   $$('.bin',bins).forEach(b=>b.onclick=()=>{
-    if(!st.sel){smsg.className='msg';smsg.textContent='Wähle zuerst oben ein Merkmal.';return;}
+    if(!st.sel){smsg.className='msg';smsg.textContent='Wählen Sie zuerst oben ein Merkmal.';return;}
     if(st.sel.t===b.dataset.t){const it=st.sel;$('.gots',b).insertAdjacentHTML('beforeend',`<span class="got mt">${it.m}</span>`);st.left=st.left.filter(i=>i!==it);st.sel=null;
       smsg.className='msg ok mt';smsg.innerHTML='<b>Richtig.</b> '+it.x+(st.left.length?'':` Alle sortiert (Fehlversuche: ${st.wrong}).`);drawPool();after(bins);after(smsg);}
-    else{st.wrong++;smsg.className='msg bad mt';smsg.innerHTML=`«${st.sel.m}» ist nicht ${TNAME[b.dataset.t]}. Frage dich: Sind die Ausprägungen Zahlen, mit denen man sinnvoll rechnen kann? Wird gezählt oder gemessen?`;after(smsg);}
+    else{st.wrong++;smsg.className='msg bad mt';smsg.innerHTML=`«${st.sel.m}» ist nicht ${TNAME[b.dataset.t]}. Fragen Sie sich: Sind die Ausprägungen Zahlen, mit denen man sinnvoll rechnen kann? Wird gezählt oder gemessen?`;after(smsg);}
   });
   drawPool();
   const catName=['0','1','2','3 oder mehr'];
@@ -1041,7 +1041,7 @@ function chap1(root){
       c.add(`<rect x="${xa}" y="${c.Y(hp[k])}" width="${xb-xa}" height="${c.Y(0)-c.Y(hp[k])}" fill="var(--axis)" opacity=".75"/><rect x="${xb}" y="${c.Y(hs[k])}" width="${xc-xb}" height="${c.Y(0)-c.Y(hs[k])}" fill="var(--accent)"/>`+tx((xa+xb)/2,c.Y(hp[k])-4,fmt(hp[k],0),'middle','sm')+tx((xb+xc)/2,c.Y(hs[k])-4,fmt(hs[k],0),'middle','sm'));});
     $('#popbars',root).innerHTML=c.svg()+`<div class="hist-legend"><span><i class="sw" style="background:var(--axis)"></i>Population (N = 200)</span><span><i class="sw" style="background:var(--accent)"></i>Stichprobe (n = ${st.n})</span></div>`;
     const dev=Math.max(...hp.map((v,k)=>Math.abs(v-hs[k])));
-    $('#popnote',root).innerHTML=`<div class="insight mt"><b>Beobachtung:</b> Die grösste Abweichung zwischen Stichprobe und Population beträgt hier ${fmt(dev,0)} Prozentpunkte. Ziehe mehrmals neu und ändere n: Kleine Stichproben schwanken stark, grosse bilden die Population meist gut ab.</div>`;
+    $('#popnote',root).innerHTML=`<div class="insight mt"><b>Beobachtung:</b> Die grösste Abweichung zwischen Stichprobe und Population beträgt hier ${fmt(dev,0)} Prozentpunkte. Ziehen Sie mehrmals neu und ändern Sie n: Kleine Stichproben schwanken stark, grosse bilden die Population meist gut ab.</div>`;
     after($('#popnote',root));
   };
   $('#nrng',root).oninput=e=>{st.n=+e.target.value;$('#nval',root).textContent=st.n;drawSample();};
@@ -1065,7 +1065,7 @@ function chap2(root){
     <p class="mt">Kontrolle: ΣH(w) = n und Σh(w) = 100 %.</p></div>
   <div class="card"><h2>Auszählen</h2>
     <div class="row" id="dsb"></div>
-    <p class="mt">Die <b>Urliste</b> (Rohdaten) ist unübersichtlich. Tippe auf die Werte: Jeder angetippte Wert kommt in die Strichliste. Mit «Alles auszählen» geht es schneller.</p>
+    <p class="mt">Die <b>Urliste</b> (Rohdaten) ist unübersichtlich. Tippen Sie auf die Werte: Jeder angetippte Wert kommt in die Strichliste. Mit «Alles auszählen» geht es schneller.</p>
     <div class="chips" id="url"></div>
     <div class="row"><button class="btn small" id="all">Alles auszählen</button><button class="btn small" id="rst">Zurücksetzen</button></div>
     <div class="scroll" id="tab"></div><div id="kon"></div></div>
@@ -1100,7 +1100,7 @@ function chap2(root){
   $('#rst',root).onclick=reset;
   $$('[data-m]',root).forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;draw();});
   reset();
-  const ex='Der Anteil ist 24 von 30 = 80 %. Merke: relative Häufigkeit = absolute Häufigkeit geteilt durch n.';
+  const ex='Der Anteil ist 24 von 30 = 80 %. Merken Sie sich: relative Häufigkeit = absolute Häufigkeit geteilt durch n.';
   $('#qz',root).innerHTML=quizHTML('c2','Von 30 Lernenden fahren 6 mit dem Velo zur Schule. Wie gross ist die relative Häufigkeit?',['6 %','20 %','30 %','5 %'],1,'h = 6/30 = 0.2 = 20 %. Die absolute Häufigkeit (6) wird durch den Umfang n = 30 geteilt.');
   wireQuiz(root,'c2',1,'h = 6/30 = 0.2 = 20 %. Die absolute Häufigkeit (6) wird durch den Umfang n = 30 geteilt.');
   after(root);
@@ -1115,12 +1115,12 @@ function chap3(root){
     <li>Ein <b>Histogramm</b> zeichnet über jeder Klasse einen Balken, die Balken grenzen lückenlos aneinander.</li></ul>
     <p class="mt"><b>Der Flächeninhalt eines Balkens ist die relative Häufigkeit h der Klasse</b> (nicht die Höhe!). Höhe = ${frac('h','b')} mit der Klassenbreite b, Gesamtfläche = 100 %.</p></div>
   <div class="card"><h2>Klassen wählen</h2>
-    <p class="mt">25 Körpergrössen (in cm). Ändere die Klassenbreite und den Startwert: Wie verändert sich das Histogramm? Was bleibt gleich?</p>
+    <p class="mt">25 Körpergrössen (in cm). Ändern Sie die Klassenbreite und den Startwert: Wie verändert sich das Histogramm? Was bleibt gleich?</p>
     <div class="ctl mt"><span>Klassenbreite b:</span><span id="bb"></span><label><span>Startwert (untere Grenze der ersten Klasse)</span><input type="range" id="srng" min="144" max="151" step="1" value="148"><span class="val mt" id="sval">148</span></label></div>
     <div class="grid2"><div><div class="chartbox" id="hist"></div><div class="hist-legend mt"><span>Zahl im Balken = Fläche = h in %</span></div></div><div class="scroll" id="tab"></div></div>
     <div class="insight mt" id="ins"></div></div>
   <div class="card"><h2>Warum Fläche und nicht Höhe?</h2>
-    <p class="mt">Konzertbesuchende (n = 200) nach Alter, mit verschieden breiten Klassen. Vergleiche beide Varianten:</p>
+    <p class="mt">Konzertbesuchende (n = 200) nach Alter, mit verschieden breiten Klassen. Vergleichen Sie beide Varianten:</p>
     <div class="row"><button class="btn small mt" data-k="w">Höhe = h (falsch)</button><button class="btn small mt" data-k="f">Höhe = h/b (richtig)</button></div>
     <div class="grid2"><div class="chartbox" id="kon"></div><div class="scroll" id="ktab"></div></div>
     <div class="insight mt" id="kins"></div></div>
@@ -1134,7 +1134,7 @@ function chap3(root){
     $('#tab',root).innerHTML=`<table class="t mt"><tr><th class="l">Klasse</th><th>H</th><th>h in %</th><th>h/b</th></tr>${cls.map((k,i)=>`<tr data-i="${i}"><td class="l">${clsLabel(k)}</td><td>${k.H}</td><td>${fmt(k.h,1)}</td><td>${fmt(k.y,2)}</td></tr>`).join('')}
       <tr><th class="l">Σ</th><th>${sum(cls.map(k=>k.H))}</th><th>${fmt(sum(cls.map(k=>k.h)),1)}</th><th></th></tr></table>`;
     $$('#hist .bar',root).forEach(r=>{const i=r.dataset.i;r.onmouseenter=()=>{r.classList.add('hl');$(`#tab tr[data-i="${i}"]`,root)?.classList.add('hl');};r.onmouseleave=()=>{r.classList.remove('hl');$(`#tab tr[data-i="${i}"]`,root)?.classList.remove('hl');};});
-    $('#ins',root).innerHTML=`<b>Beobachtung:</b> ${cls.length} Klassen. Die Gesamtfläche ist immer ${fmt(sum(cls.map(k=>k.h)),0)} %, egal wie du die Klassen wählst. Schmale Klassen zeigen mehr Details (und mehr Zufall), breite Klassen glätten. Faustregel: etwa ${SQN} Klassen, hier also rund 5.`;
+    $('#ins',root).innerHTML=`<b>Beobachtung:</b> ${cls.length} Klassen. Die Gesamtfläche ist immer ${fmt(sum(cls.map(k=>k.h)),0)} %, egal wie Sie die Klassen wählen. Schmale Klassen zeigen mehr Details (und mehr Zufall), breite Klassen glätten. Faustregel: etwa ${SQN} Klassen, hier also rund 5.`;
     after($('#tab',root));after($('#ins',root));
   };
   $$('#bb button',root).forEach(b=>b.onclick=()=>{st.b=+b.dataset.b;drawA();});
@@ -1164,7 +1164,7 @@ function chap4(root){
   root.innerHTML=`
   <div class="def"><b class="t">Summenhäufigkeit</b><p class="mt">Die relative Summenhäufigkeit F(w) ist der Anteil aller Daten mit Wert ≤ w, also die Summe der h aller Werte bis und mit w. Sie wächst von 0 bis 100 %. Die absolute Summenhäufigkeit S(w) zählt die Daten mit Wert ≤ w (am Ende S = n).</p></div>
   <div class="card"><h2>Diskret: die Treppe</h2>
-    <p class="mt">Anzahl Geschwister von 20 Lernenden. Verschiebe w und lies F(w) ab.</p>
+    <p class="mt">Anzahl Geschwister von 20 Lernenden. Verschieben Sie w und lesen Sie F(w) ab.</p>
     <div class="ctl mt"><label><span>w</span><input type="range" id="wr" min="0" max="4.9" step="0.1" value="1.5"><span class="val mt" id="wv"></span></label></div>
     <div class="chartbox" id="stair"></div><div class="insight mt" id="sins"></div></div>
   <div class="card"><h2>Klassiert: die Summenkurve</h2>
@@ -1173,7 +1173,7 @@ function chap4(root){
     <div class="ctl mt"><label id="lx"><span>Wartezeit x</span><input type="range" id="xr" min="0" max="120" step="1" value="15"><span class="val mt" id="xv"></span></label><label id="lp" hidden><span>Anteil F</span><input type="range" id="pr" min="0" max="100" step="1" value="50"><span class="val mt" id="pv"></span></label></div>
     <div class="chartbox" id="poly"></div><div class="chartbox" id="hist" style="margin-top:6px"></div>
     <div class="insight mt" id="pins"></div></div>
-  <div class="card"><h2>Mit euren eigenen Daten</h2><p>Macht in der Klasse eine Umfrage, zum Beispiel zur Körpergrösse oder zum Schulweg. Ihr seht eure Daten als Stabdiagramm, Histogramm und Summenhäufigkeit.</p><a class="btn primary linkbtn" href="7101H2_Klassenumfrage.html">Zur Klassenumfrage</a></div>
+  <div class="card"><h2>Mit Ihren eigenen Daten</h2><p>Machen Sie in der Klasse eine Umfrage, zum Beispiel zur Körpergrösse oder zum Schulweg. Sie sehen Ihre Daten als Stabdiagramm, Histogramm und Summenhäufigkeit.</p><a class="btn primary linkbtn" href="7101H2_Klassenumfrage.html">Zur Klassenumfrage</a></div>
   <div id="qz"></div>`;
   const drawS=()=>{
     const w=st.w,k=Math.floor(w+1e-9),f=F[Math.min(k,4)];
@@ -1215,13 +1215,13 @@ function chap5(root){
   root.innerHTML=`
   <div class="def"><b class="t">Absolute und relative Veränderung eines Anteils</b><p class="mt">Ändert sich ein Anteil von p<sub>alt</sub> auf p<sub>neu</sub>, so ist die Veränderung <b>absolut</b>: p<sub>neu</sub> − p<sub>alt</sub> (in Prozentpunkten) und <b>relativ</b>: ${frac('p<sub>neu</sub> − p<sub>alt</sub>','p<sub>alt</sub>')} (in %).</p></div>
   <div class="card"><h2>«Risiko verdoppelt!»</h2>
-    <p class="mt">Eine Nebenwirkung tritt ohne Mittel bei a von 1000 Personen auf, nach der Einnahme bei b von 1000. Stelle a und b ein.</p>
+    <p class="mt">Eine Nebenwirkung tritt ohne Mittel bei a von 1000 Personen auf, nach der Einnahme bei b von 1000. Stellen Sie a und b ein.</p>
     <div class="ctl mt"><label><span>a (ohne Mittel)</span><input type="range" id="ar" min="1" max="100" value="1"><span class="val mt" id="av"></span></label><label><span>b (mit Mittel)</span><input type="range" id="br" min="1" max="100" value="2"><span class="val mt" id="bv"></span></label></div>
     <div class="row"><button class="btn small mt" data-pr="1,2">1 → 2 (verdoppelt)</button><button class="btn small mt" data-pr="40,60">40 → 60</button><button class="btn small mt" data-pr="50,25">50 → 25 (halbiert)</button></div>
     <div class="chartbox" id="dots"></div>
     <div class="kpi" id="kpi"></div><div class="insight mt" id="rins"></div></div>
   <div class="card"><h2>Wo beginnt die y-Achse?</h2>
-    <p class="mt">Zwei Parteien in einer Umfrage: Partei <span class="cm">A</span> mit 48.8 %, Partei <span class="cm">B</span> mit 51.2 %. Wähle, wo die y-Achse beginnt.</p>
+    <p class="mt">Zwei Parteien in einer Umfrage: Partei <span class="cm">A</span> mit 48.8 %, Partei <span class="cm">B</span> mit 51.2 %. Wählen Sie, wo die y-Achse beginnt.</p>
     <div class="ctl mt"><label><span>Die y-Achse beginnt bei</span><input type="range" id="yr" min="0" max="45" step="5" value="40"><span class="val mt" id="yv"></span></label></div>
     <div class="grid2"><div class="chartbox" id="ybar"></div><div class="insight mt" id="yins" style="align-self:center"></div></div></div>
   <div class="card"><h2>Fragen an jede Statistik</h2><ul class="mt"><li>Wie gross ist die Stichprobe?</li><li>Absolut oder relativ? (Prozentpunkte oder Prozent?)</li><li>Prozent wovon?</li><li>Beginnt die y-Achse bei 0?</li><li>Ergeben die Anteile im Kreisdiagramm zusammen 100 %?</li></ul></div>
@@ -1232,7 +1232,7 @@ function chap5(root){
     const grid=(n,y0,col)=>{let s='';for(let i=0;i<1000;i++){const cx=14+(i%100)*6.6,cy=y0+Math.floor(i/100)*6.6;s+=`<circle cx="${cx}" cy="${cy}" r="2.4" fill="${i<n?col:'var(--axis)'}" opacity="${i<n?1:.35}"/>`;}return s;};
     $('#dots',root).innerHTML=`<svg class="ch" viewBox="0 0 700 172"><text x="14" y="12" class="m">ohne Mittel: ${a} von 1000</text>${grid(a,22,'var(--c4)')}<text x="14" y="104" class="m">mit Mittel: ${b} von 1000</text>${grid(b,114,'var(--c1)')}</svg>`;
     $('#kpi',root).innerHTML=`<div><small>relative Veränderung</small><b>${d>=0?'+':'−'}${fmt(Math.abs(rel),0)}${NB}%</b></div><div><small>absolute Veränderung</small><b>${d>=0?'+':'−'}${fmt(Math.abs(ab),1)}${NB}<span style="font-family:var(--font-body);font-size:14px;font-weight:500">Prozentpunkte</span></b></div><div><small>${d>=0?'zusätzliche':'weniger'} Fälle pro 1000</small><b>${Math.abs(d)}</b></div>${d?`<div><small>Personen pro ${d>0?'zusätzlichen':'verhinderten'} Fall</small><b>${fmt(1000/Math.abs(d),0)}</b></div>`:''}`;
-    $('#rins',root).innerHTML=d===0?'Kein Unterschied.':`<b>Beides stimmt:</b> relativ ${d>0?'steigt':'sinkt'} das Risiko um ${fmt(Math.abs(rel),0)} %, absolut aber nur um ${fmt(Math.abs(ab),1)} Prozentpunkte (${Math.abs(d)} ${Math.abs(d)===1?'Fall':'Fälle'} pro 1000). Die Überschrift «${rel===100?'Risiko verdoppelt':'Risiko um '+fmt(Math.abs(rel),0)+' % '+(d>0?'erhöht':'gesenkt')}» klingt viel grösser als der tatsächliche Unterschied. Frage immer nach den absoluten Zahlen.`;
+    $('#rins',root).innerHTML=d===0?'Kein Unterschied.':`<b>Beides stimmt:</b> relativ ${d>0?'steigt':'sinkt'} das Risiko um ${fmt(Math.abs(rel),0)} %, absolut aber nur um ${fmt(Math.abs(ab),1)} Prozentpunkte (${Math.abs(d)} ${Math.abs(d)===1?'Fall':'Fälle'} pro 1000). Die Überschrift «${rel===100?'Risiko verdoppelt':'Risiko um '+fmt(Math.abs(rel),0)+' % '+(d>0?'erhöht':'gesenkt')}» klingt viel grösser als der tatsächliche Unterschied. Fragen Sie immer nach den absoluten Zahlen.`;
     after($('#kpi',root));after($('#rins',root));
   };
   $('#ar',root).oninput=e=>{st.a=+e.target.value;drawR();};$('#br',root).oninput=e=>{st.b=+e.target.value;drawR();};
@@ -1250,7 +1250,7 @@ function chap5(root){
   $('#yr',root).oninput=e=>{st.y0=+e.target.value;drawY();};
   drawR();drawY();
   const qa='Es fehlen die absoluten Zahlen: 2 statt 1 von 100 000 sind nur ein zusätzlicher Fall. Relative Angaben allein sagen nichts über die Grössenordnung.';
-  $('#qz',root).innerHTML=quizHTML('c5','Eine Zeitung titelt: «Nebenwirkung verdoppelt!» Welche Angabe brauchst du zuerst, um die Meldung zu beurteilen?',['die absolute Häufigkeit der Nebenwirkung (<span class="cm">z. B.</span> 2 statt 1 von 1000)','die Farbe des Diagramms','den Preis des Mittels','den Namen der Zeitung'],0,qa);
+  $('#qz',root).innerHTML=quizHTML('c5','Eine Zeitung titelt: «Nebenwirkung verdoppelt!» Welche Angabe brauchen Sie zuerst, um die Meldung zu beurteilen?',['die absolute Häufigkeit der Nebenwirkung (<span class="cm">z. B.</span> 2 statt 1 von 1000)','die Farbe des Diagramms','den Preis des Mittels','den Namen der Zeitung'],0,qa);
   wireQuiz(root,'c5',0,qa);
   after(root);
 }
@@ -1266,9 +1266,9 @@ const NUM=(ans,tol=.011)=>({ans,tol});
 const PP=x=>`${fmt(x)} ${Math.abs(x-1)<1e-9?'Prozentpunkt':'Prozentpunkte'}`, nN=x=>x>=10000?String(x).replace(/(\d)(?=(\d{3})+$)/g,'$1\u202f'):String(x);
 const xu=u=>`<span class="nw">x\u202f<span class="cm">${u}</span></span>`;
 const P=s=>`<p class="mt">${s}</p>`;
-/* Fragenliste: [Text, Einheit, Antwort, Toleranz] → Felder q1, q2, …; o.s = Startnummer, o.v = Vertiefung (freiwillig, nicht in Prüfungen) */
+/* Fragenliste: [Text, Einheit, Antwort, Toleranz] → Felder q1, q2, …; o.s = Startnummer, o.v = Erweitert (freiwillig, nicht in Prüfungen) */
 let EXG=false; // true, während Prüfungsaufgaben erzeugt werden
-function QS(f,list,o={}){const s=o.s||0;return `<div class="ql">${list.map(([t,u,a,tol],k)=>{const i=k+s,id='q'+(i+1);f[id]=NUM(a,tol);if(o.v)f[id].opt=true;return `<div class="q"><span class="lbl mt">${list.length>1||o.l?`<b class="cm">${String.fromCharCode(97+i)})</b> `:''}${o.v?'<span class="vt">Vertiefung</span> ':''}${t}</span>${I(id)}<span class="un cm">${u||''}</span></div>`;}).join('')}</div>`;}
+function QS(f,list,o={}){const s=o.s||0;return `<div class="ql">${list.map(([t,u,a,tol],k)=>{const i=k+s,id='q'+(i+1);f[id]=NUM(a,tol);if(o.v)f[id].opt=true;return `<div class="q"><span class="lbl mt">${list.length>1||o.l?`<b class="cm">${String.fromCharCode(97+i)})</b> `:''}${o.v?'<span class="vt">Erweitert</span> ':''}${t}</span>${I(id)}<span class="un cm">${u||''}</span></div>`;}).join('')}</div>`;}
 const SOL=a=>a.map((s,i)=>P(`<b class="cm">${String.fromCharCode(97+i)})</b> ${s}`)).join('');
 function MCQ(f,id,q,opts,ans,c){const o=shuffle(opts.map((t,i)=>[t,i]));f[id]={mc:true,ans:o.findIndex(x=>x[1]===ans)};return P(q)+MC(id,o.map(x=>x[0]),c);}
 
@@ -1292,7 +1292,7 @@ const MERK=[[ // leicht: Art erkennen
 const STUD=[ // schwer: ganze Studie lesen
  {t:'Eine Schule hat 1200 Lernende. Am Montagmorgen werden die ersten 100, die das Schulhaus betreten, nach der Dauer ihres Schulwegs in Minuten gefragt.',e:['eine lernende Person','das Schulhaus','eine Minute'],s:['die 100 befragten Lernenden','alle 1200 Lernenden','die 1100 nicht befragten Lernenden'],a:'s',z:['Nein, wer früh kommt, hat vielleicht einen besonderen Schulweg.','Ja, 100 Personen sind genug.','Ja, es wurde niemand ausgewählt.'],zx:'Wer früh eintrifft, nimmt vielleicht einen früheren Zug und hat einen längeren Weg. Nicht alle hatten die gleiche Chance, befragt zu werden.'},
  {t:'Aus dem Einwohnerregister einer Stadt werden 500 Haushalte ausgelost. Erfasst wird die Anzahl Velos.',e:['ein Haushalt','ein Velo','die Stadt'],s:['die 500 ausgelosten Haushalte','alle Haushalte der Stadt','alle Velos der Stadt'],a:'d',z:['Ja, jeder Haushalt hatte die gleiche Chance.','Nein, 500 Haushalte sind zu wenig.','Nein, es fehlen die Haushalte ohne Velo.'],zx:'Durch das Losverfahren hat jeder Haushalt die gleiche Chance. Auch Haushalte ohne Velo können gezogen werden (Ausprägung 0).'},
- {t:'Eine Sportzeitschrift fragt auf ihrer Webseite: «Welche Sportart treibst du am häufigsten?» 8000 Personen antworten. Die Zeitschrift schliesst daraus auf die ganze Schweiz.',e:['eine Person','eine Sportart','die Webseite'],s:['die 8000 Personen, die geantwortet haben','alle Personen in der Schweiz','alle Leserinnen und Leser der Zeitschrift'],a:'q',z:['Nein, es antworten vor allem Sportinteressierte.','Ja, 8000 Antworten sind sehr viele.','Ja, im Internet können alle mitmachen.'],zx:'Auch eine riesige Stichprobe hilft nicht, wenn sie einseitig ist: Wer keinen Sport treibt, liest die Zeitschrift kaum.'},
+ {t:'Eine Sportzeitschrift fragt auf ihrer Webseite: «Welche Sportart treiben Sie am häufigsten?» 8000 Personen antworten. Die Zeitschrift schliesst daraus auf die ganze Schweiz.',e:['eine Person','eine Sportart','die Webseite'],s:['die 8000 Personen, die geantwortet haben','alle Personen in der Schweiz','alle Leserinnen und Leser der Zeitschrift'],a:'q',z:['Nein, es antworten vor allem Sportinteressierte.','Ja, 8000 Antworten sind sehr viele.','Ja, im Internet können alle mitmachen.'],zx:'Auch eine riesige Stichprobe hilft nicht, wenn sie einseitig ist: Wer keinen Sport treibt, liest die Zeitschrift kaum.'},
  {t:'Eine Fabrik stellt pro Tag 20 000 Schrauben her. Ein Zufallsgenerator wählt 80 davon aus, ihre Länge in mm wird gemessen.',e:['eine Schraube','die Fabrik','ein Millimeter'],s:['die 80 gemessenen Schrauben','die 20 000 Schrauben eines Tages','die Länge der Schrauben'],a:'s',z:['Ja, jede Schraube hatte die gleiche Chance.','Nein, man müsste alle Schrauben messen.','Nein, 80 von 20 000 ist zu wenig.'],zx:'Entscheidend ist die zufällige Auswahl, nicht der Anteil an der Population. Alle Schrauben zu messen wäre viel zu aufwendig.'},
  {t:'Im Herbst bestimmt ein Forstteam entlang des Waldwegs die Art von 60 Bäumen. So will es wissen, welche Baumarten im ganzen Wald vorkommen.',e:['ein Baum','der Wald','eine Baumart'],s:['die 60 untersuchten Bäume','alle Bäume des Waldes','alle Baumarten'],a:'q',z:['Nein, am Weg stehen vielleicht andere Bäume als im Waldesinnern.','Ja, der Weg führt durch den Wald.','Ja, 60 Bäume sind genug.'],zx:'Nur Bäume am Weg konnten gewählt werden. Dort ist es heller, es können andere Arten wachsen.'},
  {t:'Eine Lehrerin lost aus ihren 24 Lernenden 8 aus und notiert, wie viele Bücher sie in den Ferien gelesen haben.',e:['eine lernende Person','ein Buch','die Ferien'],s:['die 8 ausgelosten Lernenden','alle 24 Lernenden','alle gelesenen Bücher'],a:'d',z:['Ja, aber bei nur 8 Personen schwankt das Ergebnis stark.','Nein, man darf keine Lernenden auslosen.','Ja, darum ist das Ergebnis ganz genau.'],zx:'Zufällig gewählt ist die Stichprobe, aber sehr klein: Mit 8 anderen Personen sähe das Ergebnis vielleicht ganz anders aus.'}];
@@ -1315,7 +1315,7 @@ function mkH(ws,k,n){for(let t=0;t<999;t++){const w=ws.slice(0,k).map(x=>x*(.6+.
 const wTab=(vals,rows)=>tbl(['w',...vals],rows);
 function buildGap(c,H){ // mittel: fehlende Angaben erschliessen
   const n=sum(H),h=H.map(x=>x/n*100),f={n:NUM(n),h1:NUM(h[1]),H2:NUM(H[2]),H3:NUM(H[3]),h3:NUM(h[3])},p=x=>fmt(x,1)+' %';
-  return {html:P(`Lernende geben an, ${c.f}. In der Tabelle fehlen Angaben. Ergänze die Tabelle und bestimme den Stichprobenumfang n.`)+
+  return {html:P(`Lernende geben an, ${c.f}. In der Tabelle fehlen Angaben. Ergänzen Sie die Tabelle und bestimmen Sie den Stichprobenumfang n.`)+
     wTab([0,1,2,3],[['H(w)',H[0],H[1],I('H2'),I('H3')],['h(w) in %',fmt(h[0],1),I('h1'),fmt(h[2],1),I('h3')]])+`<div class="ql"><div class="q"><span class="lbl mt">n =</span>${I('n')}<span></span></div></div>`,
    fields:f,tip:`Die Spalte w = 0 ist vollständig: ${fmt(h[0],1)} % der Stichprobe sind ${H[0]} Personen. Damit lassen sich alle anderen Angaben berechnen.`,
    sol:P(`<b>Stichprobenumfang:</b> ${p(h[0])} entsprechen ${H[0]} Personen, also n = ${frac(H[0],fmt(h[0]/100,3))} = ${n}.`)+P(`<b>Spalte w = 1:</b> h(1) = ${frac(H[1],n)} = ${p(h[1])}.`)+P(`<b>Spalte w = 2:</b> H(2) = ${fmt(h[2]/100,3)} · ${n} = ${H[2]}.`)+P(`<b>Spalte w = 3:</b> Alle H zusammen geben n: H(3) = ${n} − ${H[0]} − ${H[1]} − ${H[2]} = ${H[3]}, also h(3) = ${frac(H[3],n)} = ${p(h[3])}.`)+P('<b>Kontrolle:</b> Die relativen Häufigkeiten ergeben zusammen 100 %.')+P(`<b>Anderer Weg, ohne n:</b> ${p(h[0])} sind ${H[0]} Personen, also entsprechen ${p(h[2])} dann ${frac(fmt(h[2],1),fmt(h[0],1))} · ${H[0]} = ${H[2]} Personen.`)};
@@ -1330,7 +1330,7 @@ function buildStab(l,c,H,n){
     sol:SOL([`Alle Stäbe zusammenzählen: n = ${H.join(' + ')} = ${s}.`,`h(1) = ${frac(H[1],s)} = ${p(h[1])}.`,`H(2) + H(3) = ${H[2]} + ${H[3]} = ${H[2]+H[3]}.`])};
   const k=n/100,N=V.map(x=>x*k);
   return {html:P(`Lernende geben an, ${c.f}. Das Stabdiagramm zeigt die relativen Häufigkeiten. Genau ${N[3]} Lernende ${st1(c)} 3 ${c.o}.`)+fig+QS(f,[['Wie viele Lernende wurden befragt?','Lernende',n],[`Welcher Anteil der Lernenden ${st0(c)} mindestens 2 ${c.o}?`,'%',h[2]+h[3]],[`Wie viele Lernende ${st1(c)} höchstens 1 ${sing(c,1)}?`,'Lernende',N[0]+N[1]]]),fields:f,
-    tip:`Lies ab, welchem Anteil die ${N[3]} Lernenden mit 3 ${c.d} entsprechen.`,
+    tip:`Lesen Sie ab, welchem Anteil die ${N[3]} Lernenden mit 3 ${c.d} entsprechen.`,
     sol:SOL([`Abgelesen: h(3) = ${p(h[3])}. Das sind ${N[3]} Lernende, also n = ${frac(N[3],fmt(h[3]/100))} = ${n}.`,`h(2) + h(3) = ${p(h[2])} + ${p(h[3])} = ${p(h[2]+h[3])}.`,`h(0) + h(1) = ${p(h[0]+h[1])}. Anzahl: ${fmt((h[0]+h[1])/100)} · ${n} = ${N[0]+N[1]}.`])};
 }
 function buildZwei(c,A,B,w){ // zwei verschieden grosse Gruppen vergleichen
@@ -1340,7 +1340,7 @@ function buildZwei(c,A,B,w){ // zwei verschieden grosse Gruppen vergleichen
   const q=`genau ${w} ${sing(c,w)}`;
   return {html:P(`Lernende aus zwei verschieden grossen Gruppen geben an, ${c.f}. Das Stabdiagramm zeigt die absoluten Häufigkeiten.`)+`<div class="chartbox">${g.svg()}<div class="hist-legend"><span><i class="sw" style="background:var(--accent)"></i>Gruppe 1</span><span><i class="sw" style="background:var(--warn)"></i>Gruppe 2</span></div></div>`+
      QS(f,[[`Welcher Anteil der Gruppe 1 ${st0(c)} ${q}?`,'%',pa],[`Welcher Anteil der Gruppe 2 ${st0(c)} ${q}?`,'%',pb]])+MCQ(f,'t',`<b class="cm">c)</b> Lena sagt: «In Gruppe 2 ${st1(c)} mehr Lernende ${q}, also ist dort auch der Anteil grösser.» Was stimmt?`,['In Gruppe 2 sind es zwar mehr Lernende, der Anteil ist aber in Gruppe 1 grösser.','Lena hat recht: Ein höherer Stab bedeutet immer einen grösseren Anteil.','Der Anteil ist in beiden Gruppen gleich gross.'],0,'col'),fields:f,
-    tip:'Die Gruppen sind verschieden gross. Bestimme zuerst, wie viele Lernende jede Gruppe hat.',
+    tip:'Die Gruppen sind verschieden gross. Bestimmen Sie zuerst, wie viele Lernende jede Gruppe hat.',
     sol:SOL([`Gruppe 1: n = ${A.join(' + ')} = ${a}, also ${frac(A[w],a)} = ${fmt(pa,1)} %.`,`Gruppe 2: n = ${B.join(' + ')} = ${b}, also ${frac(B[w],b)} = ${fmt(pb,1)} %.`,`In Gruppe 2 sind es zwar mehr Lernende (${B[w]} statt ${A[w]}), aber sie ist auch grösser. Verschieden grosse Gruppen vergleicht man mit relativen Häufigkeiten.`])};
 }
 function genHaeuf(l,i){
@@ -1351,8 +1351,8 @@ function genHaeuf(l,i){
   if(l===1){ // Auszählen
     const n=[20,25][i%2],H=mkH(c.ws,4,n),d=shuffle(H.flatMap((x,v)=>Array(x).fill(v))),vals=[0,1,2,3];
     vals.forEach(v=>{f['H'+v]=NUM(H[v]);f['h'+v]=NUM(H[v]/n*100);});
-    return {html:P(`${n} Lernende geben an, ${c.f}. Urliste:`)+`<p class="f ur">${d.join(', ')}</p>`+P('Zähle aus und bestimme die absoluten und relativen Häufigkeiten.')+wTab(vals,[['H(w)',...vals.map(v=>I('H'+v))],['h(w) in %',...vals.map(v=>I('h'+v))]]),fields:f,
-      tip:`Führe eine Strichliste. Alle H(w) zusammen müssen ${n} ergeben.`,
+    return {html:P(`${n} Lernende geben an, ${c.f}. Urliste:`)+`<p class="f ur">${d.join(', ')}</p>`+P('Zählen Sie aus und bestimmen Sie die absoluten und relativen Häufigkeiten.')+wTab(vals,[['H(w)',...vals.map(v=>I('H'+v))],['h(w) in %',...vals.map(v=>I('h'+v))]]),fields:f,
+      tip:`Führen Sie eine Strichliste. Alle H(w) zusammen müssen ${n} ergeben.`,
       sol:wTab(vals,[['H(w)',...H],['h(w) in %',...H.map(x=>fmt(x/n*100,1))]])+P(`Beispiel: h(1) = ${frac('H(1)','n')} = ${frac(H[1],n)} = ${fmt(H[1]/n*100,1)} %.`)+P(`<b>Kontrolle:</b> ${H.join(' + ')} = ${n} und die relativen Häufigkeiten ergeben zusammen 100 %.`)};
   }
   if(l===2)return buildGap(c,mkH(c.ws,4,[20,40,25,50][i%4]));
@@ -1388,7 +1388,7 @@ const hfig=(c,K,o={})=>{const ax=axisFor(Math.max(...K.map(k=>k.y)));return hist
 /* ---- 3: Histogramm erstellen ---- */
 function buildHist(c,n,K,wb){
   const f={};K.forEach((k,i)=>{if(!wb)f['h'+i]=NUM(k.h);f['y'+i]=NUM(k.y);});
-  return {html:P(`${intro(c,n)} Berechne für jede Klasse ${wb?'':'den Anteil h und '}die Höhe ${frac('h','b')} des Balkens im Histogramm.`)+
+  return {html:P(`${intro(c,n)} Berechnen Sie für jede Klasse ${wb?'':'den Anteil h und '}die Höhe ${frac('h','b')} des Balkens im Histogramm.`)+
      tbl(['Klasse',...(wb?['h in %','Breite b']:['H','h in %']),`Höhe in % pro ${c.u}`],K.map((k,i)=>[clsLabel(k),...(wb?[k.h,k.w]:[k.H,I('h'+i)]),I('y'+i)])),fields:f,
     tip:wb?'Die Fläche des Balkens muss h ergeben: Breite mal Höhe = h.':`h ist H geteilt durch n = ${n}. Die Höhe ist h geteilt durch die Breite b, und die Klassen sind verschieden breit.`,
     sol:P(`Beispiel ${clsLabel(K[2])}: ${wb?'':`h = ${frac(K[2].H,n)} = ${K[2].h} %, `}Breite b = ${K[2].w}, Höhe = ${frac(K[2].h,K[2].w)} = ${fmt(K[2].y)}.`)+tbl(['Klasse','H','b','h in %','h/b'],K.map(k=>[clsLabel(k),k.H,k.w,k.h,fmt(k.y)]))+`<div class="chartbox">${hfig(c,K,{lab:k=>k.h+'%'})}</div>`+P('<b>Kontrolle:</b> Die Flächen der Balken (Zahlen im Bild) ergeben zusammen 100 %.')};
@@ -1409,7 +1409,7 @@ function genHist(l,i){const {c,n,K}=mkK(i,l===3?K=>am(K,k=>k.h)!==am(K,k=>k.y):n
 
 /* ---- 4: Histogramm lesen ---- */
 function buildLesen(l,c,n,K,i){
-  const f={},F=kF(K),q=[],s=[],u=c.u,fl=k=>`${k.w} · ${fmt(k.y)} % = ${k.h} %`,bt=(a,b)=>`zwischen ${a} und ${b} ${u}`,ivl=(g,k)=>k.a===0?g(c,`höchstens ${k.b} ${u}`):g(c,bt(k.a,k.b),1),gv=' Nimm an, dass die Werte innerhalb jeder Klasse gleichmässig verteilt sind.';
+  const f={},F=kF(K),q=[],s=[],u=c.u,fl=k=>`${k.w} · ${fmt(k.y)} % = ${k.h} %`,bt=(a,b)=>`zwischen ${a} und ${b} ${u}`,ivl=(g,k)=>k.a===0?g(c,`höchstens ${k.b} ${u}`):g(c,bt(k.a,k.b),1),gv=' Nehmen Sie an, dass die Werte innerhalb jeder Klasse gleichmässig verteilt sind.';
   if(l===1){const a=K[1+i%2],b=K[3*(i%2)];
     q.push([ivl(sgl,a),'%',a.h],[ivl(plu,b),c.pl,b.H]);
     s.push(`Fläche = Breite · Höhe = ${fl(a)}.`,`Anteil: ${fl(b)}. Anzahl: ${fmt(b.h/100)} · ${n} = ${b.H}.`);
@@ -1422,7 +1422,7 @@ function buildLesen(l,c,n,K,i){
     s.push(`Die ersten beiden Klassen ganz: ${K[0].h} % + ${K[1].h} % = ${F[2].F} %. Dazu der Streifen von ${k.a} bis ${fmt(m)}: ${fmt(k.w/2)} · ${fmt(k.y)} % = ${fmt(z)} %. Zusammen ${fmt(F[2].F+z)} %.`,`Der Rest: 100 % − ${fmt(F[2].F+z)} % = ${fmt(z+K[3].h)} %.`,`Bis ${K[3].a} ${u} sind es ${F[3].F} %. Es fehlen ${fmt(p-F[3].F)} %. Bei der Höhe ${fmt(K[3].y)} braucht das die Breite ${frac(fmt(p-F[3].F),fmt(K[3].y))} = ${fmt(x-K[3].a)}. Also ${K[3].a} + ${fmt(x-K[3].a)} = ${fmt(x)} ${u}.`);}
   let h=P(`${intro(c,n)} Die Zahlen über den Balken geben deren Höhe an (in % pro ${u}).${l===3?gv:''}`)+`<div class="chartbox">${hfig(c,K,{lab:k=>fmt(k.y),top:true})}</div>`+QS(f,q);
   if(l===2){h+=P('<b class="cm">c)</b> In welcher Klasse liegen die meisten Werte?')+MC('w',K.map(clsLabel));const w=K[am(K,k=>k.h)];s.push(`Es zählt die grösste Fläche, nicht der höchste Balken: ${K.map(k=>k.h+' %').join(', ')}. Die meisten Werte liegen in ${clsLabel(w)}.`);}
-  return {html:h,fields:f,tip:l===3?'Der Anteil ist eine Fläche. Wird nur ein Teil einer Klasse gebraucht, rechne mit der kleineren Breite.':'Der Anteil ist die Fläche des Balkens: Breite mal Höhe.',sol:SOL(s)};
+  return {html:h,fields:f,tip:l===3?'Der Anteil ist eine Fläche. Wird nur ein Teil einer Klasse gebraucht, rechnen Sie mit der kleineren Breite.':'Der Anteil ist die Fläche des Balkens: Breite mal Höhe.',sol:SOL(s)};
 }
 function genLesen(l,i){const {c,n,K}=mkK(i+(l===3?3:l),K=>l===2?am(K,k=>k.h)!==am(K,k=>k.y):l===3?two(K[2].h/2)&&K[3].h%2===0:true);return buildLesen(l,c,n,K,i);}
 
@@ -1431,7 +1431,7 @@ function sfig(c,F){const g=polyChart(F,{x0:F[0].x,x1:F[F.length-1].x,xt:F.map(p=
 function buildSumme(l,c,n,K){
   const f={},F=kF(K),u=c.u,s=[];
   if(l===1){K.forEach((k,i)=>{if(i<3)f['F'+i]=NUM(F[i+1].F);});const b=K[2].b;
-    return {html:P(`${intro(c,n)} Bestimme die relativen Summenhäufigkeiten F an den oberen Klassengrenzen.`)+tbl(['Klasse',...K.map(clsLabel)],[['h in %',...K.map(k=>k.h)],['F in %',I('F0'),I('F1'),I('F2'),100]])+QS(f,[[sgl(c,`mehr als ${b} ${u}`),'%',100-F[3].F]]),fields:f,
+    return {html:P(`${intro(c,n)} Bestimmen Sie die relativen Summenhäufigkeiten F an den oberen Klassengrenzen.`)+tbl(['Klasse',...K.map(clsLabel)],[['h in %',...K.map(k=>k.h)],['F in %',I('F0'),I('F1'),I('F2'),100]])+QS(f,[[sgl(c,`mehr als ${b} ${u}`),'%',100-F[3].F]]),fields:f,
       tip:'F ist die laufende Summe der Anteile h von links nach rechts.',
       sol:tbl(['Klasse',...K.map(clsLabel)],[['h in %',...K.map(k=>k.h)],['F in %',...F.slice(1).map(p=>p.F)]])+P(`Beispiel: F(${K[1].b}) = ${K[0].h} % + ${K[1].h} % = ${F[2].F} %.`)+P(`Mehr als ${b} ${u}: 100 % − F(${b}) = 100 % − ${F[3].F} % = ${100-F[3].F} %.`)+sfig(c,F)};}
   let q;
@@ -1441,8 +1441,8 @@ function buildSumme(l,c,n,K){
   }else{const m=K[2].a+K[2].w/2,v=F[2].F+K[2].h/2,X=p=>{const x=Xat(F,p),i=F.findIndex((z,k)=>k&&p<=z.F),k=K[i-1];return [x,p===F[i].F?`Direkt ablesen: F(${k.b}) = ${p} %, also ${k.b} ${u}.`:`F = ${p} % wird in ${clsLabel(k)} erreicht. Bis ${k.a} sind es ${F[i-1].F} %, es fehlen ${p-F[i-1].F} % von ${k.h} %. Also <span class="nw">${k.a} + ${frac(p-F[i-1].F,k.h)} · ${k.w} = ${fmt(x,1)} ${u}</span>.`];},[x5,t5]=X(50),[x7,t7]=X(75);
     q=[[sgl(c,`höchstens ${fmt(m)} ${u}`),'%',v],[`Die Hälfte ${c.grp} ${c.vs} ${c.ph('höchstens '+xu(u))}. Wie gross ist x?`,u,x5,.11],[`Ein Viertel ${c.grp} ${c.vs} ${c.ph('mehr als '+xu(u))}. Wie gross ist x?`,u,x7,.11]];
     s.push(`${fmt(m)} ist die Mitte von ${clsLabel(K[2])}, also kommt die Hälfte von ${K[2].h} % dazu: F(${fmt(m)}) = ${F[2].F} % + ${fmt(K[2].h/2)} % = ${fmt(v)} %.`,t5,`Wenn ein Viertel darüber liegt, liegen 75 % darunter. ${t7}`);}
-  return {html:P(`${intro(c,n)} Die Summenkurve zeigt zu jedem Wert auf der waagrechten Achse, welcher Anteil der Daten höchstens so gross ist.${l===3?' Nimm an, dass die Werte innerhalb jeder Klasse gleichmässig verteilt sind.':''}`)+sfig(c,F)+QS(f,q),fields:f,
-    tip:l===2?'«Höchstens» liest man direkt ab. Für «mehr als» und «zwischen» braucht es eine Differenz.':'Innerhalb einer Klasse steigt F gleichmässig. Bestimme zuerst, in welcher Klasse der gesuchte Wert liegt.',sol:SOL(s)};
+  return {html:P(`${intro(c,n)} Die Summenkurve zeigt zu jedem Wert auf der waagrechten Achse, welcher Anteil der Daten höchstens so gross ist.${l===3?' Nehmen Sie an, dass die Werte innerhalb jeder Klasse gleichmässig verteilt sind.':''}`)+sfig(c,F)+QS(f,q),fields:f,
+    tip:l===2?'«Höchstens» liest man direkt ab. Für «mehr als» und «zwischen» braucht es eine Differenz.':'Innerhalb einer Klasse steigt F gleichmässig. Bestimmen Sie zuerst, in welcher Klasse der gesuchte Wert liegt.',sol:SOL(s)};
 }
 function genSumme(l,i){const {c,n,K}=mkK(i+l+1,K=>{const F=kF(K),e=x=>Math.abs(x*10-Math.round(x*10))<1e-7;return l<3||[50,75].every(p=>e(Xat(F,p))&&!F.some(q=>q.F===p))&&two(K[2].h/2);});return buildSumme(l,c,n,K);}
 
@@ -1461,7 +1461,7 @@ function buildStud(l,N,a,b,inc){
   let h=head+QS(f,[[`Um wie viele Prozentpunkte ${inc?'steigt':'sinkt'} das Risiko?`,'Prozentpunkte',ab]],{l:1})+MCQ(f,'t','<b class="cm">b)</b> Welche Schlagzeile informiert am besten?',[`«${per(b)} statt ${per(a)} von 1000 Personen ${T.v}»`,`«${wer} ${T.w} Risiko um ganze ${fmt(rel,0)} %»`,`«${d} ${T.ev} ${inc?'mehr durch Wirkstoff':'weniger dank Medikament'}»`],0,'col');
   if(!EXG){h+=QS(f,[[inc?'Wie viele Personen müssen im Durchschnitt den Wirkstoff nehmen, damit eine zusätzliche Person Kopfschmerzen hat?':'Wie viele Personen müssen im Durchschnitt das Medikament nehmen, damit ein Herzinfarkt verhindert wird?','Personen',N/d,.6]],{s:2,l:1,v:1});
     L.push(`Auf ${nN(N)} Personen kommen ${d} Fälle ${inc?'mehr':'weniger'}, also einer auf ${frac(nN(N),d)} = ${fmt(N/d,0)} Personen.`);}
-  return {html:h,fields:f,tip:'Rechne das Risiko beider Gruppen in Prozent um. Wie viele von 1000 Personen sind betroffen?',sol:SOL(L)};
+  return {html:h,fields:f,tip:'Rechnen Sie das Risiko beider Gruppen in Prozent um. Wie viele von 1000 Personen sind betroffen?',sol:SOL(L)};
 }
 function genKrit(l,i){
   const f={};
@@ -1476,7 +1476,7 @@ function genKrit(l,i){
   [[A,.5],[B,1.5]].forEach(([v,x])=>c.add(`<rect class="bar" x="${c.X(x-.25)}" y="${c.Y(v)}" width="${c.X(x+.25)-c.X(x-.25)}" height="${c.Y(y0)-c.Y(v)}"/>`+tx(c.X(x),c.Y(v)-6,v+'%','middle','lab')));
   const wi=(B-y0)/(A-y0);
   return {html:P(`In einem Bericht steht dieses Diagramm. Die senkrechte Achse beginnt bei ${y0} %.`)+`<div class="chartbox">${c.svg()}</div>`+QS(f,[['Wievielmal so hoch ist der rechte Balken gezeichnet wie der linke?','mal',wi],['Wievielmal so gross ist der rechte Wert wirklich? (auf zwei Nachkommastellen gerundet)','mal',B/A,.011],['Wie gross ist der Unterschied?','Prozentpunkte',B-A]]),fields:f,
-    tip:`Gezeichnet wird nur der Teil über ${y0} %. Vergleiche die gezeichneten Höhen und dann die Werte selbst.`,
+    tip:`Gezeichnet wird nur der Teil über ${y0} %. Vergleichen Sie die gezeichneten Höhen und dann die Werte selbst.`,
     sol:SOL([`Gezeichnete Höhen: ${A} − ${y0} = ${A-y0} und ${B} − ${y0} = ${B-y0}. Verhältnis: ${frac(B-y0,A-y0)} = ${fmt(wi)}.`,`${frac(B,A)} ≈ ${fmt(B/A)}.`,`${B} % − ${A} % = ${PP(B-A)}.`])+P('Die abgeschnittene Achse lässt einen kleinen Unterschied riesig aussehen.')};
 }
 
@@ -1564,7 +1564,7 @@ function standSichern(){
   a.href=URL.createObjectURL(new Blob([JSON.stringify({heft:HEFT,v:1,stand:standDaten()})],{type:'application/json'}));
   a.download=`Statistik_Stand_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.json`;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);standNeu=null;
-  meld(`Gesichert als <b>${a.download}</b>. Die Datei liegt bei deinen Downloads.${U.exam&&!U.exam.done?' Die laufende Prüfung ist nicht dabei.':''}`);
+  meld(`Gesichert als <b>${a.download}</b>. Die Datei liegt bei Ihren Downloads.${U.exam&&!U.exam.done?' Die laufende Prüfung ist nicht dabei.':''}`);
 }
 function standPruefen(txt){ // nur bekannte Felder mit gültigen Werten übernehmen
   let o;try{o=JSON.parse(txt);}catch(e){return null;}
@@ -1581,12 +1581,12 @@ function standUebernehmen(){
   const n=standNeu;if(!n||!leaveExam())return;standNeu=null;const {offen,...z}=n;
   Object.assign(U,z,{cnt:offen&&n.kind==='solve'?-1:0,fails:0,last:'',exam:null});saveStats();lsSet('_exams',U.exams);renderControls();
   if(offen&&U.kind==='solve')loadTask(offen);else newTask();
-  meld(`Stand geladen: ${U.solved.size} ${U.solved.size===1?'Aufgabe':'Aufgaben'} gelöst. Du kannst weiterüben.`);
+  meld(`Stand geladen: ${U.solved.size} ${U.solved.size===1?'Aufgabe':'Aufgaben'} gelöst. Sie können weiterüben.`);
 }
 async function standLaden(d){
   let t='';try{if(d.size<2e6)t=await d.text();}catch(e){}
   standNeu=standPruefen(t);
-  if(!standNeu)return meld('Diese Datei passt nicht zu dieser Übungsumgebung. Wähle eine Datei, die du hier mit «Stand sichern» erstellt hast.',true);
+  if(!standNeu)return meld('Diese Datei passt nicht zu dieser Übungsumgebung. Wählen Sie eine Datei, die Sie hier mit «Stand sichern» erstellt haben.',true);
   if(!schonEtwas())return standUebernehmen();
   meld('Auf diesem Gerät ist schon ein Fortschritt gespeichert. Der geladene Stand ersetzt ihn.<span class="pills"><button type="button" class="btn small primary" data-stand="ja">Ersetzen</button><button type="button" class="btn small" data-stand="nein">Abbrechen</button></span>',true);
 }
@@ -1665,7 +1665,7 @@ function openCode(raw,scroll){
 function renderAllDone(){
   U.task=null;U.code='';U.done=true;try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   const open=[1,2,3].filter(l=>U.level&&l!==U.level&&(U.type?[U.type]:[1,2,3,4,5,6]).some(t=>pool(l,t).some(x=>!U.solved.has(x.k))));
-  $('#task').innerHTML=`<div class="alldone"><div class="bigico">🎉</div><h2>Du hast alle Aufgaben durchgelöst!</h2><p>Auswahl: <b>${typeName(U.type)}</b>, Niveau <b>${LV[U.level]}</b>. Ändere das Niveau oder den Aufgabentyp, um weiterzuüben.</p>
+  $('#task').innerHTML=`<div class="alldone"><div class="bigico">🎉</div><h2>Sie haben alle Aufgaben durchgelöst!</h2><p>Auswahl: <b>${typeName(U.type)}</b>, Niveau <b>${LV[U.level]}</b>. Ändern Sie das Niveau oder den Aufgabentyp, um weiterzuüben.</p>
     <div class="actions">${open.map(l=>`<button class="btn primary" data-act="lv" data-v="${l}">Niveau «${LV[l]}»</button>`).join('')}<button class="btn" data-act="exam">Prüfung machen</button><button class="btn" data-act="again">Nochmals von vorne</button></div></div>`;
   renderScore();
 }
@@ -1700,7 +1700,7 @@ function loadTask(code){
     <div class="actions"><button class="btn small jump" id="gosettings" type="button">Einstellungen</button><span class="sp"></span><button class="btn" id="hintb" type="button">Tipp</button><button class="btn" id="skip" type="button">Lösung anzeigen</button><button class="btn" id="next" type="button">Neue Aufgabe</button><button class="btn primary" id="chk" type="button">Prüfen</button></div><div id="solbox"></div>`;
   after(root);wireFields(root);
   $('#chk').onclick=checkTask;$('#next').onclick=()=>newTask(true);
-  $('#skip').onclick=()=>{countWrong();say('form','Hier ist die Musterlösung','Lies die Schritte durch. Die Aufgabe kommt später nochmals.');reveal(true);};
+  $('#skip').onclick=()=>{countWrong();say('form','Hier ist die Musterlösung','Lesen Sie die Schritte durch. Die Aufgabe kommt später nochmals.');reveal(true);};
   $('#hintb').onclick=()=>{U.help=true;$('#hintb').disabled=true;$('#help').innerHTML=`<div class="hintbox mt"><b>Tipp:</b> ${T.tip}</div>`;after($('#help'));};
   $('#gosettings').onclick=()=>$('#settings').scrollIntoView({behavior:'smooth',block:'start'});
   renderScore();firstFocus();
@@ -1713,12 +1713,12 @@ function reveal(open){
 }
 function nudge(){
   if(U.streak>=3&&U.streak%3===0&&U.level<3){const l=Math.max(U.level,1)+1;return `<div class="nudge"><b>${U.streak} in Folge richtig!</b> Bereit für das Niveau «${LV[l]}»? <button class="btn small" data-act="lv" data-v="${l}">Auf ${LV[l]} wechseln</button></div>`;}
-  if(U.fails>=3&&U.type){U.fails=0;const l=U.task.level,e=EX.findIndex(x=>x.type===U.type);return `<div class="nudge down"><b>Das war mehrmals knapp.</b> Schau dir ein Beispiel mit Hinweis an. ${l>1?`<button class="btn small" data-act="lv" data-v="${l-1}">Niveau tiefer</button>`:''}<button class="btn small" data-act="ex" data-v="9000${String(e).padStart(2,'0')}">Beispiel ansehen</button></div>`;}
+  if(U.fails>=3&&U.type){U.fails=0;const l=U.task.level,e=EX.findIndex(x=>x.type===U.type);return `<div class="nudge down"><b>Das war mehrmals knapp.</b> Schauen Sie sich ein Beispiel mit Hinweis an. ${l>1?`<button class="btn small" data-act="lv" data-v="${l-1}">Niveau tiefer</button>`:''}<button class="btn small" data-act="ex" data-v="9000${String(e).padStart(2,'0')}">Beispiel ansehen</button></div>`;}
   return '';
 }
 function checkTask(){
   const T=U.task;if(!T||U.done)return;const r=readFields(T);
-  if(r.invalid.length){r.invalid.forEach(id=>{const e=fieldEl(id);if(e)e.classList.add('bad');});say('form','','Das ist noch keine Zahl. Prüfe das markierte Feld.');focusField(r.invalid[0]);return;}
+  if(r.invalid.length){r.invalid.forEach(id=>{const e=fieldEl(id);if(e)e.classList.add('bad');});say('form','','Das ist noch keine Zahl. Prüfen Sie das markierte Feld.');focusField(r.invalid[0]);return;}
   if(r.empty.length){say('form','',fehlen(r.empty.length));focusField(r.empty[0]);return;}
   paint(T,r);U.tries++;
   if(r.right===r.n){
@@ -1729,19 +1729,19 @@ function checkTask(){
     const at=$('#chk').getBoundingClientRect();reveal(false);FX.play(T.level,{getBoundingClientRect:()=>at});return;
   }
   const w=r.n-r.right,t=r.n===1?'':`${w} von ${r.n} Antworten ${w===1?'ist':'sind'} falsch (rot markiert). `;
-  if(U.tries<2){say('bad','Das stimmt noch nicht',t+'<b>Du hast noch einen Versuch.</b> Der Knopf «Tipp» hilft dir weiter.');const id=Object.keys(T.fields).find(k=>!r.ok[k]&&k!==r.skip);focusField(id);return;}
-  countWrong();say('bad','Auch der zweite Versuch stimmt nicht',t+'Vergleiche mit der Musterlösung. Die Aufgabe kommt später nochmals.');reveal(true);
+  if(U.tries<2){say('bad','Das stimmt noch nicht',t+'<b>Sie haben noch einen Versuch.</b> Der Knopf «Tipp» hilft Ihnen weiter.');const id=Object.keys(T.fields).find(k=>!r.ok[k]&&k!==r.skip);focusField(id);return;}
+  countWrong();say('bad','Auch der zweite Versuch stimmt nicht',t+'Vergleichen Sie mit der Musterlösung. Die Aufgabe kommt später nochmals.');reveal(true);
 }
 
 /* ---- Prüfung ---- */
 const PASS=.8;
 const examPlan=()=>U.type===0?[[1,1],[2,1],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[3,3],[4,3],[5,3],[6,3]]:(U.type===1?[1,1,2,2,2,2,3,3,3,3]:[1,2,2,3,3]).map(l=>[U.type,l]);
-function leaveExam(){const E=U.exam;if(E&&!E.done&&E.res.length&&!confirm('Die Prüfung läuft noch. Wenn du jetzt wechselst, geht sie verloren. Wirklich abbrechen?'))return false;U.exam=null;return true;}
+function leaveExam(){const E=U.exam;if(E&&!E.done&&E.res.length&&!confirm('Die Prüfung läuft noch. Wenn Sie jetzt wechseln, geht sie verloren. Wirklich abbrechen?'))return false;U.exam=null;return true;}
 function examBuild(){const used=new Set();return examPlan().map(([t,l])=>{const a=pool(l,t).filter(x=>!used.has(x.k)),b=a.filter(x=>!U.solved.has(x.k)),x=rnd1(b.length?b:a);used.add(x.k);EXG=true;const T=taskFromCode(x.c);EXG=false;T.key=x.k;return {code:x.c,T};});}
 function renderExamStart(){
   const n=examPlan().length,p=U.exams[U.type];U.task=null;U.code='';
   $('#task').innerHTML=`<div class="meta"><span class="lvl ex">Prüfung</span><span>Statistik</span></div><h2>Prüfung: ${typeName(U.type)}</h2>
-    <ul class="rules"><li><b>${n} Aufgaben</b> in steigender Schwierigkeit${U.type?'':', zwei zu jedem Aufgabentyp'}.</li><li>Jede Aufgabe zählt gleich viel. Bei mehreren Teilantworten gibt es anteilig Punkte.</li><li><b>Bestanden</b> ab 80 %.</li><li>Jede Aufgabe hat <b>einen Versuch</b>, ohne Tipps. Das Ergebnis und alle Lösungswege siehst du am Schluss.</li><li>Dein bestes Ergebnis wird nur in diesem Browser gespeichert.</li></ul>
+    <ul class="rules"><li><b>${n} Aufgaben</b> in steigender Schwierigkeit${U.type?'':', zwei zu jedem Aufgabentyp'}.</li><li>Jede Aufgabe zählt gleich viel. Bei mehreren Teilantworten gibt es anteilig Punkte.</li><li><b>Bestanden</b> ab 80 %.</li><li>Jede Aufgabe hat <b>einen Versuch</b>, ohne Tipps. Das Ergebnis und alle Lösungswege sehen Sie am Schluss.</li><li>Ihr bestes Ergebnis wird nur in diesem Browser gespeichert.</li></ul>
     ${p?`<p class="blurb">Bisher: ${p.pass?'bestanden':'noch nicht bestanden'}, bestes Ergebnis ${p.best} %, Versuche: ${p.n}.</p>`:''}<div class="actions"><button class="btn primary" id="examgo" type="button">Prüfung starten</button></div>`;
   $('#examgo').onclick=examStart;renderScore();
 }
@@ -1756,9 +1756,9 @@ function renderExamTask(){
 function examSubmit(skip){
   const E=U.exam;if(!E||E.done)return;const T=U.task,r=readFields(T);
   if(!skip){
-    if(r.invalid.length){r.invalid.forEach(id=>{const e=fieldEl(id);if(e)e.classList.add('bad');});say('form','','Das ist noch keine Zahl. Prüfe das markierte Feld.');focusField(r.invalid[0]);return;}
-    if(r.empty.length===r.n){say('form','','Gib eine Antwort ein oder tippe auf «Überspringen».');focusField(r.empty[0]);return;}
-    if(r.empty.length&&E.warn!==E.idx){E.warn=E.idx;say('form','',`${fehlen(r.empty.length)} Mit «${$('#exnext').textContent}» gibst du trotzdem ab.`);return;}
+    if(r.invalid.length){r.invalid.forEach(id=>{const e=fieldEl(id);if(e)e.classList.add('bad');});say('form','','Das ist noch keine Zahl. Prüfen Sie das markierte Feld.');focusField(r.invalid[0]);return;}
+    if(r.empty.length===r.n){say('form','','Geben Sie eine Antwort ein oder tippen Sie auf «Überspringen».');focusField(r.empty[0]);return;}
+    if(r.empty.length&&E.warn!==E.idx){E.warn=E.idx;say('form','',`${fehlen(r.empty.length)} Mit «${$('#exnext').textContent}» geben Sie trotzdem ab.`);return;}
   }
   E.res.push(skip?{skip:true,vals:{},ok:{},p:0}:{vals:r.vals,ok:r.ok,p:r.right/r.n});
   if(!skip&&r.right===r.n)markSolved(T.key);
@@ -1772,14 +1772,14 @@ function examFinish(){
 function answered(T,r){ // Aufgabentext mit den eingegebenen Antworten statt der Felder
   const d=document.createElement('div');d.innerHTML=T.html;
   $$('input[data-f]',d).forEach(i=>{const id=i.dataset.f,f=T.fields[id],s=document.createElement('span');s.className='ra '+(r.ok[id]?'ok':'bad');s.innerHTML=(id in r.vals?fmt(r.vals[id],2):'–')+(r.ok[id]?' ✓':` <small>richtig: ${fmt(f.ans,2)}</small>`);i.replaceWith(s);});
-  $$('[data-mc]',d).forEach(b=>{const id=b.dataset.mc,v=+b.dataset.v,a=T.fields[id].ans;b.disabled=true;if(v===a)b.classList.add('ok');else if(r.vals[id]===v)b.classList.add('bad');if(r.vals[id]===v)b.insertAdjacentHTML('beforeend',' <small>(deine Antwort)</small>');b.removeAttribute('data-mc');});
+  $$('[data-mc]',d).forEach(b=>{const id=b.dataset.mc,v=+b.dataset.v,a=T.fields[id].ans;b.disabled=true;if(v===a)b.classList.add('ok');else if(r.vals[id]===v)b.classList.add('bad');if(r.vals[id]===v)b.insertAdjacentHTML('beforeend',' <small>(Ihre Antwort)</small>');b.removeAttribute('data-mc');});
   return d.innerHTML;
 }
 function renderExamResult(){
   const E=U.exam,n=E.tasks.length,box=$('#task'),pts=fmt(E.pts,1);U.task=null;
   const sub=`${pts} von ${n} Punkten · ${E.pct} % · ${typeName(E.type)}`;
   box.innerHTML=`<div class="meta"><span class="lvl ex">Prüfung</span><span>${typeName(E.type)}</span></div>
-    <div class="exres ${E.pass?'pass':'fail'}"><div class="bigico">${E.pass?'🧠':'💪'}</div><h2>${E.pass?'Bestanden!':'Noch nicht bestanden'}</h2><p><b>${pts} von ${n}</b> Punkten · ${E.pct} %</p>${E.pass?'<span class="sbtag">SUPERBRAIN !!</span>':'<p class="blurb">Für «bestanden» brauchst du 80 %. Schau dir unten die Lösungswege an und versuche es nochmals.</p>'}</div>
+    <div class="exres ${E.pass?'pass':'fail'}"><div class="bigico">${E.pass?'🧠':'💪'}</div><h2>${E.pass?'Bestanden!':'Noch nicht bestanden'}</h2><p><b>${pts} von ${n}</b> Punkten · ${E.pct} %</p>${E.pass?'<span class="sbtag">SUPERBRAIN !!</span>':'<p class="blurb">Für «bestanden» brauchen Sie 80 %. Schauen Sie sich unten die Lösungswege an und versuchen Sie es nochmals.</p>'}</div>
     <div class="actions" style="justify-content:center"><button class="btn primary" id="exagain" type="button">Neue Prüfung (neue Aufgaben)</button><button class="btn" id="exback" type="button">Zurück zum Üben</button>${E.pass&&U.anim?'<button class="btn" id="exsb" type="button">Animation nochmals</button>':''}</div>
     <h3 style="margin-top:16px">Auswertung</h3>${E.tasks.map(({code,T},i)=>{const r=E.res[i],c=r.skip?'bad':r.p===1?'ok':r.p?'part':'bad';
       return `<details class="rev ${c}"><summary><span class="rn">${i+1}</span><span class="ric">${r.skip?'–':r.p===1?'✓':r.p?'≈':'✗'}</span><span class="rq">${typeName(T.type)}${r.skip?' <small>(übersprungen)</small>':''}</span><b>${fmt(r.p,2)} P.</b><span class="lvl b${T.level}">${LV[T.level]}</span></summary><div class="revin mt"><span class="nr">Nr. ${fmtCode(code)}</span>${answered(T,r)}<div class="solin"><b>Musterlösung</b>${T.sol}</div></div></details>`;}).join('')}`;

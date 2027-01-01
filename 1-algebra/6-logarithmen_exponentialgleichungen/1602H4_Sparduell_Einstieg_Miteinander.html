@@ -1205,7 +1205,7 @@ t11: { ph: 'Lernzielkontrolle', titel: 'Fehler-Doktor', kurz: 'Doktor', min: "10
     { tag: '4', q: 'Untersuchen Sie die Rechnung von Jonas.', akte: { name: 'Patient Jonas', thema: T`$1000$ CHF liegen zu $3\,\%$ auf dem Konto. Wann sind es $1300$ CHF?`, z: [T`$1000\cdot1{,}03^n=1300$`, T`$n=\log_{1{,}03}(1300)$`, T`$n\approx242{,}6$ Jahre`] }, lz: 'Lernziel 3', fields: [
       { t: 'opt', lab: 'Diagnose:', opts: ['Fehler in Zeile 1', 'Fehler in Zeile 2', 'Fehler in Zeile 3', 'gesund'], ex: 1, sol: 'Fehler in Zeile 2' },
       { t: 'math', lab: T`Behandlung (eine Stelle nach dem Komma): $\;n\approx$`, after: 'Jahre', ex: Math.log(1.3) / Math.log(1.03), tol: 0.051, sol: T`$8{,}9$ Jahre` },
-      { t: 'text', lab: 'Was sagen Sie Jonas, damit ihm das nicht mehr passiert?', rows: 2, ph: 'Lieber Jonas, …', model: T`Vor der Potenz steht noch der Faktor $1000$. Teile zuerst durch $1000$, damit die Potenz allein steht: $1{,}03^n=1{,}3$. Schätze ausserdem ab: Über $240$ Jahre für $300$ CHF Zins kann nicht stimmen.` }
+      { t: 'text', lab: 'Was sagen Sie Jonas, damit ihm das nicht mehr passiert?', rows: 2, ph: 'Lieber Jonas, …', model: T`Vor der Potenz steht noch der Faktor $1000$. Teilen Sie zuerst durch $1000$, damit die Potenz allein steht: $1{,}03^n=1{,}3$. Schätzen Sie ausserdem ab: Über $240$ Jahre für $300$ CHF Zins kann nicht stimmen.` }
     ],
     w: [T`$1000\cdot1{,}03^n=1300\;\Rightarrow\;1{,}03^n=1{,}3$`, T`$n=\log_{1{,}03}(1{,}3)\approx8{,}9$ Jahre`] },
     { ampel: true, q: T`Jetzt zu Ihnen: Wie sicher fühlen Sie sich bei den Lernzielen?`, fields: [
