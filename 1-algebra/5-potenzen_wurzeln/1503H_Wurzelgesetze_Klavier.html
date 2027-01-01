@@ -281,6 +281,22 @@ body .md-feedback{bottom:calc(var(--dock,60px) + 8px)}
 .kdet{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:flex-start}.kdet .kiv[open]{flex-basis:100%}
 .tonerkl{margin:6px 0 2px;padding-left:1.2em;font-size:15px;max-width:80ch}.tonerkl li{margin:3px 0}
 
+.angaben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:14px;max-width:520px;scroll-margin:90px}
+.ang.breit{grid-column:1/-1}.ang label{display:block;font-weight:600;font-size:14.5px;margin-bottom:3px}
+.ang input{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
+.dz{display:flex;gap:6px}.dz input{flex:1}.dz .btn{min-height:44px;margin:0;flex:none}
+.fehlt{margin:12px 0 0;padding:9px 14px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn)}
+@media (max-width:480px){.angaben{grid-template-columns:1fr}}
+@media (min-width:761px){.klapp .ab.pause{display:none}}
+
+.frei{display:inline-block;border:1px dashed var(--muted);color:var(--muted);border-radius:99px;padding:0 9px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
+.navchip.chipfrei{border-style:dashed}
+.nach{display:none;margin:10px 0 0 35px;padding:9px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}.part.good .nach,.part.sol .nach{display:block}
+.standz{margin:12px 0 0;font-size:14.5px;color:var(--muted)}.lkb{border:0;background:none;padding:6px 2px;font:inherit;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer}
+.standmeld{margin:10px 0 0;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);max-width:640px;overflow-wrap:anywhere}.standmeld.warn{background:var(--warn-bg);border-color:var(--warn)}.standmeld .btn{margin:4px 4px 0 0}
+.klapp.breit.unten{margin:28px 0 20px}
+#printRoot .pnach{margin:4px 0 4px 28px;padding:2px 12px;border-left:4px solid #1f46c8;font-size:10.5pt;break-inside:avoid}
+
 /* MATHINPUT-CSS:BEGIN v2 (gehört zu MathInput) */
 .mi-src{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;padding:0!important;border:0!important}
 .mi-wrap{position:relative;display:flex;gap:6px;align-items:stretch;min-width:0}
@@ -336,7 +352,8 @@ body .md-feedback{bottom:calc(var(--dock,60px) + 8px)}
 .mi-btn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
 .mi-pal{position:absolute;z-index:40;right:0;top:calc(100% + 6px);display:grid;grid-template-columns:repeat(5,minmax(42px,1fr));gap:5px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(10,20,50,.22);width:min(300px,calc(100vw - 32px))}
 .mi-pal[hidden]{display:none}
-.mi-tipline{grid-column:1/-1;font:13px/1.35 var(--font-body);color:var(--muted);padding:3px 4px 1px;min-height:4em;border-top:1px solid var(--line);margin-top:2px}
+.mi-tipline{grid-column:1/-1;font:13px/1.35 var(--font-body);color:var(--muted);padding:3px 4px 1px;min-height:48px;box-sizing:border-box;border-top:1px solid var(--line);margin-top:2px;padding-top:6px}
+.mi-tipline span{display:block}.mi-tipline span:first-child{color:var(--ink);font-weight:600}.mi-tipline i{font-family:var(--font-math);font-size:1.1em;font-weight:400}.mi-tipline kbd{font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 6px}
 .mi-k{display:grid;place-items:center;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;font-family:var(--font-math);font-size:19px;line-height:1.1;padding:2px 4px}
 .mi-k:hover{background:var(--surface2);border-color:var(--accent)}
 .mi-k:active{transform:translateY(1px)}
@@ -356,12 +373,19 @@ body .md-feedback{bottom:calc(var(--dock,60px) + 8px)}
 <body>
 <div class="wrap">
 <header class="hero">
-  <div class="eyebrow">Mathematik · Klasse ZVS26w · Donnerstag, 7.1.2027 · 15.35 – 17.10</div>
+  <div class="eyebrow">Mathematik · Arbeitsheft · Doppellektion</div>
   <h1 id="h-title">Wurzelgesetze am Klavier</h1>
   <div class="herogrid">
     <div>
-      <p class="lead">Warum klingen manche Töne zusammen gut? Dahinter stecken Wurzeln. Sie entdecken heute die Wurzelgesetze am Klavier, halten sie fest und wenden sie ohne Klavier an.</p>
-      <div class="namebox"><label for="name">Ihr Name</label><input id="name" type="text" autocomplete="name" placeholder="Vorname Nachname"></div>
+      <p class="lead">Warum klingen manche Töne zusammen gut? Dahinter stecken Wurzeln. Sie entdecken die Wurzelgesetze am Klavier, halten sie fest und wenden sie ohne Klavier an.</p>
+      <div class="angaben" id="angaben">
+        <div class="ang breit"><label for="name">Name</label><input id="name" type="text" autocomplete="name" placeholder="Vorname Nachname"></div>
+        <div class="ang"><label for="klasse">Klasse</label><input id="klasse" type="text" autocomplete="off" maxlength="30"></div>
+        <div class="ang"><label for="datum">Datum</label><span class="dz"><input id="datum" type="date"><button type="button" class="btn small" id="heute">Heute</button></span></div>
+      </div>
+      <p class="standz">Schon auf einem anderen Gerät angefangen? <button type="button" class="lkb" data-stand="laden">Stand laden</button></p>
+      <p class="standmeld" aria-live="polite" hidden></p>
+      <input type="file" id="standdatei" accept=".json,application/json" hidden>
     </div>
     <details class="klapp" id="so"><summary>So arbeiten Sie</summary><ol class="steps">
       <li><b>Vermuten, hören, rechnen, Regel finden:</b> Die Marken bei den Teilaufgaben zeigen, was dran ist.</li>
@@ -369,14 +393,14 @@ body .md-feedback{bottom:calc(var(--dock,60px) + 8px)}
       <li>Antwort eintragen. Mit <b class="omega">Ω</b> im Feld öffnen Sie die Symbolliste mit Bruch, Wurzel und Hochzahl.</li>
       <li>Jede Teilaufgabe hat unten rechts <b>Prüfen</b>. Sie sehen zuerst nur, was stimmt.</li>
       <li>Nicht weiter? Zuerst ein <b>Tipp</b>, dann nochmals versuchen, erst am Schluss die Lösung.</li>
-      <li>Ganz am Ende sichern Sie alles als <b>PDF</b>.</li>
+      <li>Ganz am Ende sichern Sie alles als <b>PDF</b>. Name, Klasse und Datum stehen darauf und im Dateinamen.</li>
     </ol></details>
   </div>
 </header>
 <section class="card lz" aria-labelledby="lzt"><h3 id="lzt">Lernziele</h3><ol class="goals3" id="goals"></ol></section>
-<details class="klapp breit" id="abl"><summary>Ablauf der Doppellektion <span class="fuer">für die Lehrperson</span></summary><div class="ablauf" id="ablauf"></div></details>
 <nav class="nav" aria-label="Aufgaben"><div class="navin"><div id="navchips"></div><div class="progw"><span id="prog"></span><div class="progt"><div id="progbar"></div></div></div></div></nav>
 <main id="flow"></main>
+<details class="klapp breit unten" id="abl"><summary>Für Lehrpersonen: Ablauf der Doppellektion</summary><div class="ablauf" id="ablauf"></div></details>
 </div>
 <section class="dock" id="klavier" aria-label="Klavier">
   <button type="button" class="dockbar" id="kToggle" aria-expanded="false" aria-controls="kBody"><span class="kt">🎹 Klavier</span><span class="ks" id="kState">ausklappen</span></button>
@@ -450,6 +474,7 @@ const MathInput = (() => {
         const c = s[i]; let m;
         if (stop && c === ')') return;
         if (/^root_\(/.test(s.slice(i))) { i += 6; const n = add(b, mk('n', 2)); run(n.b[0], true); i++; if (s[i] === '(') { i++; run(n.b[1], true); i++; } continue; }
+        if ((m = /^log_?(\d+(?:[.,]\d+)?)\(/.exec(s.slice(i)))) { i += m[0].length; const n = add(b, mk('l', 2)); [...m[1]].forEach(ch => add(n.b[0], chr(ch))); run(n.b[1], true); i++; continue; } // log3(4)
         if (/^log_\(/.test(s.slice(i))) { i += 5; const n = add(b, mk('l', 2)); run(n.b[0], true); i++; if (s[i] === '(') { i++; run(n.b[1], true); i++; } continue; }
         if ((m = /^(sqrt|sin|cos|tan|exp|abs|lg|ln|log)\(/.exec(s.slice(i)))) { i += m[0].length; const n = add(b, m[1] === 'sqrt' ? mk('r', 1, { paren: true }) : mk('w', 1, { name: m[1] })); run(n.b[0], true); i++; continue; }
         if (c === '^') { i++; sup(b); continue; }
@@ -501,6 +526,10 @@ const MathInput = (() => {
       if (mr[2]) { [...mr[2]].forEach(ch => add(n.b[0], chr(ch))); into(ed, n, 1); } else n.typed = true;
       n.paren = true; return;
     }
+    // log3(4) = Logarithmus von 4 zur Basis 3, auch log1,04(2), log_3(4) und logb(c)
+    let lq = c.i, lz = ''; while (lq > 0 && k[lq - 1].t === 'c' && /[0-9A-Za-z.,_]/.test(k[lq - 1].ch)) { lq--; lz = k[lq].ch + lz; }
+    const ml = /log_?(\d+(?:[.,]\d+)?|[a-z])$/.exec(lz);
+    if (ml) { const len = ml[0].length; k.splice(c.i - len, len); c.i -= len; mkLog(ed); const n = ed.cur.b.par; [...ml[1]].forEach(ch => add(n.b[0], chr(ch))); into(ed, n, 1); return; }
     while (j > 0 && isLet(k[j - 1])) { j--; s = k[j].ch + s; }
     const nm = NAMES.filter(x => s.endsWith(x)).sort((a, b) => b.length - a.length)[0];
     if (nm) { k.splice(c.i - nm.length, nm.length); c.i -= nm.length; }
@@ -526,6 +555,7 @@ const MathInput = (() => {
     if (c === '/') return mkFrac(ed);
     if (c === '(') return openParen(ed);
     if (c === ')') return closeParen(ed);
+    if (c === '=') { const q = ed.cur.b.k[ed.cur.i - 1], z = q && q.t === 'c' && { '<': '≤', '>': '≥', '!': '≠' }[q.ch]; if (z) { q.ch = z; return; } } // <= wird ≤, >= wird ≥, != wird ≠
     if ('+-*=;<>'.includes(c)) { // Exponent, Nenner und (mit √ erzeugte) Wurzel einer Zahl enden vor + − · = ; (Klammern halten sie offen)
       for (;;) {
         const b = ed.cur.b, p = b.par, num = b.k.every(n => n.t === 'c' && /[0-9.,]/.test(n.ch));
@@ -565,7 +595,7 @@ const MathInput = (() => {
   }
   function insertText(ed, str) {
     if (ed.all) clear(ed);
-    const r = fromText(str), c = ed.cur; r.k.forEach(n => { n.par = c.b; });
+    const r = fromText(String(str).replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/!=/g, '≠')), c = ed.cur; r.k.forEach(n => { n.par = c.b; });
     c.b.k.splice(c.i, 0, ...r.k); c.i += r.k.length;
   }
 
@@ -612,35 +642,36 @@ const MathInput = (() => {
   const box = () => el('span', 'mi-b mi-e');
   const txt = (t, cls) => { const e = el('span', cls || 'mi-c'); e.textContent = t; return [e]; };
   const wordFace = w => () => txt(w, 'mi-fn');
+  /* Tipp zu jeder Taste, immer gleich aufgebaut: tip = was es ist (*x* = Variable), how = Eingabe von Hand (wort: in Worten), zus = Zusatz in Klammern dahinter */
   const KEYS = {
-    frac: { f: () => [faceNode(mk('f', 2))], tip: 'Bruch', how: '/', dsh: 'Bruch', a: mkFrac },
-    pow: { f: () => [box(), faceNode(mk('s', 1))], tip: 'Exponent', how: '^', dsh: 'Exponent', a: mkSup },
-    sq: { f: () => { const s = mk('s', 1); add(s.b[0], chr('2')); return [box(), faceNode(s)]; }, tip: 'Quadrat', how: '^2', a: ed => { mkSup(ed); typeChar(ed, '2'); exitTo(ed, ed.cur.b.par); } },
-    sqrt: { f: () => [faceNode(mk('r', 1))], tip: 'Wurzel', how: 'sqrt( oder √', dsh: 'Wurzel', a: mkSqrt },
-    nroot: { f: () => [faceNode(mk('n', 2))], tip: 'n-te Wurzel. Von Hand: root, dann der Wurzelexponent, dann die Klammer, zum Beispiel root12(2) oder rootn(a). Bei längeren Wurzelexponenten root(m*n)(a)', voll: true, how: 'root12(', dsh: '12. Wurzel', a: mkNRoot },
-    abs: { f: () => [faceNode(mk('w', 1, { name: 'abs' }))], tip: 'Betrag', how: 'abs(', a: ed => wrapNamed(ed, 'abs') },
-    paren: { f: () => txt('( )'), tip: 'Klammer', how: '(', a: openParen },
-    x: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'x'; return [e]; }, tip: 'x', c: 'x' },
-    pi: { f: () => txt('π'), tip: 'Pi', how: 'pi', dsh: 'π', c: 'π' },
-    k: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'k'; return [e]; }, tip: 'k (ganze Zahl, für allgemeine Lösungen)', c: 'k' },
-    mul: { f: () => txt('·'), tip: 'Mal', how: '* oder ·', c: '*' },
-    plus: { f: () => txt('+'), tip: 'Plus', c: '+' },
-    minus: { f: () => txt('−'), tip: 'Minus', c: '-' },
-    eq: { f: () => txt('='), tip: 'Gleich', c: '=' },
-    semi: { f: () => txt(';'), tip: 'Strichpunkt (trennt mehrere Werte)', how: ';', c: ';' },
-    lt: { f: () => txt('<'), tip: 'kleiner', c: '<' }, gt: { f: () => txt('>'), tip: 'grösser', c: '>' },
-    le: { f: () => txt('≤'), tip: 'kleiner gleich', c: '≤' }, ge: { f: () => txt('≥'), tip: 'grösser gleich', c: '≥' },
-    ne: { f: () => txt('≠'), tip: 'ungleich', c: '≠' },
-    lg: { f: () => [...txt('lg', 'mi-fn'), ...txt('(\u2009)')], tip: 'Zehnerlogarithmus lg( )', how: 'lg(', dsh: 'lg', a: ed => wrapNamed(ed, 'lg') },
-    ln: { f: () => [...txt('ln', 'mi-fn'), ...txt('(\u2009)')], tip: 'natürlicher Logarithmus ln( )', how: 'ln(', a: ed => wrapNamed(ed, 'ln') },
-    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus mit beliebiger Basis (Basis eintippen, dann →)', a: mkLog },
-    log: { f: () => [...txt('log', 'mi-fn'), ...txt('(\u2009)')], tip: 'Logarithmus zur Basis 10', how: 'log(', a: ed => wrapNamed(ed, 'log') },
-    epow: { f: () => { const s = mk('s', 1); return [...txt('e'), faceNode(s)]; }, tip: 'e hoch □', how: 'e^', a: mkEPow },
-    sin: { f: () => [...txt('sin', 'mi-fn'), ...txt('(\u2009)')], tip: 'Sinus', how: 'sin(', a: ed => wrapNamed(ed, 'sin') }, cos: { f: () => [...txt('cos', 'mi-fn'), ...txt('(\u2009)')], tip: 'Cosinus', how: 'cos(', a: ed => wrapNamed(ed, 'cos') }, tan: { f: () => [...txt('tan', 'mi-fn'), ...txt('(\u2009)')], tip: 'Tangens', how: 'tan(', a: ed => wrapNamed(ed, 'tan') },
-    exp: { f: wordFace('exp'), tip: 'Exponentialfunktion', how: 'exp(', a: ed => wrapNamed(ed, 'exp') },
-    left: { f: () => txt('◀', 'mi-nav'), tip: 'Cursor nach links', a: left, nav: true },
-    right: { f: () => txt('▶', 'mi-nav'), tip: 'Cursor nach rechts (z. B. aus dem Exponenten heraus)', a: right, nav: true },
-    back: { f: () => txt('⌫', 'mi-nav'), tip: 'Löschen', a: back, nav: true },
+    frac: { f: () => [faceNode(mk('f', 2))], tip: 'Bruch', how: '…/…', a: mkFrac },
+    pow: { f: () => [box(), faceNode(mk('s', 1))], tip: 'Potenz mit Exponent', how: '…^…', a: mkSup },
+    sq: { f: () => { const s = mk('s', 1); add(s.b[0], chr('2')); return [box(), faceNode(s)]; }, tip: 'Quadrat, Exponent 2', how: '…^2', a: ed => { mkSup(ed); typeChar(ed, '2'); exitTo(ed, ed.cur.b.par); } },
+    sqrt: { f: () => [faceNode(mk('r', 1))], tip: 'Quadratwurzel', how: 'sqrt(…)', a: mkSqrt },
+    nroot: { f: () => [faceNode(mk('n', 2))], tip: 'n-te Wurzel', how: 'root4(…)', zus: 'hier 4. Wurzel', a: mkNRoot },
+    abs: { f: () => [faceNode(mk('w', 1, { name: 'abs' }))], tip: 'Betrag', how: 'abs(…)', a: ed => wrapNamed(ed, 'abs') },
+    paren: { f: () => txt('( )'), tip: 'Klammern', how: '(…)', a: openParen },
+    x: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'x'; return [e]; }, tip: 'Variable *x*', how: 'x', c: 'x' },
+    pi: { f: () => txt('π'), tip: 'Kreiszahl Pi', how: 'pi', c: 'π' },
+    k: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'k'; return [e]; }, tip: 'ganze Zahl *k*, für allgemeine Lösungen', how: 'k', c: 'k' },
+    mul: { f: () => txt('·'), tip: 'Mal', how: '*', c: '*' },
+    plus: { f: () => txt('+'), tip: 'Plus', how: '+', c: '+' },
+    minus: { f: () => txt('−'), tip: 'Minus', how: '-', c: '-' },
+    eq: { f: () => txt('='), tip: 'Gleichheitszeichen', how: '=', c: '=' },
+    semi: { f: () => txt(';'), tip: 'Strichpunkt, trennt mehrere Werte', how: ';', c: ';' },
+    lt: { f: () => txt('<'), tip: 'kleiner als', how: '<', c: '<' }, gt: { f: () => txt('>'), tip: 'grösser als', how: '>', c: '>' },
+    le: { f: () => txt('≤'), tip: 'kleiner oder gleich', how: '<=', c: '≤' }, ge: { f: () => txt('≥'), tip: 'grösser oder gleich', how: '>=', c: '≥' },
+    ne: { f: () => txt('≠'), tip: 'ungleich', how: '!=', c: '≠' },
+    lg: { f: () => [...txt('lg', 'mi-fn'), ...txt('(\u2009)')], tip: 'Zehnerlogarithmus (zur Basis 10)', how: 'lg(…)', a: ed => wrapNamed(ed, 'lg') },
+    ln: { f: () => [...txt('ln', 'mi-fn'), ...txt('(\u2009)')], tip: 'natürlicher Logarithmus (zur Basis *e*)', how: 'ln(…)', a: ed => wrapNamed(ed, 'ln') },
+    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus zu beliebiger Basis', how: 'log3(…)', zus: 'hier Basis 3', a: mkLog },
+    log: { f: () => [...txt('log', 'mi-fn'), ...txt('(\u2009)')], tip: 'Zehnerlogarithmus (zur Basis 10)', how: 'log(…)', a: ed => wrapNamed(ed, 'log') },
+    epow: { f: () => { const s = mk('s', 1); return [...txt('e'), faceNode(s)]; }, tip: 'Exponentialfunktion, *e* hoch …', how: 'e^…', a: mkEPow },
+    sin: { f: () => [...txt('sin', 'mi-fn'), ...txt('(\u2009)')], tip: 'Sinus', how: 'sin(…)', a: ed => wrapNamed(ed, 'sin') }, cos: { f: () => [...txt('cos', 'mi-fn'), ...txt('(\u2009)')], tip: 'Cosinus', how: 'cos(…)', a: ed => wrapNamed(ed, 'cos') }, tan: { f: () => [...txt('tan', 'mi-fn'), ...txt('(\u2009)')], tip: 'Tangens', how: 'tan(…)', a: ed => wrapNamed(ed, 'tan') },
+    exp: { f: wordFace('exp'), tip: 'Exponentialfunktion', how: 'exp(…)', a: ed => wrapNamed(ed, 'exp') },
+    left: { f: () => txt('◀', 'mi-nav'), tip: 'Cursor nach links', how: 'mit den Pfeiltasten', wort: true, a: left, nav: true },
+    right: { f: () => txt('▶', 'mi-nav'), tip: 'Cursor nach rechts', how: 'mit den Pfeiltasten', wort: true, a: right, nav: true },
+    back: { f: () => txt('⌫', 'mi-nav'), tip: 'letztes Zeichen löschen', how: 'mit der Löschtaste', wort: true, a: back, nav: true },
   };
   const SETS = {
     fn: ['x', 'pow', 'sq', 'frac', 'paren', 'plus', 'minus', 'mul'],
@@ -650,7 +681,8 @@ const MathInput = (() => {
   };
   const KB = 'Ω';   // kleines Omega oben rechts im Feld öffnet die (immer grosse) Symbolleiste
 
-  const tipOf = K => K.tip + (K.how && !K.voll ? ' (Eingabe: ' + K.how + ')' : '');
+  const tipOf = K => K.tip.replace(/\*/g, '') + '. Eingabe: ' + K.how + (K.zus ? ' (' + K.zus + ')' : '');
+  const tipHTML = K => { const h = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); return '<span>' + h(K.tip).replace(/\*(.)\*/g, '<i>$1</i>') + '</span><span>Eingabe: ' + (K.wort ? h(K.how) : '<kbd>' + h(K.how) + '</kbd>') + (K.zus ? ' (' + h(K.zus) + ')' : '') + '</span>'; };
   let openEd = null;
   document.addEventListener('mousedown', e => { if (openEd && !openEd.wrap.contains(e.target)) openEd.setPal(false); }, true);
 
@@ -668,8 +700,8 @@ const MathInput = (() => {
     const pal = ed.palEl = el('div', 'mi-pal'); pal.hidden = true; pal.setAttribute('role', 'toolbar'); pal.setAttribute('aria-label', 'Symbole');
     const spec = input.dataset.math === 'allk' ? 'allk' : 'all', ids = (SETS[spec] || spec.split(',')).filter(k => KEYS[k]).concat(['left', 'right', 'back']);
     ids.forEach(id => { const K = KEYS[id], b = el('button', 'mi-k' + (K.nav ? ' mi-nv' : '') + (['lg', 'ln', 'log', 'logb', 'sin', 'cos', 'tan'].includes(id) ? ' fn' : '')); b.type = 'button'; b.setAttribute('aria-label', tipOf(K)); const fc = el('span', 'mi-face'); K.f().forEach(x => fc.append(x)); b.append(fc); b.dataset.k = id; pal.append(b); });
-    const tl = el('div', 'mi-tipline'); const defTip = 'Direkt tippen: ' + ids.map(id => KEYS[id]).filter(K => K.how && K.dsh).map(K => K.how + ' = ' + K.dsh).join(' · ') + '. ▶ verlässt Exponent, Bruch und Wurzel, die Leertaste nur den Exponenten. Fahre über eine Taste für den Tipp.'; tl.textContent = defTip; pal.append(tl);
-    const showTip = b => { const K = b && KEYS[b.dataset.k]; tl.textContent = K ? tipOf(K) : defTip; };
+    const tl = el('div', 'mi-tipline'); const defTip = '<span>Symbol anklicken oder von Hand eingeben</span><span>Die Eingabe steht hier beim Zeigen.</span>'; tl.innerHTML = defTip; pal.append(tl);
+    const showTip = b => { const K = b && KEYS[b.dataset.k]; tl.innerHTML = K ? tipHTML(K) : defTip; };
     pal.addEventListener('mouseover', e => showTip(e.target.closest('.mi-k'))); pal.addEventListener('mouseleave', () => showTip(null));
     pal.addEventListener('focusin', e => showTip(e.target.closest('.mi-k'))); pal.addEventListener('focusout', () => showTip(null));
     pal.addEventListener('click', e => showTip(e.target.closest('.mi-k')));
@@ -764,16 +796,16 @@ const bigParens = MathInput.bigParens;
 </script>
 <script>
 /* ============================================================
-   INHALT: Wurzelgesetze am Klavier (Arbeitsheft zur Doppellektion, ZVS26w, 7.1.2027)
+   INHALT: Wurzelgesetze am Klavier (Arbeitsheft zur Doppellektion). Ohne Klasse, Datum und Uhrzeiten, damit es wiederverwendbar bleibt
    Aufbau: FLOW (Reihenfolge) → TASKS (Aufgaben) → parts (Teilaufgaben, je mit eigener Prüfen-Taste) → fields
    Feldtypen: math (Mathe-Eingabe), eq (Gleichung), tf (wahr/falsch), opt (Auswahl), text (Freitext mit Musterantwort), check, note, ampel
-   form: 'power' Potenz mit Bruch im Exponenten, 'root' mit Wurzelzeichen, 'root1' eine einzige Wurzel, 'pow1' eine einzige Potenz mit Bruch im Exponenten, 'oneRad' eine Potenz oder Wurzel
+   frei: Aufgabe oder Teilaufgabe «wenn Zeit bleibt» (zählt nicht zum Pflichtteil). nach: Text, der erst nach richtiger Lösung erscheint
+   form: 'ohne' ohne Wurzelzeichen, 'power' Potenz mit Bruch im Exponenten, 'root' mit Wurzelzeichen, 'root1' eine einzige Wurzel, 'pow1' eine einzige Potenz mit Bruch im Exponenten, 'oneRad' eine Potenz oder Wurzel
    idx: verlangter (gekürzter) Wurzelexponent. schritt: Vermuten, Hören, Rechnen, Regel. klavier: Taste, ab der gezählt wird (12 = a')
    Formeln stehen zwischen Dollarzeichen (KaTeX). Alle Variablen sind positiv.
    ============================================================ */
 const T = String.raw;
 const TITLE = 'Wurzelgesetze am Klavier';
-const KLASSE = 'ZVS26w', DATUM = '7.1.2027';
 const LERNZIELE = [
   T`Sie können Wurzeln in Potenzschreibweise umwandeln.`,
   T`Sie beherrschen die Wurzelgesetze.`,
@@ -781,24 +813,24 @@ const LERNZIELE = [
 ];
 
 const ABLAUF = [
-  { l: 1, zeit: '15.35 – 16.20', titel: '1. Lektion', sub: 'Die Gesetze am Klavier entdecken', items: [
+  { l: 1, titel: '1. Lektion', sub: 'Die Gesetze am Klavier entdecken', items: [
     ["3'", 'Start', 'Lernziele, Arbeitsheft und Kopfhörer bereit'],
     ["7'", 'Der Halbton', 'gemeinsam beginnen, kurzer Input zum Faktor pro Schritt'],
-    ["13'", 'Töne stapeln', 'Partnerarbeit, Musterbeispiel und Tipps'],
-    ["7'", 'Terzen', 'Partnerarbeit, nur noch Tipps'],
-    ["7'", 'Die Mitte finden', 'Partnerarbeit, nur noch Tipps'],
-    ["8'", 'Sicherung', 'im Plenum, Skript S. 14'] ] },
-  { l: 0, zeit: '16.20 – 16.25', titel: 'Pause', sub: '', items: [] },
-  { l: 2, zeit: '16.25 – 17.10', titel: '2. Lektion', sub: 'Prüfen, üben, anwenden', items: [
+    ["11'", 'Töne stapeln', 'Partnerarbeit, Musterbeispiel und Tipps; 2e und 2f nur, wenn Zeit bleibt'],
+    ["8'", 'Terzen', 'Partnerarbeit, nur noch Tipps'],
+    ["5'", 'Die Mitte finden', 'Puffer: nur, wenn Zeit bleibt'],
+    ["11'", 'Sicherung', 'im Plenum; die Regeln aus 2f und 4c hier gemeinsam herleiten'] ] },
+  { l: 0, titel: 'Pause' },
+  { l: 2, titel: '2. Lektion', sub: 'Prüfen, üben, anwenden', items: [
     ["4'", 'Blitz-Umschreiben', 'Einzelarbeit mit Stoppuhr'],
     ["15'", 'Gesetze-Detektive', 'Partnerarbeit, die zwei Fallen im Plenum'],
-    ["14'", 'Lernzeit', 'nach Wahl, individuelle Inputs, Fortsetzung am 11.1.'],
-    ["10'", 'Exit-Ticket', 'Einzelarbeit ohne Hilfe, Ampel'],
-    ["2'", 'Abschluss', 'Rückblick, Ausblick auf Montag'] ] }
+    ["14'", 'Lernzeit', 'nach Wahl, individuelle Inputs, Fortsetzung in der nächsten Lektion'],
+    ["10'", 'Exit-Ticket', 'Einzelarbeit ohne Tipps, Ampel'],
+    ["2'", 'Abschluss', 'Rückblick, PDF und Stand sichern, Ausblick'] ] }
 ];
 
 const FLOW = [
-  { kind: 'kopf', l: 1, titel: 'Lektion 1', zeit: '15.35 – 16.20', sub: 'Die Gesetze am Klavier entdecken' },
+  { kind: 'kopf', l: 1, titel: 'Lektion 1', sub: 'Die Gesetze am Klavier entdecken' },
   { kind: 'task', id: 't1' },
   { kind: 'task', id: 't2' },
   { kind: 'task', id: 't3' },
@@ -807,7 +839,7 @@ const FLOW = [
   { kind: 'task', id: 't5' },
   { kind: 'zusatz', ids: ['z1', 'z2', 'z3'] },
   { kind: 'pause' },
-  { kind: 'kopf', l: 2, titel: 'Lektion 2', zeit: '16.25 – 17.10', sub: 'Prüfen, üben, anwenden' },
+  { kind: 'kopf', l: 2, titel: 'Lektion 2', sub: 'Prüfen, üben, anwenden' },
   { kind: 'task', id: 't6' },
   { kind: 'task', id: 't7' },
   { kind: 'task', id: 't8' },
@@ -831,21 +863,21 @@ t1: { ph: 'Einstieg', titel: 'Der Halbton', kurz: 'Halbton', min: "7'", l: 1, hi
       { t: 'eq', lab: T`Gleichung:`, sat: { q: Math.pow(2, 1 / 12) }, sol: T`$q^{12}=2$` },
       { t: 'math', lab: T`$q=$`, ex: Math.pow(2, 1 / 12), form: 'root1', sol: T`$\sqrt[12]{2}\approx1{,}0595$` }
     ],
-    hint: [T`$12$ Schritte mit demselben Faktor: $q\cdot q\cdot\ldots\cdot q=q^{12}$.`, T`Welche Zahl ergibt «hoch $12$» genau $2$? Am Montag haben Sie dafür ein Zeichen kennengelernt.`],
+    hint: [T`$12$ Schritte mit demselben Faktor: $q\cdot q\cdot\ldots\cdot q=q^{12}$.`, T`Welche Zahl ergibt «hoch $12$» genau $2$? Dafür kennen Sie bereits ein Zeichen.`],
     w: [T`$q^{12}=2$`, T`$q=2^{\frac1{12}}=\sqrt[12]{2}\approx1{,}0595$`] },
     { tag: 'c', schritt: 'Regel', q: T`Schreiben Sie jeweils in Potenzschreibweise, als eine einzige Potenz: zuerst den Faktor für einen Halbton, dann für $k$ Halbtöne, zuletzt allgemein.`, fields: [
       { t: 'math', lab: T`$\sqrt[12]{2}=$`, ex: Math.pow(2, 1 / 12), form: 'pow1', sol: T`$2^{\frac1{12}}$` },
       { t: 'math', lab: T`$\left(\sqrt[12]{2}\right)^k=$`, vars: ['k'], ex: v => Math.pow(2, v.k / 12), form: 'pow1', sol: T`$2^{\frac k{12}}$` },
       { t: 'math', lab: T`$\left(\sqrt[n]{a}\right)^k=$`, vars: ['a', 'n', 'k'], ex: v => Math.pow(v.a, v.k / v.n), form: 'pow1', sol: T`$a^{\frac kn}$` }
     ],
-    hint: [T`Am Montag: $\sqrt[n]{a}=a^{\frac1n}$. Der Wurzelexponent kommt in den Nenner.`, T`$\left(2^{\frac1{12}}\right)^k$ ist eine Potenz einer Potenz. Was geschieht mit den Exponenten?`],
+    hint: [T`Sie wissen bereits: $\sqrt[n]{a}=a^{\frac1n}$. Der Wurzelexponent kommt in den Nenner.`, T`$\left(2^{\frac1{12}}\right)^k$ ist eine Potenz einer Potenz. Was geschieht mit den Exponenten?`],
     w: [T`$\sqrt[12]{2}=2^{\frac1{12}}$`, T`$\left(\sqrt[12]{2}\right)^k=\left(2^{\frac1{12}}\right)^k=2^{\frac1{12}\cdot k}=2^{\frac k{12}}$`, T`Allgemein: $\left(\sqrt[n]{a}\right)^k=\left(a^{\frac1n}\right)^k=a^{\frac kn}$`, T`Zurück als Wurzel geschrieben: $a^{\frac kn}=\sqrt[n]{a^k}$`] }
   ],
   merke: T`<b>Leitidee:</b> Ein Intervall ist ein <b>Faktor</b>. $k$ Halbtöne haben den Faktor $2^{\frac k{12}}=\sqrt[12]{2^k}$. Allgemein gilt $\left(\sqrt[n]{a}\right)^k=a^{\frac kn}=\sqrt[n]{a^k}$.`
 },
 
 /* ---------------------------------------------------------- 2 Töne stapeln */
-t2: { ph: 'Lernaufgabe 1', titel: 'Töne stapeln', kurz: 'Stapeln', min: "13'", l: 1, hilfe: 'Musterbeispiel und Tipps',
+t2: { ph: 'Lernaufgabe 1', titel: 'Töne stapeln', kurz: 'Stapeln', min: "11'", l: 1, hilfe: 'Musterbeispiel und Tipps',
   worum: T`Zwei Intervalle nacheinander: Was geschieht mit den Faktoren? Vermuten Sie zuerst, hören Sie dann nach und rechnen Sie am Schluss.`,
   bsp: T`<b>Musterbeispiel: die Quinte.</b> Eine Quinte hat $7$ Halbtöne. Ihr Faktor ist $\left(\sqrt[12]{2}\right)^7=2^{\frac7{12}}=\sqrt[12]{2^7}\approx1{,}4983$. Eine Quinte über $a'$ liegt $e''$ mit $440\,\text{Hz}\cdot1{,}4983\approx659{,}3\,\text{Hz}$.`,
   parts: [
@@ -875,13 +907,13 @@ t2: { ph: 'Lernaufgabe 1', titel: 'Töne stapeln', kurz: 'Stapeln', min: "13'", 
     ],
     hint: [T`Beide Potenzen haben denselben Exponenten $\frac1n$. Welches Potenzgesetz passt?`, T`Vergleichen Sie mit c): Der Wurzelexponent ist gleich geblieben. Was steht unter der Wurzel?`],
     w: [T`$\sqrt[n]{a}\cdot\sqrt[n]{b}=a^{\frac1n}\cdot b^{\frac1n}=(a\cdot b)^{\frac1n}=\sqrt[n]{a\cdot b}$`] },
-    { tag: 'e', schritt: 'Hören und rechnen', klavier: 24, q: T`Jetzt rückwärts: Sie starten bei $a''$ und gehen eine Quinte <b>hinunter</b>. Wo landen Sie, und welchen Faktor hat dieser Ton gegenüber $a'$?`, fields: [
+    { tag: 'e', frei: true, schritt: 'Hören und rechnen', klavier: 24, q: T`Jetzt rückwärts: Sie starten bei $a''$ und gehen eine Quinte <b>hinunter</b>. Wo landen Sie, und welchen Faktor hat dieser Ton gegenüber $a'$?`, fields: [
       { t: 'opt', lab: 'Zielton:', opts: [T`$cis''$`, T`$d''$`, T`$e''$`], ex: 1, sol: T`$d''$, denn $12-7=5$ Halbtöne über $a'$.` },
       { t: 'math', lab: T`$\dfrac{\sqrt[12]{2^{12}}}{\sqrt[12]{2^7}}=$`, ex: Math.pow(2, 5 / 12), form: 'root1', sol: T`$\sqrt[12]{2^5}$` }
     ],
     hint: [T`Hinuntergehen heisst: durch den Faktor dividieren.`, T`Unter der gemeinsamen Wurzel steht der Bruch $\frac{2^{12}}{2^7}$.`],
     w: [T`$a''$ liegt $12$ Halbtöne über $a'$, eine Quinte tiefer sind es noch $5$: der Ton $d''$.`, T`$\dfrac{\sqrt[12]{2^{12}}}{\sqrt[12]{2^7}}=\sqrt[12]{\dfrac{2^{12}}{2^7}}=\sqrt[12]{2^5}$, eine Quarte.`] },
-    { tag: 'f', schritt: 'Regel', q: T`Und die Regel für den Quotienten, als eine einzige Wurzel?`, fields: [
+    { tag: 'f', frei: true, schritt: 'Regel', q: T`Und die Regel für den Quotienten, als eine einzige Wurzel?`, fields: [
       { t: 'math', lab: T`$\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=$`, vars: ['a', 'b', 'n'], ex: v => Math.pow(v.a / v.b, 1 / v.n), form: 'root1', sol: T`$\sqrt[n]{\dfrac ab}$` }
     ],
     hint: [T`Gleiche Idee wie in d), aber mit einem Bruch unter der Wurzel.`],
@@ -891,7 +923,7 @@ t2: { ph: 'Lernaufgabe 1', titel: 'Töne stapeln', kurz: 'Stapeln', min: "13'", 
 },
 
 /* ---------------------------------------------------------- 3 Terzen */
-t3: { ph: 'Lernaufgabe 2', titel: 'Terzen: verschiedene Wurzelexponenten', kurz: 'Terzen', min: "7'", l: 1, hilfe: 'nur Tipps',
+t3: { ph: 'Lernaufgabe 2', titel: 'Terzen: verschiedene Wurzelexponenten', kurz: 'Terzen', min: "8'", l: 1, hilfe: 'nur Tipps',
   worum: T`Eine <b>grosse Terz</b> hat $4$ Halbtöne, eine <b>kleine Terz</b> $3$ Halbtöne. Ihre Wurzeln lassen sich kürzen. Aber wie multipliziert man sie dann?`,
   parts: [
     { tag: 'a', schritt: 'Rechnen', q: T`Schreiben Sie die Faktoren zuerst in Potenzschreibweise und kürzen Sie den Exponenten. Schreiben Sie dann wieder als Wurzel.`, fields: [
@@ -902,7 +934,7 @@ t3: { ph: 'Lernaufgabe 2', titel: 'Terzen: verschiedene Wurzelexponenten', kurz:
     ],
     hint: [T`$\sqrt[12]{2^4}=2^{\frac4{12}}$. Der Bruch im Exponenten lässt sich kürzen.`],
     w: [T`$\sqrt[12]{2^4}=2^{\frac4{12}}=2^{\frac13}=\sqrt[3]{2}\approx1{,}2599$`, T`$\sqrt[12]{2^3}=2^{\frac3{12}}=2^{\frac14}=\sqrt[4]{2}\approx1{,}1892$`] },
-    { tag: 'b', schritt: 'Vermuten und hören', klavier: 12, q: T`Starten Sie bei $a'$: eine grosse Terz hinauf, von dort eine kleine Terz hinauf. Spielen Sie alle drei Töne zusammen. Sie hören einen <b>Dur-Dreiklang</b>.`, fields: [
+    { tag: 'b', schritt: 'Vermuten und hören', klavier: 12, q: T`Starten Sie bei $a'$: eine grosse Terz hinauf, von dort eine kleine Terz hinauf. Spielen Sie alle drei Töne zusammen. Wie klingt das?`, nach: T`Diese drei Töne bilden zusammen einen <b>Dur-Dreiklang</b>, den bekanntesten Akkord überhaupt.`, fields: [
       { t: 'opt', lab: 'Vom untersten zum obersten Ton ist es', opts: ['eine Quarte', 'eine Quinte', 'eine Oktave'], ex: 1, sol: T`Eine Quinte, denn $4+3=7$ Halbtöne.` }
     ],
     hint: [T`Zählen Sie: $a'$, dann $4$ Halbtöne weiter, dann nochmals $3$.`],
@@ -923,7 +955,7 @@ t3: { ph: 'Lernaufgabe 2', titel: 'Terzen: verschiedene Wurzelexponenten', kurz:
 },
 
 /* ---------------------------------------------------------- 4 Mitte */
-t4: { ph: 'Lernaufgabe 3', titel: 'Die Mitte finden', kurz: 'Mitte', min: "7'", l: 1, hilfe: 'nur Tipps',
+t4: { ph: 'Lernaufgabe 3', titel: 'Die Mitte finden', kurz: 'Mitte', min: "5'", l: 1, frei: true, hilfe: 'nur Tipps',
   worum: T`Welcher Ton liegt genau in der Mitte zwischen zwei Tönen, also gleich viele Halbtöne von beiden entfernt?`,
   parts: [
     { tag: 'a', schritt: 'Vermuten und hören', klavier: 12, q: T`Suchen Sie die Mitte zwischen $a'$ und $a''$. Das Intervall von $a'$ bis zur Mitte heisst <b>Tritonus</b>. Wie klingt es?`, fields: [
@@ -932,13 +964,13 @@ t4: { ph: 'Lernaufgabe 3', titel: 'Die Mitte finden', kurz: 'Mitte', min: "7'", 
     ],
     hint: [T`Die Oktave hat $12$ Halbtöne. Wie viele sind es bis zur Mitte?`, T`Zweimal derselbe Faktor ergibt $2$. Welche Zahl ergibt quadriert $2$?`],
     w: [T`Mitte: $6$ Halbtöne über $a'$, also $dis''$.`, T`$x^2=2$, also $x=\sqrt2$. Kontrolle: $\sqrt[12]{2^6}=2^{\frac6{12}}=\sqrt2$.`, T`Vorsicht: Der Mittelwert der Frequenzen, $\frac{440+880}{2}=660\,\text{Hz}$, liegt fast genau bei $e''$ und nicht in der Mitte.`] },
-    { tag: 'b', schritt: 'Hören und rechnen', klavier: 12, q: T`Suchen Sie nochmals die Mitte, jetzt zwischen $a'$ und $dis''$. Der Faktor ist die Wurzel aus $\sqrt2$.`, fields: [
+    { tag: 'b', schritt: 'Hören und rechnen', klavier: 12, q: T`Suchen Sie nochmals die Mitte, jetzt zwischen $a'$ und $dis''$. Welchen Faktor $x$ hat das Intervall von $a'$ bis zu dieser Mitte?`, nach: T`Aus $x\cdot x=\sqrt2$ folgt $x=\sqrt{\sqrt2}$. Sie haben also eine <b>Wurzel aus einer Wurzel</b> gezogen: $\sqrt{\sqrt2}=\sqrt[4]{2}$.`, fields: [
       { t: 'opt', lab: 'Mitte:', opts: [T`$h'$`, T`$c''$`, T`$cis''$`], ex: 1, sol: T`$c''$, $3$ Halbtöne über $a'$: die kleine Terz.` },
-      { t: 'math', lab: T`als eine Potenz: $\sqrt{\sqrt2}=$`, ex: Math.pow(2, 0.25), form: 'pow1', sol: T`$2^{\frac14}$` },
+      { t: 'math', lab: T`Faktor als eine einzige Potenz: $\;x=$`, ex: Math.pow(2, 0.25), form: 'pow1', sol: T`$2^{\frac14}$` },
       { t: 'math', lab: T`als Wurzel $=$`, ex: Math.pow(2, 0.25), form: 'root1', idx: 4, sol: T`$\sqrt[4]{2}$` }
     ],
-    hint: [T`Sie kennen dieses Intervall schon aus der Aufgabe mit den Terzen.`, T`$\left(2^{\frac12}\right)^{\frac12}$: Potenz einer Potenz.`],
-    w: [T`$\sqrt{\sqrt2}=\left(2^{\frac12}\right)^{\frac12}=2^{\frac14}=\sqrt[4]{2}$`, T`Das ist die kleine Terz: $\sqrt[12]{2^3}=\sqrt[4]{2}$.`] },
+    hint: [T`Sie kennen dieses Intervall schon aus der Aufgabe mit den Terzen.`, T`Wie in a): Zweimal derselbe Faktor ergibt den Faktor des ganzen Intervalls, also $x\cdot x=\sqrt2=2^{\frac12}$.`],
+    w: [T`$x\cdot x=\sqrt2$, also $x=\sqrt{\sqrt2}=\left(2^{\frac12}\right)^{\frac12}=2^{\frac14}=\sqrt[4]{2}$`, T`Das ist die kleine Terz: $\sqrt[12]{2^3}=\sqrt[4]{2}$.`] },
     { tag: 'c', schritt: 'Regel', q: T`Formulieren Sie die Regel allgemein: zuerst als eine einzige Potenz, dann als eine einzige Wurzel.`, fields: [
       { t: 'math', lab: T`$\sqrt[m]{\sqrt[n]{a}}=$`, vars: ['a', 'm', 'n'], ex: v => Math.pow(v.a, 1 / (v.m * v.n)), form: 'pow1', sol: T`$a^{\frac1{m\cdot n}}$` },
       { t: 'math', lab: T`als Wurzel $=$`, vars: ['a', 'm', 'n'], ex: v => Math.pow(v.a, 1 / (v.m * v.n)), form: 'root1', sol: T`$\sqrt[m\cdot n]{a}$` }
@@ -950,7 +982,7 @@ t4: { ph: 'Lernaufgabe 3', titel: 'Die Mitte finden', kurz: 'Mitte', min: "7'", 
 },
 
 /* ---------------------------------------------------------- 5 Sicherung */
-t5: { ph: 'Sicherung', titel: 'Sicherung: die Wurzelgesetze', kurz: 'Sicherung', min: "8'", l: 1, hilfe: 'gemeinsam, Skript S. 14',
+t5: { ph: 'Sicherung', titel: 'Sicherung: die Wurzelgesetze', kurz: 'Sicherung', min: "11'", l: 1, hilfe: 'gemeinsam',
   worum: T`Was am Klavier gilt, gilt für alle positiven Zahlen $a$ und $b$. Halten Sie die Gesetze fest und wenden Sie sie ohne Klavier an.`,
   parts: [
     { tag: 'a', q: T`Ergänzen Sie die vier Gesetze aus dem Kopf, jeweils als eine einzige Wurzel.`, fields: [
@@ -959,7 +991,7 @@ t5: { ph: 'Sicherung', titel: 'Sicherung: die Wurzelgesetze', kurz: 'Sicherung',
       { t: 'math', lab: T`Wurzel potenzieren: $\left(\sqrt[n]{a}\right)^k=$`, vars: ['a', 'n', 'k'], ex: v => Math.pow(v.a, v.k / v.n), form: 'root1', sol: T`$\sqrt[n]{a^k}$` },
       { t: 'math', lab: T`Wurzel aus einer Wurzel ziehen: $\sqrt[m]{\sqrt[n]{a}}=$`, vars: ['a', 'm', 'n'], ex: v => Math.pow(v.a, 1 / (v.m * v.n)), form: 'root1', sol: T`$\sqrt[m\cdot n]{a}$` }
     ],
-    hint: [T`Schauen Sie in den Aufgaben 1, 2 und 4 bei der Marke «Regel» nach.`] },
+    hint: [T`Schauen Sie in den Aufgaben 1, 2 und 4 bei der Marke «Regel» nach.`, T`Noch nicht so weit gekommen? Schreiben Sie die Wurzeln als Potenzen und wenden Sie ein Potenzgesetz an.`] },
     { tag: 'b', q: T`Warum gilt $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{a\cdot b}$? Begründen Sie mit einem Potenzgesetz.`, fields: [
       { t: 'text', rows: 2, ph: 'Ihre Begründung …', model: T`$\sqrt[n]{a}\cdot\sqrt[n]{b}=a^{\frac1n}\cdot b^{\frac1n}=(a\cdot b)^{\frac1n}=\sqrt[n]{a\cdot b}$. Das Potenzgesetz für gleiche Exponenten gilt auch für Brüche als Exponenten.` }
     ],
@@ -972,7 +1004,7 @@ t5: { ph: 'Sicherung', titel: 'Sicherung: die Wurzelgesetze', kurz: 'Sicherung',
     hint: [T`Fragen Sie bei jedem Term: Sind die Wurzelexponenten gleich, verschieden, oder steht eine Wurzel in der Wurzel?`],
     w: [T`Gleiche Wurzelexponenten: $\sqrt[5]{3}\cdot\sqrt[5]{7}=\sqrt[5]{3\cdot7}=\sqrt[5]{21}$`, T`Wurzel aus Wurzel: $\sqrt[3]{\sqrt[4]{5}}=\sqrt[3\cdot4]{5}=\sqrt[12]{5}$`, T`Verschiedene Wurzelexponenten: $\sqrt a\cdot\sqrt[4]{a}=a^{\frac24+\frac14}=a^{\frac34}=\sqrt[4]{a^3}$`] }
   ],
-  merke: T`<b>Die Wurzelgesetze</b> (Skript S. 14), für $a,b>0$:<div class="gesetze"><div><span class="gn">Gleicher Wurzelexponent, Multiplikation</span>$\sqrt[n]{a}\cdot\sqrt[n]{b}=(a\cdot b)^{\frac1n}=\sqrt[n]{a\cdot b}$</div><div><span class="gn">Gleicher Wurzelexponent, Division</span>$\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\left(\dfrac ab\right)^{\frac1n}=\sqrt[n]{\dfrac ab}$</div><div><span class="gn">Wurzel potenzieren</span>$\left(\sqrt[n]{a}\right)^k=a^{\frac kn}=\sqrt[n]{a^k}$</div><div><span class="gn">Wurzel aus einer Wurzel ziehen</span>$\sqrt[m]{\sqrt[n]{a}}=a^{\frac1{m\cdot n}}=\sqrt[m\cdot n]{a}$</div><div class="ganz"><span class="gn">Verschiedene Wurzelexponenten, gleiche Basis</span>$\sqrt[n]{a}\cdot\sqrt[m]{a}=a^{\frac1n+\frac1m}$: gleichnamig machen, kürzen, wieder als Wurzel schreiben</div></div>`
+  merke: T`<b>Die Wurzelgesetze</b> für $a,b>0$:<div class="gesetze"><div><span class="gn">Gleicher Wurzelexponent, Multiplikation</span>$\sqrt[n]{a}\cdot\sqrt[n]{b}=(a\cdot b)^{\frac1n}=\sqrt[n]{a\cdot b}$</div><div><span class="gn">Gleicher Wurzelexponent, Division</span>$\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\left(\dfrac ab\right)^{\frac1n}=\sqrt[n]{\dfrac ab}$</div><div><span class="gn">Wurzel potenzieren</span>$\left(\sqrt[n]{a}\right)^k=a^{\frac kn}=\sqrt[n]{a^k}$</div><div><span class="gn">Wurzel aus einer Wurzel ziehen</span>$\sqrt[m]{\sqrt[n]{a}}=a^{\frac1{m\cdot n}}=\sqrt[m\cdot n]{a}$</div><div class="ganz"><span class="gn">Verschiedene Wurzelexponenten, gleiche Basis</span>$\sqrt[n]{a}\cdot\sqrt[m]{a}=a^{\frac1n+\frac1m}$: gleichnamig machen, kürzen, wieder als Wurzel schreiben</div></div>`
 },
 
 /* ---------------------------------------------------------- Zusatz 1 Zins */
@@ -1106,36 +1138,38 @@ t7: { ph: 'Vertiefen', titel: 'Gesetze-Detektive', kurz: 'Detektive', min: "15'"
       { t: 'text', rows: 3, ph: 'Ihr Bericht …', model: T`<b>Fall B:</b> Summen darf man nicht einzeln radizieren, $\sqrt a+\sqrt b\neq\sqrt{a+b}$. <b>Fall E:</b> Bei verschiedenen Wurzelexponenten darf man die Wurzelexponenten nicht addieren. Zuerst erweitern: $\sqrt{16}\cdot\sqrt[4]{16}=\sqrt[4]{16^2}\cdot\sqrt[4]{16}=\sqrt[4]{16^3}=8$.` }
     ],
     hint: [T`In vier Fällen steckt ein echtes Wurzelgesetz. Schauen Sie bei den anderen zwei auf das Rechenzeichen und auf die Wurzelexponenten.`] },
-    { tag: 'H', q: T`Wenden Sie die Gesetze an: Schreiben Sie als eine einzige Potenz oder Wurzel und kürzen Sie.`, fields: [
-      { t: 'math', lab: T`$\sqrt{a}\cdot\sqrt[3]{a}=$`, vars: ['a'], ex: v => Math.pow(v.a, 5 / 6), form: 'oneRad', sol: T`$\sqrt[6]{a^5}=a^{\frac56}$` },
+    { tag: 'H', q: T`Jetzt mit Variablen: Beurteilen Sie zuerst die Behauptung. Vereinfachen Sie dann die drei Terme so weit wie möglich.`, fields: [
+      { t: 'tf', lab: T`Jemand behauptet: $\sqrt{a^2+b^2}=a+b$.`, ex: false, sol: T`<b>Falsch.</b> Gegenbeispiel $a=3$, $b=4$: $\sqrt{9+16}=5$, aber $3+4=7$.` },
       { t: 'math', lab: T`$\dfrac{\sqrt[3]{54}}{\sqrt[3]{2}}=$`, ex: 3, tol: 1e-6, sol: T`$\sqrt[3]{27}=3$ (geht ganz auf)` },
-      { t: 'math', lab: T`$\left(\sqrt[8]{x}\right)^6=$`, vars: ['x'], ex: v => Math.pow(v.x, 0.75), form: 'oneRad', sol: T`$\sqrt[4]{x^3}=x^{\frac34}$` }
+      { t: 'math', lab: T`$\left(\sqrt[8]{x}\right)^6=$`, vars: ['x'], ex: v => Math.pow(v.x, 0.75), form: 'oneRad', sol: T`$\sqrt[4]{x^3}=x^{\frac34}$` },
+      { t: 'math', lab: T`$\sqrt{a^2\cdot b^2}=$`, vars: ['a', 'b'], ex: v => v.a * v.b, form: 'ohne', sol: T`$a\cdot b$` }
     ],
-    hint: [T`Schreiben Sie die Wurzeln als Potenzen. Beim mittleren Term hilft ein Bruch unter einer gemeinsamen Wurzel.`],
-    w: [T`$\sqrt a\cdot\sqrt[3]{a}=a^{\frac36+\frac26}=a^{\frac56}=\sqrt[6]{a^5}$`, T`$\dfrac{\sqrt[3]{54}}{\sqrt[3]{2}}=\sqrt[3]{\dfrac{54}2}=\sqrt[3]{27}=3$`, T`$\left(\sqrt[8]{x}\right)^6=x^{\frac68}=x^{\frac34}=\sqrt[4]{x^3}$`] }
+    hint: [T`Prüfen Sie die Behauptung mit Zahlen, zum Beispiel $a=3$ und $b=4$.`, T`Beim Bruch hilft eine gemeinsame Wurzel. Den Term mit der Klammer schreiben Sie am besten als Potenz.`],
+    w: [T`$\sqrt{3^2+4^2}=\sqrt{25}=5$, aber $3+4=7$. Die Behauptung ist falsch, denn für Summen gibt es kein Gesetz.`, T`$\dfrac{\sqrt[3]{54}}{\sqrt[3]{2}}=\sqrt[3]{\dfrac{54}2}=\sqrt[3]{27}=3$`, T`$\left(\sqrt[8]{x}\right)^6=x^{\frac68}=x^{\frac34}=\sqrt[4]{x^3}$`, T`$\sqrt{a^2\cdot b^2}=\sqrt{a^2}\cdot\sqrt{b^2}=a\cdot b$. Beim Produkt klappt es, bei der Summe nicht.`] }
   ],
   merke: T`<b>Merke:</b> Die Wurzelgesetze gelten für Produkte, Quotienten, Potenzen und verschachtelte Wurzeln. <b>Für Summen gibt es kein Gesetz:</b> $\sqrt{a+b}\neq\sqrt a+\sqrt b$.`
 },
 
 /* ---------------------------------------------------------- 8 Lernzeit */
 t8: { ph: 'Lernzeit', titel: 'Lernzeit', kurz: 'Lernzeit', min: "14'", l: 2, ohnePruefen: true, hilfe: 'Inputs nach Bedarf',
-  worum: T`Wählen Sie, was zu Ihrem Stand passt. Heute reicht die Zeit nicht für alles: <b>Am Montag, 11.1., geht die Lernzeit weiter.</b>`,
+  worum: T`Wählen Sie, was zu Ihrem Stand passt. Sie müssen nicht alles schaffen: <b>In der nächsten Lektion können Sie weiterarbeiten.</b>`,
   parts: [
-    { q: T`Kreuzen Sie ab, was Sie erledigt haben. Die Lösungen stehen im Skript.`, fields: [
-      { t: 'check', lab: T`<b>Basis:</b> Skript S. 15, Aufgabe 1` },
-      { t: 'check', lab: T`<b>Standard:</b> Skript S. 16, Aufgaben 2 und 3` },
-      { t: 'check', lab: T`<b>Vertiefung:</b> Skript S. 17/18, Aufgabe 4` },
+    { q: T`Welche Seiten und Aufgaben gemeint sind, sagt Ihnen Ihre Lehrperson. Notieren Sie den Auftrag und kreuzen Sie ab, was Sie erledigt haben.`, fields: [
+      { t: 'check', lab: T`<b>Basis:</b> Grundaufgaben zu den Wurzelgesetzen` },
+      { t: 'check', lab: T`<b>Standard:</b> gemischte Aufgaben, mehrere Gesetze` },
+      { t: 'check', lab: T`<b>Vertiefung:</b> anspruchsvolle Aufgaben` },
       { t: 'check', lab: T`<b>Anwendung:</b>`, link: ['#zusatz', 'Zusatzaufgaben öffnen (Zins, A4-Blatt, Radiokarbon)'] },
-      { t: 'check', lab: T`<b>Training:</b>`, link: ['1501H_Potenzen_Wurzeln.html', 'Übungswerkzeug Potenzen und Wurzeln öffnen'] }
+      { t: 'check', lab: T`<b>Training:</b>`, link: ['1501H_Potenzen_Wurzeln.html', 'Übungswerkzeug Potenzen und Wurzeln öffnen'] },
+      { t: 'note', lab: 'Mein Auftrag:', rows: 2, ph: 'Seiten und Aufgaben …' }
     ] },
-    { q: T`Notizen für Montag: Wo mache ich weiter? Was möchte ich nachfragen?`, fields: [
+    { q: T`Notizen für das nächste Mal: Wo mache ich weiter? Was möchte ich nachfragen?`, fields: [
       { t: 'note', rows: 3, ph: 'Ihre Notizen …' }
     ] }
   ]
 },
 
 /* ---------------------------------------------------------- 9 Exit-Ticket */
-t9: { ph: 'Lernzielkontrolle', titel: 'Exit-Ticket', kurz: 'Exit', min: "10'", l: 2, hilfe: 'ohne Hilfe',
+t9: { ph: 'Lernzielkontrolle', titel: 'Exit-Ticket', kurz: 'Exit', min: "10'", l: 2, form: 'Einzelarbeit, ohne Tipps',
   worum: T`Drei Aufgaben, je eine pro Lernziel, ohne Tipps. Danach schätzen Sie sich mit der Ampel ein.`,
   parts: [
     { tag: '1', q: T`<b>Lernziel 1.</b> Schreiben Sie in Potenzschreibweise, als eine einzige Potenz, und kürzen Sie, wenn möglich.`, fields: [
@@ -1321,6 +1355,7 @@ function checkMath(f, raw) {
   if (f.form === 'root1' && (!isRoot || inf.roots !== 1 || inf.fracPow > 0)) return { s: 'form', m: 'Der Wert stimmt. Schreiben Sie alles unter <b>eine einzige Wurzel</b>.' };
   if (f.form === 'pow1' && (top.t !== 'pow' || inf.roots > 0 || inf.fracPow !== 1)) return { s: 'form', m: 'Der Wert stimmt. Schreiben Sie ihn als <b>eine einzige Potenz</b> mit Bruch im Exponenten.' };
   if (f.form === 'oneRad' && (inf.roots + inf.fracPow !== 1)) return { s: 'form', m: 'Der Wert stimmt. Fassen Sie zu <b>einer einzigen Potenz oder Wurzel</b> zusammen.' };
+  if (f.form === 'ohne' && inf.roots + inf.fracPow > 0) return { s: 'form', m: 'Der Wert stimmt. Es geht noch einfacher, <b>ganz ohne Wurzel</b>.' };
   if (f.idx) { const n = top.t === 'sqrt' ? 2 : ev(top.n, {}); if (Math.abs(n - f.idx) > 1e-9) return { s: 'form', m: 'Der Wert stimmt. Der <b>Wurzelexponent</b> lässt sich noch kürzen.' }; }
   if ((f.form === 'power' || f.form === 'pow1' || f.form === 'root' || f.form === 'oneRad') && inf.notReduced) return { s: 'form', m: 'Der Wert stimmt. <b>Kürzen</b> Sie noch.' };
   return { s: 'ok' };
@@ -1365,6 +1400,8 @@ const printIds = () => FLOW.flatMap(x => x.kind === 'task' ? [x.id] : x.kind ===
 const checkable = p => p.fields.some(f => GRADED.includes(f.t) || f.t === 'text');
 const ckParts = id => TASKS[id].parts.map((p, i) => i).filter(i => checkable(TASKS[id].parts[i]));
 const allCk = id => { const c = ckParts(id); return c.length > 0 && c.every(i => tst(id).pc[i]); };
+/* Pflichtteil: ohne Teilaufgaben «wenn Zeit bleibt» */
+const pflichtCk = id => { const c = ckParts(id).filter(i => !TASKS[id].parts[i].frei); return c.length > 0 && c.every(i => tst(id).pc[i]); };
 const anyCk = id => ckParts(id).some(i => tst(id).pc[i]);
 
 function fieldHTML(id, pi, fi, f) {
@@ -1403,13 +1440,14 @@ function fieldHTML(id, pi, fi, f) {
 function buildTask(id) {
   const T0 = TASKS[id], S = tst(id);
   const card = el('section', 'card task'); card.id = 'task-' + id; card.dataset.task = id;
-  card.innerHTML = '<header class="th"><div class="eyebrow">' + (T0.zusatz ? 'Für Schnelle' : T0.l + '. Lektion') + ' · ' + esc(T0.ph) + ' · ' + esc(T0.min) + (T0.hilfe ? ' · <span class="hilfe">Hilfe: ' + esc(T0.hilfe) + '</span>' : '') + (T0.stopuhr ? ' · <span class="clock" data-clock="' + id + '">⏱ 0:00</span>' : '') + '</div><h2>' + rich(titelOf(id)) + '</h2><p class="lead">' + rich(T0.worum) + '</p></header>';
+  card.innerHTML = '<header class="th"><div class="eyebrow">' + (T0.zusatz ? 'Für Schnelle' : T0.l + '. Lektion') + ' · ' + esc(T0.ph) + ' · ' + esc(T0.min) + (T0.frei ? ' · <span class="frei">wenn Zeit bleibt</span>' : '') + (T0.form ? ' · ' + esc(T0.form) : '') + (T0.hilfe ? ' · <span class="hilfe">Hilfe: ' + esc(T0.hilfe) + '</span>' : '') + (T0.stopuhr ? ' · <span class="clock" data-clock="' + id + '">⏱ 0:00</span>' : '') + '</div><h2>' + rich(titelOf(id)) + '</h2><p class="lead">' + rich(T0.worum) + '</p></header>';
   if (T0.bsp) card.append(el('div', 'bsp', rich(T0.bsp)));
   T0.parts.forEach((p, pi) => {
     const part = el('div', 'part'); part.dataset.part = pi;
-    if (p.tag || p.q) part.append(el('div', 'pq', (p.tag ? '<span class="ptag">' + esc(p.tag) + '</span>' : '') + '<div class="q">' + (p.schritt ? '<span class="schritt' + (p.schritt === 'Regel' ? ' regel' : '') + '">' + esc(p.schritt) + '</span> ' : '') + rich(p.q || '') + '</div>'));
+    if (p.tag || p.q) part.append(el('div', 'pq', (p.tag ? '<span class="ptag">' + esc(p.tag) + '</span>' : '') + '<div class="q">' + (p.frei ? '<span class="frei">wenn Zeit bleibt</span> ' : '') + (p.schritt ? '<span class="schritt' + (p.schritt === 'Regel' ? ' regel' : '') + '">' + esc(p.schritt) + '</span> ' : '') + rich(p.q || '') + '</div>'));
     const fl = el('div', 'fields'); p.fields.forEach((f, fi) => fl.append(fieldHTML(id, pi, fi, f))); part.append(fl);
     const list = el('div', 'tips'); part.append(list);
+    if (p.nach) part.append(el('div', 'nach', rich(p.nach)));
     if (p.w) part.append(el('div', 'lws', '<div class="lwt">Lösungsweg</div><ol>' + p.w.map(x => '<li>' + rich(x) + '</li>').join('') + '</ol>'));
     const pb = el('div', 'pbar'); part.append(pb);
     if (p.klavier) { const b = el('button', 'btn small kbtn', '🎹 Am Klavier testen'); b.type = 'button'; b.addEventListener('click', () => Klavier.open(p.klavier)); pb.append(b); }
@@ -1446,8 +1484,8 @@ function buildTask(id) {
 function buildAll() {
   const root = $('#flow'); root.innerHTML = '';
   FLOW.forEach(x => {
-    if (x.kind === 'kopf') root.append(el('div', 'lesson l' + x.l, '<div><div class="lt">' + esc(x.titel) + '</div><div class="ls">' + esc(x.sub) + '</div></div><div class="lz">' + esc(x.zeit) + '</div>'));
-    else if (x.kind === 'pause') root.append(el('div', 'pause', '<span>☕ Pause</span> 16.20 – 16.25'));
+    if (x.kind === 'kopf') root.append(el('div', 'lesson l' + x.l, '<div><div class="lt">' + esc(x.titel) + '</div><div class="ls">' + esc(x.sub) + '</div></div>'));
+    else if (x.kind === 'pause') root.append(el('div', 'pause', '<span>☕ Pause</span>'));
     else if (x.kind === 'stopp') root.append(el('div', 'stopp', rich(x.text)));
     else if (x.kind === 'task') root.append(buildTask(x.id));
     else if (x.kind === 'zusatz') {
@@ -1472,7 +1510,7 @@ function resultsOf(id) {
 }
 function scoreOf(id) {
   const T0 = TASKS[id], S = tst(id), res = resultsOf(id); let pts = 0, tot = 0;
-  T0.parts.forEach((p, pi) => p.fields.forEach((f, fi) => {
+  T0.parts.forEach((p, pi) => (p.frei && !S.pc[pi] ? [] : p.fields).forEach((f, fi) => {
     const k = fk(pi, fi);
     if (GRADED.includes(f.t)) { tot++; if (S.pc[pi] && res[k].s === 'ok') pts++; }
     else if (f.t === 'text') { tot++; if (S.pc[pi]) { if (S.sa[k] === 'ok') pts++; else if (S.sa[k] === 'part') pts += 0.5; } }
@@ -1537,7 +1575,7 @@ setInterval(() => { $$('[data-clock]').forEach(c => { const S = tst(c.dataset.cl
 /* ---------- Navigation, Abschluss ---------- */
 function status(id) {
   if (TASKS[id].ohnePruefen) return hasInput(id) ? 'done' : 'new';
-  return allCk(id) ? 'done' : hasInput(id) ? 'started' : 'new';
+  return pflichtCk(id) ? 'done' : hasInput(id) ? 'started' : 'new';
 }
 const goTo = t => t && t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 function refreshNav() {
@@ -1547,29 +1585,88 @@ function refreshNav() {
     if (x.kind === 'zusatz') h += '<button type="button" class="navchip extra" data-go="zusatz">★ Zusatz</button>';
     if (x.kind !== 'task') return;
     const s = status(x.id); if (s === 'done') n++;
-    h += '<button type="button" class="navchip ' + s + '" data-go="task-' + x.id + '"><i></i>' + nrOf(x.id) + ' ' + esc(TASKS[x.id].kurz) + '</button>';
+    h += '<button type="button" class="navchip ' + s + (TASKS[x.id].frei ? ' chipfrei' : '') + '" data-go="task-' + x.id + '"><i></i>' + nrOf(x.id) + ' ' + esc(TASKS[x.id].kurz) + '</button>';
   });
   const nav = $('#navchips'); if (nav.dataset.h !== h) { nav.dataset.h = h; const sl = nav.scrollLeft; nav.innerHTML = h; nav.scrollLeft = sl; $$('.navchip', nav).forEach(b => b.addEventListener('click', () => b.dataset.go === 'zusatz' ? openZusatz() : goTo($('#' + b.dataset.go)))); }
-  $('#prog').textContent = n + ' von ' + ids.length;
-  $('#progbar').style.width = (100 * n / ids.length) + '%';
+  const soll = ids.filter(id => !TASKS[id].frei || status(id) === 'done').length;   // freiwillige Aufgaben zählen erst, wenn sie gemacht sind
+  $('#prog').textContent = n + ' von ' + soll;
+  $('#progbar').style.width = (100 * n / soll) + '%';
   paintSummary();
 }
 function buildEnd() {
   const c = el('section', 'card end'); c.id = 'ende';
-  c.innerHTML = '<h2>Abschluss: Ihr ganzes Arbeitsheft</h2><p class="lead">Hier sehen Sie, wo Sie stehen. Sichern Sie alles als PDF, damit Sie am Montag weiterarbeiten können.</p><div id="sumwrap"></div><div class="bar"><button type="button" class="btn primary" id="pdfall">Ganzes Arbeitsheft als PDF</button><button type="button" class="btn sec" id="reset">Alles zurücksetzen</button></div><p class="small">Wählen Sie im Druckfenster «Als PDF speichern». Auf dem iPad: Vorschau mit zwei Fingern aufziehen und in Dateien sichern. Ihre Eingaben bleiben auf diesem Gerät gespeichert, bis Sie zurücksetzen.</p>';
+  c.innerHTML = '<h2>Abschluss: Ihr ganzes Arbeitsheft</h2><p class="lead">Hier sehen Sie, wo Sie stehen. Sichern Sie alles als PDF, damit Sie es ablegen und später nachschlagen können. Fertig werden müssen Sie nicht: Mit «Stand sichern» arbeiten Sie später oder auf einem anderen Gerät weiter.</p><div id="sumwrap"></div><p class="fehlt" id="fehlt" hidden></p><div class="bar"><button type="button" class="btn primary" id="pdfall">Ganzes Arbeitsheft als PDF</button><button type="button" class="btn sec" data-stand="sichern">Stand sichern</button><button type="button" class="btn sec" data-stand="laden">Stand laden</button><button type="button" class="btn sec" id="reset">Alles zurücksetzen</button></div><p class="standmeld" aria-live="polite" hidden></p><p class="small">Wählen Sie im Druckfenster «Als PDF speichern». Auf dem iPad: Vorschau mit zwei Fingern aufziehen und in Dateien sichern. «Stand sichern» legt eine kleine Datei in Ihren Downloads ab, «Stand laden» liest sie wieder ein. Ihre Eingaben bleiben auf diesem Gerät gespeichert, bis Sie zurücksetzen.</p>';
   $('#pdfall', c).addEventListener('click', () => doPrint(printIds()));
   const rs = $('#reset', c); let armed = 0;
   rs.addEventListener('click', () => {
     if (!armed) { armed = 1; rs.textContent = 'Wirklich alles löschen? Nochmals klicken'; setTimeout(() => { armed = 0; rs.textContent = 'Alles zurücksetzen'; }, 4000); return; }
-    ST.tasks = {}; save(); buildAll(); window.scrollTo({ top: 0 });
+    ST.tasks = {}; ST.name = ST.klasse = ST.datum = ''; save(); angaben(); buildAll(); window.scrollTo({ top: 0 });
   });
   return c;
 }
+/* ---------- Stand sichern und laden: eine Datei auf dem Gerät, nichts geht ins Netz ---------- */
+const HEFT = 'wurzelgesetze-klavier';
+function standSichern() {
+  const blob = new Blob([JSON.stringify({ heft: HEFT, v: 1, stand: ST })], { type: 'application/json' });
+  const a = el('a'); a.href = URL.createObjectURL(blob); a.download = fileNameFor([]).replace('Arbeitsheft', 'Stand') + '.json';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  meld('Gesichert als <b>' + esc(a.download) + '</b>. Die Datei liegt bei Ihren Downloads.');
+}
+/* Nur bekannte Felder mit einfachen Werten übernehmen */
+function standPruefen(txt) {
+  let o; try { o = JSON.parse(txt); } catch (e) { return null; }
+  if (!o || o.heft !== HEFT || !o.stand || typeof o.stand !== 'object') return null;
+  const s = o.stand, str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x > 0 ? x : 0;
+  const neu = { name: str(s.name, 80), klasse: str(s.klasse, 30), datum: datumCH(s.datum) ? s.datum : '', tasks: {} };
+  Object.keys(TASKS).forEach(id => {
+    const q = s.tasks && s.tasks[id]; if (!q || typeof q !== 'object') return;
+    const z = neu.tasks[id] = { a: {}, pc: {}, sol: {}, sa: {}, tip: {}, ms: num(q.ms), t0: num(q.ms) ? num(q.t0) : 0 }, g = (t, k) => q[t] && typeof q[t] === 'object' ? q[t][k] : undefined;
+    TASKS[id].parts.forEach((p, pi) => {
+      if (g('pc', pi) === true) z.pc[pi] = true; if (g('sol', pi) === true) z.sol[pi] = true;
+      const n = num(g('tip', pi)); if (n) z.tip[pi] = Math.min(Math.floor(n), (p.hint || []).length);
+      p.fields.forEach((f, fi) => {
+        const k = fk(pi, fi), v = g('a', k), w = g('sa', k); if (['ok', 'part', 'no'].includes(w)) z.sa[k] = w;
+        if (f.t === 'check') { if (v === 1) z.a[k] = 1; } else if (f.t === 'ampel') { if (['g', 'y', 'r'].includes(v)) z.a[k] = v; } else if (typeof v === 'string') z.a[k] = v.slice(0, 5000);
+      });
+    });
+    if (q.nz && Array.isArray(q.nz.s)) z.nz = { pdf: q.nz.pdf === true, s: q.nz.s.filter(x => x && typeof x.f === 'string' && /^[a-z]{1,8}$/.test(x.f) && Array.isArray(x.p) && x.p.every(c => Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]))).map(x => ({ f: x.f, p: x.p.map(c => [c[0], c[1]]) })) };
+  });
+  return neu;
+}
+let standNeu = null;
+const meld = (h, warn) => $$('.standmeld').forEach(m => { m.innerHTML = h; m.hidden = !h; m.classList.toggle('warn', !!warn); });
+const schonEtwas = () => tasksInOrder().concat(extraIds()).some(id => hasInput(id) || (tst(id).nz && tst(id).nz.s.length));
+function standUebernehmen() {
+  ST = Object.assign({ name: '', tasks: {} }, standNeu); standNeu = null; save(); angaben(); buildAll();
+  meld('Stand geladen' + (ST.name ? ' (' + esc(ST.name) + ')' : '') + '. Sie können weiterarbeiten.');
+}
+async function standLaden(datei) {
+  standNeu = datei && datei.size < 2e7 ? standPruefen(await datei.text()) : null;
+  if (!standNeu) return meld('Diese Datei passt nicht zu diesem Arbeitsheft. Wählen Sie eine Datei, die Sie hier mit «Stand sichern» erstellt haben.', true);
+  if (!schonEtwas()) return standUebernehmen();
+  meld('Auf diesem Gerät sind schon Eingaben. Der geladene Stand ersetzt sie. <button type="button" class="btn small primary" data-stand="ja">Ersetzen</button> <button type="button" class="btn small" data-stand="nein">Abbrechen</button>', true);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-stand]'); if (!b) return; const w = b.dataset.stand;
+  if (w === 'sichern') standSichern(); else if (w === 'laden') $('#standdatei').click();
+  else if (w === 'ja' && standNeu) standUebernehmen(); else if (w === 'nein') { standNeu = null; meld(''); }
+});
+
+/* Name, Klasse und Datum: stehen im Kopf der Seite, im PDF und im Dateinamen */
+const ANGABEN = [['name', 'Name'], ['klasse', 'Klasse'], ['datum', 'Datum']];
+const datumCH = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? +m[3] + '.' + +m[2] + '.' + m[1] : ''; };
+const heute = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function angaben() { ANGABEN.forEach(([k]) => { $('#' + k).value = ST[k] || ''; }); fehlende(); }
+function fehlende() {
+  const p = $('#fehlt'); if (!p) return; const f = ANGABEN.filter(([k]) => !(ST[k] || '').trim());
+  p.hidden = !f.length; if (f.length) p.innerHTML = 'Für das PDF ' + (f.length === 1 ? 'fehlt' : 'fehlen') + ' noch: <b>' + f.map(x => x[1]).join(', ') + '</b>. <a class="lk" href="#angaben">Eintragen ↑</a>';
+}
 function paintSummary() {
+  fehlende();
   const w = $('#sumwrap'); if (!w) return;
   const rows = tasksInOrder().concat(extraIds().filter(hasInput)).map(id => {
     const s = status(id), sc = scoreOf(id);
-    return '<tr><td>' + rich(titelOf(id)) + '</td><td><span class="pill ' + s + '">' + ({ done: TASKS[id].ohnePruefen ? 'bearbeitet' : 'geprüft', started: 'begonnen', new: 'offen' })[s] + '</span></td><td class="r">' + (anyCk(id) ? fmtPts(sc.pts) + ' / ' + sc.tot : '') + '</td></tr>';
+    return '<tr><td>' + rich(titelOf(id)) + '</td><td><span class="pill ' + s + '">' + ({ done: TASKS[id].ohnePruefen ? 'bearbeitet' : 'geprüft', started: 'begonnen', new: TASKS[id].frei ? 'freiwillig' : 'offen' })[s] + '</span></td><td class="r">' + (anyCk(id) ? fmtPts(sc.pts) + ' / ' + sc.tot : '') + '</td></tr>';
   }).join('');
   const am = []; tasksInOrder().forEach(id => TASKS[id].parts.forEach((p, pi) => p.fields.forEach((f, fi) => { if (f.t === 'ampel') am.push(tst(id).a[fk(pi, fi)]); })));
   w.innerHTML = '<table class="sum"><thead><tr><th>Aufgabe</th><th>Stand</th><th class="r">Punkte</th></tr></thead><tbody>' + rows + '</tbody></table><div class="ampsum">Ampel zu den Lernzielen: ' + am.map((v, i) => '<span class="dot ' + (v || 'n') + '" title="Lernziel ' + (i + 1) + '"></span>').join('') + '</div>';
@@ -1593,16 +1690,15 @@ function printField(id, pi, fi, f, res) {
   return '<div class="pf">' + lab + ans + ' ' + mark + sol + '</div>';
 }
 function buildPrint(ids) {
-  const root = $('#printRoot'); const nm = (ST.name || '').trim();
-  const d = new Date(); const dat = d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
-  let h = '<div class="ph"><div><div class="pt">Arbeitsheft: ' + esc(TITLE) + '</div><div class="ps">Mathematik · Klasse ' + KLASSE + ' · Doppellektion vom ' + DATUM + '</div></div><div class="pn">' + (nm ? '<b>' + esc(nm) + '</b>' : '<i>Name: ____________________</i>') + '<br>Stand: ' + dat + '</div></div>';
+  const root = $('#printRoot'); const nm = (ST.name || '').trim(), kl = (ST.klasse || '').trim(), dt = datumCH(ST.datum);
+  let h = '<div class="ph"><div><div class="pt">Arbeitsheft: ' + esc(TITLE) + '</div><div class="ps">Mathematik · Klasse: ' + (kl ? '<b>' + esc(kl) + '</b>' : '______________') + ' · Datum: ' + (dt ? '<b>' + dt + '</b>' : '______________') + '</div></div><div class="pn">' + (nm ? '<b>' + esc(nm) + '</b>' : '<i>Name: ____________________</i>') + '</div></div>';
   ids.forEach(id => {
     const T0 = TASKS[id], S = tst(id), res = resultsOf(id), sc = scoreOf(id);
     h += '<section class="pk"><h2>' + rich(titelOf(id)) + '<span class="pmeta">' + esc(T0.ph) + (T0.ohnePruefen ? '' : anyCk(id) && sc.tot ? ' · ' + (Number.isInteger(sc.pts) ? sc.pts : String(sc.pts).replace('.', ',')) + ' von ' + sc.tot + ' Punkten' : ' · noch nicht geprüft') + (T0.stopuhr && S.ms ? ' · Zeit ' + fmtTime(S.ms) : '') + '</span></h2>';
     T0.parts.forEach((p, pi) => {
       h += '<div class="pp">' + (p.tag || p.q ? '<div class="pq">' + (p.tag ? '<span class="ptag">' + esc(p.tag) + '</span>' : '') + '<span>' + rich(p.q || '') + '</span></div>' : '');
       p.fields.forEach((f, fi) => { h += printField(id, pi, fi, f, res); });
-      if (S.sol[pi] && p.w) h += '<div class="pw"><b>Lösungsweg</b><ol>' + p.w.map(x => '<li>' + rich(x) + '</li>').join('') + '</ol></div>';
+      if (p.nach && S.pc[pi] && (S.sol[pi] || allOk(id, pi))) h += '<div class="pnach">' + rich(p.nach) + '</div>'; if (S.sol[pi] && p.w) h += '<div class="pw"><b>Lösungsweg</b><ol>' + p.w.map(x => '<li>' + rich(x) + '</li>').join('') + '</ol></div>';
       h += '</div>';
     });
     if (allCk(id) && T0.merke) h += '<div class="pmerke">' + rich(T0.merke) + '</div>';
@@ -1613,9 +1709,9 @@ function buildPrint(ids) {
 let pend = null;
 function doPrint(ids) { pend = { ids }; window.print(); }
 const fileNameFor = ids => {
-  const nm = (ST.name || '').trim().replace(/[^A-Za-zÀ-ÿ0-9 _.-]/g, '').replace(/\s+/g, '_');
+  const sauber = s => (s || '').trim().replace(/[^A-Za-zÀ-ÿ0-9 _.-]/g, '').replace(/\s+/g, '_');
   const base = ids.length === 1 ? 'Wurzelgesetze_' + TASKS[ids[0]].kurz.replace(/[^A-Za-zÀ-ÿ0-9]+/g, '_') : 'Wurzelgesetze_Arbeitsheft';
-  return base + (nm ? '_' + nm : '');
+  return [base, sauber(ST.klasse), sauber(ST.name), sauber(ST.datum)].filter(Boolean).join('_');
 };
 let oldTitle = '';
 window.addEventListener('beforeprint', () => {
@@ -1725,8 +1821,11 @@ const Klavier = (() => {
 function init() {
   $('#h-title').textContent = TITLE;
   $('#goals').innerHTML = LERNZIELE.map(x => '<li><span>' + rich(x) + '</span></li>').join('');
-  $('#ablauf').innerHTML = ABLAUF.map(b => b.l === 0 ? '<div class="ab pause"><b>' + esc(b.zeit) + '</b> Pause</div>' : '<div class="ab"><div class="abh"><b>' + esc(b.titel) + '</b> · ' + esc(b.zeit) + '</div><div class="abs">' + esc(b.sub) + '</div><table>' + b.items.map(x => '<tr><td>' + esc(x[0]) + '</td><td><b>' + esc(x[1]) + '</b><br>' + esc(x[2]) + '</td></tr>').join('') + '</table></div>').join('');
-  const nm = $('#name'); nm.value = ST.name || ''; nm.addEventListener('input', () => { ST.name = nm.value; save(); });
+  $('#ablauf').innerHTML = ABLAUF.map(b => b.l === 0 ? '<div class="ab pause">Pause</div>' : '<div class="ab"><div class="abh"><b>' + esc(b.titel) + '</b></div><div class="abs">' + esc(b.sub) + '</div><table>' + b.items.map(x => '<tr><td>' + esc(x[0]) + '</td><td><b>' + esc(x[1]) + '</b><br>' + esc(x[2]) + '</td></tr>').join('') + '</table></div>').join('');
+  ANGABEN.forEach(([k]) => { const n = $('#' + k); n.value = ST[k] || ''; ['input', 'change'].forEach(t => n.addEventListener(t, () => { ST[k] = n.value; save(); fehlende(); })); });
+  $('#standdatei').addEventListener('change', e => { const d = e.target.files[0]; e.target.value = ''; if (d) standLaden(d); });
+  $('#heute').addEventListener('click', () => { ST.datum = heute(); save(); angaben(); });
+  document.addEventListener('click', e => { if (!e.target.closest('a[href="#angaben"]')) return; e.preventDefault(); $('#angaben').scrollIntoView({ behavior: 'smooth', block: 'center' }); const l = ANGABEN.find(([k]) => !(ST[k] || '').trim()); if (l) $('#' + l[0]).focus({ preventScroll: true }); });
   Klavier.build();
   buildAll();
   /* Symbolliste ganz sichtbar machen (nicht hinter dem unteren Rand) */

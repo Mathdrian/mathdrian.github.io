@@ -430,7 +430,8 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
 .mi-btn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
 .mi-pal{position:absolute;z-index:40;right:0;top:calc(100% + 6px);display:grid;grid-template-columns:repeat(5,minmax(42px,1fr));gap:5px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(10,20,50,.22);width:min(300px,calc(100vw - 32px))}
 .mi-pal[hidden]{display:none}
-.mi-tipline{grid-column:1/-1;font:13px/1.35 var(--font-body);color:var(--muted);padding:3px 4px 1px;min-height:4em;border-top:1px solid var(--line);margin-top:2px}
+.mi-tipline{grid-column:1/-1;font:13px/1.35 var(--font-body);color:var(--muted);padding:3px 4px 1px;min-height:48px;box-sizing:border-box;border-top:1px solid var(--line);margin-top:2px;padding-top:6px}
+.mi-tipline span{display:block}.mi-tipline span:first-child{color:var(--ink);font-weight:600}.mi-tipline i{font-family:var(--font-math);font-size:1.1em;font-weight:400}.mi-tipline kbd{font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 6px}
 .mi-k{display:grid;place-items:center;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;font-family:var(--font-math);font-size:19px;line-height:1.1;padding:2px 4px}
 .mi-k:hover{background:var(--surface2);border-color:var(--accent)}
 .mi-k:active{transform:translateY(1px)}
@@ -574,6 +575,7 @@ const MathInput = (() => {
     if (c === '/') return mkFrac(ed);
     if (c === '(') return openParen(ed);
     if (c === ')') return closeParen(ed);
+    if (c === '=') { const q = ed.cur.b.k[ed.cur.i - 1], z = q && q.t === 'c' && { '<': '≤', '>': '≥', '!': '≠' }[q.ch]; if (z) { q.ch = z; return; } } // <= wird ≤, >= wird ≥, != wird ≠
     if ('+-*=;<>'.includes(c)) { // Exponent, Nenner und (mit √ erzeugte) Wurzel einer Zahl enden vor + − · = ; (Klammern halten sie offen)
       for (;;) {
         const b = ed.cur.b, p = b.par, num = b.k.every(n => n.t === 'c' && /[0-9.,]/.test(n.ch));
@@ -613,7 +615,7 @@ const MathInput = (() => {
   }
   function insertText(ed, str) {
     if (ed.all) clear(ed);
-    const r = fromText(str), c = ed.cur; r.k.forEach(n => { n.par = c.b; });
+    const r = fromText(String(str).replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/!=/g, '≠')), c = ed.cur; r.k.forEach(n => { n.par = c.b; });
     c.b.k.splice(c.i, 0, ...r.k); c.i += r.k.length;
   }
 
@@ -660,35 +662,36 @@ const MathInput = (() => {
   const box = () => el('span', 'mi-b mi-e');
   const txt = (t, cls) => { const e = el('span', cls || 'mi-c'); e.textContent = t; return [e]; };
   const wordFace = w => () => txt(w, 'mi-fn');
+  /* Tipp zu jeder Taste, immer gleich aufgebaut: tip = was es ist (*x* = Variable), how = Eingabe von Hand (wort: in Worten), zus = Zusatz in Klammern dahinter */
   const KEYS = {
-    frac: { f: () => [faceNode(mk('f', 2))], tip: 'Bruch', how: '/', dsh: 'Bruch', a: mkFrac },
-    pow: { f: () => [box(), faceNode(mk('s', 1))], tip: 'Exponent', how: '^', dsh: 'Exponent', a: mkSup },
-    sq: { f: () => { const s = mk('s', 1); add(s.b[0], chr('2')); return [box(), faceNode(s)]; }, tip: 'Quadrat', how: '^2', a: ed => { mkSup(ed); typeChar(ed, '2'); exitTo(ed, ed.cur.b.par); } },
-    sqrt: { f: () => [faceNode(mk('r', 1))], tip: 'Wurzel', how: 'sqrt( oder √', dsh: 'Wurzel', a: mkSqrt },
-    nroot: { f: () => [faceNode(mk('n', 2))], tip: 'n-te Wurzel. Von Hand: root, dann der Wurzelexponent, dann die Klammer, zum Beispiel root12(2) oder rootn(a). Bei längeren Wurzelexponenten root(m*n)(a)', voll: true, how: 'root12(', dsh: '12. Wurzel', a: mkNRoot },
-    abs: { f: () => [faceNode(mk('w', 1, { name: 'abs' }))], tip: 'Betrag', how: 'abs(', a: ed => wrapNamed(ed, 'abs') },
-    paren: { f: () => txt('( )'), tip: 'Klammer', how: '(', a: openParen },
-    x: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'x'; return [e]; }, tip: 'x', c: 'x' },
-    pi: { f: () => txt('π'), tip: 'Pi', how: 'pi', dsh: 'π', c: 'π' },
-    k: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'k'; return [e]; }, tip: 'k (ganze Zahl, für allgemeine Lösungen)', c: 'k' },
-    mul: { f: () => txt('·'), tip: 'Mal', how: '* oder ·', c: '*' },
-    plus: { f: () => txt('+'), tip: 'Plus', c: '+' },
-    minus: { f: () => txt('−'), tip: 'Minus', c: '-' },
-    eq: { f: () => txt('='), tip: 'Gleich', c: '=' },
-    semi: { f: () => txt(';'), tip: 'Strichpunkt (trennt mehrere Werte)', how: ';', c: ';' },
-    lt: { f: () => txt('<'), tip: 'kleiner', c: '<' }, gt: { f: () => txt('>'), tip: 'grösser', c: '>' },
-    le: { f: () => txt('≤'), tip: 'kleiner gleich', c: '≤' }, ge: { f: () => txt('≥'), tip: 'grösser gleich', c: '≥' },
-    ne: { f: () => txt('≠'), tip: 'ungleich', c: '≠' },
-    lg: { f: () => [...txt('lg', 'mi-fn'), ...txt('(\u2009)')], tip: 'Zehnerlogarithmus lg( )', how: 'lg(', dsh: 'lg', a: ed => wrapNamed(ed, 'lg') },
-    ln: { f: () => [...txt('ln', 'mi-fn'), ...txt('(\u2009)')], tip: 'natürlicher Logarithmus ln( )', how: 'ln(', a: ed => wrapNamed(ed, 'ln') },
-    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus mit beliebiger Basis. Von Hand: log, dann die Basis, dann die Klammer, zum Beispiel log3(4) für den Logarithmus von 4 zur Basis 3', voll: true, how: 'log3(', dsh: 'log zur Basis 3', a: mkLog },
-    log: { f: () => [...txt('log', 'mi-fn'), ...txt('(\u2009)')], tip: 'Logarithmus zur Basis 10', how: 'log(', a: ed => wrapNamed(ed, 'log') },
-    epow: { f: () => { const s = mk('s', 1); return [...txt('e'), faceNode(s)]; }, tip: 'e hoch □', how: 'e^', a: mkEPow },
-    sin: { f: () => [...txt('sin', 'mi-fn'), ...txt('(\u2009)')], tip: 'Sinus', how: 'sin(', a: ed => wrapNamed(ed, 'sin') }, cos: { f: () => [...txt('cos', 'mi-fn'), ...txt('(\u2009)')], tip: 'Cosinus', how: 'cos(', a: ed => wrapNamed(ed, 'cos') }, tan: { f: () => [...txt('tan', 'mi-fn'), ...txt('(\u2009)')], tip: 'Tangens', how: 'tan(', a: ed => wrapNamed(ed, 'tan') },
-    exp: { f: wordFace('exp'), tip: 'Exponentialfunktion', how: 'exp(', a: ed => wrapNamed(ed, 'exp') },
-    left: { f: () => txt('◀', 'mi-nav'), tip: 'Cursor nach links', a: left, nav: true },
-    right: { f: () => txt('▶', 'mi-nav'), tip: 'Cursor nach rechts (z. B. aus dem Exponenten heraus)', a: right, nav: true },
-    back: { f: () => txt('⌫', 'mi-nav'), tip: 'Löschen', a: back, nav: true },
+    frac: { f: () => [faceNode(mk('f', 2))], tip: 'Bruch', how: '…/…', a: mkFrac },
+    pow: { f: () => [box(), faceNode(mk('s', 1))], tip: 'Potenz mit Exponent', how: '…^…', a: mkSup },
+    sq: { f: () => { const s = mk('s', 1); add(s.b[0], chr('2')); return [box(), faceNode(s)]; }, tip: 'Quadrat, Exponent 2', how: '…^2', a: ed => { mkSup(ed); typeChar(ed, '2'); exitTo(ed, ed.cur.b.par); } },
+    sqrt: { f: () => [faceNode(mk('r', 1))], tip: 'Quadratwurzel', how: 'sqrt(…)', a: mkSqrt },
+    nroot: { f: () => [faceNode(mk('n', 2))], tip: 'n-te Wurzel', how: 'root4(…)', zus: 'hier 4. Wurzel', a: mkNRoot },
+    abs: { f: () => [faceNode(mk('w', 1, { name: 'abs' }))], tip: 'Betrag', how: 'abs(…)', a: ed => wrapNamed(ed, 'abs') },
+    paren: { f: () => txt('( )'), tip: 'Klammern', how: '(…)', a: openParen },
+    x: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'x'; return [e]; }, tip: 'Variable *x*', how: 'x', c: 'x' },
+    pi: { f: () => txt('π'), tip: 'Kreiszahl Pi', how: 'pi', c: 'π' },
+    k: { f: () => { const e = el('span', 'mi-c mi-v'); e.textContent = 'k'; return [e]; }, tip: 'ganze Zahl *k*, für allgemeine Lösungen', how: 'k', c: 'k' },
+    mul: { f: () => txt('·'), tip: 'Mal', how: '*', c: '*' },
+    plus: { f: () => txt('+'), tip: 'Plus', how: '+', c: '+' },
+    minus: { f: () => txt('−'), tip: 'Minus', how: '-', c: '-' },
+    eq: { f: () => txt('='), tip: 'Gleichheitszeichen', how: '=', c: '=' },
+    semi: { f: () => txt(';'), tip: 'Strichpunkt, trennt mehrere Werte', how: ';', c: ';' },
+    lt: { f: () => txt('<'), tip: 'kleiner als', how: '<', c: '<' }, gt: { f: () => txt('>'), tip: 'grösser als', how: '>', c: '>' },
+    le: { f: () => txt('≤'), tip: 'kleiner oder gleich', how: '<=', c: '≤' }, ge: { f: () => txt('≥'), tip: 'grösser oder gleich', how: '>=', c: '≥' },
+    ne: { f: () => txt('≠'), tip: 'ungleich', how: '!=', c: '≠' },
+    lg: { f: () => [...txt('lg', 'mi-fn'), ...txt('(\u2009)')], tip: 'Zehnerlogarithmus (zur Basis 10)', how: 'lg(…)', a: ed => wrapNamed(ed, 'lg') },
+    ln: { f: () => [...txt('ln', 'mi-fn'), ...txt('(\u2009)')], tip: 'natürlicher Logarithmus (zur Basis *e*)', how: 'ln(…)', a: ed => wrapNamed(ed, 'ln') },
+    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus zu beliebiger Basis', how: 'log3(…)', zus: 'hier Basis 3', a: mkLog },
+    log: { f: () => [...txt('log', 'mi-fn'), ...txt('(\u2009)')], tip: 'Zehnerlogarithmus (zur Basis 10)', how: 'log(…)', a: ed => wrapNamed(ed, 'log') },
+    epow: { f: () => { const s = mk('s', 1); return [...txt('e'), faceNode(s)]; }, tip: 'Exponentialfunktion, *e* hoch …', how: 'e^…', a: mkEPow },
+    sin: { f: () => [...txt('sin', 'mi-fn'), ...txt('(\u2009)')], tip: 'Sinus', how: 'sin(…)', a: ed => wrapNamed(ed, 'sin') }, cos: { f: () => [...txt('cos', 'mi-fn'), ...txt('(\u2009)')], tip: 'Cosinus', how: 'cos(…)', a: ed => wrapNamed(ed, 'cos') }, tan: { f: () => [...txt('tan', 'mi-fn'), ...txt('(\u2009)')], tip: 'Tangens', how: 'tan(…)', a: ed => wrapNamed(ed, 'tan') },
+    exp: { f: wordFace('exp'), tip: 'Exponentialfunktion', how: 'exp(…)', a: ed => wrapNamed(ed, 'exp') },
+    left: { f: () => txt('◀', 'mi-nav'), tip: 'Cursor nach links', how: 'mit den Pfeiltasten', wort: true, a: left, nav: true },
+    right: { f: () => txt('▶', 'mi-nav'), tip: 'Cursor nach rechts', how: 'mit den Pfeiltasten', wort: true, a: right, nav: true },
+    back: { f: () => txt('⌫', 'mi-nav'), tip: 'letztes Zeichen löschen', how: 'mit der Löschtaste', wort: true, a: back, nav: true },
   };
   const SETS = {
     fn: ['x', 'pow', 'sq', 'frac', 'paren', 'plus', 'minus', 'mul'],
@@ -698,7 +701,8 @@ const MathInput = (() => {
   };
   const KB = 'Ω';   // kleines Omega oben rechts im Feld öffnet die (immer grosse) Symbolleiste
 
-  const tipOf = K => K.tip + (K.how && !K.voll ? ' (Eingabe: ' + K.how + ')' : '');
+  const tipOf = K => K.tip.replace(/\*/g, '') + '. Eingabe: ' + K.how + (K.zus ? ' (' + K.zus + ')' : '');
+  const tipHTML = K => { const h = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); return '<span>' + h(K.tip).replace(/\*(.)\*/g, '<i>$1</i>') + '</span><span>Eingabe: ' + (K.wort ? h(K.how) : '<kbd>' + h(K.how) + '</kbd>') + (K.zus ? ' (' + h(K.zus) + ')' : '') + '</span>'; };
   let openEd = null;
   document.addEventListener('mousedown', e => { if (openEd && !openEd.wrap.contains(e.target)) openEd.setPal(false); }, true);
 
@@ -716,8 +720,8 @@ const MathInput = (() => {
     const pal = ed.palEl = el('div', 'mi-pal'); pal.hidden = true; pal.setAttribute('role', 'toolbar'); pal.setAttribute('aria-label', 'Symbole');
     const spec = input.dataset.math === 'allk' ? 'allk' : 'all', ids = (SETS[spec] || spec.split(',')).filter(k => KEYS[k]).concat(['left', 'right', 'back']);
     ids.forEach(id => { const K = KEYS[id], b = el('button', 'mi-k' + (K.nav ? ' mi-nv' : '') + (['lg', 'ln', 'log', 'logb', 'sin', 'cos', 'tan'].includes(id) ? ' fn' : '')); b.type = 'button'; b.setAttribute('aria-label', tipOf(K)); const fc = el('span', 'mi-face'); K.f().forEach(x => fc.append(x)); b.append(fc); b.dataset.k = id; pal.append(b); });
-    const tl = el('div', 'mi-tipline'); const defTip = 'Direkt tippen: ' + ids.map(id => KEYS[id]).filter(K => K.how && K.dsh).map(K => K.how + ' = ' + K.dsh).join(' · ') + '. ▶ verlässt Exponent, Bruch und Wurzel, die Leertaste nur den Exponenten. Fahre über eine Taste für den Tipp.'; tl.textContent = defTip; pal.append(tl);
-    const showTip = b => { const K = b && KEYS[b.dataset.k]; tl.textContent = K ? tipOf(K) : defTip; };
+    const tl = el('div', 'mi-tipline'); const defTip = '<span>Symbol anklicken oder von Hand eingeben</span><span>Die Eingabe steht hier beim Zeigen.</span>'; tl.innerHTML = defTip; pal.append(tl);
+    const showTip = b => { const K = b && KEYS[b.dataset.k]; tl.innerHTML = K ? tipHTML(K) : defTip; };
     pal.addEventListener('mouseover', e => showTip(e.target.closest('.mi-k'))); pal.addEventListener('mouseleave', () => showTip(null));
     pal.addEventListener('focusin', e => showTip(e.target.closest('.mi-k'))); pal.addEventListener('focusout', () => showTip(null));
     pal.addEventListener('click', e => showTip(e.target.closest('.mi-k')));
