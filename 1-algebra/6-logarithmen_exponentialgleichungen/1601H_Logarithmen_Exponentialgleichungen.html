@@ -329,6 +329,9 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
 .ans{align-items:flex-start}
 .ans .btn{min-height:44px}
 .ans .mi-field{font-size:21px}
+.stand{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.stand h4{margin:0 0 6px;font:600 13px var(--font-body);color:var(--muted)}
+.standbtn{display:flex;flex-wrap:wrap;gap:6px}
+.standmeld{margin:8px 0 0;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-size:13.5px;overflow-wrap:anywhere}.standmeld.warn{background:var(--warn-bg);border-color:var(--warn)}.standmeld .standbtn{margin-top:8px}.standmeld[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -399,6 +402,7 @@ footer{margin-top:18px;font-size:14px}footer a{color:var(--muted);text-decoratio
           <h3>Fortschritt</h3>
           <div class="score" id="score" aria-live="polite"></div>
           <button class="btn small" id="resetstats" type="button">Zähler zurücksetzen</button>
+          <div class="stand"><h4>Auf einem anderen Gerät weiterüben</h4><div class="standbtn"><button class="btn small" type="button" data-stand="sichern">Stand sichern</button><button class="btn small" type="button" data-stand="laden">Stand laden</button></div><p class="standmeld" id="standmeld" role="status" hidden></p><input type="file" id="standdatei" accept=".json,application/json" hidden></div>
         </section>
         <section class="card" id="excard" hidden>
           <h3>Beispiele</h3>
@@ -483,6 +487,7 @@ const MathInput = (() => {
         const c = s[i]; let m;
         if (stop && c === ')') return;
         if (/^root_\(/.test(s.slice(i))) { i += 6; const n = add(b, mk('n', 2)); run(n.b[0], true); i++; if (s[i] === '(') { i++; run(n.b[1], true); i++; } continue; }
+        if ((m = /^log_?(\d+(?:[.,]\d+)?)\(/.exec(s.slice(i)))) { i += m[0].length; const n = add(b, mk('l', 2)); [...m[1]].forEach(ch => add(n.b[0], chr(ch))); run(n.b[1], true); i++; continue; } // log3(4)
         if (/^log_\(/.test(s.slice(i))) { i += 5; const n = add(b, mk('l', 2)); run(n.b[0], true); i++; if (s[i] === '(') { i++; run(n.b[1], true); i++; } continue; }
         if ((m = /^(sqrt|sin|cos|tan|exp|abs|lg|ln|log)\(/.exec(s.slice(i)))) { i += m[0].length; const n = add(b, m[1] === 'sqrt' ? mk('r', 1, { paren: true }) : mk('w', 1, { name: m[1] })); run(n.b[0], true); i++; continue; }
         if (c === '^') { i++; sup(b); continue; }
@@ -534,6 +539,10 @@ const MathInput = (() => {
       if (mr[2]) { [...mr[2]].forEach(ch => add(n.b[0], chr(ch))); into(ed, n, 1); } else n.typed = true;
       n.paren = true; return;
     }
+    // log3(4) = Logarithmus von 4 zur Basis 3, auch log1,04(2), log_3(4) und logb(c)
+    let lq = c.i, lz = ''; while (lq > 0 && k[lq - 1].t === 'c' && /[0-9A-Za-z.,_]/.test(k[lq - 1].ch)) { lq--; lz = k[lq].ch + lz; }
+    const ml = /log_?(\d+(?:[.,]\d+)?|[a-z])$/.exec(lz);
+    if (ml) { const len = ml[0].length; k.splice(c.i - len, len); c.i -= len; mkLog(ed); const n = ed.cur.b.par; [...ml[1]].forEach(ch => add(n.b[0], chr(ch))); into(ed, n, 1); return; }
     while (j > 0 && isLet(k[j - 1])) { j--; s = k[j].ch + s; }
     const nm = NAMES.filter(x => s.endsWith(x)).sort((a, b) => b.length - a.length)[0];
     if (nm) { k.splice(c.i - nm.length, nm.length); c.i -= nm.length; }
@@ -666,7 +675,7 @@ const MathInput = (() => {
     ne: { f: () => txt('≠'), tip: 'ungleich', c: '≠' },
     lg: { f: () => [...txt('lg', 'mi-fn'), ...txt('(\u2009)')], tip: 'Zehnerlogarithmus lg( )', how: 'lg(', dsh: 'lg', a: ed => wrapNamed(ed, 'lg') },
     ln: { f: () => [...txt('ln', 'mi-fn'), ...txt('(\u2009)')], tip: 'natürlicher Logarithmus ln( )', how: 'ln(', a: ed => wrapNamed(ed, 'ln') },
-    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus mit beliebiger Basis (Basis eintippen, dann →)', a: mkLog },
+    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus mit beliebiger Basis. Von Hand: log, dann die Basis, dann die Klammer, zum Beispiel log3(4) für den Logarithmus von 4 zur Basis 3', voll: true, how: 'log3(', dsh: 'log zur Basis 3', a: mkLog },
     log: { f: () => [...txt('log', 'mi-fn'), ...txt('(\u2009)')], tip: 'Logarithmus zur Basis 10', how: 'log(', a: ed => wrapNamed(ed, 'log') },
     epow: { f: () => { const s = mk('s', 1); return [...txt('e'), faceNode(s)]; }, tip: 'e hoch □', how: 'e^', a: mkEPow },
     sin: { f: () => [...txt('sin', 'mi-fn'), ...txt('(\u2009)')], tip: 'Sinus', how: 'sin(', a: ed => wrapNamed(ed, 'sin') }, cos: { f: () => [...txt('cos', 'mi-fn'), ...txt('(\u2009)')], tip: 'Cosinus', how: 'cos(', a: ed => wrapNamed(ed, 'cos') }, tan: { f: () => [...txt('tan', 'mi-fn'), ...txt('(\u2009)')], tip: 'Tangens', how: 'tan(', a: ed => wrapNamed(ed, 'tan') },
@@ -3273,6 +3282,57 @@ function pickLine(i) {
 }
 
 /* ---------- Events ---------- */
+/* ---------- Stand sichern und laden (wie 1602H4 und 7101H): eine Datei auf dem Gerät, nichts geht ins Netz ---------- */
+const HEFT = 'uebungsraum-1601H'; let standNeu = null;
+const meld = (h, warn) => { const m = $('#standmeld'); m.innerHTML = h; m.hidden = !h; m.classList.toggle('warn', !!warn); };
+const examKeys = () => MODES.flatMap(([m]) => CATALOG[m].cats.map(c => m + '/' + c.id).concat(m + '/alle'));
+function standSichern() {
+  const d = new Date(), z = n => String(n).padStart(2, '0'), a = document.createElement('a');
+  const stand = { stats: S.stats, serie: S.streak, rekord: S.best, pruefungen: S.exams, auswahl: [S.mode, S.cat, S.level, S.kind], offen: S.kind !== 'exam' && S.task && !S.done ? S.task.code : '' };
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ heft: HEFT, v: 1, stand })], { type: 'application/json' }));
+  a.download = `Logarithmen_Stand_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.json`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); standNeu = null;
+  meld(`Gesichert als <b>${a.download}</b>. Die Datei liegt bei deinen Downloads.${S.exam && !S.exam.done ? ' Die laufende Prüfung ist nicht dabei.' : ''}`);
+}
+function standPruefen(txt) { // nur bekannte Felder mit gültigen Werten übernehmen
+  let o; try { o = JSON.parse(txt); } catch (e) { return null; }
+  if (!o || o.heft !== HEFT || !o.stand || typeof o.stand !== 'object') return null;
+  const s = o.stand, num = (x, m = 1e6) => Number.isInteger(x) && x >= 0 ? Math.min(x, m) : 0, arr = x => Array.isArray(x) ? x : [], obj = x => x && typeof x === 'object' ? x : {};
+  const n = { stats: {}, exams: {}, streak: num(s.serie) }, w = arr(s.auswahl);
+  [1, 2, 3].forEach(l => { const q = arr(obj(s.stats)[l]), b = num(q[1]); n.stats[l] = [Math.min(num(q[0]), b), b]; });
+  n.best = Math.max(num(s.rekord), n.streak);
+  examKeys().forEach(k => { const e = obj(s.pruefungen)[k]; if (e && typeof e === 'object' && num(e.n)) n.exams[k] = { best: num(e.best, 100), pass: e.pass === true, n: num(e.n) }; });
+  n.mode = MODES.some(m => m[0] === w[0]) ? w[0] : MODES[0][0];
+  n.cat = CATALOG[n.mode].cats.some(c => c.id === w[1]) ? w[1] : 'alle';
+  n.level = num(w[2], 3); n.kind = ['solve', 'hunt', 'exam'].includes(w[3]) ? w[3] : 'solve';
+  n.offen = typeof s.offen === 'string' ? s.offen.slice(0, 12) : '';
+  return n;
+}
+const schonEtwas = () => [1, 2, 3].some(l => S.stats[l][1] > 0) || Object.keys(S.exams).length > 0;
+function standUebernehmen() {
+  if (!standNeu || !leaveExam()) return;
+  const { offen, ...z } = standNeu; standNeu = null;
+  Object.assign(S, z, { fails: 0, exam: null }); saveStats(); saveExams(); renderControls();
+  let r = null; if (offen && S.kind !== 'exam') try { r = buildFromCode(nrRead(offen)); } catch (e) { }
+  if (r) { resetTaskState(); S.task = r.t; showCode(r.t); renderTask(); } else newTask();
+  meld('Stand geladen. Du kannst weiterüben.');
+}
+async function standLaden(d) {
+  let t = ''; try { if (d.size < 2e6) t = await d.text(); } catch (e) { }
+  standNeu = standPruefen(t);
+  if (!standNeu) return meld('Diese Datei passt nicht zu dieser Übungsumgebung. Wähle eine Datei, die du hier mit «Stand sichern» erstellt hast.', true);
+  if (!schonEtwas()) return standUebernehmen();
+  meld('Auf diesem Gerät ist schon ein Fortschritt gespeichert. Der geladene Stand ersetzt ihn.<span class="standbtn"><button type="button" class="btn small" data-stand="ja">Ersetzen</button><button type="button" class="btn small" data-stand="nein">Abbrechen</button></span>', true);
+}
+function standWire() {
+  $('.stand').addEventListener('click', e => {
+    const b = e.target.closest('[data-stand]'); if (!b) return; const w = b.dataset.stand;
+    if (w === 'sichern') standSichern(); else if (w === 'laden') $('#standdatei').click(); else if (w === 'ja') standUebernehmen(); else { standNeu = null; meld(''); }
+  });
+  $('#standdatei').addEventListener('change', e => { const d = e.target.files[0]; e.target.value = ''; if (d) standLaden(d); });
+}
+
+
 function init() {
   seedRng((Math.random() * 1e9) | 0);
   const pick = (id, attr, fn) => { $(id).onclick = e => { const b = e.target.closest('[' + attr + ']'); if (!b) return; if (['#tabs', '#cats', '#levels', '#kinds'].includes(id) && !leaveExam()) return; fn(b.getAttribute(attr), b); }; };
@@ -3289,6 +3349,7 @@ function init() {
     if (b.dataset.act === 'lv') { S.level = +b.dataset.v; renderControls(); newTask(); }
     else if (b.dataset.act === 'ex') openCode(b.dataset.v);
   });
+  standWire();
   $('#resetstats').onclick = () => { S.stats = { 1: [0, 0], 2: [0, 0], 3: [0, 0] }; S.streak = 0; S.best = 0; S.fails = 0; saveStats(); renderScore(); };
   $('#codeform').onsubmit = e => { e.preventDefault(); if (openCode($('#codein').value, true)) $('#codein').value = ''; };
   $('#codecopy').onclick = () => {

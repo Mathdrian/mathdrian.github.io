@@ -267,6 +267,8 @@ table.sum{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
 .mi-k .mi-rn{font-size:.95em}
 .mi-k .mi-w .mi-b.mi-e{min-width:.5em}
 /* MATHINPUT-CSS:END */
+.standz{margin:12px 0 0;font-size:14.5px;color:var(--muted)}.lkb{border:0;background:none;padding:6px 2px;font:inherit;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer}
+.standmeld{margin:10px 0 0;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);max-width:640px;overflow-wrap:anywhere}.standmeld[hidden]{display:none}.standmeld.warn{background:var(--warn-bg);border-color:var(--warn)}.standmeld .btn{margin:4px 4px 0 0}
 </style>
 </head>
 <body>
@@ -276,6 +278,9 @@ table.sum{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
   <h1 id="h-title">Wurzeln als Potenzen</h1>
   <p class="lead">Ihr Arbeitsheft zur Doppellektion. Sie arbeiten in der Reihenfolge der Lektion, tragen Ihre Antworten ein und prüfen sie selbst. Wer gefehlt hat, kann alles auch allein durcharbeiten: Jede Aufgabe hat eine kurze Erklärung, gestufte Tipps und den ausführlichen Lösungsweg.</p>
   <div class="namebox"><label for="name">Ihr Name</label><input id="name" type="text" autocomplete="name" placeholder="Vorname Nachname"></div>
+  <p class="standz">Schon auf einem anderen Gerät angefangen? <button type="button" class="lkb" data-stand="laden">Stand laden</button></p>
+  <p class="standmeld" role="status" hidden></p>
+  <input type="file" id="standdatei" accept=".json,application/json" hidden>
 </header>
 <div class="grid2">
   <div class="card"><h3>Lernziele</h3><ol class="goals" id="goals"></ol></div>
@@ -340,6 +345,7 @@ const MathInput = (() => {
         const c = s[i]; let m;
         if (stop && c === ')') return;
         if (/^root_\(/.test(s.slice(i))) { i += 6; const n = add(b, mk('n', 2)); run(n.b[0], true); i++; if (s[i] === '(') { i++; run(n.b[1], true); i++; } continue; }
+        if ((m = /^log_?(\d+(?:[.,]\d+)?)\(/.exec(s.slice(i)))) { i += m[0].length; const n = add(b, mk('l', 2)); [...m[1]].forEach(ch => add(n.b[0], chr(ch))); run(n.b[1], true); i++; continue; } // log3(4)
         if (/^log_\(/.test(s.slice(i))) { i += 5; const n = add(b, mk('l', 2)); run(n.b[0], true); i++; if (s[i] === '(') { i++; run(n.b[1], true); i++; } continue; }
         if ((m = /^(sqrt|sin|cos|tan|exp|abs|lg|ln|log)\(/.exec(s.slice(i)))) { i += m[0].length; const n = add(b, m[1] === 'sqrt' ? mk('r', 1, { paren: true }) : mk('w', 1, { name: m[1] })); run(n.b[0], true); i++; continue; }
         if (c === '^') { i++; sup(b); continue; }
@@ -391,6 +397,10 @@ const MathInput = (() => {
       if (mr[2]) { [...mr[2]].forEach(ch => add(n.b[0], chr(ch))); into(ed, n, 1); } else n.typed = true;
       n.paren = true; return;
     }
+    // log3(4) = Logarithmus von 4 zur Basis 3, auch log1,04(2), log_3(4) und logb(c)
+    let lq = c.i, lz = ''; while (lq > 0 && k[lq - 1].t === 'c' && /[0-9A-Za-z.,_]/.test(k[lq - 1].ch)) { lq--; lz = k[lq].ch + lz; }
+    const ml = /log_?(\d+(?:[.,]\d+)?|[a-z])$/.exec(lz);
+    if (ml) { const len = ml[0].length; k.splice(c.i - len, len); c.i -= len; mkLog(ed); const n = ed.cur.b.par; [...ml[1]].forEach(ch => add(n.b[0], chr(ch))); into(ed, n, 1); return; }
     while (j > 0 && isLet(k[j - 1])) { j--; s = k[j].ch + s; }
     const nm = NAMES.filter(x => s.endsWith(x)).sort((a, b) => b.length - a.length)[0];
     if (nm) { k.splice(c.i - nm.length, nm.length); c.i -= nm.length; }
@@ -523,7 +533,7 @@ const MathInput = (() => {
     ne: { f: () => txt('≠'), tip: 'ungleich', c: '≠' },
     lg: { f: () => [...txt('lg', 'mi-fn'), ...txt('(\u2009)')], tip: 'Zehnerlogarithmus lg( )', how: 'lg(', dsh: 'lg', a: ed => wrapNamed(ed, 'lg') },
     ln: { f: () => [...txt('ln', 'mi-fn'), ...txt('(\u2009)')], tip: 'natürlicher Logarithmus ln( )', how: 'ln(', a: ed => wrapNamed(ed, 'ln') },
-    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus mit beliebiger Basis (Basis eintippen, dann →)', a: mkLog },
+    logb: { f: () => { const n = mk('l', 2); return [faceNode(n)]; }, tip: 'Logarithmus mit beliebiger Basis. Von Hand: log, dann die Basis, dann die Klammer, zum Beispiel log3(4) für den Logarithmus von 4 zur Basis 3', voll: true, how: 'log3(', dsh: 'log zur Basis 3', a: mkLog },
     log: { f: () => [...txt('log', 'mi-fn'), ...txt('(\u2009)')], tip: 'Logarithmus zur Basis 10', how: 'log(', a: ed => wrapNamed(ed, 'log') },
     epow: { f: () => { const s = mk('s', 1); return [...txt('e'), faceNode(s)]; }, tip: 'e hoch □', how: 'e^', a: mkEPow },
     sin: { f: () => [...txt('sin', 'mi-fn'), ...txt('(\u2009)')], tip: 'Sinus', how: 'sin(', a: ed => wrapNamed(ed, 'sin') }, cos: { f: () => [...txt('cos', 'mi-fn'), ...txt('(\u2009)')], tip: 'Cosinus', how: 'cos(', a: ed => wrapNamed(ed, 'cos') }, tan: { f: () => [...txt('tan', 'mi-fn'), ...txt('(\u2009)')], tip: 'Tangens', how: 'tan(', a: ed => wrapNamed(ed, 'tan') },
@@ -982,7 +992,7 @@ t10: { nr: '15-7010', ph: 'Lernkontrolle', titel: 'Exit-Ticket', kurz: 'Exit-Tic
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function kx(t) { try { return katex.renderToString(t, { throwOnError: false, strict: 'ignore' }); } catch (e) { return esc(t); } }
 const rich = s => String(s == null ? '' : s).replace(/\$([^$]+)\$/g, (m, t) => kx(t));
 
@@ -1332,7 +1342,7 @@ function refreshNav() {
 }
 function buildEnd() {
   const c = el('section', 'card end'); c.id = 'ende';
-  c.innerHTML = '<h2>Abschluss: Ihr ganzes Arbeitsheft</h2><p class="lead">Hier sehen Sie, wo Sie stehen. Danach können Sie alles Ausgefüllte als PDF sichern, zum Beispiel für Ihre Ablage oder zum Hochladen.</p><div id="sumwrap"></div><div class="bar"><button type="button" class="btn primary" id="pdfall">Ganzes Arbeitsheft als PDF</button><button type="button" class="btn sec" id="reset">Alles zurücksetzen</button></div><p class="small">Im Druckfenster als Drucker «Als PDF speichern» wählen (Chrome, Windows) bzw. unten links «PDF» → «Als PDF sichern» (Mac). iPad: Vorschau mit zwei Fingern aufziehen und dann teilen oder in Dateien sichern. Ihre Eingaben bleiben auf diesem Gerät gespeichert, bis Sie zurücksetzen.</p>';
+  c.innerHTML = '<h2>Abschluss: Ihr ganzes Arbeitsheft</h2><p class="lead">Hier sehen Sie, wo Sie stehen. Danach können Sie alles Ausgefüllte als PDF sichern, zum Beispiel für Ihre Ablage oder zum Hochladen. Noch nicht fertig? Mit «Stand sichern» arbeiten Sie später oder auf einem anderen Gerät weiter.</p><div id="sumwrap"></div><div class="bar"><button type="button" class="btn primary" id="pdfall">Ganzes Arbeitsheft als PDF</button><button type="button" class="btn sec" data-stand="sichern">Stand sichern</button><button type="button" class="btn sec" data-stand="laden">Stand laden</button><button type="button" class="btn sec" id="reset">Alles zurücksetzen</button></div><p class="standmeld" hidden></p><p class="small">Im Druckfenster als Drucker «Als PDF speichern» wählen (Chrome, Windows) bzw. unten links «PDF» → «Als PDF sichern» (Mac). iPad: Vorschau mit zwei Fingern aufziehen und dann teilen oder in Dateien sichern. Ihre Eingaben bleiben auf diesem Gerät gespeichert, bis Sie zurücksetzen.</p>';
   $('#pdfall', c).addEventListener('click', () => doPrint(tasksInOrder()));
   const rs = $('#reset', c); let armed = 0;
   rs.addEventListener('click', () => {
@@ -1405,11 +1415,63 @@ window.addEventListener('afterprint', () => {
   document.body.classList.remove(PRINT_BODY_CLASS); if (oldTitle) document.title = oldTitle; pend = null;
 });
 
+/* ---------- Stand sichern und laden (wie 1602H4): eine Datei auf dem Gerät, nichts geht ins Netz ---------- */
+const HEFT = 'wurzeln-arbeitsheft-1502H'; let standNeu = null;
+const meld = (h, warn) => $$('.standmeld').forEach(m => { m.innerHTML = h; m.hidden = !h; m.classList.toggle('warn', !!warn); });
+function standSichern() {
+  const blob = new Blob([JSON.stringify({ heft: HEFT, v: 1, stand: ST })], { type: 'application/json' }), a = el('a');
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  a.href = URL.createObjectURL(blob); a.download = fileNameFor([]).replace('Wurzeln_Arbeitsheft', 'Wurzeln_Stand') + '_' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '.json';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); standNeu = null;
+  meld('Gesichert als <b>' + esc(a.download) + '</b>. Die Datei liegt bei Ihren Downloads.');
+}
+/* Nur bekannte Felder mit einfachen Werten übernehmen */
+function standPruefen(txt) {
+  let o; try { o = JSON.parse(txt); } catch (e) { return null; }
+  if (!o || o.heft !== HEFT || !o.stand || typeof o.stand !== 'object') return null;
+  const s = o.stand, num = x => Number.isFinite(x) && x > 0 ? x : 0, neu = { name: typeof s.name === 'string' ? s.name.slice(0, 80) : '', tasks: {} };
+  tasksInOrder().forEach(id => {
+    const q = s.tasks && s.tasks[id]; if (!q || typeof q !== 'object') return;
+    const t = neu.tasks[id] = { a: {}, ck: q.ck === true, sa: {}, tip: {}, ms: num(q.ms), t0: num(q.ms) ? num(q.t0) : 0 }, g = (x, k) => q[x] && typeof q[x] === 'object' ? q[x][k] : undefined;
+    TASKS[id].parts.forEach((p, pi) => {
+      const n = num(g('tip', pi)); if (n) t.tip[pi] = Math.min(Math.floor(n), (p.hint || []).length);
+      p.fields.forEach((f, fi) => {
+        const k = fk(pi, fi), v = g('a', k), w = g('sa', k); if (['ok', 'part', 'no'].includes(w)) t.sa[k] = w;
+        if (f.t === 'check') { if (v === 1) t.a[k] = 1; }
+        else if (f.t === 'ampel') { if (['g', 'y', 'r'].includes(v)) t.a[k] = v; }
+        else if (f.t === 'tf') { if (v === 'w' || v === 'f') t.a[k] = v; }
+        else if (f.t === 'opt') { if (typeof v === 'string' && /^\d+$/.test(v) && f.opts[+v] !== undefined) t.a[k] = v; }
+        else if (f.t === 'gap') { if (Array.isArray(v)) t.a[k] = v.slice(0, 10).map(x => typeof x === 'string' ? x.slice(0, 40) : ''); }
+        else if (typeof v === 'string') t.a[k] = v.slice(0, 5000);
+      });
+    });
+  });
+  return neu;
+}
+const schonEtwas = () => tasksInOrder().some(id => status(id) !== 'new');
+function standUebernehmen() {
+  ST = standNeu; standNeu = null; save(); $('#name').value = ST.name; buildAll();
+  meld('Stand geladen' + (ST.name ? ' (' + esc(ST.name) + ')' : '') + '. Sie können weiterarbeiten.');
+}
+async function standLaden(d) {
+  let t = ''; try { if (d.size < 2e7) t = await d.text(); } catch (e) { }
+  standNeu = standPruefen(t);
+  if (!standNeu) return meld('Diese Datei passt nicht zu diesem Arbeitsheft. Wählen Sie eine Datei, die Sie hier mit «Stand sichern» erstellt haben.', true);
+  if (!schonEtwas()) return standUebernehmen();
+  meld('Auf diesem Gerät sind schon Eingaben. Der geladene Stand ersetzt sie. <button type="button" class="btn small primary" data-stand="ja">Ersetzen</button> <button type="button" class="btn small" data-stand="nein">Abbrechen</button>', true);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-stand]'); if (!b) return; const w = b.dataset.stand;
+  if (w === 'sichern') standSichern(); else if (w === 'laden') $('#standdatei').click();
+  else if (w === 'ja' && standNeu) standUebernehmen(); else if (w === 'nein') { standNeu = null; meld(''); }
+});
+
 /* ---------- Start ---------- */
 function init() {
   $('#h-title').textContent = TITLE;
   $('#goals').innerHTML = LERNZIELE.map(x => '<li>' + rich(x) + '</li>').join('');
   $('#ablauf').innerHTML = ABLAUF.map(b => b.l === 0 ? '<div class="ab pause"><b>' + esc(b.zeit) + '</b> Pause</div>' : '<div class="ab"><div class="abh"><b>' + esc(b.titel) + '</b> · ' + esc(b.zeit) + '</div><div class="abs">' + esc(b.sub) + '</div><div class="abi">' + b.items.map(x => '<span>' + esc(x[0]) + ' ' + esc(x[1]) + '</span>').join('') + '</div></div>').join('');
+  $('#standdatei').addEventListener('change', e => { const d = e.target.files[0]; e.target.value = ''; if (d) standLaden(d); });
   const nm = $('#name'); nm.value = ST.name || ''; nm.addEventListener('input', () => { ST.name = nm.value; save(); });
   buildAll();
 }
