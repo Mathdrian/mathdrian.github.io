@@ -2,7 +2,7 @@
 <html lang="de"><head>
 <script>/* THEME:BEGIN Hell/Dunkel: gemeinsame Wahl aller Seiten (Schlüssel «md-theme», wie die Startseite). Der Schalter oben rechts kommt aus feedback.js und erscheint nur auf Seiten mit diesem Block. Das Werkzeug zeichnet bei Wechsel neu: addEventListener('md-theme', draw). */
 (function(){try{var t=localStorage.getItem('md-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.setAttribute('data-md-theme','1');})();
-/* THEME:END */</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Statistik: Grundbegriffe</title>
+/* THEME:END */</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Statistik</title>
 <style>
 /* Schrift Latin Modern (wie in LaTeX), eingebettet und auf die benötigten Zeichen reduziert. Quelle: Latin Modern, GUST Font License.
    Schriftfolge: --font-math:'LM Roman','LM BB','LM Math','STIX Two Text',serif; */
@@ -13,14 +13,18 @@
 /* Doppelstrich-Buchstaben 𝔻 ℝ ℕ ℤ ℚ ℂ wie \mathbb in LaTeX (msbm10, AMS Fonts, SIL OFL) */
 @font-face{font-family:'LM BB';src:url(data:font/woff;base64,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) format('woff')}
 
-/* Layout: Reiter «Lernen» (fünf Kapitel mit Experimenten) und «Üben» (Aufgaben mit Aufgabennummer). */
+/* Griechisch: σ kursiv und Σ (KaTeX-Schriften, Computer Modern, MIT-Lizenz) */
+@font-face{font-family:'LM Greek';src:url(data:font/woff;base64,d09GRgABAAAAAAvMAA4AAAAAE7gAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAACYAAAAEwAAABgW0BfLmNtYXAAAAKsAAAALQAAADQADAQWY3Z0IAAACoAAAABMAAAAagRYHu9mcGdtAAAC3AAABwgAAA4MYi79fGdhc3AAAAvEAAAACAAAAAgAAAAQZ2x5ZgAAAUQAAACSAAAAkgZTBgVoZWFkAAACAAAAADYAAAA2W2J+WGhoZWEAAAJAAAAAIAAAACQHHgI6aG10eAAAAjgAAAAIAAAACAM1AFFsb2NhAAAB+AAAAAYAAAAGAEkAAG1heHAAAAHYAAAAIAAAACAArw7IbmFtZQAACswAAADkAAABwiKSOtlwb3N0AAALsAAAABMAAAAg/4YAMnByZXAAAAnkAAAAmwAAALJ7yg6qAAIAH//1AjwBrwAcAC0ACLUnHgsAAjIrFyImNTQ3NjY3Njc2MzMWFRQHBiMjFxYVFAcGBwYTNCMiBwYHBhUUFjMyNzY3NrhFVBkaVjQYHgGLihQfBjs8BRJVOEkXn1c7KScVCCsnNi0pFgsLWkQ1OThUFAoDAQwSHwoCCiYvcFU4EAUBIVArKWAlGCoxLytZLwAAAAABAAAAAgCiAAMAAAAAAAIAAAAYAI0AAAAcDgwAAAAAAAAAAABJAAAAAQAAAAEAAGpsu8pfDzz1AA8D6AAAAAB8JZ3AAAAAAHwlncD/2f8mBBsCzQAAAAgAAgAAAAAAAAD6ADICOwAfeJxjYGRgYDr7X40hivnU/5v/3VmkGRgZUAETAKKYBl14nGNgYtzDOIGBlYGBqYtpDwMDQw+EZnzAYMjIxIAKGpA5AWmuKQwOzIeZDzMr/LdgiGI6y3CLgYGBESTHuJNpNQMDgwIDIwCa5Q4ceJwlydENABAQwNDH3QgGMInlrSUh+GnTFBWBJpTn1JHydsy9P9d43wFdgwciAAAAeJytVml328YVnQFBarEsydZiN3Ddh4yhusSAVlrHYWzGUTCiGEdNS8tyCzhNC4iUuy9JN3ffki7Mn7lDtafut/y0njegWNmx3NNzyg98d+bdN2/FABCaIO5n3Zxo97FYvLuLxr0HGa4HuJoXD2l0P4MXlf+aFbNiMFAHQRhC5BBGbY+FFKZIE0gNKh4m8LQKVZigpml4VFtdE6nBiqGiSK23alIb1Qw8s/+IsKDgGVMO4fcfjT3PM0WK8PBSyLvjxTWZXiJ4RqXjFbliilRB9LPDfLwuPefQ16jFWDMZ+8O6MRNCQEPCx334Gw/GV+VZ0x100ehmIWpRvvdOFqowGGWEfj8LsZUHhDajdp6TrdjlEFf7WThZETZZv8nMj/sZPaTRqCTM97MiIBDr5hndYHSjCIo8zwN4ERbMAGIvg9hlcogFE+ziMqPLu+XjZTFgxuO6OMjzYZlDxnk+ySCnIdaNSvMEdU1dgh+VQ8KM6WeYUSlmVRqEYQ5ZJGi4cqMW09DOHKTESk43qMLnf3hFd4B6MyTMGhrRCDK2m/UI/sbdrOgH5V6eqTzMCVv3Msg44LpMQkkwozFn4rHwqjbPasypVBGESkt4Bw8hB5AFZpoJ5jRxtItm8NgXB8QnYKvImVJsu2jn9XhuUZhu2gyng3NGPzlIC9UpMlYQBn5UUHekSm6qK7YIuCGgAFvTgqEWqXK7cnH2FHNc6WdsvPUso0XtEjo6uyBq3X4WBirMm2GCJW09r4thuZ1gWUMWRFgyb/EBhCWV5ljm1V5GWHb9OqcJy64o9NgXg5Eqcc4UNCoI51SqEpzXu/uZ9Yfb+RWcPVSPEqzo3bvZ7r1qMwjzK1hx+6vaivPmfmbPnzeQZYpzMT9y8KLULvHfshelkOuKUIv6meXywY/S0YjY7XIzVJDlMQ4qPZt4kdvJsWR6WDa9At6TzTqlhVaIFbUNaSBuj6WUrltrWljhdfcznFcpdbGoUpxV8IqUin9evCjFObEi0jTlCqyqFLK0q7MxPoqDF/ME69qKtTjBBW0ly4vaeiw/pW2N5Qva+iwDbessL2nbYPlpbWdYXtZ2luVntJ1jGWt1XH80it39TFEL8l1+WhLoE8r1qfK9SpmcUG5Mle9XStICS/GpeUKW/6hS5TxP5hdqKyhO8KK2kqXS1mN5Rdsay0hbn+WGtnWWn9W2wfKqtjMsP6ftLMumtnMsW5o6bmCvaSpwsSCjIAvjWioLtHhmNzWuxbjWTPCSJurRKd1UZVvxxf5cRsDZf/64xXax0eWJw0tNW5dr3Wwzd1l+4UR5TuNc1/Syi/xlLSac7id9QsbPjIX3xfrfBf+2b6u2vS7XONcbmjrUOyV+CFO2E7yiWxc6Cdr/jQppBu0Er2rrifWIWtTjKwFedGc06qmeKik7CPjWVem4LeXaajPBTQ2xjgsqhR/BjxzNLogUZ0x8OGopos6oneDWkzRqVeehodJjNqHgO2XrbnbkU52CI3+j/kKe8k07b2iknIXaKdAwTz+uBd921VvJN8VQoW7KYT+Db8oAdVPwTfe0TamI4G+onbIdKMybHX5jzRvnpaBnOVHVndowBTejHpWof+JU+BscRMRB1KJiOLlJ/+MrT9A5rgURob4xqYXqtBO8NlVh3ul3VI+dchdvT0vIyVSVhtjPWtRRoXvfTjaJ45q0Ao0I9ejOyW+XqonPmvZJtxSP/OsnIjHH7Sr4A+fplI9bvKUVtbiKO7hgsn6wl2fUyVt2U67GCd54QrsX9J/Qps+0fZ6F0bgZP8/htsateETU4RkbtU+nomFa2IwTdF3KPJ8bVeVLLKi0Sp0HVFGHWqo9OX9H23k/So9N/seR7v2/pphz4nuso9pBeGJewnwSZ09bcTM+rsqb2opbcagmdZlkMy3BHQ2xVj32Y8FP+EoLN5oJ3jplf1dbIVdX8EozwRc1Xm0meJur2FXUop2RKo+r9SXNA4234wRf1mMhduIEfT0WksFdPZZuZ0+Ppdu5x5xenGCfOQzuM4fBV5jD4Kv6SAhh4gSZPuJPpzhBro9ktfdAH8lq7x3mSUZfY55D7zLPoa8zz6FvsM9unKBgnwxK9snggH0yGDDnzTjBkDkMDpnD4CFzGHzTxbUdJ/iWi4vRt11cjL7j4mL0XRcXo++5uBh938XF6AcuLkY/1FZ0pg38kVthK07wXgXfiBO8z0V3qzRO8GNt5YTzkwoy56eOIyecn2krXpue+nO3chaPKsgWv6gg03+prZwQflVBJvy6gkz4jbbi9vS837qVo/+ugkz/fQWZ/gdt5YTwxwoy4U8VZMIH2orXp+d96FaO/ucKMv0vFWT6X7WVE8LfKsiEUQWZ8JEen3FftmgEY9+rdTMVBmGepzFmD1G70n90/LJO/g1jTAFHeJw1iTEKwkAUBd+ua/wxoFiKdirKguARlrCdlcEiqZMDeAQbIY2eZT8hkJgLeCtlE3zVzDycG3ySlIV4ZU60BEJ+Y0zi6rSW0J7qDc1JTgc+Bsug5zDuQihAItKMKO5gYHprMQIsb0V5SZ0pU++F5YP3hjAE2GzFe5/edIdQpsyv/8Ov3tGC5Ew34vtw6skSthoXAaz9Ace6K94AeJxjYMAJIhgiGFQYVJgO/P/KdJBx/f+v/zWYRBkYmA78f8V0kHE3jA9Xt/r/V6ZtjDv/f/1vB1a37f8rpm2Mu/5//W8M4gMAzNcfVHichc9BSsNgFEXhL7YqikMXEByIBRsadVB1ZBWhFEeKiBMJMTYFbaRGodvpIlyAKxN/giAOOnqHx32H+7DuXkvU3sCChiPbFg2v2PLZcMvAV8NtO1G74VWDaLfhtbA/V3k1NzMxVqrF9uQ6Ygd6eo51A6V6YhcKbyE7FbuWmyhM5Qr7YsPAic2l5tTRr7kvNlLKgvVMLvOo8GJuJHOjcOfBlUytNFTLPJvIXapM1WHOjBXBn4S2J8H7/777x7A8caswC39XoWEqkToVq9WeZN7VKqVJ6PLz6UdI9SUOdb4BWvI+i3icY2BmAIP/zQxGDFgAAChEAbgAAAEAAf//AA8=) format('woff');unicode-range:U+03C3}
+@font-face{font-family:'LM Greek';src:url(data:font/woff;base64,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) format('woff');unicode-range:U+03A3}
+
+/* Layout: Reiter «Lernen» (zwei Teile mit je fünf Kapiteln) und «Üben» (Aufgaben mit Aufgabennummer). */
 :root{
   --bg:#f3f5f9; --surface:#ffffff; --surface2:#eceff6; --ink:#18202f; --muted:#576277; --line:#d5dbe7; --grid:#e3e8f1; --axis:#8791a6;
   --accent:#2d56e0; --accent-ink:#ffffff; --ok:#2b8a3e; --bad:#d6303a; --warn:#e8590c; --ok-bg:#e6f4ea; --bad-bg:#fdeaeb; --warn-bg:#fff1e6; --l1:#2b8a3e; --l2:#e8890c; --l3:#7048e8;
   --c0:#2d56e0; --c1:#e8590c; --c2:#2b8a3e; --c3:#7048e8; --c4:#d6303a;
   --font-body:system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-head:system-ui,sans-serif;
-  --font-math:'LM Roman','LM BB','LM Math','STIX Two Text',serif;
+  --font-math:'LM Roman','LM BB','LM Math','LM Greek','STIX Two Text',serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -265,6 +269,56 @@ table.t .mi-pal{white-space:normal;text-align:left;font-weight:400}
 .ch text.lab.top{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .stand{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.stand h4{margin:0 0 6px;font:600 13px var(--font-body);color:var(--muted)}
 .standmeld{margin:8px 0 0;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-size:13.5px;overflow-wrap:anywhere}.standmeld.warn{background:var(--warn-bg);border-color:var(--warn)}.standmeld .pills{margin-top:8px}
+/* ---------- Teil 2: Lage- und Streumasse ---------- */
+.teile{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.teile button{border:0;background:none;border-radius:9px;padding:6px 14px;font-weight:600;font-size:14px;color:var(--muted)}
+.teile button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+/* x mit Querstrich wie \\overline{x}: Abstand und Strichdicke nach TeX, gemessen ab der Grundlinie */
+.ov{display:inline-block;white-space:nowrap;line-height:1}.ov::before{content:"";display:inline-block;box-sizing:border-box;width:.5em;height:.585em;margin:0 -.56em 0 .06em;border-top:max(1px,.045em) solid currentColor}
+.mr sub,.mr sup,.fo sub,.fo sup,.f sub,.f sup,table.t sub,table.t sup{font-size:.68em;line-height:0}
+.f sup,.fo sup,.mr sup{margin-left:.14em}.mr.cm{padding-right:.07em}
+.fo .fr>span:first-child,.f .fr>span:first-child{padding-bottom:.2em}.fo .fr>span:last-child{padding-top:.14em}
+.fo{font-family:var(--font-math);font-size:19px;text-align:center;margin:10px 0;padding:2px 0;overflow-x:auto;overflow-y:hidden}
+.rt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .06em}.rt>svg{width:.62em;flex:none;overflow:visible}.rt>span{border-top:1.2px solid currentColor;padding:.12em .1em 0 .04em}
+.f .rt{vertical-align:-.28em}
+.tl{display:inline-block;font:600 .86em/1.35 ui-monospace,Menlo,Consolas,monospace;padding:0 .38em;border-radius:4px;background:#dfe7d6;color:#1c2a1c;white-space:nowrap}.tl .ov::before,.lcd .ov::before{width:.56em;height:.72em;margin:0 -.58em 0 .02em;border-top-width:max(1px,.08em)}
+.tk{display:inline-block;font:600 .84em/1.4 var(--font-body);padding:.05em .55em;border-radius:6px;border:1px solid var(--axis);border-bottom-width:2.5px;background:var(--surface2);color:var(--ink);white-space:nowrap}
+.lcd{font:600 16px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#d5dfc9;color:#18241a;border:6px solid #39424f;border-radius:10px;padding:8px 12px;min-width:238px;width:max-content;max-width:100%;overflow-x:auto}
+.lcd>div{min-height:1.55em;white-space:nowrap}.lcd em{font-style:normal;background:#18241a;color:#d5dfc9;padding:0 .2em}.lcd u{text-decoration:none;border-bottom:1.5px solid #18241a}
+.trw{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start;margin:10px 0}.trl{flex:1 1 300px;margin:0;padding-left:24px;display:grid;gap:8px}.trl li{opacity:.5}.trl li.done{opacity:.8}.trl li.on{opacity:1;font-weight:500}.trl li::marker{font-weight:700;color:var(--accent)}
+.wahl{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.wahl>b{font-size:18px}.wahl.w1{border:2px solid var(--accent)}
+.eig{display:flex;gap:8px;margin:6px 0 10px}.eig input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;font-family:var(--font-math);font-size:18px}
+.reihe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;min-height:42px}
+.zk{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);font-family:var(--font-math);font-size:19px;transition:opacity .2s,background .2s}
+.zk.weg{opacity:.28;text-decoration:line-through}.zk.mid{border-color:var(--warn);background:var(--warn-bg);font-weight:700}
+.zk.ul{background:color-mix(in srgb,var(--c0) 15%,var(--surface))}.zk.ol{background:color-mix(in srgb,var(--c2) 17%,var(--surface))}.zk.aus{opacity:.45}.zk.qq{border-color:var(--ink);border-width:2.5px;font-weight:700}
+.trenn{width:0;height:42px;border-left:2.5px dashed var(--warn);margin:0 5px}
+.row .sp{flex:1}
+.ch .dp{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}.ch .dp.mod,.ch .dp.ol{fill:var(--c2)}.ch .dp.aus{fill:var(--axis)}.ch .dp.zwei{fill:var(--c3)}
+.ch .dp.drag{cursor:grab;touch-action:none}.ch .dp.drag:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
+.zieh{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ch .guide.med{stroke:var(--accent)}.ch .stuetz{fill:var(--warn)}
+.kpi>div.kw b{color:var(--warn)}.kpi>div.ka b{color:var(--accent)}.kpi>div.kg b{color:var(--c2)}
+.ch .bxl{stroke:var(--ink);stroke-width:1.8}.ch .bxr{fill:color-mix(in srgb,var(--accent) 22%,var(--surface));stroke:var(--ink);stroke-width:1.8}.ch .bxm{stroke:var(--warn);stroke-width:3.4}
+.ch .bx.b1 .bxr{fill:color-mix(in srgb,var(--c3) 24%,var(--surface))}
+.ch .segm{fill:color-mix(in srgb,var(--c2) 20%,transparent)}
+.ch .mass{stroke:var(--warn);stroke-width:3}
+.ch .abw{stroke:var(--c2);stroke-width:3.5}.ch .abw.l{stroke:var(--c3)}
+.ch .qd{fill:color-mix(in srgb,var(--c2) 20%,transparent);stroke:var(--c2);stroke-width:1.4}.ch .qd.l{fill:color-mix(in srgb,var(--c3) 18%,transparent);stroke:var(--c3)}
+.ch .qm{fill:color-mix(in srgb,var(--warn) 30%,transparent);stroke:var(--warn);stroke-width:3}
+.ch .blass{opacity:.3}
+.grid2.breit{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}@media (max-width:820px){.grid2.breit{grid-template-columns:minmax(0,1fr)}}
+details.erw{padding:0}details.erw>summary{cursor:pointer;padding:12px 18px;font-weight:600}details.erw>div{padding:0 18px 14px}details.erw .vt{margin-right:4px}
+.ueb{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-color:var(--accent)}.ueb p{margin:0}
+.def table.t{background:var(--surface)}.def table.t td,.erw table.t td{white-space:normal}table.t .tl{font-size:14px}
+.auss{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.auss p{margin:0!important}@media (max-width:640px){.auss{grid-template-columns:minmax(0,1fr)}}
+.ur.cm{line-height:1.7}.opt .chartbox{border:0}
+.ch text.hal{paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round;font-size:15px}
+.fo{white-space:nowrap}@media (max-width:640px){.fo{font-size:16.5px}.ctl label{flex-wrap:wrap}.teile{display:flex}.teile button{flex:1 1 auto;padding:6px 8px}}
+.ch .bxo{fill:var(--surface);stroke:var(--bad);stroke-width:2.4}.ch .grenz{stroke:var(--bad);stroke-width:1.6;stroke-dasharray:3 4}
+
+.simk{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.wf{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 2px;border:1.5px solid var(--ink);border-radius:7px;font-weight:700}.simr{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:8px;align-items:center}
+.bk-al{position:relative;max-width:640px;margin:4px 0 14px;padding-bottom:6px}.bk-w{position:relative;height:26px}.bk-w>span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:14px;color:var(--bad);font-weight:600}.bk-l{position:absolute;top:26px;bottom:0;border-left:2.5px dashed var(--bad);margin-left:-1px;z-index:1}.bk-t{font-size:14px;margin:6px 0 3px}.bk-r{display:flex;align-items:center;gap:9px}.bk-r i{height:22px;border-radius:0 4px 4px 0;background:var(--muted);flex:none}.bk-r i.k{background:var(--accent)}.sul{margin:6px 0;padding-left:22px}.sul li{margin:4px 0}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 /* Pokal */
 #trophy{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(15,20,32,.6);cursor:pointer}
@@ -428,10 +482,10 @@ table.t .mi-pal{white-space:normal;text-align:left;font-weight:400}
   </div>
 </div>
 <div class="wrap">
-<header><div class="eyebrow">Stochastik · Beschreibende Statistik</div><h1>Grundbegriffe der Statistik</h1>
-<p class="lead mt">Merkmale, Häufigkeiten, Histogramm und Summenkurve zum Ausprobieren. Erst lernen Sie die Begriffe an Beispielen kennen, danach üben Sie mit Aufgaben in drei Niveaus und testen sich in einer Prüfung.</p></header>
+<header><div class="eyebrow">Stochastik · Beschreibende Statistik</div><h1>Statistik</h1>
+<p class="lead mt">Teil 1: Merkmale, Häufigkeiten, Histogramm und Summenkurve. Teil 2: Lagemasse, Boxplot, Varianz und Standardabweichung, auch mit dem Taschenrechner. Erst lernen Sie die Begriffe an Beispielen kennen, danach üben Sie mit Aufgaben in drei Niveaus und testen sich in Prüfungen.</p></header>
 <nav class="modes" role="tablist"><button role="tab" id="m-l" aria-selected="true">Lernen</button><button role="tab" id="m-u" aria-selected="false">Üben</button></nav>
-<section id="lernen"><ol class="steps" id="steps"></ol><div id="chap"></div><div class="nav2"><button class="btn" id="prev">← Zurück</button><button class="btn primary" id="nxt">Weiter →</button></div></section>
+<section id="lernen"><div class="teile" id="teile" role="group" aria-label="Teil wählen"></div><ol class="steps" id="steps"></ol><div id="chap"></div><div class="nav2"><button class="btn" id="prev">← Zurück</button><button class="btn primary" id="nxt">Weiter →</button></div></section>
 <section id="ueben" hidden></section>
 </div>
 <script>
@@ -977,7 +1031,9 @@ const KOERPER=[152,155,157,158,160,161,162,163,163,164,165,166,166,167,167,168,1
 const WARTE_B=[0,10,20,30,60,120], WARTE_H=[40,60,45,75,30];
 const KONZERT=[{a:10,b:20,h:15},{a:20,b:30,h:30},{a:30,b:50,h:35},{a:50,b:90,h:20}];
 const CHAPS=[
- {t:'Merkmale und Stichproben'},{t:'Häufigkeiten und Stabdiagramm'},{t:'Klassen und Histogramm'},{t:'Summenhäufigkeit'},{t:'Statistik kritisch lesen'}];
+ {t:'Merkmale und Stichproben'},{t:'Häufigkeiten und Stabdiagramm'},{t:'Klassen und Histogramm'},{t:'Summenhäufigkeit'},{t:'Statistik kritisch lesen'},
+ {t:'Mittelwert, Median, Modus',p:2},{t:'Quartile und Boxplot',p:2},{t:'Streumasse',p:2},{t:'Mit dem Taschenrechner',p:2},{t:'Faustregel und Vergleich',p:2}];
+const TEILE=['Teil 1: Grundbegriffe','Teil 2: Lage- und Streumasse'];
 function axisFor(m){ // Höhe → ymax und Ticks
   const steps=[0.1,0.25,0.5,1,2,2.5,5,10,20,25,50];let st=steps.find(s=>m/s<=6)||50;const mx=Math.ceil(m*1.08/st)*st;return {max:mx,ticks:rng2(0,mx,st)};
 }
@@ -1255,6 +1311,379 @@ function chap5(root){
   after(root);
 }
 
+/* ================= TEIL 2: Lage- und Streumasse ================= */
+/* Zeichen für die Standardabweichung (Teilen durch n), an EINER Stelle: 'σ' wie im Taschenrechner (σx). Für die Schreibweise s hier 's' eintragen. */
+const SY='σ';
+const M=s=>`<span class="mr cm nw">${s}</span>`,IX='<i class="mi">x</i>',XQ=`<span class="ov">${IX}</span>`,SYI=`<i class="mi">${SY}</i>`,ZSI='<i class="mi">s</i>';
+const xq=M(XQ),sg=M(SYI),sg2=M(SYI+'<sup>2</sup>'),q1=M('<i class="mi">Q</i><sub>1</sub>'),q3=M('<i class="mi">Q</i><sub>3</sub>'),xk=k=>`${IX}<sub>${k}</sub>`,mn=M('<i class="mi">n</i>');
+const NI='<i class="mi">n</i>',rt=s=>`<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.4 11.9L2.4 10.6L5.2 18.6L9.9 .5" fill="none" stroke="currentColor" stroke-width="1.1" vector-effect="non-scaling-stroke"/></svg><span>${s}</span></span>`;
+const TK=s=>`<kbd class="tk cm">${s}</kbd>`,TL=s=>`<span class="tl cm">${s}</span>`,TXQ=TL('<span class="ov">x</span>'),TSG=TL('σx'),TSX=TL('Sx');
+const ERW='<span class="vt">Erweitert</span>';
+/* Kennzahlen. Quartile wie im TI-30X Plus: Median der unteren und der oberen Hälfte, bei ungeradem n gehört der Median zu keiner Hälfte. */
+const medOf=a=>{const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2;};
+function kz(d){
+  const s=d.slice().sort((a,b)=>a-b),n=s.length,S=sum(s),m=S/n,va=sum(s.map(v=>(v-m)**2))/n,h=Math.floor(n/2),c={};s.forEach(v=>c[v]=(c[v]||0)+1);
+  const mx=Math.max(...Object.values(c)),lo=s.slice(0,h),hi=s.slice(n-h),a=medOf(lo),b=medOf(hi),gu=a-1.5*(b-a),go=b+1.5*(b-a),inn=s.filter(v=>v>=gu-1e-9&&v<=go+1e-9);
+  return {s,n,S,m,va,sd:Math.sqrt(va),vs:va*n/(n-1),sx:Math.sqrt(va*n/(n-1)),S2:sum(s.map(v=>v*v)),min:s[0],max:s[n-1],med:medOf(s),lo,hi,q1:a,q3:b,iqa:b-a,vb:s[n-1]-s[0],gu,go,wl:Math.min(inn[0],a),wh:Math.max(inn[inn.length-1],b),aus:s.filter(v=>!inn.includes(v)),mod:mx>1?Object.keys(c).filter(k=>c[k]===mx).map(Number).sort((x,y)=>x-y):[]};
+}
+const modTxt=k=>k.mod.length?k.mod.map(v=>fmt(v)).join(' und '):'keiner (alle Werte gleich häufig)';
+/* x mit Querstrich und andere Zeichen im SVG */
+const svgXq=(x,y,cls='m',anc='middle')=>`<text x="${x}" y="${y}" text-anchor="${anc}" class="${cls}"><tspan class="it">x</tspan></text><line x1="${x-2.9}" x2="${x+4}" y1="${y-7.8}" y2="${y-7.8}" stroke="currentColor" stroke-width=".8"/>`;
+/* Zahlenstrahl mit Punkten, gleiche Werte gestapelt */
+function strahl(o){ // {x0,x1,xt,H,xl,mb}
+  const c=mkChart({x0:o.x0,x1:o.x1,y0:0,y1:1,W:o.W||700,H:o.H||190,ml:26,mr:26,mt:10,mb:o.mb||44,label:o.label||'Zahlenstrahl mit Daten'});
+  const y=c.H-c.mb;c.base=y;
+  c.add(`<line class="ax" x1="${c.ml-10}" x2="${c.W-c.mr+14}" y1="${y}" y2="${y}"/><path class="ax" fill="none" d="M${c.W-c.mr+6} ${y-4.5} L${c.W-c.mr+14} ${y} L${c.W-c.mr+6} ${y+4.5}"/>`+o.xt.map(v=>`<line class="ax" x1="${c.X(v)}" x2="${c.X(v)}" y1="${y}" y2="${y+5}"/>`+tx(c.X(v),y+20,fmt(v))).join('')+(o.xl?tx(c.W/2,c.H-4,o.xl):''));
+  return c;
+}
+function punkte(c,d,o={}){const cnt={};return d.map((v,i)=>{const k=cnt[v]=(cnt[v]||0)+1,r=o.r||9,cx=c.X(v),cy=(o.base||c.base)-r-2-(k-1)*(2*r+2);return `<circle class="dp${o.drag?' drag':''}${o.cls?' '+o.cls(v,i):''}" data-i="${i}" cx="${cx}" cy="${cy}" r="${r}"${o.drag?` tabindex="0" role="slider" aria-label="Datenwert ${i+1}" aria-valuenow="${v}"`:''}/>`;}).join('');}
+/* Punkte ziehen (Maus, Finger, Pfeiltasten) */
+function ziehbar(host,get,set,o){
+  let idx=-1;const val=e=>{const s=$('svg',host),b=s.getBoundingClientRect(),W=s.viewBox.baseVal.width,H=s.viewBox.baseVal.height,k=Math.min(b.width/W,b.height/H),px=(e.clientX-b.left-(b.width-W*k)/2)/k,v=o.x0+(px-o.ml)/(W-o.ml-o.mr)*(o.x1-o.x0);return Math.max(o.x0,Math.min(o.x1,Math.round(v/o.step)*o.step));};
+  host.addEventListener('pointerdown',e=>{let c=null,best=30;$$('.dp.drag',host).forEach(x=>{const b=x.getBoundingClientRect(),d=Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2);if(d<best){best=d;c=x;}});if(!c)return;idx=+c.dataset.i;e.preventDefault();try{host.setPointerCapture(e.pointerId);}catch(x){}});
+  host.addEventListener('pointermove',e=>{if(idx<0)return;const v=val(e);if(v!==get()[idx])set(idx,v);});
+  const up=()=>{idx=-1;};host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);
+  host.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.dp.drag');if(!c||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const i=+c.dataset.i,v=Math.max(o.x0,Math.min(o.x1,get()[i]+(e.key==='ArrowLeft'?-o.step:o.step)));set(i,v);const n=$(`.dp[data-i="${i}"]`,host);if(n)n.focus();});
+}
+/* Boxplot in ein vorhandenes Diagramm zeichnen; yc = Mitte, h = Höhe. Ausreisser (mehr als 1.5 Interquartilsabstände ausserhalb der Box) als Kreise, die Striche enden beim letzten Wert, der kein Ausreisser ist. */
+function boxG(c,k,yc,h,o={}){
+  const X=c.X,wl=k.wl??k.min,wh=k.wh??k.max,l=(a,b,y)=>`<line class="bxl" x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}"/>`,v=(a,hh)=>`<line class="bxl" x1="${X(a)}" x2="${X(a)}" y1="${yc-hh}" y2="${yc+hh}"/>`;
+  return `<g class="bx ${o.cls||''}">${l(wl,k.q1,yc)}${l(k.q3,wh,yc)}${v(wl,h*.28)}${v(wh,h*.28)}${[...new Set(k.aus||[])].map(a=>`<circle class="bxo" cx="${X(a)}" cy="${yc}" r="${Math.min(6,h*.13)}"/>`).join('')}<rect class="bxr" x="${X(k.q1)}" y="${yc-h/2}" width="${X(k.q3)-X(k.q1)}" height="${h}"/><line class="bxm" x1="${X(k.med)}" x2="${X(k.med)}" y1="${yc-h/2}" y2="${yc+h/2}"/></g>`;
+}
+/* Boxplots mit Achse für Aufgaben. rows: [{k,name}] */
+function boxSVG(rows,o){
+  const rh=o.rh||62,ml=rows.some(r=>r.name)?78:22,H=rows.length*rh+52,c=mkChart({x0:o.x0,x1:o.x1,y0:0,y1:1,W:o.W||700,H,ml,mr:24,mt:8,mb:42,label:'Boxplot'}),y=H-42;
+  c.add(o.xt.map(v=>`<line class="grid" x1="${c.X(v)}" x2="${c.X(v)}" y1="6" y2="${y}"/><line class="ax" x1="${c.X(v)}" x2="${c.X(v)}" y1="${y}" y2="${y+5}"/>`+tx(c.X(v),y+20,o.xtl===false?'':fmt(v))).join('')+`<line class="ax" x1="${ml-8}" x2="${c.W-10}" y1="${y}" y2="${y}"/><path class="ax" fill="none" d="M${c.W-18} ${y-4.5} L${c.W-10} ${y} L${c.W-18} ${y+4.5}"/>`+(o.xl?tx((ml+c.W)/2,H-4,o.xl):''));
+  rows.forEach((r,i)=>{const yc=8+rh*(i+.5);c.add((r.name?tx(6,yc+5,r.name,'start'):'')+boxG(c,r.k,yc,rh*.56,{cls:'b'+i}));});
+  return c.svg();
+}
+/* Bildschirm des Taschenrechners (vereinfachte Darstellung) */
+const lcd=(rows,cls='')=>`<div class="lcd cm ${cls}" role="img" aria-label="Anzeige des Taschenrechners">${rows.map(r=>`<div>${r}</div>`).join('')}</div>`;
+const tnum=x=>{const a=Math.abs(x);let s=String(+x.toPrecision(10));if(a>=1e10)s=x.toExponential(4);return s.replace('-','−');};
+const lcdRes=k=>[['n',k.n],['<span class="ov">x</span>',k.m],['Sx',k.sx],['σx',k.sd],['Σx',k.S],['Σx²',k.S2],['minX',k.min],['Q1',k.q1],['Med',k.med],['Q3',k.q3],['maxX',k.max]];
+const lcdList=(k,only)=>lcd(lcdRes(k).filter(r=>!only||only.includes(r[0].replace(/<[^>]+>/g,''))).map(([a,b])=>`<span>${a}</span>=${tnum(b)}`),'res');
+const uebBtn=(t,s)=>`<div class="card ueb"><p><b>Jetzt selbst üben:</b> ${s}</p><button class="btn primary" type="button" data-ueb="${t}">Zu den Aufgaben «${TYPES[t-1].name}» →</button></div>`;
+function wireUeb(root){$$('[data-ueb]',root).forEach(b=>b.onclick=()=>zuAufgaben(+b.dataset.ueb));}
+function kpi(a){return a.map(([s,b,c])=>`<div${c?` class="${c}"`:''}><small>${s}</small><b>${b}</b></div>`).join('');}
+const EIGEN=s=>{const t=String(s).replace(/[;\n\t]/g,' ').replace(/,(?=\s|$)/g,' ').replace(/,/g,'.').replace(/−/g,'-').split(/\s+/).filter(Boolean);return {t,v:t.map(Number)};};
+
+/* ---- Teil 2, Kapitel 1: Lagemasse ---- */
+const LIEFER=[21,24,24,26,28,31,35];
+function chap6(root){
+  const st={d:LIEFER.slice(),sel:'u',ord:false,cut:0};
+  const ML={u:[28,21,35,24,31,24,26],g:[28,21,35,24,31,24,26,40]};
+  root.innerHTML=`
+  <div class="card"><h2>Wie lange wartet man auf die Pizza?</h2>
+    <p class="mt">Sieben Lieferzeiten in min. Ziehen Sie den grössten Wert nach rechts, bis die Lieferung 60 min dauert. Was geschieht mit dem Mittelwert, was mit dem Median?</p>
+    <div class="row"><button class="btn small" id="lout">Ausreisser: 60 min</button><button class="btn small" id="lrst">Zurücksetzen</button></div>
+    <div class="chartbox zieh" id="lsvg"></div>
+    <div class="kpi" id="lkpi"></div><div class="insight mt" id="lins"></div></div>
+  <div class="def"><b class="t">Lagemasse</b><p>Ein Lagemass beschreibt mit einer einzigen Zahl, <b>wo</b> die Daten liegen.</p><ul class="mt">
+    <li>Das <b>arithmetische Mittel</b> ${xq} (Mittelwert, Durchschnitt) ist die Summe aller Daten geteilt durch ihre Anzahl:<div class="fo cm">${XQ} = ${frac(`${xk(1)} + ${xk(2)} + … + ${xk(NI)}`,NI)}</div></li>
+    <li>Der <b>Median</b> ist der Wert in der Mitte der <b>geordneten</b> Daten. Bei einer geraden Anzahl ist er der Mittelwert der beiden mittleren Werte.</li>
+    <li>Der <b>Modus</b> ist der Wert, der am häufigsten vorkommt. Kommen mehrere Werte gleich oft am häufigsten vor, gibt es mehrere Modi.</li></ul></div>
+  <div class="card"><h2>Den Median finden</h2>
+    <p class="mt">Erst ordnen, dann von beiden Enden her gleich viele Werte streichen, bis nur noch ein Wert oder zwei Werte übrig sind.</p>
+    <div class="row"><button class="btn small mt" data-g="u">7 Daten (ungerade)</button><button class="btn small mt" data-g="g">8 Daten (gerade)</button><span class="sp"></span><button class="btn small primary" id="mgo"></button><button class="btn small" id="mneu">Von vorne</button></div>
+    <div class="reihe" id="mrow"></div><div class="msg mt" id="mmsg"></div></div>
+  <details class="card erw"><summary>${ERW} Mittelwert aus einer Häufigkeitstabelle oder aus Klassen</summary><div class="mt">
+    <p>Sind die Daten schon ausgezählt, multipliziert man jeden Wert mit seiner Häufigkeit. Anzahl Geschwister von 20 Lernenden:</p>
+    ${tbl(['Wert w','0','1','2','3','4'],[['H(w)','3','9','5','2','1']])}
+    <div class="fo cm">${XQ} = ${frac('3 · 0 + 9 · 1 + 5 · 2 + 2 · 3 + 1 · 4','20')} = ${frac('29','20')} = 1.45</div>
+    <p>Kennt man nur ein Histogramm, nimmt man für alle Daten einer Klasse die <b>Klassenmitte</b>. Das Ergebnis ist dann eine Näherung, weil die genauen Werte unbekannt sind.</p></div></details>
+  <div id="qz"></div>${uebBtn(7,'Mittelwert, Median und Modus bestimmen, auch mit einem fehlenden Wert.')}`;
+  const o={x0:15,x1:65,step:1,ml:26,mr:26};
+  const draw=()=>{
+    const k=kz(st.d),c=strahl({x0:15,x1:65,xt:rng2(15,65,5),H:214,mb:84,xl:null,label:'Lieferzeiten als Punkte, Mittelwert als Stützpunkt'});
+    const mx=c.X(k.m),me=c.X(k.med),y=c.base;
+    c.add(`<line class="guide med" x1="${me}" x2="${me}" y1="14" y2="${y}"/>`+punkte(c,st.d,{drag:true,cls:v=>k.mod.includes(v)?'mod':''})+`<path class="stuetz" d="M${mx} ${y+27} l11 20 h-22 z"/>`+tx(mx,y+64,'Mittelwert','middle','lab')+tx(me+(me>mx?6:-6),20,'Median',me>mx?'start':'end','lab')+tx(c.W-26,c.H-4,'Lieferzeit in min','end','sm'));
+    $('#lsvg',root).innerHTML=c.svg();
+    $('#lkpi',root).innerHTML=kpi([[`Mittelwert`,fmt(k.m,1)+' min','kw'],['Median',fmt(k.med)+' min','ka'],['Modus',k.mod.length>2||!k.mod.length?'–':modTxt(k)+' min','kg']]);
+    const li=sum(k.s.filter(v=>v<k.m).map(v=>k.m-v));
+    $('#lins',root).innerHTML=`<b>Der Mittelwert ist der Schwerpunkt.</b> Links und rechts davon ergeben die Abstände zusammen gleich viel (je ${fmt(li,1)} min). ${k.max>=50?`Ein einziger Ausreisser zieht ihn stark mit. Dem <b>Median</b> ist egal, wie weit aussen der Wert liegt: Er braucht nur die Reihenfolge.`:'Der <b>Median</b> teilt die Daten in zwei gleich grosse Hälften.'}`;
+    after($('#lins',root));
+  };
+  ziehbar($('#lsvg',root),()=>st.d,(i,v)=>{st.d[i]=v;draw();},o);
+  $('#lout',root).onclick=()=>{st.d=LIEFER.slice(0,6).concat(60);draw();};$('#lrst',root).onclick=()=>{st.d=LIEFER.slice();draw();};
+  const drawM=()=>{
+    const raw=ML[st.sel],d=st.ord?raw.slice().sort((a,b)=>a-b):raw,n=d.length,mxc=Math.ceil(n/2)-1,fin=st.ord&&st.cut>=mxc;
+    $$('[data-g]',root).forEach(b=>b.classList.toggle('on',b.dataset.g===st.sel));
+    $('#mrow',root).innerHTML=d.map((v,i)=>`<span class="zk${st.ord&&(i<st.cut||i>=n-st.cut)?' weg':fin?' mid':''}">${v}</span>`).join('');
+    const b=$('#mgo',root);b.textContent=!st.ord?'Ordnen':'Aussen je einen streichen';b.disabled=fin;
+    $('#mmsg',root).innerHTML=!st.ord?'<b>Achtung:</b> Die Daten sind noch nicht geordnet. Der mittlere Wert dieser Reihe ist nicht der Median.':fin?(n%2?`<b>Median = ${d[(n-1)/2]}.</b> Bei n = ${n} ist es der Wert an der Stelle ${frac('n + 1','2')} = ${(n+1)/2}.`:`<b>Median = ${frac(d[n/2-1]+' + '+d[n/2],'2')} = ${fmt(medOf(d))}.</b> Bei n = ${n} liegt er zwischen dem Wert an der Stelle ${n/2} und dem an der Stelle ${n/2+1}.`):'Geordnet. Streichen Sie jetzt aussen je einen Wert.';
+    $('#mmsg',root).className='msg mt'+(fin?' ok':'');after($('#mmsg',root));
+  };
+  $$('[data-g]',root).forEach(b=>b.onclick=()=>{st.sel=b.dataset.g;st.ord=false;st.cut=0;drawM();});
+  $('#mgo',root).onclick=()=>{if(!st.ord)st.ord=true;else st.cut++;drawM();};$('#mneu',root).onclick=()=>{st.ord=false;st.cut=0;drawM();};
+  draw();drawM();
+  const qa='Der Median braucht nur die Reihenfolge: Der grösste Wert bleibt der grösste, die Mitte ändert sich nicht. Der Mittelwert steigt dagegen, weil die Summe grösser wird.';
+  $('#qz',root).innerHTML=quizHTML('c6','Von 9 verschiedenen Löhnen wird der höchste verdoppelt. Was gilt?',['Mittelwert und Median steigen.','Nur der Mittelwert steigt.','Nur der Median steigt.','Beide bleiben gleich.'],1,qa);wireQuiz(root,'c6',1,qa);
+  wireUeb(root);after(root);
+}
+
+/* ---- Teil 2, Kapitel 2: Quartile und Boxplot ---- */
+const IQA='(<i class="mi">Q</i><sub>3</sub> − <i class="mi">Q</i><sub>1</sub>)',GU=`<i class="mi">Q</i><sub>1</sub> − 1.5 · ${IQA}`,GO=`<i class="mi">Q</i><sub>3</sub> + 1.5 · ${IQA}`;
+const BD=[12,14,15,17,18,20,21,23,26,30,35,41],BDA=[11,15,16,17,18,20,21,21,22,24,24,41];
+const QD=[12,15,16,18,21,22,24,27,31,33,38];
+function qMeth(s){ // drei verbreitete Verfahren für die Quartile
+  const n=s.length,h=Math.floor(n/2),H=Math.ceil(n/2),ip=p=>{const r=p*(n-1),f=Math.floor(r);return s[f]+(r-f)*((s[f+1]??s[f])-s[f]);};
+  return [['Median gehört zu keiner Hälfte (TI-30X Plus, hier verwendet)',medOf(s.slice(0,h)),medOf(s.slice(n-h))],['Median gehört zu beiden Hälften',medOf(s.slice(0,H)),medOf(s.slice(n-H))],['Zwischenwerte berechnen (Excel: QUARTILE.INKL)',ip(.25),ip(.75)]];
+}
+function chap7(root){
+  const st={n:8,step:0,d:BD.slice(),seg:-1};
+  const TX=['Die Daten sind geordnet.','Zuerst der <b>Median</b>: Er teilt die Daten in zwei Hälften.','','Der Median der unteren Hälfte ist das <b>untere Quartil</b>, der Median der oberen Hälfte das <b>obere Quartil</b>.','Der <b>Boxplot</b>: Die Box reicht vom unteren zum oberen Quartil, der Strich darin ist der Median. Die Linien reichen hier bis zum kleinsten und zum grössten Wert, denn es gibt keine Ausreisser.'];
+  root.innerHTML=`
+  <div class="card"><h2>Die Daten vierteln</h2>
+    <p class="mt">Bearbeitungszeit eines Online-Tests in min. Gehen Sie Schritt für Schritt vor und wiederholen Sie es mit einer anderen Anzahl Daten.</p>
+    <div class="row"><span class="mt">n =</span>${[8,9,10,11].map(n=>`<button class="btn small mt" data-n="${n}">${n}</button>`).join('')}<span class="sp"></span><button class="btn small" id="qb">← Zurück</button><button class="btn small primary" id="qv">Nächster Schritt</button></div>
+    <div class="reihe gr" id="qrow"></div><div class="chartbox" id="qsvg"></div><div class="msg mt" id="qmsg"></div></div>
+  <div class="def"><b class="t">Quartile und Interquartilsabstand</b><ul class="mt">
+    <li>Das <b>untere Quartil</b> ${q1} ist der Median der unteren Hälfte: Rund 25 % der Daten liegen darunter.</li>
+    <li>Das <b>obere Quartil</b> ${q3} ist der Median der oberen Hälfte: Rund 75 % der Daten liegen darunter.</li>
+    <li>Der <b>Interquartilsabstand</b> ${M('<i class="mi">Q</i><sub>3</sub> − <i class="mi">Q</i><sub>1</sub>')} ist die Länge der Box. In ihr liegt die mittlere Hälfte der Daten.</li></ul></div>
+  <details class="card erw" id="qdet"><summary>Gut zu wissen: Warum zeigt ein anderes Programm andere Quartile?</summary><div class="mt">
+    <p>Für die Quartile gibt es mehrere gebräuchliche Verfahren. Der Unterschied: Was geschieht bei einer ungeraden Anzahl mit dem Median, und werden Zwischenwerte berechnet? Für die ${M('<span id="qmn"></span>')} Daten von oben:</p>
+    <div id="qmt"></div><p>Keines davon ist falsch. Hier und in den Aufgaben gilt immer die erste Zeile, sie passt zum Taschenrechner. Bei vielen Daten wird der Unterschied unbedeutend.</p></div></details>
+  <div class="def"><b class="t">Boxplot und Ausreisser</b><ul class="mt">
+    <li>Die <b>Box</b> reicht vom unteren zum oberen Quartil. Der Strich in der Box ist der Median.</li>
+    <li>Ein Wert ist ein <b>Ausreisser</b>, wenn er mehr als das 1.5-Fache des Interquartilsabstands ausserhalb der Box liegt, also unter ${M(GU)} oder über ${M(GO)}. Er wird als einzelner Punkt gezeichnet.</li>
+    <li>Die <b>Linien</b> links und rechts der Box reichen bis zum kleinsten und zum grössten Wert, der <b>kein</b> Ausreisser ist.</li></ul>
+    <p class="blurb" style="margin:8px 0 0">Ausreisser gehören weiterhin zu den Daten und zählen bei Median und Quartilen mit. In manchen Büchern werden sie nicht eigens gezeichnet, dann reichen die Linien immer bis zum kleinsten und grössten Wert.</p></div>
+  <div class="card"><h2>Einen Boxplot lesen</h2>
+    <p class="mt">Ziehen Sie an den Punkten und beobachten Sie den Boxplot. Tippen Sie danach auf einen Abschnitt.</p>
+    <div class="row"><button class="btn small" id="bout">Beispiel mit Ausreisser</button><button class="btn small" id="brst">Zurücksetzen</button></div>
+    <div class="row" id="bseg">${['Minimum bis unteres Quartil','unteres Quartil bis Median','Median bis oberes Quartil','oberes Quartil bis Maximum'].map((t,i)=>`<button class="btn small" data-s="${i}">${t}</button>`).join('')}</div>
+    <div class="chartbox zieh" id="bsvg"></div><div class="insight mt" id="bins2"></div></div>
+  <div id="qz"></div>${uebBtn(8,'Quartile bestimmen und Boxplots lesen, vergleichen und zuordnen.')}`;
+  const drawQ=()=>{
+    const d=QD.slice(0,st.n),k=kz(d),n=st.n,h=Math.floor(n/2),s=st.step,odd=n%2;
+    $$('[data-n]',root).forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
+    const qi=m=>{const r=[];if(h%2)r.push(m+(h-1)/2);else r.push(m+h/2-1,m+h/2);return r;},Q=[...qi(0),...qi(n-h)],mi=odd?[h]:[h-1,h];
+    $('#qrow',root).innerHTML=d.map((v,i)=>{let c='';if(s>=2){c=i<h?' ul':i>=n-h?' ol':' aus';}if(s===1&&mi.includes(i))c+=' mid';if(s>=3&&Q.includes(i))c+=' qq';return `${!odd&&i===h&&s>=1?'<span class="trenn"></span>':''}<span class="zk${c}">${v}</span>`;}).join('');
+    const c=strahl({x0:10,x1:40,xt:rng2(10,40,5),H:s>=4?172:112,mb:44,xl:'Bearbeitungszeit in min'});
+    c.add(punkte(c,d,{r:7,cls:(v,i)=>s>=2?(i<h?'ul':i>=n-h?'ol':'aus'):''}));
+    if(s>=1)c.add(`<line class="guide med" x1="${c.X(k.med)}" x2="${c.X(k.med)}" y1="${s>=4?66:20}" y2="${c.base}"/>`);
+    if(s>=3)[k.q1,k.q3].forEach(v=>c.add(`<line class="guide" x1="${c.X(v)}" x2="${c.X(v)}" y1="${s>=4?66:20}" y2="${c.base}"/>`));
+    if(s>=4)c.add(boxG(c,k,44,40));
+    if(s>=3&&s<4)c.add(tx(c.X(k.q1),15,'*Q*₁ = '+fmt(k.q1),'middle','lab')+tx(c.X(k.q3),15,'*Q*₃ = '+fmt(k.q3),'middle','lab'));
+    if(s>=1&&s<4)c.add(tx(c.X(k.med),15,'Median','middle','lab'));
+    $('#qsvg',root).innerHTML=c.svg();
+    const t2=odd?`Bei n = ${n} ist der Median selbst ein Datenwert (${fmt(k.med)}). Er gehört <b>zu keiner der beiden Hälften</b>. Es bleiben je ${h} Werte.`:`Bei n = ${n} liegt der Median zwischen zwei Werten. Jede Hälfte hat ${h} Werte.`;
+    const t3=` ${q1} = ${fmt(k.q1)} und ${q3} = ${fmt(k.q3)}. Der Interquartilsabstand ist ${fmt(k.q3)} − ${fmt(k.q1)} = ${fmt(k.iqa)} min.`;
+    $('#qmsg',root).innerHTML=(s===2?t2:TX[s])+(s===1?` Median = ${fmt(k.med)}.`:'')+(s===3?t3:'');after($('#qmsg',root));
+    $('#qb',root).disabled=s===0;$('#qv',root).disabled=s===4;
+    $('#qmn',root).textContent=n;$('#qmt',root).innerHTML=tbl(['Verfahren',q1,q3],qMeth(k.s).map(r=>[r[0],fmt(r[1]),fmt(r[2])]));after($('#qmt',root));
+  };
+  $$('[data-n]',root).forEach(b=>b.onclick=()=>{st.n=+b.dataset.n;st.step=0;drawQ();});
+  $('#qv',root).onclick=()=>{st.step=Math.min(4,st.step+1);drawQ();};$('#qb',root).onclick=()=>{st.step=Math.max(0,st.step-1);drawQ();};
+  const o={x0:10,x1:45,step:1,ml:26,mr:26};
+  const drawB=()=>{
+    const k=kz(st.d),b=[k.min,k.q1,k.med,k.q3,k.max],c=strahl({x0:10,x1:45,xt:rng2(10,45,5),H:210,mb:44,xl:'Bearbeitungszeit in min'});
+    if(st.seg>=0)c.add(`<rect class="segm" x="${c.X(b[st.seg])}" width="${Math.max(2,c.X(b[st.seg+1])-c.X(b[st.seg]))}" y="12" height="${c.base-12}"/>`);
+    const rk=st.d.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+    if(k.aus.length)[k.gu,k.go].forEach((g,i)=>{if(k.aus.some(v=>i?v>g:v<g)&&g>10&&g<45)c.add(`<line class="grenz" x1="${c.X(g)}" x2="${c.X(g)}" y1="14" y2="${c.base}"/>`+tx(c.X(g)+(i?-6:6),96,'Grenze '+fmt(g),i?'end':'start','lab'));});
+    c.add(boxG(c,k,44,44)+punkte(c,st.d,{drag:true,r:8,cls:(v,i)=>st.seg>=0&&Math.floor(rk.indexOf(i)/3)===st.seg?'mod':''}));
+    $('#bsvg',root).innerHTML=c.svg();$$('#bseg [data-s]',root).forEach(x=>x.classList.toggle('on',+x.dataset.s===st.seg));
+    $('#bins2',root).innerHTML=st.seg<0?`Box von ${fmt(k.q1)} bis ${fmt(k.q3)}, Strich in der Box beim Median ${fmt(k.med)}. ${k.aus.length?`<b>${k.aus.length===1?`Ausreisser: ${fmt(k.aus[0])}.`:`Ausreisser: ${k.aus.map(v=>fmt(v)).join(', ')}.`}</b> Die Grenzen sind ${fmt(k.q1)} − 1.5 · ${fmt(k.iqa)} = ${fmt(k.gu)} und ${fmt(k.q3)} + 1.5 · ${fmt(k.iqa)} = ${fmt(k.go)}. Die Linien enden bei ${fmt(k.wl)} und ${fmt(k.wh)}, den äussersten Werten innerhalb der Grenzen.`:`Kein Ausreisser: Die Linien reichen bis zum kleinsten Wert ${fmt(k.min)} und zum grössten Wert ${fmt(k.max)}.`}`:`<b>In diesem Abschnitt liegen 3 der 12 Daten, also 25 %.</b> Er reicht von ${fmt(b[st.seg])} bis ${fmt(b[st.seg+1])} min. Jeder Abschnitt enthält gleich viele Daten. Ein <b>langer</b> Abschnitt bedeutet nicht mehr Daten, sondern Daten, die weiter auseinanderliegen.`;after($('#bins2',root));
+  };
+  ziehbar($('#bsvg',root),()=>st.d,(i,v)=>{st.d[i]=v;drawB();},o);
+  $$('#bseg [data-s]',root).forEach(b=>b.onclick=()=>{const s=+b.dataset.s;st.seg=st.seg===s?-1:s;drawB();});
+  $('#bout',root).onclick=()=>{st.d=BDA.slice();st.seg=-1;drawB();};$('#brst',root).onclick=()=>{st.d=BD.slice();st.seg=-1;drawB();};
+  drawQ();drawB();
+  const qa='Jeder der vier Abschnitte enthält rund 25 % der Daten. Rechts vom Median liegen die Daten nur weiter auseinander.';
+  $('#qz',root).innerHTML=quizHTML('c7','In einem Boxplot ist der Teil der Box rechts vom Median dreimal so lang wie der Teil links davon. Was folgt daraus?',['Rechts vom Median liegen dreimal so viele Daten.','Rechts vom Median liegen die Daten weiter auseinander.','Der Median ist falsch eingezeichnet.','Es gibt Ausreisser.'],1,qa);wireQuiz(root,'c7',1,qa);
+  wireUeb(root);after(root);
+}
+
+/* ---- Teil 2, Kapitel 3: Streumasse ---- */
+const BUSA=[3,4,4,5,5,5,6,6,7],BUSB=[0,1,3,4,5,6,7,9,10];
+function chap8(root){
+  const st={n:5,d:[2,4,5,6,8],step:0,bus:0};
+  root.innerHTML=`
+  <div class="card"><h2>Welche Buslinie ist zuverlässiger?</h2>
+    <p class="mt">Verspätungen in min bei je neun Fahrten. Mittelwert und Median sind auf beiden Linien gleich. Und doch würden Sie nicht bei beiden gleich gern einsteigen.</p>
+    <div class="chartbox" id="bus"></div>
+    <div class="row"><button class="btn small" data-b="1">Variationsbreite zeigen</button><button class="btn small" data-b="2">Interquartilsabstand zeigen</button></div>
+    <div id="bust"></div></div>
+  <div class="def"><b class="t">Streumasse</b><p>Ein Streumass beschreibt mit einer einzigen Zahl, <b>wie weit</b> die Daten auseinanderliegen.</p><ul class="mt">
+    <li>Die <b>Variationsbreite</b> (Spannweite) ist der grösste minus der kleinste Wert. Ein einziger Ausreisser verändert sie stark.</li>
+    <li>Der <b>Interquartilsabstand</b> ${M('<i class="mi">Q</i><sub>3</sub> − <i class="mi">Q</i><sub>1</sub>')} ist die Breite der mittleren Hälfte. Ausreisser stören ihn kaum.</li></ul></div>
+  <div class="card"><h2>Alle Daten zählen: die Standardabweichung</h2>
+    <p class="mt">Variationsbreite und Interquartilsabstand verwenden nur zwei Zahlen. Jetzt soll jeder Datenwert mitreden: Wie weit ist er vom Mittelwert entfernt? Gehen Sie Schritt für Schritt vor. Die Punkte lassen sich ziehen.</p>
+    <div class="row"><button class="btn small" id="sb">← Zurück</button><button class="btn small primary" id="sv">Nächster Schritt</button><span class="sp"></span><button class="btn small" id="srst">Zurücksetzen</button></div>
+    <div class="grid2 breit"><div class="chartbox zieh" id="ssvg"></div><div id="stab"></div></div>
+    <div class="msg mt" id="smsg2"></div></div>
+  <div class="def"><b class="t">Varianz und Standardabweichung (unkorrigiert)</b><ul class="mt">
+    <li>Die <b>statistische Varianz</b> ${sg2} ist der Mittelwert der quadrierten Abweichungen vom Mittelwert:<div class="fo cm">${SYI}<sup>2</sup> = ${frac(`(${xk(1)} − ${XQ})<sup>2</sup> + (${xk(2)} − ${XQ})<sup>2</sup> + … + (${xk(NI)} − ${XQ})<sup>2</sup>`,NI)}</div></li>
+    <li>Die <b>statistische Standardabweichung</b> ist ihre Wurzel: <span class="cm f nw">${SYI} = ${rt(SYI+'<sup>2</sup>')}</span>. Sie hat dieselbe Einheit wie die Daten.</li></ul>
+    <p class="blurb" style="margin:8px 0 0">Auf dem Taschenrechner steht dieser Wert bei ${TSG}.</p></div>
+  <div class="def"><b class="t">Gesamtheit oder Stichprobe? Die Bessel-Korrektur</b>
+    <p>Sind die Daten nur eine Stichprobe, mit der man die Streuung der ganzen Gesamtheit (Population) schätzen will, teilt man durch <span class="cm f nw"><i class="mi">n</i> − 1</span> statt durch <span class="cm f"><i class="mi">n</i></span>. Das nennt man <b>Bessel-Korrektur</b>. Die Streuung würde sonst im Schnitt zu klein geschätzt.</p>
+    ${tbl(['','unkorrigiert','korrigiert'],[['Varianz',`<span class="cm f">${SYI}<sup>2</sup> = ${frac('Summe der Quadrate',NI)}</span>`,`<span class="cm f">${ZSI}<sup>2</sup> = ${frac('Summe der Quadrate',NI+' − 1')}</span>`],['Standardabweichung',`<span class="cm f nw">${SYI} = ${rt(SYI+'<sup>2</sup>')}</span>`,`<span class="cm f nw">${ZSI} = ${rt(ZSI+'<sup>2</sup>')}</span>`],['Wann?','Die Daten sind die ganze Gesamtheit.','Die Daten sind eine Stichprobe.'],['Beispiel','Noten einer Klasse, um diese Klasse zu beschreiben','50 von 20 000 Schrauben, um auf alle zu schliessen'],['Taschenrechner',TSG,TSX],['Daten 2, 4, 5, 6, 8',`<span class="cm f">${frac(20,5)} = 4, &nbsp;${SYI} = 2</span>`,`<span class="cm f">${frac(20,4)} = 5, &nbsp;${ZSI} ≈ 2.24</span>`]])}
+    <p style="margin-top:8px">In der Praxis untersucht man meistens Stichproben. Deshalb wird die <b>korrigierte</b> Standardabweichung häufiger verwendet.</p>
+    <p class="mt" style="margin-top:10px">Wie stark unterscheiden sich die beiden? Verschieben Sie n.</p>
+    <div class="ctl mt"><label><span>n</span><input type="range" id="nr" min="2" max="50" value="5"><span class="val" id="nv"></span></label></div><div class="insight mt" id="nins"></div>
+    <p style="margin-top:10px">In den Aufgaben zählen beide Werte als richtig. Ein Kommentar sagt Ihnen, welcher besser gepasst hätte.</p>
+    <p class="blurb" style="margin:0">Die Zeichen sind nicht überall gleich: Manche Bücher schreiben <i>s</i> auch für die unkorrigierte Standardabweichung. Schauen Sie immer nach, ob durch <i>n</i> oder <i>n</i> − 1 geteilt wird.</p></div>
+  <details class="card erw"><summary>${ERW} Warum braucht es die Bessel-Korrektur?</summary><div class="mt">
+    <p>Normalerweise kennt man die Varianz der Gesamtheit nicht, man schätzt sie aus einer Stichprobe. Beim Würfel kennen wir sie aber: Die Zahlen 1 bis 6 haben den Mittelwert 3.5 und die Varianz ${frac('35','12')} ≈ 2.92. So können wir prüfen, <b>welche Formel besser schätzt</b>.</p>
+    <p><b>Das Experiment:</b> Eine Stichprobe besteht aus 4 Würfen. Aus ihr schätzen wir die Varianz auf beide Arten: einmal mit Teilen durch <span class="cm f nw"><i class="mi">n</i> = 4</span>, einmal mit Teilen durch <span class="cm f nw"><i class="mi">n</i> − 1 = 3</span>. Ziehen Sie zuerst ein paar einzelne Stichproben, dann 2000 auf einmal.</p>
+    <div class="row"><button class="btn small primary" id="sim1">Eine Stichprobe ziehen</button><button class="btn small primary" id="sim">2000 Stichproben ziehen</button><button class="btn small" id="sim0">Zurücksetzen</button></div><div id="simo"></div>
+    <p style="margin-top:18px"><b>Woran liegt das?</b> Angenommen, Sie würfeln 1, 2, 2, 3. Der Mittelwert dieser Stichprobe ist 2, der wahre Mittelwert ist 3.5.</p>
+    <ul class="sul"><li>Vom Mittelwert der Stichprobe (2) aus ist die Summe der Quadrate <span class="cm f nw">1 + 0 + 0 + 1 = <b>2</b></span>.</li><li>Vom wahren Mittelwert (3.5) aus ist sie <span class="cm f nw">6.25 + 2.25 + 2.25 + 0.25 = <b>11</b></span>.</li></ul>
+    <p style="margin-top:8px">Der Mittelwert der Stichprobe liegt immer mitten in ihren Daten. Von dort aus ist die Summe der Quadrate kleiner als von jedem anderen Punkt aus, also fast immer auch kleiner als vom wahren Mittelwert aus. Den wahren Mittelwert kennt man aber normalerweise nicht. Teilt man durch die kleinere Zahl <span class="cm f nw"><i class="mi">n</i> − 1</span>, wird das Ergebnis etwas grösser. Das gleicht den Fehler <b>im Durchschnitt</b> genau aus, nicht bei jeder einzelnen Stichprobe.</p></div></details>
+  <details class="card erw"><summary>${ERW} Die umgeformte Varianzformel</summary><div class="mt">
+    <p>Multipliziert man die Quadrate aus und fasst zusammen, bleibt eine Formel, die ohne die einzelnen Abweichungen auskommt: «Mittelwert der Quadrate minus Quadrat des Mittelwerts».</p>
+    <div class="fo cm">${SYI}<sup>2</sup> = ${frac(`${xk(1)}<sup>2</sup> + ${xk(2)}<sup>2</sup> + … + ${xk(NI)}<sup>2</sup>`,NI)} − ${XQ}<sup>2</sup></div>
+    <p>Kontrolle mit den Daten 2, 4, 5, 6, 8 und ${xq} = 5:</p><div class="fo cm">${SYI}<sup>2</sup> = ${frac('4 + 16 + 25 + 36 + 64','5')} − 25 = 29 − 25 = 4</div></div></details>
+  <div id="qz"></div>${uebBtn(9,'Varianz und Standardabweichung mit wenigen Daten von Hand berechnen und verstehen.')}`;
+  const ka=kz(BUSA),kb=kz(BUSB);
+  const drawBus=()=>{
+    const c=strahl({x0:-.5,x1:11,xt:rng2(0,11,1),H:254,mb:44,xl:'Verspätung in min'}),yA=110,yB=c.base-2;
+    c.add(`<line class="grid" x1="26" x2="690" y1="${yA+2}" y2="${yA+2}"/>`+tx(28,24,'Linie 1','start','lab')+tx(28,yA+28,'Linie 2','start','lab')+`<line class="guide med" x1="${c.X(5)}" x2="${c.X(5)}" y1="14" y2="${c.base}"/>`+tx(c.X(5)+7,20,'Mittelwert und Median','start','sm')+punkte(c,BUSA,{r:8,base:yA})+punkte(c,BUSB,{r:8,base:yB,cls:()=>'zwei'}));
+    if(st.bus)[[ka,yA],[kb,yB]].forEach(([k,y])=>{const a=st.bus===1?k.min:k.q1,b=st.bus===1?k.max:k.q3,yy=y-(y===yB?56:70);c.add(`<line class="mass" x1="${c.X(a)}" x2="${c.X(b)}" y1="${yy}" y2="${yy}"/><line class="mass" x1="${c.X(a)}" x2="${c.X(a)}" y1="${yy-6}" y2="${yy+6}"/><line class="mass" x1="${c.X(b)}" x2="${c.X(b)}" y1="${yy-6}" y2="${yy+6}"/>`+tx(c.X(b)+8,yy+5,fmt(b-a),'start','lab'));});
+    $('#bus',root).innerHTML=c.svg();$$('[data-b]',root).forEach(b=>b.classList.toggle('on',+b.dataset.b===st.bus));
+    $('#bust',root).innerHTML=tbl(['','Mittelwert','Median','Variationsbreite','Interquartilsabstand'],[['Linie 1',ka.m,ka.med,st.bus>=1?`${ka.max} − ${ka.min} = ${ka.vb}`:'?',st.bus>=2?`${ka.q3} − ${ka.q1} = ${ka.iqa}`:'?'],['Linie 2',kb.m,kb.med,st.bus>=1?`${kb.max} − ${kb.min} = ${kb.vb}`:'?',st.bus>=2?`${kb.q3} − ${kb.q1} = ${kb.iqa}`:'?']]);
+  };
+  $$('[data-b]',root).forEach(b=>b.onclick=()=>{st.bus=+b.dataset.b;drawBus();});
+  const o={x0:0,x1:10,step:1,ml:30,mr:30};
+  const draw=()=>{
+    const k=kz(st.d),s=st.step,c=mkChart({x0:0,x1:10,y0:0,y1:1,W:560,H:330,ml:30,mr:30,mt:8,mb:34,label:'Abweichungen und Quadrate'}),u=50,y=296,mx=c.X(k.m);
+    c.add(`<defs><clipPath id="cpq"><rect x="0" y="0" width="560" height="${y}"/></clipPath></defs>`);
+    if(s>=2)c.add(`<g clip-path="url(#cpq)">${st.d.map(v=>{const a=Math.abs(v-k.m)*u;return `<rect class="qd${v<k.m?' l':''}" x="${v<k.m?c.X(v):mx}" y="${y-a}" width="${a}" height="${a}"/>`;}).join('')}</g>`);
+    if(s>=3){const a=k.sd*u;c.add(`<rect class="qm" x="${mx}" y="${y-a}" width="${a}" height="${a}"/>`);if(a>34)c.add(`<text x="${mx+a/2}" y="${y-a/2+5}" text-anchor="middle" class="lab hal">${tm('*'+SY+'*')}² = ${fmt(k.va)}</text>`);}
+    if(s===1)st.d.forEach((v,i)=>{const yy=y-34-i*24;if(v!==k.m)c.add(`<line class="abw${v<k.m?' l':''}" x1="${mx}" x2="${c.X(v)}" y1="${yy}" y2="${yy}"/>`+tx(c.X(v)+(v<k.m?-6:6),yy+5,(v>k.m?'+':'')+fmt(v-k.m,1),v<k.m?'end':'start','lab'));});
+    c.add(`<line class="guide" x1="${mx}" x2="${mx}" y1="18" y2="${y}"/><g style="color:var(--ink)">${svgXq(mx,13,'lab')}</g>`);
+    c.add(`<line class="ax" x1="14" x2="548" y1="${y}" y2="${y}"/>`+rng2(0,10,1).map(v=>`<line class="ax" x1="${c.X(v)}" x2="${c.X(v)}" y1="${y}" y2="${y+5}"/>`+tx(c.X(v),y+20,v)).join(''));
+    if(s>=4){const a=c.X(k.m-k.sd),b=c.X(k.m+k.sd);c.add(`<line class="mass" x1="${mx}" x2="${b}" y1="${y-2}" y2="${y-2}"/><line class="mass" x1="${a}" x2="${mx}" y1="${y-2}" y2="${y-2}"/>`+`<text x="${(mx+b)/2}" y="${y-k.sd*u-7}" text-anchor="middle" class="lab hal">${tm('*'+SY+'*')} = ${fmt(k.sd)}</text>`);}
+    c.add(punkte(c,st.d,{drag:true,r:8,base:y+10}));
+    $('#ssvg',root).innerHTML=c.svg();
+    const ds=st.d.slice().sort((a,b)=>a-b),f2=x=>fmt(x,2);
+    $('#stab',root).innerHTML=`<div class="scroll"><table class="t cm"><tr><th>${IX}</th>${s>=1?`<th>${IX} − ${XQ}</th>`:''}${s>=2?`<th>(${IX} − ${XQ})<sup>2</sup></th>`:''}</tr>${ds.map(v=>`<tr><td>${v}</td>${s>=1?`<td>${f2(v-k.m)}</td>`:''}${s>=2?`<td>${f2((v-k.m)**2)}</td>`:''}</tr>`).join('')}<tr class="hl"><th>Summe ${k.S}</th>${s>=1?'<th>0</th>':''}${s>=2?`<th>${f2(k.va*k.n)}</th>`:''}</tr></table></div>`;
+    const T=[`<b>Der Mittelwert:</b> ${xq} = ${frac(k.S,k.n)} = ${f2(k.m)}.`,
+      '<b>Die Abweichungen vom Mittelwert.</b> Könnte man einfach ihren Durchschnitt nehmen? Nein: Positive und negative Abweichungen heben sich immer auf, die Summe ist 0.',
+      '<b>Die Abweichungen quadrieren.</b> Dann ist keine mehr negativ. Jedes Quadrat hat die Abweichung als Seite. Weit entfernte Werte zählen besonders stark.',
+      `<b>Den Mittelwert der Quadrate bilden.</b> Das ist die <b>Varianz</b>: ${sg2} = ${frac(f2(k.va*k.n),k.n)} = ${f2(k.va)}. Das orange Quadrat ist das durchschnittliche Quadrat.`,
+      `<b>Die Wurzel ziehen.</b> Die Seite des durchschnittlichen Quadrats ist die <b>Standardabweichung</b>: <span class="cm f nw">${SYI} = ${rt(f2(k.va))} ${Math.abs(k.sd-Math.round(k.sd*100)/100)<1e-9?'=':'≈'} ${f2(k.sd)}</span>. Sie gibt an, wie weit die Daten typischerweise vom Mittelwert entfernt sind.`];
+    $('#smsg2',root).innerHTML=T[s];after($('#smsg2',root));$('#sb',root).disabled=s===0;$('#sv',root).disabled=s===4;
+  };
+  ziehbar($('#ssvg',root),()=>st.d,(i,v)=>{st.d[i]=v;draw();},o);
+  $('#sv',root).onclick=()=>{st.step=Math.min(4,st.step+1);draw();};$('#sb',root).onclick=()=>{st.step=Math.max(0,st.step-1);draw();};$('#srst',root).onclick=()=>{st.d=[2,4,5,6,8];st.step=0;draw();};
+  const drawN=()=>{const n=st.n,f=Math.sqrt(n/(n-1));$('#nv',root).textContent=n;$('#nins',root).innerHTML=`<b>Bei ${n} Daten ist die korrigierte Standardabweichung um ${fmt((f-1)*100,1)} % grösser als die unkorrigierte.</b> ${n<10?'Bei wenigen Daten ist der Unterschied deutlich.':'Je mehr Daten, desto unwichtiger wird der Unterschied.'}`;after($('#nins',root));};
+  $('#nr',root).oninput=e=>{st.n=+e.target.value;drawN();};
+  let sim={n:0,a:0,b:0,d:null};
+  const zieh=()=>{const k=kz(sim.d=Array.from({length:4},()=>1+Math.floor(Math.random()*6)));sim.n++;sim.a+=k.va;sim.b+=k.vs;};
+  const drawSim=()=>{const o=$('#simo',root);if(!sim.n){o.innerHTML='';return;}
+    const k=kz(sim.d),q=k.va*4,A=sim.a/sim.n,B=sim.b/sim.n,W=Math.max(4,Math.ceil(Math.max(A,B))),X=v=>v/W*84,viel=sim.n>=500,gl=x=>Math.abs(x*100-Math.round(x*100))<1e-7?'=':'≈';
+    const bal=(v,t,c)=>`<div class="bk-t">${t}</div><div class="bk-r"><i class="${c}" style="width:${X(v)}%"></i><b class="cm">${fmt(v)}</b></div>`;
+    o.innerHTML=`<div class="simk"><b>${sim.n===1?'Ihre Stichprobe':`Stichprobe Nr. ${sim.n}`}:</b> ${sim.d.map(v=>`<span class="wf cm">${v}</span>`).join('')} <span>Mittelwert ${M(fmt(k.m))}, Summe der Quadrate ${M(fmt(q))}</span>
+      <div class="simr"><span>Teilen durch <span class="cm f"><i class="mi">n</i></span>: ${M(`${frac(fmt(q),4)} ${gl(k.va)} ${fmt(k.va)}`)}</span><span>Teilen durch <span class="cm f nw"><i class="mi">n</i> − 1</span>: ${M(`${frac(fmt(q),3)} ${gl(k.vs)} ${fmt(k.vs)}`)}</span></div></div>
+      <p style="margin:12px 0 2px"><b>${sim.n===1?'Diese eine Schätzung im Vergleich':`Durchschnitt aller ${String(sim.n).replace(/(\d)(?=(\d{3})+$)/g,sim.n>9999?'$1\u202f':'$1')} Schätzungen`}</b></p>
+      <div class="bk-al"><div class="bk-w"><span style="left:${X(35/12)}%">wahre Varianz ${M('2.92')}</span></div><div class="bk-l" style="left:${X(35/12)}%"></div>${bal(A,'Teilen durch <span class="cm f"><i class="mi">n</i></span>','')}${bal(B,'Teilen durch <span class="cm f nw"><i class="mi">n</i> − 1</span>','k')}</div>
+      <div class="insight">${viel?`<b>Teilen durch n schätzt im Durchschnitt zu klein:</b> ${fmt(A)} statt 2.92, das sind rund ${Math.round((1-A/(35/12))*100)} % zu wenig. Mit Teilen durch <span class="cm f nw"><i class="mi">n</i> − 1</span> ist der Durchschnitt ${fmt(B)}, also fast genau die wahre Varianz.`:'Eine einzelne Stichprobe kann weit danebenliegen, mit beiden Formeln. Entscheidend ist, was <b>im Durchschnitt</b> über viele Stichproben herauskommt. Ziehen Sie 2000 auf einmal.'}</div>`;after(o);};
+  $('#sim1',root).onclick=()=>{zieh();drawSim();};$('#sim',root).onclick=()=>{for(let t=0;t<2000;t++)zieh();drawSim();};$('#sim0',root).onclick=()=>{sim={n:0,a:0,b:0,d:null};drawSim();};
+  drawBus();draw();drawN();
+  const qa=`Alle Daten rücken gleich weit, die Abstände zum Mittelwert bleiben gleich. Also bleibt auch die Standardabweichung gleich.`;
+  $('#qz',root).innerHTML=quizHTML('c8','Alle Angestellten erhalten 200 Franken mehr Lohn. Was geschieht mit Mittelwert und Standardabweichung der Löhne?',['Beide steigen um 200 Franken.','Der Mittelwert steigt um 200 Franken, die Standardabweichung bleibt gleich.','Der Mittelwert bleibt gleich, die Standardabweichung steigt.','Beide bleiben gleich.'],1,qa);wireQuiz(root,'c8',1,qa);
+  wireUeb(root);after(root);
+}
+
+/* ---- Teil 2, Kapitel 4: Taschenrechner ---- */
+const TRD=[12,15,11,18,14,15,20,13];
+function chap9(root){
+  const st={step:0,d:TRD.slice(),own:false,pos:0};
+  root.innerHTML=`
+  <div class="card"><h2>Alle Masse auf einmal: TI-30X Plus</h2>
+    <p class="mt">Beispiel: Acht Lernende notieren, wie viele Minuten sie für den Schulweg brauchen: ${TRD.join(', ')}. Gehen Sie die Schritte am eigenen Taschenrechner mit.</p>
+    <div class="trw"><div id="trs"></div><ol class="trl" id="trl"></ol></div>
+    <div class="row"><button class="btn small" id="tb">← Zurück</button><button class="btn small primary" id="tv">Nächster Schritt</button></div></div>
+  <div class="def"><b class="t">Was steht wo?</b>
+    ${tbl(['Anzeige','Bedeutung'],[[TL('n'),'Anzahl Daten (zur Kontrolle: alles eingetippt?)'],[TXQ,'arithmetisches Mittel'],[TSG,`unkorrigierte Standardabweichung ${sg} (Teilen durch <span class="cm f"><i class="mi">n</i></span>)`],[TSX,`korrigierte Standardabweichung ${M(ZSI)} (Teilen durch <span class="cm f nw"><i class="mi">n</i> − 1</span>)`],[TL('minX')+' '+TL('maxX'),'kleinster und grösster Wert'],[TL('Q1')+' '+TL('Med')+' '+TL('Q3'),'unteres Quartil, Median, oberes Quartil']])}
+    <p class="mt" style="margin-top:8px"><b>Das zeigt der Rechner nicht an:</b> den <b>Modus</b> (in der Liste nachschauen), die <b>Varianz</b> (${TSG} oder ${TSX} quadrieren), die <b>Variationsbreite</b> (${TL('maxX')} − ${TL('minX')}) und den <b>Interquartilsabstand</b> (${TL('Q3')} − ${TL('Q1')}).</p>
+    <p style="margin:8px 0 0">Wann ${TSG} und wann ${TSX} passt, steht im Kapitel «Streumasse».</p></div>
+  <details class="card erw"><summary>${ERW} Daten aus einer Häufigkeitstabelle eingeben</summary><div class="mt">
+    <p>Sind die Daten ausgezählt, kommen die Werte in die Liste ${TL('L1')} und die Häufigkeiten in die Liste ${TL('L2')}. Bei ${TL('FRQ')} wählen Sie dann ${TL('L2')} statt ${TL('ONE')}. Bei Klassen gehören die Klassenmitten in ${TL('L1')}.</p>
+    <div class="trw">${lcd(['<u>L1</u> <u>L2</u> <u>L3</u>','0 &nbsp;3','1 &nbsp;9','2 &nbsp;5'])}${lcd(['<u>1-VAR STATS</u>','DATA: <em>L1</em> L2 L3','FRQ: ONE L1 <em>L2</em> L3','<em>CALC</em>'])}</div></div></details>
+  <div class="card"><h2>Mit eigenen Daten prüfen</h2><p>Geben Sie Daten ein und vergleichen Sie mit Ihrem Taschenrechner. Er fasst höchstens 50 Werte pro Liste.</p>
+    <div class="eig"><input type="text" id="own" autocomplete="off" aria-label="Eigene Daten" placeholder="12 15 11 18"><button class="btn small primary" id="ogo">Berechnen</button></div><div id="oout"></div></div>
+  <div id="qz"></div>${uebBtn(10,'Daten eintippen, die richtigen Werte ablesen und Tippfehler erkennen.')}`;
+  const k=kz(TRD),res=lcdRes(k).map(([a,b])=>`<span>${a}</span>=${tnum(b)}`);
+  const S=[
+    {t:`Liste öffnen: ${TK('data')}. Stehen noch alte Werte in ${TL('L1')}, drücken Sie ${TK('data')} nochmals und wählen Sie das Löschen von ${TL('L1')}.`,l:['<u>L1</u> <u>L2</u> <u>L3</u>','<em>&nbsp;&nbsp;</em>','','L1(1)=']},
+    {t:`Alle Werte in ${TL('L1')} eintippen, nach jedem ${TK('enter')}. Ordnen ist nicht nötig.`,l:['<u>L1</u> <u>L2</u> <u>L3</u>','20','13','L1(9)=']},
+    {t:`Statistik-Menü öffnen: ${TK('2nd')} ${TK('data')} (stat-reg/distr).`,l:['<u>STAT-REG</u> DISTR','<em>1-VAR STATS</em>','2-VAR STATS','…']},
+    {t:`${TL('1-VAR STATS')} wählen. Bei ${TL('DATA')} steht ${TL('L1')}, bei ${TL('FRQ')} steht ${TL('ONE')} (jeder Wert zählt einmal). Dann auf ${TL('CALC')} gehen und ${TK('enter')}.`,l:['<u>1-VAR STATS</u>','DATA: <em>L1</em> L2 L3','FRQ: <em>ONE</em> L1 L2 L3','<em>CALC</em>']},
+    {t:`Ergebnisse ablesen: zuerst ${TXQ} und ${TSG} oder ${TSX}. Mit dem Pfeil nach unten kommen die weiteren Werte.`,l:null}];
+  const draw=()=>{
+    const s=st.step;$('#trl',root).innerHTML=S.map((x,i)=>`<li class="${i===s?'on':i<s?'done':''}">${x.t}</li>`).join('');
+    $('#trs',root).innerHTML=S[s].l?lcd(S[s].l):lcd(res.slice(st.pos,st.pos+4),'res')+`<div class="row"><button class="btn small" id="lu" aria-label="nach oben">▲</button><button class="btn small" id="ld" aria-label="nach unten">▼</button><small class="blurb">Anzeige vereinfacht</small></div>`;
+    $('#tb',root).disabled=s===0;$('#tv',root).disabled=s===4;
+    if(!S[s].l){$('#lu',root).disabled=st.pos===0;$('#ld',root).disabled=st.pos+4>=res.length;$('#lu',root).onclick=()=>{st.pos--;draw();};$('#ld',root).onclick=()=>{st.pos++;draw();};}
+  };
+  $('#tv',root).onclick=()=>{st.step=Math.min(4,st.step+1);st.pos=0;draw();};$('#tb',root).onclick=()=>{st.step=Math.max(0,st.step-1);draw();};
+  const own=()=>{const {t,v}=EIGEN($('#own',root).value),o=$('#oout',root);if(!t.length){o.innerHTML='';return;}
+    if(v.some(x=>!Number.isFinite(x))){o.innerHTML=`<div class="msg bad">Diese Angabe ist keine Zahl: «${t[v.findIndex(x=>!Number.isFinite(x))].replace(/[<>&"]/g,'').slice(0,20)}»</div>`;return;}
+    if(v.length<2||v.length>50){o.innerHTML='<div class="msg bad">Es braucht 2 bis 50 Werte.</div>';return;}
+    const k=kz(v);o.innerHTML=`<div class="trw">${lcdList(k)}<div class="kpi">${kpi([['Modus',modTxt(k)],['Variationsbreite',fmt(k.vb)],['Interquartilsabstand',fmt(k.iqa)],['Varianz unkorrigiert',fmt(k.va)],['Varianz korrigiert',fmt(k.vs)]])}</div></div>`;};
+  $('#ogo',root).onclick=own;$('#own',root).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();own();}};
+  draw();
+  const qa='Die 24 Noten sind alle Daten, die beschrieben werden sollen. Also passt die unkorrigierte Standardabweichung σx.';
+  $('#qz',root).innerHTML=quizHTML('c9','Eine Lehrerin will die Streuung der 24 Noten ihrer Klasse angeben. Welchen Wert liest sie ab?',['Sx, weil eine Klasse eine Stichprobe ist','σx, weil alle Noten der Klasse vorliegen','Q3, weil das die Streuung der oberen Hälfte ist','egal, beide sind immer gleich'].map(t=>`<span class="cm">${t}</span>`),1,`<span class="cm">${qa}</span>`);wireQuiz(root,'c9',1,`<span class="cm">${qa}</span>`);
+  wireUeb(root);after(root);
+}
+
+/* ---- Teil 2, Kapitel 5: Faustregel und Vergleich ---- */
+const PASST=[{m:'Löhne einer Firma mit einer sehr gut bezahlten Chefin',t:'md',x:'Ein einzelner sehr hoher Lohn zieht den Mittelwert nach oben. Der Median bleibt beim typischen Lohn.'},
+ {m:'Lieblingsfach der Lernenden',t:'mo',x:'Ein qualitatives Merkmal: Rechnen und Ordnen geht nicht, zählen schon.'},
+ {m:'Füllmenge von Flaschen aus derselben Maschine',t:'mi',x:'Die Werte liegen symmetrisch und ohne Ausreisser. Der Mittelwert nutzt alle Daten.'},
+ {m:'Hauspreise in einer Gemeinde mit ein paar Villen',t:'md',x:'Wenige sehr teure Häuser verzerren den Mittelwert, den Median nicht.'},
+ {m:'Schuhgrösse, die ein Geschäft am meisten bestellen soll',t:'mo',x:'Gefragt ist die Grösse, die am häufigsten vorkommt. Einen Schuh der «Durchschnittsgrösse» gibt es vielleicht gar nicht.'},
+ {m:'Benzinverbrauch pro Fahrt, um die Jahreskosten abzuschätzen',t:'mi',x:'Mittelwert mal Anzahl Fahrten ergibt den Gesamtverbrauch. Mit dem Median geht das nicht.'}];
+const PNAM={mi:'arithmetisches Mittel',md:'Median',mo:'Modus'};
+const GLOCKE=[1,1,3,9,17,31,50,76,99,118,132,123,106,82,60,41,24,13,8,4,2],SCHIEF=[62,176,189,151,112,80,58,42,31,24,18,14,11,8,7,5,4,3,2,2,1];
+function chap10(root){
+  const st={v:'g',k:1,sel:null,left:shuffle(PASST),wrong:0};
+  root.innerHTML=`
+  <div class="card"><h2>Wie viele Daten liegen in der Nähe des Mittelwerts?</h2>
+    <p class="mt">Zwei simulierte Datensätze mit je 1000 Werten. Wählen Sie, wie viele Standardabweichungen Sie nach links und rechts gehen.</p>
+    <div class="row"><button class="btn small" data-v="g">Füllmenge (glockenförmig)</button><button class="btn small" data-v="s">Wartezeit (schief)</button><span class="sp"></span>${[1,2,3].map(k=>`<button class="btn small" data-kk="${k}"><span class="cm f">±${k>1?k:''}${SYI}</span></button>`).join('')}</div>
+    <div class="chartbox" id="gsvg"></div><div class="insight mt" id="gins"></div></div>
+  <div class="def"><b class="t">Faustregel</b><p>Sind die Daten <b>symmetrisch und glockenförmig</b> verteilt, so liegen</p><ul class="mt">
+    <li>rund <b>68 %</b> zwischen ${M(`${XQ} − ${SYI}`)} und ${M(`${XQ} + ${SYI}`)},</li><li>rund <b>95 %</b> zwischen ${M(`${XQ} − 2${SYI}`)} und ${M(`${XQ} + 2${SYI}`)},</li><li>rund <b>99.7 %</b> zwischen ${M(`${XQ} − 3${SYI}`)} und ${M(`${XQ} + 3${SYI}`)}.</li></ul>
+    <p class="mt" style="margin-top:6px">Der Rest verteilt sich gleichmässig auf beide Seiten: Über ${M(`${XQ} + ${SYI}`)} liegen also rund 16 %, über ${M(`${XQ} + 2${SYI}`)} rund 2.5 %.</p></div>
+  <div class="card"><h2>Welches Lagemass passt?</h2><p>Tippen Sie eine Situation an und dann das Lagemass, das sie am besten beschreibt.</p>
+    <div class="pool" id="pool"></div><div class="bins" id="bins"></div><div class="msg mt" id="pmsg">Wählen Sie eine Situation.</div></div>
+  <div class="card"><h2>Alle Masse im Überblick</h2>${tbl(['Mass','sagt aus','Ausreisser?'],[['arithmetisches Mittel '+xq,'Schwerpunkt der Daten','verändern es stark'],['Median','Mitte der geordneten Daten','stören kaum'],['Modus','häufigster Wert','stören nicht'],['Variationsbreite','grösster minus kleinster Wert','verändern sie stark'],['Interquartilsabstand','Breite der mittleren Hälfte','stören kaum'],['Standardabweichung '+sg,'typischer Abstand vom Mittelwert','verändern sie stark']])}
+    <p style="margin-top:8px"><b>Was zusammengehört:</b> Den Mittelwert gibt man mit der Standardabweichung an, den Median mit den Quartilen oder als Boxplot.</p></div>
+  <div id="qz"></div>${uebBtn(11,'die Faustregel anwenden.')}${uebBtn(12,'Masse auswählen, vergleichen und Aussagen beurteilen.')}`;
+  const DT={g:{x0:479,b:2,H:GLOCKE,xl:'Füllmenge in ml',u:'ml'},s:{x0:0,b:2,H:SCHIEF,xl:'Wartezeit in min',u:'min'}};
+  Object.values(DT).forEach(D=>{D.c=D.H.map((_,i)=>D.x0+D.b*(i+.5));const N=sum(D.H);D.N=N;D.m=sum(D.H.map((h,i)=>h*D.c[i]))/N;D.s=Math.sqrt(sum(D.H.map((h,i)=>h*(D.c[i]-D.m)**2))/N);});
+  const draw=()=>{
+    const D=DT[st.v],a=D.m-st.k*D.s,b=D.m+st.k*D.s,x1=D.x0+D.b*D.H.length,cls=D.H.map((h,i)=>({a:D.x0+D.b*i,b:D.x0+D.b*(i+1),y:h/D.N*100/D.b}));
+    const top=Math.max(...cls.map(k=>k.y)),yt=st.v==='g'?rng2(0,8,2):rng2(0,10,2),lo=Math.min(D.x0,Math.floor(a/5)*5-0),c=mkChart({x0:lo<D.x0?lo:D.x0,x1,y0:0,y1:yt[yt.length-1],H:300,label:'Histogramm mit Bereich'});
+    axes(c,{xt:st.v==='g'?rng2(480,520,5):rng2(Math.ceil(c.o.x0/5)*5,40,5),yt,yl:'% pro '+D.u,xl:D.xl});
+    c.add(`<clipPath id="cpg"><rect x="${Math.max(c.X(a),c.ml)}" y="0" width="${Math.min(c.X(b),c.W-c.mr)-Math.max(c.X(a),c.ml)}" height="300"/></clipPath>`);
+    const bars=cl=>cls.map(k=>`<rect class="bar ${cl}" x="${c.X(k.a)}" y="${c.Y(k.y)}" width="${c.X(k.b)-c.X(k.a)}" height="${c.Y(0)-c.Y(k.y)}"/>`).join('');
+    c.add(`<g class="blass">${bars('')}</g><g clip-path="url(#cpg)">${bars('hl')}</g>`);
+    c.add(`<line class="guide med" x1="${c.X(D.m)}" x2="${c.X(D.m)}" y1="12" y2="${c.Y(0)}"/><g style="color:var(--ink)">${svgXq(c.X(D.m)+10,22,'lab')}</g>`);
+    $('#gsvg',root).innerHTML=c.svg();
+    const an=sum(D.H.map((h,i)=>{const k=cls[i],l=Math.max(0,Math.min(k.b,b)-Math.max(k.a,a));return h*l/D.b;}))/D.N*100;
+    $$('[data-v]',root).forEach(x=>x.classList.toggle('on',x.dataset.v===st.v));$$('[data-kk]',root).forEach(x=>x.classList.toggle('on',+x.dataset.kk===st.k));
+    $('#gins',root).innerHTML=`${xq} = ${fmt(D.m,1)} ${D.u}, ${sg} = ${fmt(D.s,1)} ${D.u}. <b>Zwischen ${fmt(a,1)} und ${fmt(b,1)} ${D.u} liegen ${fmt(an,1)} % der Daten.</b> ${st.v==='g'?'Das passt gut zur Faustregel.':a<0?'Der Bereich reicht hier sogar ins Negative, obwohl es keine negativen Wartezeiten gibt. Bei schiefen Daten sollte man die Faustregel nicht verwenden.':'Bei schiefen Daten sollte man die Faustregel nicht verwenden.'}`;after($('#gins',root));
+  };
+  $$('[data-v]',root).forEach(b=>b.onclick=()=>{st.v=b.dataset.v;draw();});$$('[data-kk]',root).forEach(b=>b.onclick=()=>{st.k=+b.dataset.kk;draw();});
+  const pool=$('#pool',root),bins=$('#bins',root),msg=$('#pmsg',root);
+  const drawPool=()=>{pool.innerHTML=st.left.map((it,i)=>`<button class="mchip${st.sel===it?' sel':''}" data-i="${i}">${it.m}</button>`).join('');$$('.mchip',pool).forEach(b=>b.onclick=()=>{st.sel=st.left[+b.dataset.i];drawPool();msg.className='msg';msg.textContent='Welches Lagemass passt?';});};
+  bins.innerHTML=[['mi','nutzt jeden Datenwert'],['md','braucht nur die Reihenfolge'],['mo','braucht nur das Zählen']].map(([t,s])=>`<button class="bin" data-t="${t}"><b>${PNAM[t]}</b><small>${s}</small><span class="gots"></span></button>`).join('');
+  $$('.bin',bins).forEach(b=>b.onclick=()=>{if(!st.sel){msg.className='msg';msg.textContent='Wählen Sie zuerst oben eine Situation.';return;}
+    const it=st.sel;if(it.t===b.dataset.t){$('.gots',b).insertAdjacentHTML('beforeend',`<span class="got">${it.m}</span>`);st.left=st.left.filter(x=>x!==it);st.sel=null;msg.className='msg ok';msg.innerHTML=`<b>Richtig.</b> ${it.x}${st.left.length?'':` Alle zugeordnet (Fehlversuche: ${st.wrong}).`}`;drawPool();}
+    else{st.wrong++;msg.className='msg bad';msg.textContent='Das passt nicht so gut. Überlegen Sie: Kann man rechnen? Gibt es Ausreisser? Oder geht es darum, was am häufigsten vorkommt?';}});
+  draw();drawPool();
+  const qa='180 ist genau x̄ + 2σ (170 + 2 · 5). Zwischen 160 und 180 liegen rund 95 %, ausserhalb 5 %, davon die Hälfte oberhalb: 2.5 %.'.replace('x̄',XQ);
+  $('#qz',root).innerHTML=quizHTML('c10',`Körpergrössen sind glockenförmig verteilt mit ${xq} = 170 cm und ${sg} = 5 cm. Welcher Anteil ist grösser als 180 cm?`,['rund 5 %','rund 2.5 %','rund 16 %','rund 32 %'],1,`<span class="cm">${qa}</span>`);wireQuiz(root,'c10',1,`<span class="cm">${qa}</span>`);
+  wireUeb(root);after(root);
+}
+
 /* ================= Üben: Aufgaben ================= */
 /* Leitidee: wenige, dafür ergiebige Aufgaben. Pro Aufgabentyp und Niveau höchstens 10, jedes Niveau mit eigenem Lernziel.
    gen(l,i): i = laufende Nummer. Neue Aufgaben hinten anhängen, damit bestehende Nummern gültig bleiben. */
@@ -1268,7 +1697,7 @@ const xu=u=>`<span class="nw">x\u202f<span class="cm">${u}</span></span>`;
 const P=s=>`<p class="mt">${s}</p>`;
 /* Fragenliste: [Text, Einheit, Antwort, Toleranz] → Felder q1, q2, …; o.s = Startnummer, o.v = Erweitert (freiwillig, nicht in Prüfungen) */
 let EXG=false; // true, während Prüfungsaufgaben erzeugt werden
-function QS(f,list,o={}){const s=o.s||0;return `<div class="ql">${list.map(([t,u,a,tol],k)=>{const i=k+s,id='q'+(i+1);f[id]=NUM(a,tol);if(o.v)f[id].opt=true;return `<div class="q"><span class="lbl mt">${list.length>1||o.l?`<b class="cm">${String.fromCharCode(97+i)})</b> `:''}${o.v?'<span class="vt">Erweitert</span> ':''}${t}</span>${I(id)}<span class="un cm">${u||''}</span></div>`;}).join('')}</div>`;}
+function QS(f,list,o={}){const s=o.s||0;return `<div class="ql">${list.map(([t,u,a,tol,alt],k)=>{const i=k+s,id='q'+(i+1);f[id]=NUM(a,tol);if(alt!=null)f[id].alt=alt;if(o.v)f[id].opt=true;return `<div class="q"><span class="lbl mt">${list.length>1||o.l?`<b class="cm">${String.fromCharCode(97+i)})</b> `:''}${o.v?'<span class="vt">Erweitert</span> ':''}${t}</span>${I(id)}<span class="un cm">${u||''}</span></div>`;}).join('')}</div>`;}
 const SOL=a=>a.map((s,i)=>P(`<b class="cm">${String.fromCharCode(97+i)})</b> ${s}`)).join('');
 function MCQ(f,id,q,opts,ans,c){const o=shuffle(opts.map((t,i)=>[t,i]));f[id]={mc:true,ans:o.findIndex(x=>x[1]===ans)};return P(q)+MC(id,o.map(x=>x[0]),c);}
 
@@ -1490,19 +1919,196 @@ const EX=[
  {type:5,lv:3,label:'Die Hälfte und das oberste Viertel',hint:'Die Summenkurve lässt sich auch rückwärts lesen: vom Anteil F zum Wert.',run:()=>buildSumme(3,KC[0],200,KL([0,10,20,40,80],[40,40,80,40]))},
  {type:6,lv:3,label:'«Risiko um 50 % gesenkt»',hint:'Relative Angaben klingen gross. Erst die absoluten Zahlen zeigen, worum es wirklich geht.',run:()=>buildStud(3,2000,20,10,0)}];
 const TYPES=[{id:1,name:'Merkmale und Stichprobe',gen:genMerkmal,n:[6,8,6]},{id:2,name:'Häufigkeiten und Stabdiagramm',gen:genHaeuf,n:[8,10,10]},{id:3,name:'Histogramm erstellen',gen:genHist,n:[6,8,10]},{id:4,name:'Histogramm lesen',gen:genLesen,n:[8,10,10]},{id:5,name:'Summenkurve',gen:genSumme,n:[6,10,10]},{id:6,name:'Kritisch lesen',gen:genKrit,n:[8,8,8]}];
-/* Aufgabennummer XX-XXXX (KONVENTIONEN §5): 71 = Werkzeug; 00nn = Beispiel nn; 1 bis 3 = Stufe, dann 3 Ziffern: Aufgabentyp (je 166 Nummern) und laufende Nummer.
+/* ================= TEIL 2: Aufgaben zu Lage- und Streumassen ================= */
+const KD=[{t:'Lieferzeiten eines Restaurants',u:'min',lo:18,hi:45},{t:'Tägliche Bildschirmzeit',u:'min',lo:60,hi:180},{t:'Anzahl Besucherinnen und Besucher pro Kurs',u:'Personen',lo:6,hi:24},{t:'Gewicht von Äpfeln',u:'g',lo:120,hi:210},{t:'Mittagstemperaturen',u:'°C',lo:8,hi:27},{t:'Dauer von Telefongesprächen',u:'min',lo:2,hi:25},{t:'Punkte in einem Quiz',u:'Punkte',lo:4,hi:20},{t:'Sprungweiten',u:'cm',lo:310,hi:480}];
+const inU=u=>({Punkte:'',Personen:'','Schläge pro min':' in Schlägen pro min','°C':' in <span class="cm">°C</span>'})[u]??' in '+u,uD=u=>u==='Punkte'?'Punkten':u;
+const suche=(n,lo,hi,ok,st=1)=>{for(let t=0;t<20000;t++){const d=Array.from({length:n},()=>Math.round((lo+ri(0,Math.round((hi-lo)/st))*st)*100)/100);if(ok(kz(d),d))return d;}throw new Error('keine Daten');};
+const UR=d=>`<p class="ur cm f">${d.map(v=>fmt(v)).join(', ')}</p>`;
+const ord=k=>M(k.s.map(v=>fmt(v)).join(', ')).replace(' nw','');
+const R2='Runden Sie, wenn nötig, auf zwei Nachkommastellen.';
+const vt=va=>Math.max(.011,.008*va),eq=(x,d=2)=>Math.abs(x-Math.round(x*10**d)/10**d)<1e-9?'=':'≈';
+const sumL=(a,f=v=>fmt(v))=>a.length>9?`${a.slice(0,3).map(f).join(' + ')} + … + ${f(a[a.length-1])}`:a.map(f).join(' + ');
+const mF=(k,d)=>`<span class="cm f">${XQ} = ${frac(sumL(d),k.n)} = ${frac(fmt(k.S),k.n)} ${eq(k.m)} ${fmt(k.m)}</span>`;
+const medS=k=>k.n%2?`An der Stelle ${(k.n+1)/2} steht der Median ${fmt(k.med)}.`:`In der Mitte stehen ${fmt(k.s[k.n/2-1])} und ${fmt(k.s[k.n/2])}, also Median = ${fmt(k.med)}.`;
+const quS=k=>`Untere Hälfte: ${M(k.lo.map(v=>fmt(v)).join(', '))}, also ${q1} = ${fmt(k.q1)}. Obere Hälfte: ${M(k.hi.map(v=>fmt(v)).join(', '))}, also ${q3} = ${fmt(k.q3)}.${k.n%2?' Der Median gehört zu keiner Hälfte.':''}`;
+const sdF=(va,sp)=>`<span class="cm f nw">${sp?ZSI:SYI} = ${rt(fmt(va))} ${eq(Math.sqrt(va))} ${fmt(Math.sqrt(va))}</span>`;
+const vaF=(k,d,sp)=>{const N=sp?k.n-1:k.n,v=sp?k.vs:k.va;return `<span class="cm f">${sp?ZSI:SYI}<sup>2</sup> = ${frac(d.map(v=>`(${fmt(v)} − ${fmt(k.m)})<sup>2</sup>`).join(' + '),sp?`${k.n} − 1`:N)} = ${frac(fmt(k.va*k.n),N)} ${eq(v)} ${fmt(v)}</span>`;};
+const TRS=(k,was)=>P(`<b>Kontrolle mit dem Taschenrechner:</b> Daten in ${TL('L1')}, ${TL('1-VAR STATS')}, ablesen: ${was.map(([a,b])=>`<span class="nw">${TL(a)} ${eq(b)} ${fmt(b)}</span>`).join(', ')}.`);
+const TXH='<span class="ov">x</span>';
+/* Beide Standardabweichungen gelten als richtig. k.. = Kennzahlen, sp = true: Daten sind eine Stichprobe (korrigiert passt besser). Feld 5 der Fragenliste = der andere, ebenfalls gültige Wert. */
+const VQ=(k,sp,t='Varianz')=>[t,'',sp?k.vs:k.va,vt(k.va),sp?k.va:k.vs],DQ=(k,u,sp,t='Standardabweichung')=>[t,u,sp?k.sx:k.sd,Math.max(.011,k.sd*.0005),sp?k.sd:k.sx];
+const SIT=sp=>P(sp?'Die Daten sind eine <b>Stichprobe</b>. Mit ihr soll die Streuung in der ganzen Gesamtheit geschätzt werden.':'Es geht <b>nur um diese Daten</b>, sie sind die ganze Gesamtheit.');
+const SDT=(k,sp)=>sp?`Stichprobe, also korrigiert: ${TSX} ≈ ${fmt(k.sx)}. (Unkorrigiert: ${TSG} ≈ ${fmt(k.sd)}, zählt auch.)`:`Alle Daten liegen vor, also unkorrigiert: ${TSG} ≈ ${fmt(k.sd)}. (Korrigiert: ${TSX} ≈ ${fmt(k.sx)}, zählt auch.)`;
+const VAT=(k,sp)=>`<span class="cm f nw">${sp?ZSI:SYI}<sup>2</sup> ≈ ${fmt(sp?k.sx:k.sd,4)}<sup>2</sup> ≈ ${fmt(sp?k.vs:k.va)}</span>. (${sp?'Unkorrigiert':'Korrigiert'}: ${fmt(sp?k.va:k.vs)}.)`;
+/* Kommentar, wenn der andere der beiden gültigen Werte eingegeben wurde */
+const BKOM=sp=>sp?`<b>Zählt als richtig, aber:</b> Sie haben durch n geteilt (unkorrigiert, ${TSG}). Hier sind die Daten nur eine Stichprobe. Besser passt deshalb die <b>korrigierte</b> Standardabweichung oder Varianz mit dem Teiler n − 1 (${TSX}).`:`<b>Zählt als richtig, aber:</b> Sie haben durch n − 1 geteilt (korrigiert, ${TSX}). Hier geht es nur um diese Daten, sie sind die ganze Gesamtheit. Besser passt deshalb die <b>unkorrigierte</b> Standardabweichung oder Varianz mit dem Teiler n (${TSG}).`;
+const BEID=(k,sp)=>P(`<b>Zum Vergleich:</b> ${sp?`Unkorrigiert (Teilen durch n = ${k.n})`:`Korrigiert (Teilen durch n − 1 = ${k.n-1})`} wäre die Varianz ${M(`${sp?SYI:ZSI}<sup>2</sup> ${eq(sp?k.va:k.vs)} ${fmt(sp?k.va:k.vs)}`)} und die Standardabweichung ${M(`${sp?SYI:ZSI} ${eq(sp?k.sd:k.sx)} ${fmt(sp?k.sd:k.sx)}`)}. Hier passt ${sp?'die korrigierte, weil die Daten eine Stichprobe sind':'die unkorrigierte, weil alle Daten vorliegen'}. Als richtig zählt beides.`);
+
+/* ---- 7: Mittelwert, Median, Modus ---- */
+function genLage(l,i){
+  const f={};
+  if(l===1){const c=KD[[0,2,5,6,4,1][i]],n=[5,7,5,7,7,5][i],d=suche(n,c.lo,Math.min(c.hi,c.lo+14),(k,d)=>k.mod.length===1&&Number.isInteger(k.m*10)&&k.m!==k.med&&k.med!==k.mod[0]&&k.m!==k.mod[0]&&d[(n-1)/2]!==k.med),k=kz(d);
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+QS(f,[['Mittelwert',c.u,k.m],['Median',c.u,k.med],['Modus',c.u,k.mod[0]]]),fields:f,tip:'Für den Median müssen die Daten zuerst geordnet werden.',
+      sol:SOL([mF(k,d)+'.',`Geordnet: ${ord(k)}. ${medS(k)}`,`Am häufigsten kommt ${fmt(k.mod[0])} vor.`])+TRS(k,[[TXH,k.m],['Med',k.med]])};}
+  if(l===2&&i<4){const c=KD[[3,0,7,5][i]],n=[6,8,6,8][i],d=suche(n,c.lo,c.hi,k=>new Set(k.s).size===n&&!Number.isInteger(k.med)&&Math.abs(k.m-k.med)>.4&&Number.isInteger(k.m*4)),k=kz(d),x=Math.round(k.m)+pick([2,3,4])*(n+1),z=kz([...d,x]);
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+P(R2)+QS(f,[['Mittelwert',c.u,k.m],['Median',c.u,k.med],[`Es kommt noch der Wert ${x} dazu. Wie gross ist der neue Mittelwert?`,c.u,z.m],['Und der neue Median?',c.u,z.med]]),fields:f,tip:`Bei ${n} Daten liegt der Median zwischen zwei Werten. Mit dem neuen Wert sind es ${n+1} Daten.`,
+      sol:SOL([mF(k,d)+'.',`Geordnet: ${ord(k)}. ${medS(k)}`,`Die Summe wächst um ${x}, die Anzahl um 1: <span class="cm f">${frac(`${fmt(k.S)} + ${x}`,n+1)} = ${frac(fmt(z.S),n+1)} ${eq(z.m)} ${fmt(z.m)}</span>.`,`Geordnet: ${ord(z)}. ${medS(z)}`])};}
+  if(l===2){const c=KD[[0,1,5,2][i-4]],n=[7,8,7,8][i-4],d=suche(n,c.lo+10*(c.hi-c.lo>40),Math.min(c.hi-1,c.lo+30),k=>new Set(k.s).size>=n-1&&Number.isInteger(k.m*2)&&k.max<100),k=kz(d),m=k.max,t=+('9'+String(m).slice(-1)),j=d.indexOf(m),e=d.slice();e[j]=t+(t<=m?100:0);const w=kz(e);
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+P(`Beim Übertragen passiert ein Fehler: Statt ${m} wird ${e[j]} notiert. ${R2}`)+QS(f,[['Mittelwert mit den richtigen Daten',c.u,k.m],['Mittelwert mit dem Fehler',c.u,w.m],['Median mit den richtigen Daten',c.u,k.med],['Median mit dem Fehler',c.u,w.med]]),fields:f,tip:'Beim Mittelwert ändert sich die Summe. Überlegen Sie beim Median, ob sich die Mitte der geordneten Daten ändert.',
+      sol:SOL([mF(k,d)+'.',`Die Summe wird um ${e[j]-m} grösser: <span class="cm f">${frac(fmt(w.S),n)} ${eq(w.m)} ${fmt(w.m)}</span>.`,`Geordnet: ${ord(k)}. ${medS(k)}`,`Der grösste Wert bleibt der grösste. Die Mitte ändert sich nicht: Median = ${fmt(w.med)}.`])+P('Ein einziger Ausreisser verändert den Mittelwert stark, den Median nicht.')};}
+  if(i<3){const c=KD[[3,6,0][i]],n=[5,6,7][i],d=suche(n,c.lo,Math.min(c.hi,c.lo+24),k=>Number.isInteger(k.m)&&new Set(k.s).size===n),k=kz(d),x=d[n-1],r=d.slice(0,n-1);
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}. Der Mittelwert von ${n} Werten ist ${xq} = ${fmt(k.m)}. Bekannt sind nur diese ${n-1} Werte:`)+UR(r)+QS(f,[['Wie gross ist der fehlende Wert?',c.u,x],[`Wie gross ist der Median aller ${n} Werte?`,c.u,k.med]]),fields:f,tip:`Aus dem Mittelwert und der Anzahl ${n} lässt sich die Summe aller Werte berechnen.`,
+      sol:SOL([`Summe aller Werte: ${n} · ${fmt(k.m)} = ${fmt(k.S)}. Summe der bekannten Werte: ${fmt(k.S-x)}. Fehlender Wert: ${fmt(k.S)} − ${fmt(k.S-x)} = ${fmt(x)}.`,`Geordnet: ${ord(k)}. ${medS(k)}`])};}
+  if(i<6){const [a,ma,b,mb,was,u]=[[18,4.5,12,5.1,'In einer Klasse mit 18 Lernenden ist der Notendurchschnitt 4.5, in der Parallelklasse mit 12 Lernenden 5.1.','' ],[24,62,8,70,'In einem Kurs mit 24 Personen ist das Durchschnittsalter 62 Jahre, in einem zweiten Kurs mit 8 Personen 70 Jahre.','Jahre'],[20,52,8,87,'Ein Kiosk verkauft an 20 Werktagen im Schnitt 52 Zeitungen pro Tag, an 8 Wochenendtagen im Schnitt 87.','Zeitungen']][i-3],S=a*ma+b*mb,m=S/(a+b),x=Math.round((ma+mb)/2*100)/100;
+    return {html:P(was)+P(R2)+QS(f,[[i===5?'Wie viele Zeitungen sind es insgesamt?':i===4?'Wie gross ist die Summe aller Altersangaben?':'Wie gross ist die Summe aller Noten?',u,S],['Wie gross ist der gemeinsame Mittelwert?',u,m]])+MCQ(f,'t',`<b class="cm">c)</b> Jemand rechnet <span class="cm f">${frac(`${ma} + ${mb}`,2)} = ${x}</span>. Warum ist das falsch?`,['Die beiden Gruppen sind verschieden gross, die grössere zählt mehr.','Man müsste durch die Anzahl aller Werte minus 1 teilen.','Mittelwerte darf man nie miteinander verrechnen.'],0,'col'),fields:f,tip:'Berechnen Sie zuerst für jede Gruppe die Summe aller Werte: Anzahl mal Mittelwert.',
+      sol:SOL([`${a} · ${ma} + ${b} · ${mb} = ${fmt(a*ma)} + ${fmt(b*mb)} = ${fmt(S)}.`,`<span class="cm f">${XQ} = ${frac(fmt(S),`${a} + ${b}`)} ${eq(m)} ${fmt(m)}</span>.`,`Die grössere Gruppe hat mehr Gewicht. Der gemeinsame Mittelwert liegt näher bei ${ma} als bei ${mb}.`])};}
+  const [d,z]=[[[4,4.5,3.5,5],4.5],[[5,4,3.5,4.5,4.5],4.5]][i-6],k=kz(d),n=d.length,x=z*(n+1)-k.S,b=(k.S+6)/(n+1);
+  return {html:P(`Jemand hat in diesem Semester bisher diese Noten, alle zählen gleich viel:`)+UR(d)+P(`Es folgt noch eine Prüfung. ${R2}`)+QS(f,[['Wie gross ist der Durchschnitt bisher?','',k.m],[`Welche Note braucht es in der letzten Prüfung für einen Durchschnitt von genau ${z}?`,'',x],['Welcher Durchschnitt ist höchstens noch möglich (Note 6)?','',b]]),fields:f,tip:`Nach der letzten Prüfung sind es ${n+1} Noten. Wie gross muss ihre Summe sein?`,
+    sol:SOL([mF(k,d)+'.',`Nötige Summe: ${n+1} · ${z} = ${fmt(z*(n+1))}. Bisher: ${fmt(k.S)}. Es fehlt ${fmt(x)}.`,`<span class="cm f">${frac(`${fmt(k.S)} + 6`,n+1)} ${eq(b)} ${fmt(b)}</span>.`])};
+}
+
+/* ---- 8: Quartile und Boxplot ---- */
+const BXK=(min,a,m,b,max)=>({min,q1:a,med:m,q3:b,max,iqa:b-a,vb:max-min});
+const BL=[{t:'Fahrzeiten zur Arbeit in min',u:'min',N:200,k:BXK(10,20,28,45,70),x:[0,80,10],xl:'Fahrzeit in min'},{t:'Alter der Mitglieder eines Vereins',u:'Jahre',N:120,k:BXK(16,24,38,52,80),x:[10,90,10],xl:'Alter in Jahren'},{t:'Punkte in einer Prüfung',u:'Punkte',N:80,k:BXK(12,26,34,38,48),x:[0,50,10],xl:'Punkte'},{t:'Preise von Velohelmen',u:'Franken',N:60,k:BXK(30,55,70,110,190),x:[20,200,20],xl:'Preis in Franken'}];
+const BZ=[['Morgen','Abend','Wartezeit in min',[0,40,5],BXK(2,8,12,20,35),BXK(5,15,18,22,30),[['Am Abend ist der Median grösser.',1],['Am Morgen streuen die Wartezeiten stärker (grösserer Interquartilsabstand).',1],['Am Abend hat niemand weniger als 8 min gewartet.',0],['Am Morgen haben rund 75 % höchstens 20 min gewartet.',1]]],
+ ['Sorte 1','Sorte 2','Ertrag pro Pflanze in kg',[0,10,1],BXK(1,3,5,6,9),BXK(3,4,4.5,5,6),[['Bei Sorte 2 liegen die mittleren 50 % näher beisammen.',1],['Sorte 1 hat die Pflanze mit dem grössten Ertrag.',1],['Der Median ist bei beiden Sorten gleich.',0],['Bei Sorte 1 haben rund 25 % der Pflanzen mehr als 5 kg Ertrag.',0]]],
+ ['Klasse 1','Klasse 2','Punkte',[0,60,10],BXK(10,25,35,40,55),BXK(20,30,35,50,60),[['Beide Klassen haben denselben Median.',1],['In Klasse 2 haben rund 25 % mindestens 50 Punkte.',1],['In Klasse 1 liegen zwischen 25 und 35 Punkten mehr Lernende als zwischen 35 und 40.',0],['Die Variationsbreite ist in Klasse 1 grösser.',1]]]];
+function genBox(l,i){
+  const f={};
+  const ask=(c,d,k)=>({html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+QS(f,[['Median',c.u,k.med],['unteres Quartil '+q1,c.u,k.q1],['oberes Quartil '+q3,c.u,k.q3],['Interquartilsabstand',c.u,k.iqa]]),fields:f,tip:k.n%2?'Ordnen Sie die Daten. Der Median ist ein Datenwert und gehört zu keiner der beiden Hälften.':'Ordnen Sie die Daten und teilen Sie sie in zwei gleich grosse Hälften.',sol:SOL([`Geordnet: ${ord(k)}. ${medS(k)}`,quS(k),`Siehe <span class="cm">b)</span>.`,`${M('<i class="mi">Q</i><sub>3</sub> − <i class="mi">Q</i><sub>1</sub>')} = ${fmt(k.q3)} − ${fmt(k.q1)} = ${fmt(k.iqa)}.`])+TRS(k,[['Q1',k.q1],['Med',k.med],['Q3',k.q3]])});
+  if(l>1&&i>=8){ // Ausreisser
+    const c=l===2?KD[[0,5][i-8]]:[{t:'Lieferzeiten eines Restaurants',u:'min',lo:20,hi:34},{t:'Ruhepuls',u:'Schläge pro min',lo:58,hi:76}][i-8],n=l===2?[10,9][i-8]:[11,12][i-8],un=l===3&&i===9,lo=l===2?c.lo+2:c.lo,hi=l===2?c.lo+16:c.hi;
+    const d=(()=>{for(let t=0;t<9000;t++){const e=suche(n-1,lo,hi,k=>k.iqa>=3),x=un?lo-ri(8,16):hi+ri(10,20);if(x<1)continue;const a=e.slice();a.splice(ri(1,n-2),0,x);const k=kz(a),z=k.s[un?1:n-2];if(k.aus.length===1&&k.aus[0]===x&&Number.isInteger(k.iqa*2)&&Math.abs((un?k.gu:k.go)-z)>1.5&&Math.abs((un?k.gu:k.go)-x)>1.5)return a;}throw new Error('keine Daten');})(),k=kz(d),x=k.aus[0],g=un?k.gu:k.go,w=un?k.wl:k.wh;
+    const gS=`<span class="cm f">${un?`${fmt(k.q1)} − 1.5 · ${fmt(k.iqa)}`:`${fmt(k.q3)} + 1.5 · ${fmt(k.iqa)}`} = ${fmt(g)}</span>`,tip='Die Grenze liegt das 1.5-Fache des Interquartilsabstands ausserhalb der Box.';
+    if(l===2)return {html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+QS(f,[['unteres Quartil '+q1,c.u,k.q1],['oberes Quartil '+q3,c.u,k.q3],['Über welcher Grenze ist ein Wert ein Ausreisser?',c.u,k.go],['Welcher Wert ist ein Ausreisser?',c.u,x],['Bei welchem Wert endet die rechte Linie des Boxplots?',c.u,k.wh]]),fields:f,tip,
+      sol:SOL([`Geordnet: ${ord(k)}. ${quS(k)}`,'Siehe <span class="cm">a)</span>.',`Interquartilsabstand: ${fmt(k.iqa)}. Grenze: ${gS}.`,`${fmt(x)} ist grösser als ${fmt(k.go)}, alle anderen Werte sind kleiner.`,`Der grösste Wert, der kein Ausreisser ist: ${fmt(k.wh)}.`])+`<div class="chartbox" style="max-width:520px">${boxSVG([{k}],{x0:Math.floor(k.min/5)*5-5,x1:Math.ceil(k.max/5)*5+5,xt:rng2(Math.floor(k.min/5)*5-5,Math.ceil(k.max/5)*5+5,5),W:520,rh:74})}</div>`};
+    const A={...k,wl:k.wl,wh:k.wh},B2=BXK(k.min,k.q1,k.med,k.q3,k.max),C=un?{...k,wl:g}:{...k,wh:g},x0=Math.floor(k.min/10)*10-(k.min%10<2?10:0),x1=Math.ceil((k.max+2)/10)*10,pic=q=>boxSVG([{k:q}],{x0,x1,xt:rng2(x0,x1,10),W:330,rh:70});
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+QS(f,[[`Wie gross ist der Interquartilsabstand?`,c.u,k.iqa],[`Wo liegt die ${un?'untere':'obere'} Grenze für Ausreisser?`,c.u,g]])+MCQ(f,'t','<b class="cm">c)</b> Ausreisser werden als einzelner Punkt gezeichnet. Welcher Boxplot ist richtig?',[A,B2,C].map(pic),0,'pics'),fields:f,tip:tip+' Die Linien enden bei einem Datenwert, nicht bei der Grenze.',
+      sol:SOL([`Geordnet: ${ord(k)}. ${quS(k)} Interquartilsabstand: ${fmt(k.iqa)}.`,gS+'.',`${fmt(x)} ist ein Ausreisser. Die ${un?'linke':'rechte'} Linie endet bei ${fmt(w)}, dem ${un?'kleinsten':'grössten'} Wert innerhalb der Grenze.`])+`<div class="chartbox" style="max-width:420px">${pic(A)}</div>`};}
+  if(l===1){const c=KD[[5,6,0,2,4,3][i]],n=[8,8,8,12,10,8][i],d=suche(n,c.lo,Math.min(c.hi,c.lo+26),k=>new Set(k.s).size>=n-2&&k.iqa>3);return ask(c,d,kz(d));}
+  if(l===2&&i<4){const c=KD[[0,7,6,1][i]],n=[7,9,11,9][i],d=suche(n,c.lo,Math.min(c.hi,c.lo+(i===1?80:28)),k=>new Set(k.s).size>=n-2&&k.iqa>3);return ask(c,d,kz(d));}
+  if(l===2){const b=BL[i-4],k=b.k,v=[['über '+k.q3,25,b.N/4],['unter '+k.med,50,b.N/2],['über '+k.q1,75,b.N*.75],['zwischen '+k.q1+' und '+k.q3,50,b.N/2]][i-4];
+    return {html:P(`<b>${b.t}</b>, ${b.N} Angaben:`)+`<div class="chartbox">${boxSVG([{k}],{x0:b.x[0],x1:b.x[1],xt:rng2(...b.x),xl:b.xl,rh:84})}</div>`+QS(f,[['Median',b.u,k.med,(b.x[1]-b.x[0])*.02],['Variationsbreite',b.u,k.vb,(b.x[1]-b.x[0])*.03],['Interquartilsabstand',b.u,k.iqa,(b.x[1]-b.x[0])*.03],[`Ungefähr wie viele der ${b.N} Angaben liegen ${v[0]}?`,'Angaben',v[2]]]),fields:f,tip:'Die Box reicht vom unteren zum oberen Quartil. Jeder der vier Abschnitte enthält rund 25 % der Daten.',
+      sol:SOL([`Der Strich in der Box steht bei ${k.med}.`,`${k.max} − ${k.min} = ${k.vb}.`,`${k.q3} − ${k.q1} = ${k.iqa}.`,`Das sind rund ${v[1]} % der Daten: ${v[1]/100} · ${b.N} = ${v[2]}.`])};}
+  if(i<3){const c=KD[[6,5,2][i]],n=[9,10,11][i],d=suche(n,c.lo,c.hi,k=>!k.aus.length&&k.iqa>=5&&Math.abs(k.med-(k.q1+k.q3)/2)>1&&k.q1-k.min>1&&k.max-k.q3>1&&new Set(k.s).size>=n-2),k=kz(d),x0=Math.floor((k.min-2)/2)*2,x1=Math.ceil((k.max+2)/2)*2,sp=k.q1+k.q3-k.med;
+    const a=[k,BXK(k.min,k.q1,sp,k.q3,k.max),BXK(k.min,(k.min+k.q1)/2,k.med,(k.q3+k.max)/2,k.max)].map(q=>boxSVG([{k:q}],{x0,x1,xt:rng2(x0,x1,(x1-x0)>14?4:2),W:330,rh:70}));
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+MCQ(f,'t','Welcher Boxplot gehört zu diesen Daten?',a,0,'pics')+QS(f,[['Interquartilsabstand',c.u,k.iqa]]),fields:f,tip:'Bestimmen Sie zuerst Median und Quartile und suchen Sie dann den Boxplot, bei dem alle drei stimmen.',sol:P(`Geordnet: ${ord(k)}. ${medS(k)}`)+P(quS(k))+P(`Interquartilsabstand: ${fmt(k.q3)} − ${fmt(k.q1)} = ${fmt(k.iqa)}.`)+`<div class="chartbox" style="max-width:420px">${a[0]}</div>`+TRS(k,[['Q1',k.q1],['Med',k.med],['Q3',k.q3]])};}
+  if(i<6){const [A,B,xl,x,a,b,S]=BZ[i-3];let h=P('Zwei Datensätze im Vergleich:')+`<div class="chartbox">${boxSVG([{k:a,name:A},{k:b,name:B}],{x0:x[0],x1:x[1],xt:rng2(...x),xl})}</div>`+P('Welche Aussagen stimmen?');
+    S.forEach(([t,w],j)=>{f['s'+j]={mc:true,ans:w?0:1};h+=`<div class="auss"><p class="mt"><b class="cm">${String.fromCharCode(97+j)})</b> ${t}</p>${MC('s'+j,['stimmt','stimmt nicht'])}</div>`;});
+    const wy=[['Median: 18 am Abend, 12 am Morgen.','Interquartilsabstand: 20 − 8 = 12 am Morgen, 22 − 15 = 7 am Abend.','Der kleinste Wert am Abend ist 5 min.','Das obere Quartil am Morgen ist 20 min.'],['Interquartilsabstand: 5 − 4 = 1 bei Sorte 2, 6 − 3 = 3 bei Sorte 1.','Maximum: 9 kg bei Sorte 1, 6 kg bei Sorte 2.','Median: 5 kg bei Sorte 1, 4.5 kg bei Sorte 2.','5 kg ist der Median, also haben rund 50 % mehr Ertrag.'],['Der Strich in der Box steht beide Male bei 35.','Das obere Quartil von Klasse 2 ist 50.','Beide Abschnitte enthalten rund 25 % der Lernenden. Der erste ist nur länger.','55 − 10 = 45 in Klasse 1, 60 − 20 = 40 in Klasse 2.']][i-3];
+    return {html:h,fields:f,tip:'Vergleichen Sie Median, Box und Enden. Vorsicht: Ein längerer Abschnitt enthält nicht mehr Daten.',sol:SOL(S.map(([t,w],j)=>`<b>${w?'Stimmt.':'Stimmt nicht.'}</b> ${wy[j]}`))};}
+  const [n,a]=[[8,[10,14,20,26,31]],[9,[5,9,16,21,30]]][i-6],[mi,x,m,y,mx]=a,o=i===6;
+  return {html:P(o?`Von 8 geordneten Daten kennt man sechs Werte: 10, 12, 16, <b>?</b>, 22, 25, <b>?</b>, 31. Man weiss: Der Median ist 20 und das obere Quartil ist 26.`:`Von 9 geordneten Daten kennt man sieben Werte: 5, 7, <b>?</b>, 14, 16, 18, 19, <b>?</b>, 30. Man weiss: Das untere Quartil ist 9 und das obere Quartil ist 21.`)+QS(f,o?[['Wie gross ist der vierte Wert?','',18],['Wie gross ist der siebte Wert?','',27],['Wie gross ist das untere Quartil?','',14]]:[['Wie gross ist der dritte Wert?','',11],['Wie gross ist der achte Wert?','',23],['Wie gross ist der Interquartilsabstand?','',12]]),fields:f,tip:o?'Der Median ist der Mittelwert des vierten und fünften Werts.':'Jede Hälfte hat vier Werte, der Median 16 gehört nicht dazu. Das Quartil liegt zwischen dem zweiten und dritten Wert der Hälfte.',
+    sol:o?SOL([`Der Mittelwert des vierten und fünften Werts ist 20, der fünfte ist 22. Also ist der vierte 2 · 20 − 22 = 18.`,`Die obere Hälfte ist 22, 25, ?, 31. Ihr Median 26 ist der Mittelwert von 25 und dem siebten Wert: 2 · 26 − 25 = 27.`,`Die untere Hälfte ist 10, 12, 16, 18, also ${q1} = ${frac('12 + 16','2')} = 14.`]):SOL([`Untere Hälfte: 5, 7, ?, 14. Das Quartil 9 ist der Mittelwert von 7 und dem dritten Wert: 2 · 9 − 7 = 11.`,`Obere Hälfte: 18, 19, ?, 30. Das Quartil 21 ist der Mittelwert von 19 und dem achten Wert: 2 · 21 − 19 = 23.`,`21 − 9 = 12.`])};
+}
+
+/* ---- 9: Varianz und Standardabweichung ---- */
+function genStreu(l,i){
+  const f={},c=KD[[0,6,5,4,2,0,6,5][i]];
+  if(l===1){const n=i<3?4:5,d=suche(n,c.lo,c.lo+14,k=>Number.isInteger(k.m)&&Number.isInteger(k.va*2)&&Number.isInteger(k.va*n)&&new Set(k.s).size>=n-1&&k.va>2&&k.s.filter(v=>v===k.m).length<2),k=kz(d),a=[1,n-1],q=[0,n-1];
+    a.forEach(j=>f['a'+j]=NUM(d[j]-k.m));q.forEach(j=>f['b'+j]=NUM((d[j]-k.m)**2));
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}. Der Mittelwert ist ${xq} = ${fmt(k.m)}. Ergänzen Sie die Tabelle und berechnen Sie Varianz und Standardabweichung. ${R2}`)+SIT(0)+tbl([M(IX),...d],[[M(`${IX} − ${XQ}`),...d.map((v,j)=>a.includes(j)?I('a'+j):fmt(v-k.m))],[M(`(${IX} − ${XQ})<sup>2</sup>`),...d.map((v,j)=>q.includes(j)?I('b'+j):fmt((v-k.m)**2))]])+QS(f,[VQ(k),DQ(k,c.u)]),fields:f,sp:0,tip:'Die Varianz ist der Mittelwert der unteren Zeile.',
+      sol:P(`<b>Abweichungen:</b> ${M(d.map(v=>fmt(v-k.m)).join(', '))}. Kontrolle: Ihre Summe ist 0.`)+P(`<b>Quadrate:</b> ${M(d.map(v=>fmt((v-k.m)**2)).join(', '))}.`)+P(`<b>Varianz:</b> <span class="cm f">${SYI}<sup>2</sup> = ${frac(d.map(v=>fmt((v-k.m)**2)).join(' + '),n)} = ${frac(fmt(k.va*n),n)} = ${fmt(k.va)}</span>.`)+P(`<b>Standardabweichung:</b> ${sdF(k.va)} ${c.u}.`)+BEID(k)+TRS(k,[[TXH,k.m],['σx',k.sd]])};}
+  if(l===2&&i<5){const n=[5,5,6,5,6][i],sp=i%2,d=suche(n,c.lo,c.lo+16,k=>Number.isInteger(k.m)&&new Set(k.s).size>=n-1&&k.va>4),k=kz(d);
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+SIT(sp)+P(R2)+QS(f,[['Variationsbreite',c.u,k.vb],['Mittelwert',c.u,k.m],VQ(k,sp),DQ(k,c.u,sp)]),fields:f,sp,tip:sp?'Mittelwert, Abweichungen, Quadrate, ihre Summe durch n − 1 teilen, dann die Wurzel.':'Mittelwert, Abweichungen, Quadrate, ihre Summe durch n teilen, dann die Wurzel.',
+      sol:SOL([`${k.max} − ${k.min} = ${k.vb}.`,mF(k,d)+'.',vaF(k,d,sp)+'.',sdF(sp?k.vs:k.va,sp)+'.'])+BEID(k,sp)+TRS(k,[['minX',k.min],['maxX',k.max],[TXH,k.m],sp?['Sx',k.sx]:['σx',k.sd]])};}
+  if(l===2){const A=suche(5,c.lo+4,c.lo+16,k=>Number.isInteger(k.m)&&k.va>12),a=kz(A),B=suche(5,c.lo,c.lo+20,k=>k.m===a.m&&k.va<a.va*.5&&k.va>1),b=kz(B),[x,y]=i===6?[[B,b],[A,a]]:[[A,a],[B,b]];
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}, zwei Datensätze:`)+tbl(['','1','2','3','4','5'],[['Datensatz 1',...x[0]],['Datensatz 2',...y[0]]])+SIT(0)+P(R2)+QS(f,[DQ(x[1],c.u,0,'Standardabweichung von Datensatz 1'),DQ(y[1],c.u,0,'Standardabweichung von Datensatz 2')])+MCQ(f,'t','<b class="cm">c)</b> Welcher Vergleich stimmt?',[`Die Mittelwerte sind gleich, Datensatz ${i===6?1:2} streut weniger.`,`Die Mittelwerte sind gleich, Datensatz ${i===6?2:1} streut weniger.`,'Die Mittelwerte sind verschieden, die Streuung ist gleich.'],0,'col'),fields:f,sp:0,tip:`Beide Datensätze haben den Mittelwert ${fmt(a.m)}.`,sol:SOL([`${xq} = ${fmt(a.m)}. ${vaF(x[1],x[0])}, ${sdF(x[1].va)}.`,`${xq} = ${fmt(a.m)}. ${vaF(y[1],y[0])}, ${sdF(y[1].va)}.`,`Die kleinere Standardabweichung gehört zu Datensatz ${i===6?1:2}: Seine Werte liegen näher beim Mittelwert. Das gilt auch, wenn man bei beiden durch n − 1 teilt.`])};}
+  if(i<3){const [m,s,p,u,t]=[[4800,600,150,'Franken','Die Löhne in einer Firma haben den Mittelwert 4800 Franken und die Standardabweichung 600 Franken.'],[62,8,5,'Punkte','In einer Prüfung ist der Mittelwert 62 Punkte und die Standardabweichung 8 Punkte.'],[25,4,3,'min','Die Lieferzeiten haben den Mittelwert 25 min und die Standardabweichung 4 min.']][i],q=[10,50,20][i],w=1+q/100;
+    return {html:P(t)+QS(f,[[`Alle Werte werden um ${p} ${u} grösser. Neuer Mittelwert?`,u,m+p],['Neue Standardabweichung?',u,s],[`Stattdessen werden alle Werte um ${q} % grösser. Neuer Mittelwert?`,u,m*w],['Neue Standardabweichung?',u,s*w]]),fields:f,tip:'Stellen Sie sich die Daten als Punkte auf dem Zahlenstrahl vor. Werden die Abstände zwischen ihnen grösser?',sol:SOL([`${m} + ${p} = ${m+p}.`,`Alle Punkte rücken gleich weit, die Abstände bleiben gleich: ${s}.`,`${fmt(w)} · ${m} = ${fmt(m*w)}.`,`Auch alle Abstände werden um ${q} % grösser: ${fmt(w)} · ${s} = ${fmt(s*w)}.`])};}
+  if(i<6){const D=[[-3,1,4,-2],[-5,-1,2,3,1],[6,-2,-1,-4,1]][i-3],m=[20,48,15][i-3],n=D.length,x=D[n-1],va=sum(D.map(v=>v*v))/n,K=kz(D);
+    return {html:P(`Von ${n} Daten ist der Mittelwert ${xq} = ${m} bekannt. Bei ${n-1} Daten kennt man die Abweichung vom Mittelwert:`)+UR(D.slice(0,-1)).replace(/(^|[ >])(\d)/g,'$1+$2')+SIT(0)+P(R2)+QS(f,[['Wie gross ist die letzte Abweichung?','',x],['Wie gross ist der letzte Datenwert?','',m+x],VQ(K),DQ(K,'')]),fields:f,sp:0,tip:'Alle Abweichungen vom Mittelwert ergeben zusammen immer 0.',
+      sol:SOL([`Die Summe aller Abweichungen ist 0. Die bekannten ergeben ${fmt(-x)}, also ist die letzte ${fmt(x)}.`,`${m} ${x<0?'−':'+'} ${Math.abs(x)} = ${m+x}.`,`<span class="cm f">${SYI}<sup>2</sup> = ${frac(D.map(v=>v*v).join(' + '),n)} = ${frac(fmt(va*n),n)} = ${fmt(va)}</span>.`,sdF(va)+'.'])+BEID(K)};}
+  const sets=i===6?[[1,1,1,5,9,9,9],[1,3,4,5,6,7,9],[1,5,5,5,5,5,9]]:[[2,2,2,5,8,8,8],[2,4,4,5,6,6,8],[2,3,4,5,6,7,8]],pic=d=>{const c=strahl({x0:0,x1:10,xt:rng2(0,10,2),W:330,H:142,mb:28});c.add(punkte(c,d,{r:9}));return c.svg();},best=0,a=kz(sets[0]),kl=i===6?2:1,b=kz(sets[kl]);
+  return {html:P('Drei Datensätze mit je 7 Daten, dem gleichen Mittelwert 5 und der gleichen Variationsbreite.')+MCQ(f,'t','<b class="cm">a)</b> Welcher hat die <b>grösste</b> Standardabweichung? Entscheiden Sie ohne Rechnung.',sets.map(pic),best,'pics')+SIT(0)+P(R2)+QS(f,[DQ(a,'',0,'Berechnen Sie diese grösste Standardabweichung.'),DQ(b,'',0,'Wie gross ist die kleinste der drei Standardabweichungen?')],{s:1}),fields:f,sp:0,tip:'Gross ist die Standardabweichung, wenn viele Daten weit weg vom Mittelwert liegen.',sol:SOL([`Der Datensatz ${M(sets[0].join(', '))}: Die meisten Werte liegen weit aussen.`,`${vaF(a,sets[0])}, ${sdF(a.va)}.`,`Der Datensatz ${M(sets[kl].join(', '))}: Die meisten Werte liegen nahe bei 5. ${M(SYI+'<sup>2</sup>')} = ${frac(fmt(b.va*7),7)}, ${sdF(b.va)}.`])};
+}
+
+/* ---- 10: Mit dem Taschenrechner ---- */
+const TD=[{t:'Füllmenge von Orangensaftflaschen',u:'ml',lo:494,hi:506,st:1},{t:'Laufzeiten über 100 m',u:'s',lo:12.1,hi:15.8,st:.1},{t:'Körpergrössen einer Mannschaft',u:'cm',lo:164,hi:196,st:1},{t:'Stromverbrauch pro Tag',u:'kWh',lo:5.2,hi:12.9,st:.1},{t:'Ruhepuls',u:'Schläge pro min',lo:54,hi:84,st:1}];
+function genTR(l,i){
+  const f={};
+  if(l===1&&i<3){const c=TD[i],sp=i===0?1:0,n=[8,9,10][i],d=suche(n,c.lo,c.hi,k=>k.iqa>0&&new Set(k.s).size>n-3,c.st),k=kz(d);
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}. Geben Sie die Daten in den Taschenrechner ein. ${R2}`)+UR(d)+SIT(sp)+QS(f,[['Mittelwert',c.u,k.m],DQ(k,c.u,sp),['unteres Quartil',c.u,k.q1],['oberes Quartil',c.u,k.q3]]),fields:f,sp,tip:`Daten in ${TL('L1')}, dann ${TL('1-VAR STATS')}. Kontrollieren Sie zuerst, ob ${TL('n')} = ${n} ist.`,sol:`<div class="trw">${lcdList(k)}</div>`+SOL([`${TXQ} ≈ ${fmt(k.m)}.`,SDT(k,sp),`${TL('Q1')} = ${fmt(k.q1)}.`,`${TL('Q3')} = ${fmt(k.q3)}.`])};}
+  if(l===1){const c=TD[[4,2,0][i-3]],sp=i===5?1:0,n=[20,16,25][i-3],d=suche(n,c.lo,c.hi,k=>k.iqa>1&&k.sx-k.sd>.03,c.st),k=kz(d);
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}. Der Taschenrechner zeigt diese Werte an. ${R2}`)+`<div class="trw">${lcdList(k)}</div>`+SIT(sp)+QS(f,[DQ(k,c.u,sp),VQ(k,sp),['Variationsbreite',c.u,k.vb],['Interquartilsabstand',c.u,k.iqa]]),fields:f,sp,tip:'Zwei Werte muss man aus der Anzeige noch ausrechnen, und die Varianz ist das Quadrat der Standardabweichung.',sol:SOL([SDT(k,sp),VAT(k,sp),`${TL('maxX')} − ${TL('minX')} = ${fmt(k.max)} − ${fmt(k.min)} = ${fmt(k.vb)}.`,`${TL('Q3')} − ${TL('Q1')} = ${fmt(k.q3)} − ${fmt(k.q1)} = ${fmt(k.iqa)}.`])};}
+  if(l===2&&i<5){const c=TD[i],sp=i===0||i===3?1:0,n=[12,13,14,15,16][i],d=suche(n,c.lo,c.hi,k=>k.iqa>0,c.st),k=kz(d);
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}. Berechnen Sie mit dem Taschenrechner. ${R2}`)+UR(d)+SIT(sp)+QS(f,[['Mittelwert',c.u,k.m],['Median',c.u,k.med],DQ(k,c.u,sp),VQ(k,sp),['Interquartilsabstand',c.u,k.iqa]]),fields:f,sp,tip:`Der Taschenrechner zeigt weder die Varianz noch den Interquartilsabstand an. Beide lassen sich aus der Anzeige berechnen.`,sol:`<div class="trw">${lcdList(k)}</div>`+SOL([`${TXQ} ≈ ${fmt(k.m)}.`,`${TL('Med')} = ${fmt(k.med)}.`,SDT(k,sp),VAT(k,sp),`${TL('Q3')} − ${TL('Q1')} = ${fmt(k.q3)} − ${fmt(k.q1)} = ${fmt(k.iqa)}.`])};}
+  if(l===2){const c=TD[[1,4,0][i-5]],n=8,A=suche(n,c.lo,c.hi,k=>k.sd>(c.hi-c.lo)*.27,c.st),a=kz(A),B=suche(n,c.lo,c.hi,k=>Math.abs(k.m-a.m)<(c.hi-c.lo)*.04&&k.sd<a.sd*.65,c.st),b=kz(B),w=[['Maschine','Maschine'],['Person','Person']][i===5||i===6?1:0][0],sw=i===6,sp=i===7?1:0;const [x,y]=sw?[b,a]:[a,b],[X,Y]=sw?[B,A]:[A,B];
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}. ${R2}`)+P(`<b>${w} 1:</b>`)+UR(X)+P(`<b>${w} 2:</b>`)+UR(Y)+SIT(sp)+QS(f,[DQ(x,c.u,sp,`Standardabweichung von ${w} 1`),DQ(y,c.u,sp,`Standardabweichung von ${w} 2`)])+MCQ(f,'t',`<b class="cm">c)</b> Bei wem sind die Werte beständiger?`,[`${w} 1`,`${w} 2`],sw?0:1),fields:f,sp,tip:`Geben Sie die zweite Reihe in ${TL('L2')} ein und wählen Sie bei ${TL('DATA')} dann ${TL('L2')}.`,sol:SOL([SDT(x,sp),SDT(y,sp),`${w} ${sw?1:2} hat die kleinere Standardabweichung, die Werte liegen näher beisammen.`])};}
+  if(i<4){const n=[10,5,8,12][i],sx=[3.42,1.9,12.5,0.84][i],sd=sx*Math.sqrt((n-1)/n),alle=i%2===0,T=['Ein Trainer notiert die Tore seiner 10 Spieler in der ganzen Saison und will angeben, wie stark sie sich unterscheiden.','Aus 20 000 Schrauben werden 5 zufällig gewählt. Aus ihren Längen will man schätzen, wie stark die Länge aller Schrauben streut.','Acht Geschwister und Cousins vergleichen ihre Körpergrössen. Sie wollen nur ihre eigene Gruppe beschreiben.','Ein Labor untersucht 12 Wasserproben aus einem See. Es will daraus die Streuung im ganzen See schätzen.'][i];
+    return {html:P(T)+P(`Auf dem Taschenrechner steht ${TL('n')} = ${n} und ${TSX} = ${sx}. Der Wert ${TSG} wurde nicht notiert.`)+MCQ(f,'t','<b class="cm">a)</b> Welcher Wert passt zu dieser Situation?',[`<span class="cm">${alle?'σx, denn alle Daten liegen vor':'Sx, denn die Daten sind eine Stichprobe'}</span>`,`<span class="cm">${alle?'Sx, denn es sind nur wenige Daten':'σx, denn es wurde genau gemessen'}</span>`,'egal, beide Werte sind gleich'],0,'col')+P(R2)+QS(f,[[`Berechnen Sie aus ${TSX} die Summe der quadrierten Abweichungen.`,'',sx*sx*(n-1),Math.max(.02,sx*sx*(n-1)*.01)],[`Wie gross ist ${TSG}?`,'',sd]],{s:1}),fields:f,tip:`${TSX} und ${TSG} haben dieselbe Summe der Quadrate. Einmal wird durch ${n-1} geteilt, einmal durch ${n}.`,
+      sol:SOL([alle?'Es sollen nur diese Daten beschrieben werden, sie liegen alle vor. Man teilt durch n: σx.'.replace('σx',TSG):'Man schliesst von einer Stichprobe auf eine viel grössere Population. Man teilt durch n − 1: Sx.'.replace('Sx',TSX),`<span class="cm f">${sx}<sup>2</sup> · ${n-1} ${eq(sx*sx*(n-1))} ${fmt(sx*sx*(n-1))}</span>.`,`<span class="cm f">${rt(frac(fmt(sx*sx*(n-1)),n))} ≈ ${fmt(sd)}</span>. ${TSG} ist immer kleiner als ${TSX}.`])};}
+  if(i<7){const c=TD[[2,4,0][i-4]],n=9,d=suche(n,c.lo,c.hi,k=>new Set(k.s).size>=8&&k.iqa>3,1),j=4,v=d[j],e=d.slice();e[j]=v*10;const k=kz(d),w=kz(e),V={};
+    return {html:P(`<b>${c.t}</b>${inU(c.u)}:`)+UR(d)+P(`Beim Eintippen ist ein Fehler passiert. Der Taschenrechner zeigt:`)+`<div class="trw">${lcdList(w,['n','x','Sx','σx','minX','maxX'])}</div>`+SIT(0)+P(R2)+QS(f,[['Welcher Wert wurde falsch eingetippt (richtiger Wert)?',c.u,v],['Wie gross ist der richtige Mittelwert?',c.u,k.m],DQ(k,c.u,0,'Wie gross ist die richtige Standardabweichung?')]),fields:f,sp:0,tip:`Vergleichen Sie ${TL('maxX')} mit den Daten. Kann das stimmen?`,sol:SOL([`${TL('maxX')} = ${e[j]} kommt in den Daten nicht vor. Statt ${v} wurde ${e[j]} eingetippt.`,`Nach der Korrektur: ${TXQ} ≈ ${fmt(k.m)}.`,SDT(k,0)])+P('Werfen Sie deshalb immer zuerst einen Blick auf n, den kleinsten und den grössten Wert.')};}
+  const H=[3,7,12,6,2],n=sum(H),d=H.flatMap((h,w)=>Array(h).fill(w)),k=kz(d);
+  return {html:P('30 Haushalte geben an, wie viele Velos sie besitzen:')+tbl(['Anzahl Velos','0','1','2','3','4'],[['Anzahl Haushalte',...H]])+P(R2)+QS(f,[['Variationsbreite','Velos',4],['Modus','Velos',2],['Median','Velos',k.med]])+(EXG?'':QS(f,[['Mittelwert','Velos',k.m]],{s:3,l:1,v:1})),fields:f,tip:'Die Tabelle steht für 30 geordnete Daten: dreimal 0, siebenmal 1 und so weiter.',sol:SOL(['4 − 0 = 4.','Am häufigsten (12-mal) kommt 2 vor.',`Der Median liegt zwischen dem 15. und dem 16. Wert. Die ersten 10 Werte sind 0 oder 1, der 11. bis 22. Wert ist 2. Median = 2.`,`<span class="cm f">${XQ} = ${frac('3 · 0 + 7 · 1 + 12 · 2 + 6 · 3 + 2 · 4',30)} = ${frac(k.S,30)} = ${fmt(k.m)}</span>. Auf dem Taschenrechner: Werte in ${TL('L1')}, Häufigkeiten in ${TL('L2')}, bei ${TL('FRQ')} die Liste ${TL('L2')} wählen.`].slice(0,EXG?3:4))};
+}
+
+/* ---- 11: Faustregel ---- */
+const FR=[['Körpergrössen von Rekruten','cm',178,7,400],['Füllmengen von Flaschen','ml',500,4,1000],['Gewicht von Äpfeln einer Sorte','g',160,15,200],['Brenndauer von Kerzen','min',240,12,600],['Punkte in einem grossen Test','Punkte',100,15,2000],['Länge von Nägeln','mm',50,0.4,800],['Schlafdauer','min',450,40,1000],['Gewicht von Broten','g',500,10,400]];
+function genFaust(l,i){
+  const f={},[t,u,m,s,N]=FR[i],ix=(a,b)=>M(`${XQ} ${a} ${b===1?'':b}${SYI}`),G=`Die Werte sind symmetrisch und glockenförmig verteilt mit ${xq} = ${fmt(m)} ${u} und ${sg} = ${fmt(s)} ${u}.`;
+  if(l===1){const k=[1,2,1,2,3,2][i],p={1:68,2:95,3:99.7}[k];
+    return {html:P(`<b>${t}.</b> ${G} Bestimmen Sie den Bereich, in dem rund ${p} % der Werte liegen.`)+QS(f,[['untere Grenze',u,m-k*s],['obere Grenze',u,m+k*s]])+MCQ(f,'t',`<b class="cm">c)</b> Wie viel Prozent der Werte liegen ausserhalb dieses Bereichs?`,[`rund ${fmt(100-p,1)} %`,`rund ${fmt((100-p)/2,2)} %`,`rund ${p} %`],0),fields:f,tip:'68 % liegen höchstens eine Standardabweichung vom Mittelwert entfernt, 95 % höchstens zwei, 99.7 % höchstens drei.',sol:SOL([`${ix('−',k)} = ${fmt(m)} − ${k===1?'':k+' · '}${fmt(s)} = ${fmt(m-k*s)}.`,`${ix('+',k)} = ${fmt(m)} + ${k===1?'':k+' · '}${fmt(s)} = ${fmt(m+k*s)}.`,`100 % − ${p} % = ${fmt(100-p,1)} %.`])};}
+  if(l===2){const a=i%2===0;
+    const q=a?[[`Wie viele Werte liegen ungefähr zwischen ${fmt(m-s)} und ${fmt(m+s)} ${u}?`,'',.68*N],[`Welcher Anteil liegt über ${fmt(m+s)} ${u}?`,'%',16],[`Wie viele Werte liegen ungefähr über ${fmt(m+s)} ${u}?`,'',.16*N]]:[[`Wie viele Werte liegen ungefähr zwischen ${fmt(m-2*s)} und ${fmt(m+2*s)} ${u}?`,'',.95*N],[`Welcher Anteil liegt unter ${fmt(m-2*s)} ${u}?`,'%',2.5],[`Wie viele Werte liegen ungefähr unter ${fmt(m-2*s)} ${u}?`,'',.025*N]];
+    return {html:P(`<b>${t}</b>, insgesamt ${nN(N)} Werte. ${G} Rechnen Sie mit 68 %, 95 % und 99.7 %.`)+QS(f,q),fields:f,tip:'Was ausserhalb des Bereichs liegt, verteilt sich gleichmässig auf beide Seiten.',sol:SOL(a?[`Das ist der Bereich von ${ix('−',1)} bis ${ix('+',1)}: 0.68 · ${N} = ${fmt(.68*N)}.`,`Ausserhalb liegen 100 % − 68 % = 32 %, davon die Hälfte oberhalb: 16 %.`,`0.16 · ${N} = ${fmt(.16*N)}.`]:[`Das ist der Bereich von ${ix('−',2)} bis ${ix('+',2)}: 0.95 · ${N} = ${fmt(.95*N)}.`,`Ausserhalb liegen 100 % − 95 % = 5 %, davon die Hälfte unterhalb: 2.5 %.`,`0.025 · ${N} = ${fmt(.025*N)}.`])};}
+  if(i<4){const k=i%2?1:2,p=k===1?68:95;
+    return {html:P(`<b>${t}.</b> Die Werte sind symmetrisch und glockenförmig verteilt. Rund ${p} % liegen zwischen ${fmt(m-k*s)} und ${fmt(m+k*s)} ${u}, symmetrisch um den Mittelwert.`)+QS(f,[['Mittelwert',u,m],['Standardabweichung '+sg,u,s],[`Welcher Anteil liegt über ${fmt(k===1?m+2*s:m+s)} ${u}?`,'%',k===1?2.5:16]]),fields:f,tip:`Der Mittelwert liegt in der Mitte des Bereichs. Wie viele Standardabweichungen ist der Bereich breit?`,sol:SOL([`<span class="cm f">${frac(`${fmt(m-k*s)} + ${fmt(m+k*s)}`,2)} = ${fmt(m)}</span>.`,`Von der Mitte bis zum Rand sind es ${fmt(m+k*s)} − ${fmt(m)} = ${fmt(k*s)} ${u}. Bei ${p} % sind das ${k===1?'eine Standardabweichung':'zwei Standardabweichungen'}: ${sg} = ${fmt(s)}.`,k===1?`${fmt(m+2*s)} ist ${ix('+',2)}. Darüber liegt die Hälfte von 5 %: 2.5 %.`:`${fmt(m+s)} ist ${ix('+',1)}. Darüber liegt die Hälfte von 32 %: 16 %.`])};}
+  if(i<6)return {html:P(`<b>${t}</b>, insgesamt ${nN(N)} Werte. ${G} Rechnen Sie mit 68 %, 95 % und 99.7 %.`)+QS(f,[[`Welcher Anteil liegt zwischen ${fmt(m)} und ${fmt(m+s)} ${uD(u)}?`,'%',34],[`Welcher Anteil liegt zwischen ${fmt(m+s)} und ${fmt(m+2*s)} ${uD(u)}?`,'%',13.5],[`Wie viele Werte liegen ungefähr unter ${fmt(m+2*s)} ${uD(u)}?`,'',.975*N]]),fields:f,tip:'Zeichnen Sie eine Glockenkurve und tragen Sie die Grenzen ein. Die linke und die rechte Hälfte sind gleich.',sol:SOL([`Das ist die rechte Hälfte von 68 %: 34 %.`,`Die rechte Hälfte von 95 % ist 47.5 %. Davon gehen die 34 % von a) weg: 13.5 %.`,`Über ${ix('+',2)} liegen 2.5 %, darunter also 97.5 %: 0.975 · ${N} = ${fmt(.975*N)}.`])};
+  const X=[{t:'Wartezeiten bei einer Hotline',m:6,s:5,u:'min',ok:0,w:'Nein, die untere Grenze wäre negativ. Die Verteilung ist schief.',z:['Ja, die Faustregel gilt für alle Daten.','Nein, die Standardabweichung ist kleiner als der Mittelwert.']},{t:'Vermögen der Haushalte einer Gemeinde',m:300,s:400,u:'Tausend Franken',ok:0,w:'Nein, die untere Grenze wäre negativ. Die Verteilung ist schief.',z:['Ja, weil es viele Haushalte sind.','Nein, bei Geld gibt es keine Standardabweichung.']}][i-6];
+  return {html:P(`<b>${X.t}:</b> ${xq} = ${X.m} ${X.u}, ${sg} = ${X.s} ${X.u}. Negative Werte gibt es hier nicht.`)+QS(f,[[`Wie gross wäre ${ix('−',2)}?`,X.u,X.m-2*X.s],[`Wie gross wäre ${ix('+',2)}?`,X.u,X.m+2*X.s]])+MCQ(f,'t','<b class="cm">c)</b> Darf man hier die Faustregel verwenden?',[X.w,...X.z],0,'col'),fields:f,tip:'Die Faustregel verlangt eine symmetrische, glockenförmige Verteilung. Passt das Ergebnis von a) dazu?',sol:SOL([`${X.m} − 2 · ${X.s} = ${fmt(X.m-2*X.s)}.`,`${X.m} + 2 · ${X.s} = ${X.m+2*X.s}.`,`${X.w} Viele kleine und wenige sehr grosse Werte ergeben keine Glocke.`])};
+}
+
+/* ---- 12: Masse beurteilen ---- */
+const WL=[['Ein Reisebüro will wissen, welches Reiseziel am beliebtesten ist.',2,'«Reiseziel» ist ein qualitatives Merkmal. Man kann nur zählen.'],['In einer Firma verdienen 40 Angestellte zwischen 4500 und 7000 Franken, die Chefin 45 000 Franken. Gesucht ist der typische Lohn.',1,'Der Lohn der Chefin ist ein Ausreisser. Er zieht den Mittelwert hoch, den Median nicht.'],['Eine Bäckerei wiegt 50 Brote aus derselben Form. Die Gewichte liegen symmetrisch um 500 g.',0,'Ohne Ausreisser und bei symmetrischen Daten ist der Mittelwert ideal, denn er nutzt alle Werte.'],['Ein Schuhgeschäft will wissen, welche Grösse es am meisten bestellen soll.',2,'Gefragt ist der häufigste Wert.'],['In einem Dorf kosten die meisten Wohnungen um 1500 Franken, drei Luxuswohnungen über 9000 Franken. Gesucht ist die typische Miete.',1,'Die drei Luxuswohnungen verzerren den Mittelwert, den Median kaum.'],['Ein Lift trägt höchstens 800 kg. Man will abschätzen, wie viele Personen hineindürfen.',0,'Für das Gesamtgewicht braucht man Anzahl mal Mittelwert.']];
+const WF=[['Der Median ist immer ein Wert aus den Daten.',0,'Bei einer geraden Anzahl liegt er zwischen den beiden mittleren Werten.'],['Mindestens die Hälfte der Daten ist kleiner oder gleich dem Median.',1,'So ist der Median gemacht: Er teilt die geordneten Daten in der Mitte.'],['Die Hälfte der Daten ist immer kleiner als der Mittelwert.',0,'Das gilt für den Median. Bei 1, 1, 1, 9 ist der Mittelwert 3, und drei Viertel der Daten sind kleiner.'],['Die Standardabweichung kann 0 sein.',1,'Nämlich genau dann, wenn alle Daten gleich sind.'],['Die Standardabweichung kann negativ sein.',0,'Sie ist die Wurzel aus einem Mittelwert von Quadraten.'],['Der Modus kann auch bei qualitativen Merkmalen bestimmt werden.',1,'Zählen geht immer, auch bei Farben oder Ländern.'],['Die Varianz hat dieselbe Einheit wie die Daten.',0,'Sind die Daten in cm, ist die Varianz in cm². Die Standardabweichung hat wieder die Einheit cm.'],['Der Interquartilsabstand ändert sich nicht, wenn nur der grösste Wert noch grösser wird.',1,'Bei mindestens vier Daten hängen die Quartile nur von den Werten in der Mitte der beiden Hälften ab, solange die Hälfte mehr als zwei Werte hat.'],['Zwei Datensätze mit gleichem Mittelwert haben auch die gleiche Standardabweichung.',0,'4, 5, 6 und 0, 5, 10 haben beide den Mittelwert 5, streuen aber verschieden stark.'],['Ein Datensatz kann mehrere Modi haben.',1,'Bei 2, 2, 3, 5, 5 kommen 2 und 5 gleich oft am häufigsten vor.'],['Ist die Variationsbreite grösser, so ist auch die Standardabweichung grösser.',0,'Ein einzelner Ausreisser macht die Variationsbreite gross, auch wenn fast alle Daten eng beisammenliegen.'],['Werden alle Daten verdoppelt, verdoppeln sich Mittelwert und Standardabweichung.',1,'Auch alle Abstände verdoppeln sich.']];
+WF[7][0]='Bei 20 Daten ändert sich der Interquartilsabstand nicht, wenn nur der grösste Wert noch grösser wird.';WF[7][2]='Die Quartile liegen zwischen dem 5. und 6. und zwischen dem 15. und 16. Wert. Der grösste Wert spielt keine Rolle.';
+const FALL=[{t:'Eine Firma wirbt: «Bei uns verdient man im Durchschnitt 7500 Franken.» Die sieben Löhne in Franken:',d:[4500,4700,4800,5000,5200,5300,23000],u:'Franken',o:['Die Rechnung stimmt, aber der Wert ist nicht typisch: Sechs von sieben verdienen weniger.','Die Firma hat falsch gerechnet.','Der Wert ist typisch, denn der Durchschnitt nutzt alle Löhne.'],x:'Der Lohn von 23 000 Franken ist ein Ausreisser. Der Median beschreibt den typischen Lohn besser.'},
+ {t:'Ein Verein schreibt: «Unsere Mitglieder sind im Durchschnitt 32 Jahre alt, wir sind ein Verein für Leute um die 30.» Das Alter der acht Mitglieder in Jahren:',d:[9,10,10,11,52,54,55,55],u:'Jahre',o:['Der Durchschnitt stimmt, aber niemand ist um die 30.','Der Durchschnitt ist falsch gerechnet.','Der Satz stimmt, weil Mittelwert und Median nahe beisammenliegen.'],x:'Es gibt zwei Gruppen: Kinder und ältere Erwachsene. Weder Mittelwert noch Median beschreiben sie gut. Die grosse Standardabweichung verrät das.'},
+ {t:'Ein Onlineshop schreibt: «Die Hälfte unserer Pakete ist in höchstens 2 Tagen da.» Die Lieferzeiten von neun Paketen in Tagen:',d:[1,1,2,2,2,5,8,9,15],u:'Tage',o:['Die Aussage stimmt, verschweigt aber die langen Lieferzeiten.','Die Aussage ist falsch, der Mittelwert ist grösser.','Die Aussage ist falsch, es müssten 50 % der Werte genau 2 sein.'],x:'Der Median ist 2 Tage. Fast die Hälfte der Pakete braucht aber 5 Tage oder länger, das zeigt erst der Mittelwert oder ein Streumass.'},
+ {t:'Zwei Wetterstationen melden dieselbe Durchschnittstemperatur. «Dort ist das Wetter also gleich», sagt jemand. Die Messwerte der zweiten Station in <span class="cm">°C</span>:',d:[-4,2,9,16,24,31],u:'°C',o:['Nein, der Mittelwert sagt nichts über die Schwankungen.','Ja, gleicher Durchschnitt heisst gleiches Wetter.','Nein, denn der Mittelwert von Temperaturen ist sinnlos.'],x:'Bei der ersten Station könnten alle Werte bei 13 <span class="cm">°C</span> liegen. Erst ein Streumass wie die Standardabweichung zeigt den Unterschied.'}];
+const RO=[['Das arithmetische Mittel',0,1],['Der Median',1,0],['Die Variationsbreite',0,1],['Der Interquartilsabstand',1,0]];
+function genUrteil(l,i){
+  const f={};
+  if(l===1){const [t,a,x]=WL[i];f.a={mc:true,ans:a};const o=['arithmetisches Mittel','Median','Modus'],g=['Es sollen alle Werte zählen, und es gibt keine störenden Ausreisser.','Einzelne sehr grosse oder kleine Werte sollen nicht stören.','Gefragt ist, was am häufigsten vorkommt.'];
+    return {html:P(t)+P('<b class="cm">a)</b> Welches Lagemass passt am besten?')+MC('a',o)+MCQ(f,'b','<b class="cm">b)</b> Warum?',[g[a],...g.filter((_,j)=>j!==a)],0,'col'),fields:f,tip:'Kann man mit den Ausprägungen rechnen? Gibt es Ausreisser? Oder geht es nur ums Häufigste?',sol:SOL([`<b>${o[a]}.</b>`,`<b>${g[a]}</b> ${x}`])};}
+  if(l===2){const W=[[0,3,2],[1,4,5],[6,7,9],[8,10,11],[0,6,10],[2,7,3],[4,8,9],[5,11,1]][i].map(j=>WF[j]);let h=P('Stimmen diese Aussagen?');
+    W.forEach(([t,w],j)=>{f['s'+j]={mc:true,ans:w?0:1};h+=`<div class="auss"><p class="mt"><b class="cm">${String.fromCharCode(97+j)})</b> ${t}</p>${MC('s'+j,['stimmt','stimmt nicht'])}</div>`;});
+    return {html:h,fields:f,tip:'Suchen Sie ein kleines Gegenbeispiel mit drei oder vier Zahlen.',sol:SOL(W.map(([t,w,x])=>`<b>${w?'Stimmt.':'Stimmt nicht.'}</b> ${x}`))};}
+  if(i<4){const c=FALL[i],k=kz(c.d);return {html:P(c.t)+UR(c.d).replace(/(\d)(\d{3})(?=,|<)/g,'$1\u202f$2')+SIT(0)+P(R2)+QS(f,[['Mittelwert',c.u,k.m],['Median',c.u,k.med],DQ(k,c.u)])+MCQ(f,'t','<b class="cm">d)</b> Was halten Sie von der Aussage?',c.o,0,'col'),fields:f,sp:0,tip:'Berechnen Sie zuerst die Masse. Beschreiben sie die Daten wirklich?',sol:SOL([mF(k,c.d)+'.',medS(k),SDT(k,0),`<b>${c.o[0]}</b> ${c.x}`])};}
+  if(i<6){const d=i===4?[12,14,15,15,17,18,20,21]:[31,33,34,36,38,38,40,42],x=i===4?88:120,k=kz(d),e=kz([...d.slice(0,-1),x]);let h=P(`Der grösste Wert dieser Daten wird von ${k.max} auf ${x} geändert:`)+UR(d)+P('Welche Masse ändern sich dadurch?');
+    RO.forEach(([t,a],j)=>{f['s'+j]={mc:true,ans:a};h+=`<div class="auss"><p><b class="cm">${String.fromCharCode(97+j)})</b> ${t}</p>${MC('s'+j,['ändert sich','bleibt gleich'])}</div>`;});h+=QS(f,[['Um wie viel wächst der Mittelwert?','',e.m-k.m]],{s:4,l:1});
+    return {html:h,fields:f,tip:'Welche Masse verwenden den grössten Wert, welche brauchen nur die Reihenfolge?',sol:SOL([`Von ${fmt(k.m,3)} auf ${fmt(e.m,3)}.`,`Der Median bleibt ${fmt(k.med)}.`,`Von ${k.vb} auf ${e.vb}.`,`Er bleibt ${fmt(k.iqa)}.`,`Die Summe wächst um ${x-k.max}, verteilt auf ${k.n} Daten: <span class="cm f">${frac(x-k.max,k.n)} = ${fmt(e.m-k.m,3)}</span>.`])};}
+  const [n,m,s,a,b]=i===6?[10,24,3,24,24]:[8,50,6,44,56],S2=n*(s*s+m*m)+a*a+b*b,N=n+2,mm=(n*m+a+b)/N,va=(n*s*s+(a-m)**2+(b-m)**2)/N;
+  return {html:P(`${n} Daten haben den Mittelwert ${xq} = ${m} und die unkorrigierte Standardabweichung ${sg} = ${s}. Es kommen zwei Daten dazu: ${a} und ${b}. ${R2}`)+SIT(0)+QS(f,[['Neuer Mittelwert','',mm],[`Summe aller quadrierten Abweichungen vor der Änderung`,'',n*s*s],['Neue Varianz','',va,vt(va),va*N/(N-1)],['Neue Standardabweichung','',Math.sqrt(va),.011,Math.sqrt(va*N/(N-1))]]),fields:f,sp:0,tip:`Aus der Standardabweichung und der Anzahl lässt sich die Summe der quadrierten Abweichungen zurückrechnen.`,sol:SOL([`<span class="cm f">${frac(`${n} · ${m} + ${a} + ${b}`,N)} = ${fmt(mm)}</span>. Der Mittelwert bleibt gleich.`,`${sg2} = ${s*s}, also ${n} · ${s*s} = ${n*s*s}.`,`Dazu kommen ${a-m<0?`(${fmt(a-m)})`:fmt(a-m)}² und ${fmt(b-m)}²: <span class="cm f">${frac(fmt(va*N),N)} ${eq(va)} ${fmt(va)}</span>.`,sdF(va)+'. '+(i===6?'Die neuen Daten liegen genau beim Mittelwert, die Streuung wird kleiner.':'Die neuen Daten liegen genau eine Standardabweichung vom Mittelwert entfernt, die Streuung bleibt gleich.')])};
+}
+EX.push(
+ {type:7,lv:2,label:'Ein Tippfehler',hint:'Ein einziger Ausreisser verändert den Mittelwert stark. Der Median bleibt stehen.',run:()=>genLage(2,4)},
+ {type:8,lv:2,label:'Ungerade Anzahl',hint:'Bei einer ungeraden Anzahl gehört der Median zu keiner der beiden Hälften. So rechnet auch der TI-30X Plus.',run:()=>{const f={},d=[24,15,31,18,12,27,21],k=kz(d);return {html:P('Daten:')+UR(d)+QS(f,[['Median','',k.med],['unteres Quartil '+q1,'',k.q1],['oberes Quartil '+q3,'',k.q3]]),fields:f,tip:'Ordnen Sie die Daten und lassen Sie den Median weg.',sol:SOL([`Geordnet: ${ord(k)}. ${medS(k)}`,quS(k),'Siehe <span class="cm">b)</span>.'])+TRS(k,[['Q1',k.q1],['Med',k.med],['Q3',k.q3]])};}},
+ {type:9,lv:2,label:'Fünf Schritte zur Standardabweichung',hint:'Mittelwert, Abweichungen, Quadrate, Summe der Quadrate durch n teilen, Wurzel. Am Anfang lohnt sich eine Tabelle.',run:()=>{const f={},d=[7,3,8,4,8],k=kz(d);return {html:P('Daten:')+UR(d)+SIT(0)+QS(f,[['Mittelwert','',k.m],VQ(k),DQ(k,'',0,'Standardabweichung (auf zwei Nachkommastellen)')]),fields:f,sp:0,tip:'Die Abweichungen sind 1, −3, 2, −2, 2.',sol:SOL([mF(k,d)+'.',vaF(k,d)+'.',sdF(k.va)+'.'])+BEID(k)+TRS(k,[[TXH,k.m],['σx',k.sd]])};}},
+ {type:10,lv:3,label:'Sx oder σx?',hint:'Beide Werte haben dieselbe Summe der Quadrate. Sx teilt durch n − 1, σx durch n.',run:()=>genTR(3,0)},
+ {type:11,lv:3,label:'Ein Teil der Glocke',hint:'Die Glocke ist symmetrisch. Oft muss man einen Bereich halbieren oder zwei Bereiche voneinander abziehen.',run:()=>genFaust(3,4)},
+ {type:12,lv:3,label:'«Durchschnittslohn 7500 Franken»',hint:'Eine richtig gerechnete Zahl kann trotzdem einen falschen Eindruck machen.',run:()=>genUrteil(3,0)});
+TYPES.push({id:7,name:'Mittelwert, Median, Modus',gen:genLage,n:[6,8,8]},{id:8,name:'Quartile und Boxplot',gen:genBox,n:[6,10,10]},{id:9,name:'Varianz und Standardabweichung',gen:genStreu,n:[6,8,8]},{id:10,name:'Mit dem Taschenrechner',gen:genTR,n:[6,8,8]},{id:11,name:'Faustregel',gen:genFaust,n:[6,8,8]},{id:12,name:'Masse beurteilen',gen:genUrteil,n:[6,8,8]});
+/* Auswahl «Alles gemischt»: 0 = Teil 1, 20 = Teil 2, 30 = beide Teile */
+const MIX={0:[1,2,3,4,5,6],20:[7,8,9,10,11,12],30:[1,2,3,4,5,6,7,8,9,10,11,12]};
+const typesOf=t=>MIX[t]||[t],teilOf=t=>t===30?3:t===20||t>6?2:1,MIXT={1:0,2:20,3:30};
+const mkCode=(l,t,i)=>(t>6?l+3:l)+''+(t>6?t-6:t)+String(i).padStart(4,'0');
+function zuAufgaben(t){U.kind='solve';U.type=t;const da=!!$('#task');setMode('u',true);if(da){renderControls();newTask();}try{scrollTo({top:0});}catch(e){}}
+/* Aufgabennummer XX-XXXX (KONVENTIONEN §5): 71 = Werkzeug; 00nn = Beispiel nn; 1 bis 3 = Stufe (Teil 1), 4 bis 6 = Stufe 1 bis 3 in Teil 2, dann 3 Ziffern: Aufgabentyp (je 166 Nummern) und laufende Nummer.
    Intern bleibt die alte 6-stellige Nummer; alte Nummern (z. B. 214-821) werden weiter gelesen. */
 const NR='71',NM=166;
 const fmtCode=c=>{
   if(/^9000\d\d$/.test(c)) return NR+'-00'+c.slice(4);
-  const m=/^([123])([1-6])(\d{4})$/.exec(c);if(m&&+m[3]<NM) return NR+'-'+m[1]+String((+m[2]-1)*NM+ +m[3]).padStart(3,'0');
+  const m=/^([1-6])([1-6])(\d{4})$/.exec(c);if(m&&+m[3]<NM) return NR+'-'+m[1]+String((+m[2]-1)*NM+ +m[3]).padStart(3,'0');
   return c.slice(0,3)+'-'+c.slice(3);
 };
 const nrRead=x=>{
   const s=String(x).replace(/\D/g,'');
   if(s.length===6&&s.startsWith(NR)){
     if(s[2]==='0'&&s[3]==='0') return '9000'+s.slice(4);
-    const k=+s[2],n=+s.slice(3);if(k>=1&&k<=3&&n<6*NM) return k+String(Math.floor(n/NM)+1)+String(n%NM).padStart(4,'0');
+    const k=+s[2],n=+s.slice(3);if(k>=1&&k<=6&&n<6*NM) return k+String(Math.floor(n/NM)+1)+String(n%NM).padStart(4,'0');
   }
   return s;
 };
@@ -1510,7 +2116,7 @@ function taskFromCode(c){
   c=nrRead(c);
   if(!/^\d{6}$/.test(c))return null;
   if(c[0]==='9'){const i=+c.slice(1);if(c.slice(1,4)!=='000'||i>=EX.length)return null;const t=withSeed(i+1,EX[i].run);return Object.assign(t,{example:true,hint:EX[i].hint,type:EX[i].type,level:EX[i].lv,key:taskKey(EX[i].lv,EX[i].type,t)});}
-  const l=+c[0],ty=+c[1];if(l<1||l>3||ty<1||ty>6)return null;
+  const p2=+c[0]>3,l=+c[0]-(p2?3:0),t0=+c[1],ty=t0+(p2?6:0);if(l<1||l>3||t0<1||t0>6)return null;
   const i=+c.slice(2);if(i>=TYPES[ty-1].n[l-1])return null;const t=withSeed(parseInt(c,10),()=>TYPES[ty-1].gen(l,i));return Object.assign(t,{type:ty,level:l,key:taskKey(l,ty,t)});
 }
 
@@ -1524,17 +2130,17 @@ const U={type:0,level:0,kind:'solve',code:'',task:null,done:false,tries:0,help:f
 const saveStats=()=>{lsSet('_stats',U.stats);lsSet('_best',U.best);lsSet('_solved',[...U.solved]);};
 const isMobile=()=>matchMedia('(max-width:900px)').matches;
 const toTask=()=>{if(isMobile())$('#task').scrollIntoView({behavior:'smooth',block:'start'});};
-const typeName=t=>t?TYPES[t-1].name:'Alles gemischt';
+const typeName=t=>({0:'Teil 1 gemischt',20:'Teil 2 gemischt',30:'Beide Teile gemischt'})[t]||TYPES[t-1].name;
 
 /* ---- Keine Wiederholungen: Verschiedene Nummern können dieselbe Aufgabe ergeben, deshalb zählt der Inhalt (Schlüssel), nicht die Nummer. ---- */
 function taskKey(l,t,T){const s=T.html+T.sol;let h=5381,g=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h=Math.imul(h,33)^c;g=Math.imul(g,31)+c|0;}return l+''+t+'-'+(h>>>0).toString(36)+(g>>>0).toString(36);}
 const POOL={};
 function pool(l,t){ // alle verschiedenen Aufgaben einer Stufe und eines Typs
   const id=l+''+t;if(POOL[id])return POOL[id];const m=new Map();
-  for(let i=0;i<TYPES[t-1].n[l-1];i++){const c=id+String(i).padStart(4,'0'),T=taskFromCode(c);if(!m.has(T.key))m.set(T.key,c);}
+  for(let i=0;i<TYPES[t-1].n[l-1];i++){const c=mkCode(l,t,i),T=taskFromCode(c);if(!m.has(T.key))m.set(T.key,c);}
   return POOL[id]=[...m].map(([k,c])=>({k,c}));
 }
-function pairs(){const r=[];(U.level?[U.level]:[1,2,3]).forEach(l=>(U.type?[U.type]:[1,2,3,4,5,6]).forEach(t=>r.push([l,t])));return r;}
+function pairs(){const r=[];(U.level?[U.level]:[1,2,3]).forEach(l=>typesOf(U.type).forEach(t=>r.push([l,t])));return r;}
 const rnd1=a=>a[Math.floor(Math.random()*a.length)];
 const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 function nextCode(){ // null = alles gelöst
@@ -1572,9 +2178,9 @@ function standPruefen(txt){ // nur bekannte Felder mit gültigen Werten überneh
   const s=o.stand,num=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,arr=x=>Array.isArray(x)?x:[],obj=x=>x&&typeof x==='object'?x:{},code=c=>typeof c==='string'&&/^\d{6}$/.test(c)?taskFromCode(c):null;
   const keys=a=>new Set(arr(a).map(code).filter(Boolean).map(T=>T.key)),n={stats:{},exams:{},streak:num(s.serie),solved:keys(s.geloest),seen:keys(s.gesehen),retry:[]};
   [1,2,3].forEach(l=>{const q=arr(obj(s.stats)[l]),b=num(q[1]);n.stats[l]=[Math.min(num(q[0]),b),b];});n.best=Math.max(num(s.rekord),n.streak);
-  [0,1,2,3,4,5,6].forEach(t=>{const e=obj(s.pruefungen)[t];if(e&&typeof e==='object'&&num(e.n))n.exams[t]={best:num(e.best,100),n:num(e.n),pass:e.pass===true};});
+  [...MIX[30],0,20,30].forEach(t=>{const e=obj(s.pruefungen)[t];if(e&&typeof e==='object'&&num(e.n))n.exams[t]={best:num(e.best,100),n:num(e.n),pass:e.pass===true};});
   arr(s.nochmals).forEach(r=>{const T=code(arr(r)[0]);if(T&&!n.solved.has(T.key)&&!n.retry.some(x=>x.k===T.key))n.retry.push({k:T.key,c:r[0],due:num(r[1],3)});});
-  const w=arr(s.auswahl);n.kind=w[0]==='exam'?'exam':'solve';n.type=num(w[1],6);n.level=num(w[2],3);n.offen=code(s.offen)?s.offen:'';return n;
+  const w=arr(s.auswahl);n.kind=w[0]==='exam'?'exam':'solve';n.type=[...MIX[30],0,20,30].includes(w[1])?w[1]:0;n.level=num(w[2],3);n.offen=code(s.offen)?s.offen:'';return n;
 }
 const schonEtwas=()=>U.solved.size>0||U.retry.length>0||[1,2,3].some(l=>U.stats[l][1]>0)||Object.keys(U.exams).length>0;
 function standUebernehmen(){
@@ -1608,7 +2214,8 @@ function renderUeben(){
   </div><aside class="side" id="settings">
     <section class="card"><h3>Einstellungen</h3>
       <div class="grp"><span class="lab">Übungsart</span><div class="pills" id="kinds"></div></div>
-      <div class="grp"><span class="lab">Aufgabentyp</span><div class="pills" id="types"></div></div>
+      <div class="grp"><span class="lab">Teil</span><div class="pills" id="teilp"></div></div>
+      <div class="grp" id="typerow"><span class="lab">Aufgabentyp</span><div class="pills" id="types"></div></div>
       <div class="grp" id="levelrow"><span class="lab">Niveau</span><div class="pills" id="levels"></div></div></section>
     <section class="card"><h3>Aufgabe aufrufen</h3><p class="blurb">Jede Aufgabe hat eine Nummer. Wer dieselbe Nummer eingibt, sieht dieselbe Aufgabe.</p>
       <form class="codeform" id="codeform"><input id="codein" type="text" inputmode="numeric" autocomplete="off" aria-label="Aufgabennummer" placeholder="z. B. 71-1234"><button class="btn small" type="submit">Los</button></form>
@@ -1616,6 +2223,7 @@ function renderUeben(){
   </aside></div>`;
   const on=(id,at,fn)=>$(id,root).onclick=e=>{const b=e.target.closest('['+at+']');if(b&&leaveExam())fn(b.getAttribute(at));};
   on('#kinds','data-k',v=>{U.kind=v;renderControls();newTask(true);});
+  on('#teilp','data-te',v=>{U.type=MIXT[v];renderControls();newTask(true);});
   on('#types','data-t',v=>{U.type=+v;renderControls();newTask(true);});
   on('#levels','data-l',v=>{U.level=+v;renderControls();newTask(true);});
   on('#exlist','data-e',v=>openCode('9000'+v.padStart(2,'0'),true));
@@ -1635,7 +2243,8 @@ function renderUeben(){
 function renderControls(){
   const P=(id,at,items,cur)=>$(id).innerHTML=items.map(([v,n,c])=>`<button type="button" class="pill ${c||''}" ${at}="${v}" aria-pressed="${String(v)===String(cur)}">${n}</button>`).join('');
   P('#kinds','data-k',[['solve','Aufgaben lösen'],['exam','Prüfung']],U.kind);
-  P('#types','data-t',[[0,'Alles gemischt'],...TYPES.map(t=>[t.id,t.name])],U.type);
+  const te=teilOf(U.type);P('#teilp','data-te',[[1,'1 Grundbegriffe'],[2,'2 Lage- und Streumasse'],[3,'Beide']],te);$('#typerow').hidden=te===3;
+  P('#types','data-t',te===3?[]:[[MIXT[te],'Alles gemischt'],...MIX[MIXT[te]].map(t=>[t,TYPES[t-1].name])],U.type);
   P('#levels','data-l',LV.map((n,i)=>[i,n,'l'+i]),U.level);
   $('#levelrow').hidden=U.kind==='exam';
   const ex=EX.map((e,i)=>({...e,i})).filter(e=>e.type===U.type);$('#excard').hidden=!ex.length||U.kind==='exam';
@@ -1644,11 +2253,11 @@ function renderControls(){
 }
 function renderScore(){
   const s=$('#score');if(!s)return;let sel='';
-  if(U.type&&U.kind==='solve'){let a=0,b=0;pairs().forEach(([l,t])=>pool(l,t).forEach(x=>{b++;if(U.solved.has(x.k))a++;}));sel=`<span class="pip sep">Gelöst in dieser Auswahl<b>${a} von ${b}</b></span>`;}
-  const ids=[1,2,3,4,5,6,0],ok=ids.filter(t=>(U.exams[t]||{}).pass).length;
+  if(!MIX[U.type]&&U.kind==='solve'){let a=0,b=0;pairs().forEach(([l,t])=>pool(l,t).forEach(x=>{b++;if(U.solved.has(x.k))a++;}));sel=`<span class="pip sep">Gelöst in dieser Auswahl<b>${a} von ${b}</b></span>`;}
+  const te=teilOf(U.type),ids=te===3?[0,20,30]:[...MIX[MIXT[te]],MIXT[te]],ok=ids.filter(t=>(U.exams[t]||{}).pass).length;
   s.innerHTML=[1,2,3].map(l=>`<span class="pip"><i style="background:var(--l${l})"></i>${LV[l]}<b>${U.stats[l][0]} / ${U.stats[l][1]}</b></span>`).join('')+
    `<span class="pip sep${U.streak>=3?' hot':''}" title="Richtige Aufgaben in Folge, ohne Fehlversuch und ohne Hilfe"><i class="fl">${U.streak>=3?'🔥':'•'}</i>Serie<b>${U.streak}</b><small>Rekord ${U.best}</small></span>${sel}
-   <div class="sep"><h4>Prüfungen: ${ok} von ${ids.length} bestanden</h4><div class="pills">${ids.map(t=>{const p=U.exams[t];return `<button type="button" class="pill pex ${p?p.pass?'ok':'try':''}" data-p="${t}" title="${p?`Bestes Ergebnis ${p.best} %, Versuche: ${p.n}`:'Noch nicht versucht'}. Tippen, um die Prüfung zu öffnen.">${typeName(t)}<b>${p?(p.pass?'✓ ':'')+p.best+' %':'–'}</b></button>`;}).join('')}</div><small class="blurb">Bestanden ab 80 %. Es zählt das beste Ergebnis.</small></div>`;
+   <div class="sep"><h4>Prüfungen${te===3?'':' zu Teil '+te}: ${ok} von ${ids.length} bestanden</h4><div class="pills">${ids.map(t=>{const p=U.exams[t];return `<button type="button" class="pill pex ${p?p.pass?'ok':'try':''}" data-p="${t}" title="${p?`Bestes Ergebnis ${p.best} %, Versuche: ${p.n}`:'Noch nicht versucht'}. Tippen, um die Prüfung zu öffnen.">${typeName(t)}<b>${p?(p.pass?'✓ ':'')+p.best+' %':'–'}</b></button>`;}).join('')}</div><small class="blurb">Bestanden ab 80 %. Es zählt das beste Ergebnis.</small></div>`;
 }
 
 /* ---- Aufgabe lösen ---- */
@@ -1664,7 +2273,7 @@ function openCode(raw,scroll){
 }
 function renderAllDone(){
   U.task=null;U.code='';U.done=true;try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
-  const open=[1,2,3].filter(l=>U.level&&l!==U.level&&(U.type?[U.type]:[1,2,3,4,5,6]).some(t=>pool(l,t).some(x=>!U.solved.has(x.k))));
+  const open=[1,2,3].filter(l=>U.level&&l!==U.level&&typesOf(U.type).some(t=>pool(l,t).some(x=>!U.solved.has(x.k))));
   $('#task').innerHTML=`<div class="alldone"><div class="bigico">🎉</div><h2>Sie haben alle Aufgaben durchgelöst!</h2><p>Auswahl: <b>${typeName(U.type)}</b>, Niveau <b>${LV[U.level]}</b>. Ändern Sie das Niveau oder den Aufgabentyp, um weiterzuüben.</p>
     <div class="actions">${open.map(l=>`<button class="btn primary" data-act="lv" data-v="${l}">Niveau «${LV[l]}»</button>`).join('')}<button class="btn" data-act="exam">Prüfung machen</button><button class="btn" data-act="again">Nochmals von vorne</button></div></div>`;
   renderScore();
@@ -1677,10 +2286,10 @@ function fieldEl(id){const i=$(`#body input[data-f="${id}"]`),w=i&&i.previousEle
 function focusField(id){const i=$(`#body input[data-f="${id}"]`);if(i&&i._mi&&i._mi.ta)i._mi.ta.focus({preventScroll:true});}
 function firstFocus(){if(isMobile())return;const i=$('#body input[data-f]');if(i)focusField(i.dataset.f);}
 function readFields(T){ // wertet alle Felder aus
-  const r={empty:[],invalid:[],ok:{},vals:{},right:0,n:0};
+  const r={empty:[],invalid:[],ok:{},vals:{},alt:[],right:0,n:0};
   Object.entries(T.fields).forEach(([id,f])=>{r.n++;let ok=false;
     if(f.mc){const s=$(`#body [data-mc="${id}"].sel`);if(!s)r.empty.push(id);else{r.vals[id]=+s.dataset.v;ok=+s.dataset.v===f.ans;}}
-    else{const t=$(`#body input[data-f="${id}"]`).value.trim(),v=parseNum(t);if(!t&&f.opt){r.n--;r.skip=id;return;}if(!t)r.empty.push(id);else if(isNaN(v))r.invalid.push(id);else{r.vals[id]=v;ok=Math.abs(v-f.ans)<=f.tol;}}
+    else{const t=$(`#body input[data-f="${id}"]`).value.trim(),v=parseNum(t);if(!t&&f.opt){r.n--;r.skip=id;return;}if(!t)r.empty.push(id);else if(isNaN(v))r.invalid.push(id);else{r.vals[id]=v;ok=Math.abs(v-f.ans)<=f.tol;if(!ok&&f.alt!=null&&Math.abs(v-f.alt)<=f.tol){ok=true;r.alt.push(id);}}}
     r.ok[id]=ok;if(ok)r.right++;});return r;
 }
 function paint(T,r){Object.entries(T.fields).forEach(([id,f])=>{if(id===r.skip)return;const c=r.ok[id]?'ok':'bad';
@@ -1713,9 +2322,10 @@ function reveal(open){
 }
 function nudge(){
   if(U.streak>=3&&U.streak%3===0&&U.level<3){const l=Math.max(U.level,1)+1;return `<div class="nudge"><b>${U.streak} in Folge richtig!</b> Bereit für das Niveau «${LV[l]}»? <button class="btn small" data-act="lv" data-v="${l}">Auf ${LV[l]} wechseln</button></div>`;}
-  if(U.fails>=3&&U.type){U.fails=0;const l=U.task.level,e=EX.findIndex(x=>x.type===U.type);return `<div class="nudge down"><b>Das war mehrmals knapp.</b> Schauen Sie sich ein Beispiel mit Hinweis an. ${l>1?`<button class="btn small" data-act="lv" data-v="${l-1}">Niveau tiefer</button>`:''}<button class="btn small" data-act="ex" data-v="9000${String(e).padStart(2,'0')}">Beispiel ansehen</button></div>`;}
+  if(U.fails>=3&&!MIX[U.type]){U.fails=0;const l=U.task.level,e=EX.findIndex(x=>x.type===U.type);return `<div class="nudge down"><b>Das war mehrmals knapp.</b> Schauen Sie sich ein Beispiel mit Hinweis an. ${l>1?`<button class="btn small" data-act="lv" data-v="${l-1}">Niveau tiefer</button>`:''}<button class="btn small" data-act="ex" data-v="9000${String(e).padStart(2,'0')}">Beispiel ansehen</button></div>`;}
   return '';
 }
+function bkom(T,r){if(!r.alt.length)return;const o=$('#out');o.insertAdjacentHTML('beforeend',`<div class="hintbox bkom mt">${BKOM(T.sp)}</div>`);after(o.lastElementChild);}
 function checkTask(){
   const T=U.task;if(!T||U.done)return;const r=readFields(T);
   if(r.invalid.length){r.invalid.forEach(id=>{const e=fieldEl(id);if(e)e.classList.add('bad');});say('form','','Das ist noch keine Zahl. Prüfen Sie das markierte Feld.');focusField(r.invalid[0]);return;}
@@ -1725,23 +2335,26 @@ function checkTask(){
     U.stats[T.level][0]++;U.stats[T.level][1]++;if(U.tries===1&&!U.help){U.streak++;U.best=Math.max(U.best,U.streak);}else if(U.tries>1)U.streak=0;
     U.fails=0;markSolved(T.key);saveStats();renderScore();
     const c=[,['Richtig!','Sauber gelöst.'],['Stark gelöst!','Das war nicht ohne.'],['Meisterhaft!','Das war eine harte Nuss.']][T.level];
-    say('ok',c[0],`${c[1]} ${U.tries>1?'(2. Versuch)':U.help?'(mit Tipp)':'Gleich im ersten Versuch.'}`);
+    say('ok',c[0],`${c[1]} ${U.tries>1?'(2. Versuch)':U.help?'(mit Tipp)':'Gleich im ersten Versuch.'}`);bkom(T,r);
     const at=$('#chk').getBoundingClientRect();reveal(false);FX.play(T.level,{getBoundingClientRect:()=>at});return;
   }
   const w=r.n-r.right,t=r.n===1?'':`${w} von ${r.n} Antworten ${w===1?'ist':'sind'} falsch (rot markiert). `;
-  if(U.tries<2){say('bad','Das stimmt noch nicht',t+'<b>Sie haben noch einen Versuch.</b> Der Knopf «Tipp» hilft Ihnen weiter.');const id=Object.keys(T.fields).find(k=>!r.ok[k]&&k!==r.skip);focusField(id);return;}
-  countWrong();say('bad','Auch der zweite Versuch stimmt nicht',t+'Vergleichen Sie mit der Musterlösung. Die Aufgabe kommt später nochmals.');reveal(true);
+  if(U.tries<2){say('bad','Das stimmt noch nicht',t+'<b>Sie haben noch einen Versuch.</b> Der Knopf «Tipp» hilft Ihnen weiter.');bkom(T,r);const id=Object.keys(T.fields).find(k=>!r.ok[k]&&k!==r.skip);focusField(id);return;}
+  countWrong();say('bad','Auch der zweite Versuch stimmt nicht',t+'Vergleichen Sie mit der Musterlösung. Die Aufgabe kommt später nochmals.');bkom(T,r);reveal(true);
 }
 
 /* ---- Prüfung ---- */
 const PASS=.8;
-const examPlan=()=>U.type===0?[[1,1],[2,1],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[3,3],[4,3],[5,3],[6,3]]:(U.type===1?[1,1,2,2,2,2,3,3,3,3]:[1,2,2,3,3]).map(l=>[U.type,l]);
+const PLAN={0:[[1,1],[2,1],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[3,3],[4,3],[5,3],[6,3]],
+  20:[[7,1],[8,1],[11,1],[7,2],[9,2],[10,2],[12,2],[8,3],[9,3],[10,3],[11,3],[12,3]],
+  30:[[1,1],[2,1],[7,1],[8,1],[3,2],[4,2],[9,2],[10,2],[11,2],[5,3],[6,3],[12,3]]};
+const examPlan=()=>PLAN[U.type]||(U.type===1?[1,1,2,2,2,2,3,3,3,3]:[1,2,2,3,3]).map(l=>[U.type,l]);
 function leaveExam(){const E=U.exam;if(E&&!E.done&&E.res.length&&!confirm('Die Prüfung läuft noch. Wenn Sie jetzt wechseln, geht sie verloren. Wirklich abbrechen?'))return false;U.exam=null;return true;}
 function examBuild(){const used=new Set();return examPlan().map(([t,l])=>{const a=pool(l,t).filter(x=>!used.has(x.k)),b=a.filter(x=>!U.solved.has(x.k)),x=rnd1(b.length?b:a);used.add(x.k);EXG=true;const T=taskFromCode(x.c);EXG=false;T.key=x.k;return {code:x.c,T};});}
 function renderExamStart(){
   const n=examPlan().length,p=U.exams[U.type];U.task=null;U.code='';
   $('#task').innerHTML=`<div class="meta"><span class="lvl ex">Prüfung</span><span>Statistik</span></div><h2>Prüfung: ${typeName(U.type)}</h2>
-    <ul class="rules"><li><b>${n} Aufgaben</b> in steigender Schwierigkeit${U.type?'':', zwei zu jedem Aufgabentyp'}.</li><li>Jede Aufgabe zählt gleich viel. Bei mehreren Teilantworten gibt es anteilig Punkte.</li><li><b>Bestanden</b> ab 80 %.</li><li>Jede Aufgabe hat <b>einen Versuch</b>, ohne Tipps. Das Ergebnis und alle Lösungswege sehen Sie am Schluss.</li><li>Ihr bestes Ergebnis wird nur in diesem Browser gespeichert.</li></ul>
+    <ul class="rules"><li><b>${n} Aufgaben</b> in steigender Schwierigkeit${U.type===30?', eine zu jedem Aufgabentyp aus beiden Teilen':MIX[U.type]?', zwei zu jedem Aufgabentyp':''}.</li><li>Jede Aufgabe zählt gleich viel. Bei mehreren Teilantworten gibt es anteilig Punkte.</li><li><b>Bestanden</b> ab 80 %.</li><li>Jede Aufgabe hat <b>einen Versuch</b>, ohne Tipps. Das Ergebnis und alle Lösungswege sehen Sie am Schluss.</li><li>Ihr bestes Ergebnis wird nur in diesem Browser gespeichert.</li></ul>
     ${p?`<p class="blurb">Bisher: ${p.pass?'bestanden':'noch nicht bestanden'}, bestes Ergebnis ${p.best} %, Versuche: ${p.n}.</p>`:''}<div class="actions"><button class="btn primary" id="examgo" type="button">Prüfung starten</button></div>`;
   $('#examgo').onclick=examStart;renderScore();
 }
@@ -1760,7 +2373,7 @@ function examSubmit(skip){
     if(r.empty.length===r.n){say('form','','Geben Sie eine Antwort ein oder tippen Sie auf «Überspringen».');focusField(r.empty[0]);return;}
     if(r.empty.length&&E.warn!==E.idx){E.warn=E.idx;say('form','',`${fehlen(r.empty.length)} Mit «${$('#exnext').textContent}» geben Sie trotzdem ab.`);return;}
   }
-  E.res.push(skip?{skip:true,vals:{},ok:{},p:0}:{vals:r.vals,ok:r.ok,p:r.right/r.n});
+  E.res.push(skip?{skip:true,vals:{},ok:{},alt:[],p:0}:{vals:r.vals,ok:r.ok,alt:r.alt,p:r.right/r.n});
   if(!skip&&r.right===r.n)markSolved(T.key);
   E.idx++;if(E.idx>=E.tasks.length)examFinish();else renderExamTask();
   if(isMobile())$('#task').scrollIntoView({block:'start'});else scrollTo({top:Math.min(scrollY,$('#ueben').offsetTop)});
@@ -1782,7 +2395,7 @@ function renderExamResult(){
     <div class="exres ${E.pass?'pass':'fail'}"><div class="bigico">${E.pass?'🧠':'💪'}</div><h2>${E.pass?'Bestanden!':'Noch nicht bestanden'}</h2><p><b>${pts} von ${n}</b> Punkten · ${E.pct} %</p>${E.pass?'<span class="sbtag">SUPERBRAIN !!</span>':'<p class="blurb">Für «bestanden» brauchen Sie 80 %. Schauen Sie sich unten die Lösungswege an und versuchen Sie es nochmals.</p>'}</div>
     <div class="actions" style="justify-content:center"><button class="btn primary" id="exagain" type="button">Neue Prüfung (neue Aufgaben)</button><button class="btn" id="exback" type="button">Zurück zum Üben</button>${E.pass&&U.anim?'<button class="btn" id="exsb" type="button">Animation nochmals</button>':''}</div>
     <h3 style="margin-top:16px">Auswertung</h3>${E.tasks.map(({code,T},i)=>{const r=E.res[i],c=r.skip?'bad':r.p===1?'ok':r.p?'part':'bad';
-      return `<details class="rev ${c}"><summary><span class="rn">${i+1}</span><span class="ric">${r.skip?'–':r.p===1?'✓':r.p?'≈':'✗'}</span><span class="rq">${typeName(T.type)}${r.skip?' <small>(übersprungen)</small>':''}</span><b>${fmt(r.p,2)} P.</b><span class="lvl b${T.level}">${LV[T.level]}</span></summary><div class="revin mt"><span class="nr">Nr. ${fmtCode(code)}</span>${answered(T,r)}<div class="solin"><b>Musterlösung</b>${T.sol}</div></div></details>`;}).join('')}`;
+      return `<details class="rev ${c}"><summary><span class="rn">${i+1}</span><span class="ric">${r.skip?'–':r.p===1?'✓':r.p?'≈':'✗'}</span><span class="rq">${typeName(T.type)}${r.skip?' <small>(übersprungen)</small>':''}</span><b>${fmt(r.p,2)} P.</b><span class="lvl b${T.level}">${LV[T.level]}</span></summary><div class="revin mt"><span class="nr">Nr. ${fmtCode(code)}</span>${answered(T,r)}${r.alt.length?`<div class="hintbox bkom">${BKOM(T.sp)}</div>`:''}<div class="solin"><b>Musterlösung</b>${T.sol}</div></div></details>`;}).join('')}`;
   after(box);$('#exagain').onclick=examStart;$('#exback').onclick=()=>{U.exam=null;U.kind='solve';renderControls();newTask(true);};
   const sb=$('#exsb');if(sb)sb.onclick=()=>Superbrain.play(sub);
   if(E.pass&&U.anim)Superbrain.play(sub);
@@ -1973,23 +2586,25 @@ const Superbrain = (() => {
 
 /* ================= Start ================= */
 const SV={mode:'l',chap:0,seen:new Set()};
-const CH=[chap1,chap2,chap3,chap4,chap5];
+const CH=[chap1,chap2,chap3,chap4,chap5,chap6,chap7,chap8,chap9,chap10],ERST=[0,5];
 function showChap(i){
   SV.chap=i;SV.seen.add(i);
-  $('#steps').innerHTML=CHAPS.map((c,k)=>`<li><button class="step mt" style="cursor:pointer" data-k="${k}"${k===i?' aria-current="step"':''}><span class="n">${k+1}</span>${c.t}</button></li>`).join('');
+  const te=CHAPS[i].p===2?1:0;SV.teil=te+1;
+  $('#teile').innerHTML=TEILE.map((t,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===te}">${t}</button>`).join('');$$('#teile button').forEach(b=>b.onclick=()=>showChap(SV.zul&&SV.zul[b.dataset.k]!=null?SV.zul[b.dataset.k]:ERST[b.dataset.k]));(SV.zul=SV.zul||{})[te]=i;
+  $('#steps').innerHTML=CHAPS.map((c,k)=>(c.p===2?1:0)!==te?'':`<li><button class="step mt" style="cursor:pointer" data-k="${k}"${k===i?' aria-current="step"':''}><span class="n">${k-ERST[te]+1}</span>${c.t}</button></li>`).join('');
   $$('#steps .step').forEach(b=>{const k=+b.dataset.k;if(SV.seen.has(k)&&k!==i)b.classList.add('done');b.onclick=()=>showChap(k);});
   CH[i]($('#chap'));
-  $('#prev').disabled=i===0;$('#nxt').textContent=i===CH.length-1?'Weiter zum Üben →':'Weiter →';
+  $('#prev').disabled=i===ERST[te];$('#nxt').textContent=i===CH.length-1||i===4?'Weiter zum Üben →':'Weiter →';
   try{scrollTo({top:0});}catch(e){}
 }
-function setMode(m){
+function setMode(m,fest){
   SV.mode=m;$('#lernen').hidden=m!=='l';$('#ueben').hidden=m!=='u';
   $('#m-l').setAttribute('aria-selected',m==='l');$('#m-u').setAttribute('aria-selected',m==='u');
-  if(m==='u'&&!$('#task')){renderUeben();const h=location.hash.replace(/\D/g,'');if(!(taskFromCode(h)&&openCode(h)))newTask();}
+  if(m==='u'&&!$('#task')){if(!fest)U.type=MIXT[SV.teil];renderUeben();const h=location.hash.replace(/\D/g,'');if(fest||!(taskFromCode(h)&&openCode(h)))newTask();}
 }
 $('#m-l').onclick=()=>setMode('l');$('#m-u').onclick=()=>setMode('u');
-$('#prev').onclick=()=>showChap(Math.max(0,SV.chap-1));
-$('#nxt').onclick=()=>{if(SV.chap===CH.length-1)setMode('u');else showChap(SV.chap+1);};
+$('#prev').onclick=()=>showChap(Math.max(ERST[SV.teil-1],SV.chap-1));
+$('#nxt').onclick=()=>{if(SV.chap===CH.length-1||SV.chap===4)zuAufgaben(MIXT[SV.teil]);else showChap(SV.chap+1);};
 showChap(0);
 if(/^#\d{6}$/.test(location.hash)&&taskFromCode(location.hash.slice(1)))setMode('u');
 addEventListener('hashchange',()=>{const h=location.hash.replace(/\D/g,'');if(h&&nrRead(h)!==U.code&&taskFromCode(h)){const neu=!$('#task');setMode('u');if(!neu)openCode(h);}});
