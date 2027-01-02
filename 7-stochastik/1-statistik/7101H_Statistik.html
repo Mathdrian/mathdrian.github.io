@@ -319,6 +319,7 @@ details.erw{padding:0}details.erw>summary{cursor:pointer;padding:12px 18px;font-
 
 .simk{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.wf{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 2px;border:1.5px solid var(--ink);border-radius:7px;font-weight:700}.simr{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:8px;align-items:center}
 .bk-al{position:relative;max-width:640px;margin:4px 0 14px;padding-bottom:6px}.bk-w{position:relative;height:26px}.bk-w>span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:14px;color:var(--bad);font-weight:600}.bk-l{position:absolute;top:26px;bottom:0;border-left:2.5px dashed var(--bad);margin-left:-1px;z-index:1}.bk-t{font-size:14px;margin:6px 0 3px}.bk-r{display:flex;align-items:center;gap:9px}.bk-r i{height:22px;border-radius:0 4px 4px 0;background:var(--muted);flex:none}.bk-r i.k{background:var(--accent)}.sul{margin:6px 0;padding-left:22px}.sul li{margin:4px 0}
+.srech{margin-top:12px;display:grid;gap:8px}.srech>div>span:first-child{display:block;font-size:13px;color:var(--muted)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 /* Pokal */
 #trophy{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(15,20,32,.6);cursor:pointer}
@@ -1558,8 +1559,8 @@ function chap8(root){
     if(s>=4){const a=c.X(k.m-k.sd),b=c.X(k.m+k.sd);c.add(`<line class="mass" x1="${mx}" x2="${b}" y1="${y-2}" y2="${y-2}"/><line class="mass" x1="${a}" x2="${mx}" y1="${y-2}" y2="${y-2}"/>`+`<text x="${(mx+b)/2}" y="${y-k.sd*u-7}" text-anchor="middle" class="lab hal">${tm('*'+SY+'*')} = ${fmt(k.sd)}</text>`);}
     c.add(punkte(c,st.d,{drag:true,r:8,base:y+10}));
     $('#ssvg',root).innerHTML=c.svg();
-    const ds=st.d.slice().sort((a,b)=>a-b),f2=x=>fmt(x,2);
-    $('#stab',root).innerHTML=`<div class="scroll"><table class="t cm"><tr><th>${IX}</th>${s>=1?`<th>${IX} − ${XQ}</th>`:''}${s>=2?`<th>(${IX} − ${XQ})<sup>2</sup></th>`:''}</tr>${ds.map(v=>`<tr><td>${v}</td>${s>=1?`<td>${f2(v-k.m)}</td>`:''}${s>=2?`<td>${f2((v-k.m)**2)}</td>`:''}</tr>`).join('')}<tr class="hl"><th>Summe ${k.S}</th>${s>=1?'<th>0</th>':''}${s>=2?`<th>${f2(k.va*k.n)}</th>`:''}</tr></table></div>`;
+    const ds=st.d.slice().sort((a,b)=>a-b),f2=x=>fmt(x,2),gl=x=>Math.abs(x*100-Math.round(x*100))<1e-7?'=':'≈';
+    $('#stab',root).innerHTML=`<div class="scroll"><table class="t cm"><tr><th>${IX}</th>${s>=1?`<th>${IX} − ${XQ}</th>`:''}${s>=2?`<th>(${IX} − ${XQ})<sup>2</sup></th>`:''}</tr>${ds.map(v=>`<tr><td>${v}</td>${s>=1?`<td>${f2(v-k.m)}</td>`:''}${s>=2?`<td>${f2((v-k.m)**2)}</td>`:''}</tr>`).join('')}<tr class="hl"><th>Summe ${k.S}</th>${s>=1?'<th>0</th>':''}${s>=2?`<th>${f2(k.va*k.n)}</th>`:''}</tr></table></div><div class="srech"><div><span>Mittelwert</span>${M(`${XQ} = ${frac(k.S,k.n)} ${gl(k.m)} ${f2(k.m)}`)}</div>${s>=3?`<div><span>Varianz</span>${M(`${SYI}<sup>2</sup> = ${frac(f2(k.va*k.n),k.n)} ${gl(k.va)} ${f2(k.va)}`)}</div>`:''}${s>=4?`<div><span>Standardabweichung</span>${M(`${SYI} = ${rt(f2(k.va))} ${gl(k.sd)} ${f2(k.sd)}`)}</div>`:''}</div>`;
     const T=[`<b>Der Mittelwert:</b> ${xq} = ${frac(k.S,k.n)} = ${f2(k.m)}.`,
       '<b>Die Abweichungen vom Mittelwert.</b> Könnte man einfach ihren Durchschnitt nehmen? Nein: Positive und negative Abweichungen heben sich immer auf, die Summe ist 0.',
       '<b>Die Abweichungen quadrieren.</b> Dann ist keine mehr negativ. Jedes Quadrat hat die Abweichung als Seite. Weit entfernte Werte zählen besonders stark.',
